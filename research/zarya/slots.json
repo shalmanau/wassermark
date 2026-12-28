@@ -1,0 +1,73 @@
+{
+  "name": "Zarya-0.6B",
+  "revision": "4e21a0d7aa349baa1ca041d40341b1a5b0f513c2",
+  "profiles": [
+    "slots"
+  ],
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.6",
+  "python": "3.12.14",
+  "device": "cpu",
+  "threads": 1,
+  "questions_sha256": "4793eb1f7ab7ac8c2a5d216e33fe23e826fd95b28444b0067f050f2c22445075",
+  "rows": [
+    {
+      "index": 0,
+      "seed": 63001,
+      "mode": "slots",
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 70,
+      "seconds": 93.22833514700142,
+      "repeat3": 0,
+      "ready": 64,
+      "simultaneous": 43,
+      "additional": 29,
+      "specials": 0,
+      "from_initial_drafts": 16,
+      "text_sha256": "ef46450145f83a4c151f89cdf139f80780af37a037759c21468399d4d2696b02"
+    },
+    {
+      "index": 1,
+      "seed": 63002,
+      "mode": "slots",
+      "eos": true,
+      "length": 44,
+      "computed": 45,
+      "calls": 40,
+      "seconds": 44.182036969001274,
+      "repeat3": 2,
+      "ready": 44,
+      "simultaneous": 36,
+      "additional": 24,
+      "specials": 0,
+      "from_initial_drafts": 10,
+      "text_sha256": "7bbb0c8db79f2fd457d25687e259ebc53da5ddffe0c206f0e8cbf7e397c8cec6"
+    },
+    {
+      "index": 2,
+      "seed": 63003,
+      "mode": "slots",
+      "eos": true,
+      "length": 9,
+      "computed": 10,
+      "calls": 8,
+      "seconds": 9.509972314001061,
+      "repeat3": 0,
+      "ready": 9,
+      "simultaneous": 8,
+      "additional": 6,
+      "specials": 0,
+      "from_initial_drafts": 5,
+      "text_sha256": "cd153d3c18e782c4f4b3ceec574adccc8e68bc557110b0bc263b01e09bfcc8ef"
+    }
+  ],
+  "dtype": "float32",
+  "fetch_s": 2.503000359865837e-06,
+  "load_s": 13.718885792000947,
+  "parameters": 596049920,
+  "peak_kib": 3906080,
+  "shuffle_prompt": false,
+  "no_thinking": false
+}

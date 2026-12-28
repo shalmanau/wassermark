@@ -18,8 +18,9 @@ def summarize(path, tokenizer):
         events = data['events']
         positions = [e['position'] for e in events]
         visible = len(data['ids'])
+        stride = 2 if row['mode'] == 'slots' else 1
         if (len(positions) != len(set(positions)) or len(events) != row['computed']
-                or set(e['step'] for e in events) != set(range(1, row['calls']+1))
+                or set(e['step'] for e in events) != set(range(stride, row['calls']+1, stride))
                 or data['text'] != row['text'] or data['eos'] != row['eos']
                 or tokenizer.decode(data['ids']) != row['text']
                 or visible != row['length'] or row['seconds'] != data['seconds']):
@@ -43,8 +44,9 @@ def summarize(path, tokenizer):
         row['additional'] = sum(n-1 for n in count.values())
         row['simultaneous'] = sum(n for n in count.values() if n > 1)
         row['text_sha256'] = hashlib.sha256(row.pop('text').encode()).hexdigest()
-    stats.setdefault('shuffle_prompt', path.name == 'check')
-    stats.setdefault('no_thinking', path.name == 'check')
+    if len(stats.get('profiles', [])) < 2:
+        stats.setdefault('shuffle_prompt', path.name == 'check')
+        stats.setdefault('no_thinking', path.name == 'check')
     return stats
 
 
@@ -60,4 +62,5 @@ if __name__ == '__main__':
         summary = summarize(args.root/part, tok)
         print(part, len(summary['rows']), sum(x['calls'] for x in summary['rows']),
               round(sum(x['seconds'] for x in summary['rows']), 2))
-        (args.out/(part+'.json')).write_text(json.dumps(summary, indent=2)+'\n')
+        stem = 'slots' if summary.get('profiles') == ['slots'] else Path(part).name
+        (args.out/(stem+'.json')).write_text(json.dumps(summary, indent=2)+'\n')
