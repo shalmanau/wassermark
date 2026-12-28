@@ -67,8 +67,14 @@ def _large(folder, meta, family, questions, digests):
           and spec['cache']==dict(n=28,length=33 if family=='ar' else 32)
           and spec['tensors']==339 and spec['weights']==[7773383680,7457849344]
           and spec['forwards']==sum(r['forwards'] for r in records)
-          and len(spec['devices'])==len(spec['cleared'])==2
-          and max(d['allocated'] for d in spec['cleared'])<=2**30, 'R2-7 metadata mismatch')
+          and len(spec['devices'])==2, 'R2-7 metadata mismatch')
+    if 'cleared' in spec:
+        check(len(spec['cleared'])==2 and max(d['allocated'] for d in spec['cleared'])<=2**30,
+              'Incomplete GPU release')
+    else:
+        check(family in meta.get('recovery',{}).get('released_unknown',[]) and
+              len(meta.get('sessions',[])) in (1,2) and meta['recovery']['manifest']['completed'][family]==30,
+              'Missing GPU release outside a documented interruption')
     expected = [(q['source'], arm) for i,q in enumerate(questions)
                 for arm in np.random.default_rng([77221,i]).permutation(ARMS).tolist()]
     check(expected==[(r['source'],r['arm']) for r in records], 'R2-7 trial order mismatch')

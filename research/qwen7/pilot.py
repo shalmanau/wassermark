@@ -69,7 +69,29 @@ def sample(net, row, arm, i, classes, *, limit=LIMIT, warm=False):
     return record
 
 
-def one_model(temp, out, rows, devices, family, meta, start):
+def remaining(rows, skip):
+    if len(rows) != 6 or not 0 <= skip <= 30:
+        raise ValueError('Wrong number of completed trials')
+    for i, row in enumerate(rows):
+        arms = np.random.default_rng([77221, i]).permutation(ARMS).tolist()
+        for j, arm in enumerate(arms):
+            if i*len(arms)+j >= skip:
+                yield i, row, arm
+
+
+def resume_counts(manifest):
+    if set(manifest) != {'data','metadata','completed','sha256','incomplete_bytes'}:
+        raise ValueError('Invalid recovery manifest')
+    if manifest['data'] != r2s.FROZEN:
+        raise ValueError('Recovery prompts do not match')
+    counts = manifest['completed']
+    if (set(counts)!=set(MODELS) or any(type(n) is not int or not 0 <= n <= 30 for n in counts.values())
+            or (counts['fast'] and counts['ar']<30) or not 0<sum(counts.values())<60):
+        raise ValueError('Expected a non-empty proper prefix of R2-7')
+    return counts
+
+
+def one_model(temp, out, rows, devices, family, meta, start, skip=0):
     for device in devices:
         torch.cuda.reset_peak_memory_stats(device)
     net, bridge, details = load(temp, family, devices)
@@ -96,23 +118,22 @@ def one_model(temp, out, rows, devices, family, meta, start):
     initial_forwards = bridge.calls
     total_calls = count = 0
     with (out / (family+'.jsonl')).open('x') as stream:
-        for i, row in enumerate(rows):
-            for arm in np.random.default_rng([77221, i]).permutation(ARMS).tolist():
-                record = sample(net, row, arm, i, classes)
-                count += 1
-                total_calls += record['forwards']
-                if bridge.calls != initial_forwards + total_calls:
-                    raise RuntimeError('Unexpected number of transfers')
-                stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False)+'\n')
-                stream.flush()
-                details.update(n=count, devices=statistics(devices), forwards=total_calls,
-                               peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-                meta['elapsed_s'] = time.perf_counter()-start
-                save(out/'run.json', meta)
-                print(family, count, 'of 30', round(meta['elapsed_s'], 1), flush=True)
+        for i, row, arm in remaining(rows, skip):
+            record = sample(net, row, arm, i, classes)
+            count += 1
+            total_calls += record['forwards']
+            if bridge.calls != initial_forwards + total_calls:
+                raise RuntimeError('Unexpected number of transfers')
+            stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False)+'\n')
+            stream.flush()
+            details.update(n=count, devices=statistics(devices), forwards=total_calls,
+                           peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            meta['elapsed_s'] = time.perf_counter()-start
+            save(out/'run.json', meta)
+            print(family, count+skip, 'of 30', round(meta['elapsed_s'], 1), flush=True)
 
 
-def run(data, temp, out):
+def run(data, temp, out, resume=None):
     if transformers.__version__ != '4.57.6' or torch.cuda.device_count() < 2:
         raise RuntimeError('Requires Transformers 4.57.6 and two GPUs')
     start = time.perf_counter()
@@ -124,10 +145,16 @@ def run(data, temp, out):
                 numpy=np.__version__, temp=r2s.base.TEMP, top=r2s.base.TOP, limit=LIMIT,
                 threshold=r2s.base.THRESHOLD, subblock=r2s.base.SUBBLOCK, dtype='float16',
                 initial=statistics(devices), models={})
+    skip = {name:0 for name in MODELS}
+    if resume is not None:
+        meta['resume'] = json.loads(resume.read_text())
+        skip = resume_counts(meta['resume'])
     save(out/'run.json', meta)
     torch.manual_seed(97700)
     for family in MODELS:
-        one_model(temp, out, rows, devices, family, meta, start)
+        if skip[family] == 30:
+            continue
+        one_model(temp, out, rows, devices, family, meta, start, skip[family])
         gc.collect()
         for device in devices:
             torch.cuda.synchronize(device)
@@ -144,6 +171,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('data', 'temp', 'out'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--resume',type=Path)
     signal.signal(signal.SIGALRM, deadline)
     signal.alarm(90*60)
     run(**vars(parser.parse_args()))
