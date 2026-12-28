@@ -299,3 +299,41 @@ def test_cards_relative_quality_with_known_changes():
     assert paired_quality(first, metrics)["passed"]
     assert paired_quality(first + 3, metrics)["nll"]["change"]["delta"] == pytest.approx(0.3)
     assert not paired_quality(first + 3, metrics)["passed"]
+
+
+def test_cards_speed_comparison_checks_sources_and_batch():
+    from research.dispersion.cards_eval import verify_generation
+    from research.dispersion.cards_speed import validate_run
+
+    def fixture(k):
+        data = {
+            "metadata": {
+                "examples": 120, "variants": k, "batch": 24, "device": "cpu",
+                "gpu": None, "torch": "mock", "transformers": "mock", "sources": {},
+            },
+            "generators": {
+                "mdlm": {
+                    "generated_tokens": 120 * k * 32,
+                    "batch_seconds": [1.0] * (5 * k), "empty": 0,
+                },
+            },
+        }
+        rows = [
+            {"id": i, "variant": j, "prompt_ids": [i] * 16,
+             "completion_ids": [j] * 32, "completion": "sample"}
+            for i in range(120) for j in range(k)
+        ]
+        return data, rows
+
+    a, rows = fixture(1)
+    b, candidates = fixture(4)
+    verify_generation({"mdlm": candidates}, b)
+    validate_run(a, b, "mdlm", rows, candidates)
+    with pytest.raises(ValueError, match="prompts"):
+        validate_run(a, b, "mdlm", rows[::-1], candidates)
+    a["metadata"]["batch"] = 12
+    with pytest.raises(ValueError, match="batch size"):
+        validate_run(a, b, "mdlm", rows, candidates)
+    candidates[3]["completion"] = "   "
+    with pytest.raises(ValueError, match="empty"):
+        verify_generation({"mdlm": candidates}, b)

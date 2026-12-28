@@ -1,0 +1,7 @@
+{
+  "entry": "research/qwen/check.py",
+  "files": ["src/wassermark/__init__.py", "src/wassermark/diffusion.py",
+            "src/wassermark/qwen3.py", "research/qwen/prepare.py", "research/qwen/sources.json"],
+  "deps": ["transformers==4.57.6"],
+  "args": ["/kaggle/temp/wassermark/tune.jsonl", "/kaggle/temp/models", "/kaggle/working/qcheck"]
+}
