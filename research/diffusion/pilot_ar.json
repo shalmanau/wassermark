@@ -1,0 +1,18 @@
+{
+  "entry": "research/diffusion/pilot.py",
+  "files": [
+    "src/wassermark/__init__.py",
+    "src/wassermark/diffusion.py",
+    "src/wassermark/encoders.py",
+    "src/wassermark/evaluation.py",
+    "src/wassermark/semantic.py",
+    "scripts/prepare_card_prompts.py",
+    "experiments/cards.py",
+    "research/diffusion/align.py",
+    "research/diffusion/checkpoints.py",
+    "research/diffusion/controls.py",
+    "research/diffusion/report.py"
+  ],
+  "deps": ["transformers==4.57.6", "sentencepiece", "sacremoses", "scipy>=1.12", "pyarrow"],
+  "args": ["--device", "cuda", "--model", "distilgpt2", "--batch", "48"]
+}
