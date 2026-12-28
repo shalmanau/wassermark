@@ -1,0 +1,114 @@
+--- a/src/wassermark/lexical.py
++++ b/src/wassermark/lexical.py
+@@ -40,6 +40,8 @@
+     _RULES.append(_Rule(family, tuple(forms.split("|")), guard, tuple(following.split()), price))
+ 
+ 
++_add("effect", "может вызвать проблемы|может привести к проблемам")
++_add("mistake", "может вызвать ошибки|может привести к ошибкам")
+ _add("duration", "на протяжении многих лет|в течение многих лет")
+ _add("usual_case", "в обычных условиях|при обычных условиях")
+ _add("presence", "при наличии|в случае наличия", "plain",
+@@ -78,6 +80,7 @@
+      "эксперимент исследовани обучени тренировк наблюдени испытани проверк измерени тестировани")
+ _add("time", "со временем|с течением времени", "plain", price=1.15)
+ _add("meaning", "это значит|это означает", "that")
++_add("mean", "значит|означает", "that_after")
+ _add("for_example", "в качестве примера|как пример", "example")
+ _add("notice", "важно отметить|важно заметить", "that")
+ _add("know", "необходимо|нужно", "infinitive")
+@@ -87,6 +90,7 @@
+      "больше меньше повыс сократ увелич снижа уменьш улучш измен влия отлича выше ниже ускор")
+ _add("difference", "по сравнению с|в сравнении с", "plain", price=1.2)
+ _add("along", "одновременно с|в одно время с", "plain", price=1.25)
++_add("why", "почему|по какой причине", "question", price=1.2)
+ _add("support", "играет важную роль|имеет большое значение", "role")
+ _add("allow", "даёт возможность|позволяет", "ability")
+ _add("available", "есть возможность|имеется возможность", "infinitive", price=1.25)
+@@ -187,40 +191,23 @@
+     nxt = following.group().lower() if following else ""
+     if prev in _NEGATION or nxt in {"бы", "ли", "же", "не", "ни"}:
+         return False
+-    if rule.following and (not nxt.startswith(rule.following) or after[:1].isupper()):
++    if rule.following and not nxt.startswith(rule.following):
+         return False
+     if after and (after[0].isdigit() or after[0] in "%+−=*/<>"):
+         return False
+     guard = rule.guard
+-    if rule.family == "in_fact" and not initial and prev not in {
+-            "я", "мы", "они", "он", "она", "оно", "ты", "вы", "это", "что", "когда",
+-            "и", "а", "но", "однако", "если", "хотя"}:
+-        return False
+-    if rule.family == "first" and prev in {"встать", "встал", "встали", "встала", "встают",
+-                                         "поставить", "поставил", "поставили", "направили"}:
+-        return False
+-    if rule.family == "addition" and re.search(
+-            r"\b(?:также|тоже|кроме того|помимо этого)\b", re.split(r"[.!?]", after)[0], re.I):
+-        return False
+-    if rule.family == "first" and before.endswith(",") and after.startswith(","):
+-        return False
+-    if rule.family == "time" and "сравн" in re.split(r"[.!?]", before.lower())[-1]:
+-        return False
+     if guard == "nominal":
+-        return initial and nxt.startswith(("может", "могут", "помога", "обеспечива", "позволя",
+-                                          "применя", "использу", "требу", "зависи", "связан",
+-                                          "происход", "начина", "занима", "включа", "влия"))
++        return initial and bool(nxt) and nxt not in {"сам", "сама", "само", "сами"}
+     if guard == "intro":
+-        return text[end:end+1] == "," and not after.lower().startswith(", что")
++        return after.startswith(",") and not after.lower().startswith(", что")
+     if guard == "start":
+         return initial and bool(nxt) and nxt not in {"что", "когда", "ведь", "тоже", "также"}
+     if guard == "sequence":
+         return (initial or prev in {"а", "и"}) and bool(nxt) and nxt not in {"как", "что", "чтобы"}
+     if guard == "cause":
+-        return before.endswith(",") and bool(nxt) and nxt not in {"так", "такой", "также"}
++        return before.endswith(",") and bool(nxt)
+     if guard == "contrast":
+-        return ((initial or before.endswith(",")) and bool(nxt) and nxt not in {"и", "даже"}
+-                and not re.search(r"\bне только\b", re.split(r"[.!?]", before.lower())[-1]))
++        return (initial or before.endswith(",")) and bool(nxt) and nxt not in {"и", "даже"}
+     if guard == "now":
+         return initial and bool(nxt) and nxt not in {"мы", "я", "вы", "же"}
+     if guard == "subject":
+@@ -229,23 +216,23 @@
+         return initial and nxt.endswith(("ть", "ться", "ти")) and bool(re.match(r"[^.!?]+,", after))
+     if guard == "that":
+         return bool(re.match(r",\s+что\b", after, re.I))
++    if guard == "that_after":
++        return prev in {"что", "который", "которая", "которое"} and bool(re.match(r",\s+что\b", after, re.I))
+     if guard == "example":
+         return initial and nxt in {"можно", "рассмотрим", "возьмём", "возьмем"}
+     if guard == "role":
+-        return bool(re.match(r"(в|при)\s+(процесс|развити|обеспечени|поддержани|формировани|оценке)",
+-                             after, re.I))
++        return nxt in {"в", "при"} or (after and after[0] in ".,;")
+     if guard == "infinitive":
+-        return (nxt.endswith(("ть", "ться", "ти")) and len(nxt) > 3 and prev not in {"как", "что"}
+-                and not nxt.endswith(("ость", "есть", "асть", "ность")))
++        return nxt.endswith(("ть", "ться", "ти")) and len(nxt) > 3 and prev not in {"как", "что"}
+     if guard == "ability":
+         return nxt.endswith(("ть", "ться", "ти")) and len(nxt) > 3
++    if guard == "question":
++        return initial and bool(nxt) and "?" in re.split(r"[.!]", after)[0]
+     if guard == "masculine":
+         return nxt in _MASC
+     if guard == "feminine":
+         return nxt.endswith(("ы", "и", "е", "ью", "ой")) and nxt not in _MASC
+     if guard == "passive":
+-        if re.search(r"[»”\"](?:\s+[а-яё]+){0,2}$", before, re.I):
+-            return False
+         return nxt in {"для", "в", "во", "при", "как", "чтобы", "с"}
+     if guard == "scale":
+         return prev in _SCALE
+--- a/research/lexical/coverage.py
++++ b/research/lexical/coverage.py
+@@ -21,7 +21,7 @@
+            "e60f89da8343057368b4c0d202e998db3124234d/data/train-00000-of-00001-dc34b686876c13f5.parquet")
+ HC3_SHA = "7057d41513a6092b261e8cceee83091ebd05b98c91449d534dce9ac4fd6d0c1b"
+ BAD = re.compile(r"(?:^|\n)\s*(?:[-*#>•]|\d+[.)]\s)|https?://|www\.|\x60|\*\*|"
+-                 r"(?<!\S)(?:[•*#]|\d+[.)])\s+|[{}]|(?:^|\n)[^\n.!?]{1,60}:\s*\n", re.I)
++                 r"(?<!\S)\d+[.)]\s+[А-ЯЁ]|[{}]|(?:^|\n)[^\n.!?]{1,60}:\s*\n", re.I)
+ WORDS = re.compile("[а-яё]+|[a-z]+", re.I)
+ 
+ 
