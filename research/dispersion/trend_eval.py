@@ -9,10 +9,10 @@ from pathlib import Path
 from time import perf_counter_ns
 
 import numpy as np
-from scipy.special import ndtri
+from scipy.special import ndtr
 
-from research.dispersion.trend import METHODS, detect, direction, encode, weights
-from wassermark.evaluation import paired_delta, rank_auc, rate
+from research.dispersion.trend import ALL, METHODS, detect, direction, encode, weights
+from wassermark.evaluation import holm_adjust, mcnemar_exact, paired_delta, rank_auc, rate
 from wassermark.semantic import order_projection
 
 SEEDS = (42, 1729, 2026)
@@ -89,8 +89,6 @@ def conditional_fpr(original, de, keep):
     For a fixed key and fixed set, permutations are independent new orderings
     only. One set of orderings per source is shared across keys and languages.
     """
-    from scipy.special import ndtr
-
     result = {}
     for deleted in (False, True):
         m = 9 if deleted else 12
@@ -139,6 +137,27 @@ def summarize(records, k, method):
     }
 
 
+def paired_tests(positive, n):
+    """Predeclared secondary comparisons on DE with three items deleted."""
+    j = CONDITIONS.index("de_drop")
+    tests = {}
+    for a, b in (("trend", "raw"), ("gaps", "inversions"), ("inversions", "h1")):
+        primary_a = positive[4, SEEDS[0], a][:, j] <= 0.01
+        primary_b = positive[4, SEEDS[0], b][:, j] <= 0.01
+        pooled = [
+            np.concatenate([positive[4, seed, m][:, j] <= 0.01 for seed in SEEDS])
+            for m in (a, b)
+        ]
+        tests[f"{a}_minus_{b}"] = {
+            "mcnemar_seed42": mcnemar_exact(primary_a, primary_b, range(n)),
+            "over_fixed_seeds": paired_delta(*pooled, np.tile(np.arange(n), len(SEEDS))),
+        }
+    adjusted = holm_adjust([row["mcnemar_seed42"]["p"] for row in tests.values()])
+    for row, p in zip(tests.values(), adjusted, strict=True):
+        row["mcnemar_seed42"]["p_holm_three_tests"] = float(p)
+    return tests
+
+
 def run(original, de, *, independent=False, metadata=None):
     n = len(original)
     if n != (100 if independent else 40):
@@ -150,16 +169,23 @@ def run(original, de, *, independent=False, metadata=None):
         raise ValueError("requires aligned L2-normalized ASSET variants")
     keep, shuffle = edits(n)
     records, positives, selected = [], {}, {}
+    methods = ALL if independent else METHODS
     for k in BUDGETS:
         for seed in SEEDS:
             print("budget", k, "seed", seed, flush=True)
-            for method in METHODS:
+            for method in methods:
                 key = direction(seed, 12, original.shape[-1], method)
                 pos, neg, abstain, variants = evaluate(
                     original[:, :, :k], de[:, :, :k], key, method, keep, shuffle
                 )
                 selected[k, seed, method] = variants
                 positives[k, seed, method] = pos
+                if method == "h1":
+                    h1_neg = neg
+                if method in ("gaps", "initial_inversions", "raw_inversions"):
+                    np.testing.assert_array_equal(neg, h1_neg)
+                if method == "inversions":
+                    np.testing.assert_array_equal(variants, selected[k, seed, "trend"])
                 metrics = {}
                 for j, c in enumerate(CONDITIONS):
                     metrics[c] = {
@@ -178,9 +204,9 @@ def run(original, de, *, independent=False, metadata=None):
                     "changed_from_first": float((variants != 0).mean()),
                     "metrics": metrics,
                 })
-    avg = {str(k): {method: summarize(records, k, method) for method in METHODS} for k in BUDGETS}
+    avg = {str(k): {method: summarize(records, k, method) for method in methods} for k in BUDGETS}
     comparison = {}
-    for method in METHODS:
+    for method in methods:
         if method == "trend":
             continue
         j = CONDITIONS.index("de_drop")
@@ -225,12 +251,24 @@ def run(original, de, *, independent=False, metadata=None):
     if independent:
         from research.dispersion.trend_quality import quality
 
+        output["paired_tests"] = paired_tests(positives, n)
         output["conditional_order_fpr"] = conditional_fpr(original, de, keep)
         output["quality"] = quality(original, selected, metadata)
         output["timing"] = {
             method: profile(original, direction(42, 12, 384, method), method)
-            for method in METHODS
+            for method in methods
         }
+        gap = output["paired_tests"]["gaps_minus_inversions"]["over_fixed_seeds"]
+        output["secondary_gate"] = (
+            gap["delta"] >= 0.05 and gap["lo"] > 0
+            and output["quality"]["4"]["gaps"]["within_quality_limits"]
+        )
+        timing = output["timing"]["trend"]
+        output["test_quality_and_time_gate"] = (
+            output["quality"]["4"]["trend"]["within_quality_limits"]
+            and timing["selection"]["median_ms"] < 50
+            and timing["detection"]["median_ms"] < 5
+        )
     return output
 
 

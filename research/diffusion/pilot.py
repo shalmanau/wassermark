@@ -23,7 +23,7 @@ from transformers import AutoModelForCausalLM
 from experiments.cards import fetch, sync, repeat3, sha
 from scripts.prepare_card_prompts import sample as c1_sample
 from wassermark.diffusion import MDLM, GPT2_REVISION, sample_mdlm, sample_ar
-from wassermark.encoders import Translator
+from wassermark.encoders import Translator, batches
 from wassermark.evaluation import assert_disjoint_sources
 from research.diffusion.align import OPUS_SHA256, SEEDS, canonical, fit, train_dev
 from research.diffusion.controls import Mark, Trace, METHODS, calibrate, delete_words
@@ -160,7 +160,8 @@ def reset_peak(device):
         torch.cuda.reset_peak_memory_stats(device)
 
 
-def generate(args, meta, tok, tables, split):
+@torch.inference_mode()
+def generate(args, meta, tok, tables, split, store=None):
     t0 = time.perf_counter()
     path = fetch(args.model, args.models)
     if args.model == "mdlm":
@@ -177,18 +178,29 @@ def generate(args, meta, tok, tables, split):
     sync(args.device)
     meta["generator_load_seconds"] = time.perf_counter() - t0
 
-    def draw(group, seed, bias=None, observe=None, warm=False):
+    def draw(group, seed, label, bias=None, observe=None, warm=False):
         x = inputs[group][:args.batch] if warm else inputs[group]
-        results, durations = [], []
+        results, durations, peaks = [], [], []
         reset_peak(args.device)
         t0 = time.perf_counter()
         for i in range(0, len(x), args.batch):
-            tb = time.perf_counter()
-            results.append(sampler(net, x[i:i+args.batch], seed=seed+i, bias=bias, observe=observe, **options))
-            sync(args.device)
-            durations.append(time.perf_counter()-tb)
-        seconds = time.perf_counter() - t0
-        stats = dict(seconds=seconds, batch_seconds=durations, peak_mib=peak(args.device),
+            def sample(trace, i=i):
+                return sampler(net, x[i:i+args.batch], seed=seed+i, bias=bias, observe=trace, **options)
+
+            if store:
+                result, duration, high = store.draw(label, i, x[i:i+args.batch], seed+i,
+                                                   args.device, observe, sample)
+                results.append(result)
+                durations.append(duration)
+                peaks.append(high)
+            else:
+                tb = time.perf_counter()
+                results.append(sample(observe))
+                sync(args.device)
+                durations.append(time.perf_counter()-tb)
+        seconds = sum(durations) if store else time.perf_counter() - t0
+        high = max(peaks) if peaks and args.device.startswith("cuda") else peak(args.device)
+        stats = dict(seconds=seconds, batch_seconds=durations, peak_mib=high,
                      tokens_per_second=len(x) * args.tokens / seconds)
         ids = torch.cat([r.ids for r in results]).cpu().tolist()
         kl = torch.cat([r.kl for r in results]).mean(-1).cpu().tolist()
@@ -199,14 +211,18 @@ def generate(args, meta, tok, tables, split):
 
     rows = []
     meta["arms"] = {}
-    _, meta["warmup"] = draw("tune", 119, warm=True)
+    _, meta["warmup"] = draw("tune", 119, "warmup-clean", warm=True)
     trace = Trace()
-    _, meta["trace"] = draw("tune", 773, observe=trace)
+    _, meta["trace"] = draw("tune", 773, "trace", observe=trace)
     print("Clean trace ready", meta["trace"]["seconds"], flush=True)
+    output = args.out / "generated.jsonl"
+    staging = output.with_suffix(".jsonl.partial") if store else output
+    if store:
+        staging.write_text("")
 
     def complete(group, seed, method="clean", key=0, bias=None, info=None):
         label = f"{group}-{method}-{key}"
-        data, stats = draw(group, seed, bias=bias)
+        data, stats = draw(group, seed, label, bias=bias)
         local = []
         for source, (ids, kl, nll) in zip(split[group], data, strict=True):
             text = tok.decode(ids)
@@ -214,7 +230,7 @@ def generate(args, meta, tok, tables, split):
                 **source, group=group, method=method, key=key, ids=ids, en=text,
                 kl=kl, base_nll=nll, repeat3=repeat3(ids), retokenized_changed=tok.encode(text).ids != ids,
             ))
-        with (args.out / "generated.jsonl").open("a") as f:
+        with staging.open("a") as f:
             for r in local:
                 f.write(json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n")
         rows.extend(local)
@@ -237,36 +253,44 @@ def generate(args, meta, tok, tables, split):
             info = {"init_seconds": time.perf_counter()-t0}
             info["fit_kl"] = calibrate(trace, mark)
             bias = mark.bias(info["fit_kl"]["delta"])
-            _, info["warmup"] = draw("tune", 119, bias=bias, warm=True)
+            _, info["warmup"] = draw("tune", 119, f"warmup-{method}-{key}", bias=bias, warm=True)
             complete("paired", 45591, method=method, key=key, bias=bias, info=info)
             del mark, bias
+    if store:
+        staging.replace(output)
     return rows
 
 
 @torch.inference_mode()
-def measure_quality(args, meta, rows):
+def measure_quality(args, meta, rows, store=None):
     t0 = time.perf_counter()
     name = "distilgpt2" if args.model == "mdlm" else "gpt2"
     path = args.models / name if name == "distilgpt2" else external_gpt2(args.models)
     net = hf_lm(path, args.device)
     reset_peak(args.device)
     t1 = time.perf_counter()
-    for i in range(0, len(rows), args.batch):
-        group = rows[i:i+args.batch]
-        ids = torch.tensor([r["prompt_ids"] + r["ids"] for r in group], device=args.device)
+    def evaluate(sequences):
+        ids = torch.tensor(sequences, device=args.device)
         logits = net(input_ids=ids, use_cache=False).logits[:, 15:-1, :]
         labels = ids[:, 16:]
         loss = torch.nn.functional.cross_entropy(logits.transpose(1, 2), labels, reduction="none")
-        for r, nll in zip(group, loss.mean(-1).cpu().tolist(), strict=True):
+        return {"nll": loss.mean(-1).cpu().numpy()}
+
+    for i in range(0, len(rows), args.batch):
+        group = rows[i:i+args.batch]
+        sequences = [r["prompt_ids"] + r["ids"] for r in group]
+        result = (store.take("quality", f"{i:05d}", sequences, lambda: evaluate(sequences))
+                  if store else evaluate(sequences))
+        for r, nll in zip(group, result["nll"].tolist(), strict=True):
             r["external_nll"] = nll
-        del logits
-    meta["quality"] = dict(model=name, seconds=time.perf_counter()-t1, load_seconds=t1-t0, peak_mib=peak(args.device))
+    seconds = store.elapsed["quality"] if store else time.perf_counter()-t1
+    meta["quality"] = dict(model=name, seconds=seconds, load_seconds=t1-t0, peak_mib=peak(args.device))
     save(args.out / "quality.json", [r["external_nll"] for r in rows])
     save(args.out / "progress.json", meta)
     print("External quality", meta["quality"], flush=True)
 
 
-def translate(args, meta, rows):
+def translate(args, meta, rows, store=None):
     t0 = time.perf_counter()
     path = fetch("en-de", args.models)
     if sha(path / "pytorch_model.bin") != MT_SHA:
@@ -275,10 +299,22 @@ def translate(args, meta, rows):
     mt.translate(["An example for model warmup."], batch_size=1)
     reset_peak(args.device)
     t1 = time.perf_counter()
-    with (args.out / "transformed.jsonl").open("w") as f:
+    output = args.out / "transformed.jsonl"
+    staging = output.with_suffix(".jsonl.partial") if store else output
+    with staging.open("w") as f:
         for i in range(0, len(rows), args.batch * 12):
             group = rows[i:i+args.batch*12]
-            texts = mt.translate([r["en"] for r in group], batch_size=args.batch)
+            source = [r["en"] for r in group]
+            if store:
+                texts = [""] * len(source)
+                for j, (idx, batch) in enumerate(batches(source, args.batch)):
+                    def encode(batch=batch):
+                        return {"de": np.asarray(mt.translate(batch, batch_size=args.batch))}
+                    cached = store.take("translation", f"{i:05d}-{j:02d}", batch, encode)
+                    for ix, text in zip(idx, cached["de"].tolist(), strict=True):
+                        texts[ix] = text
+            else:
+                texts = mt.translate(source, batch_size=args.batch)
             for r, translated in zip(group, texts, strict=True):
                 r["de"] = translated
                 r["cut"] = delete_words(r["en"], r["source"])
@@ -286,7 +322,10 @@ def translate(args, meta, rows):
             f.flush()
             print("Translated", i + len(group), "/", len(rows), flush=True)
     sync(args.device)
-    meta["translation"] = dict(seconds=time.perf_counter()-t1, load_and_warmup_seconds=t1-t0,
+    if store:
+        staging.replace(output)
+    seconds = store.elapsed["translation"] if store else time.perf_counter()-t1
+    meta["translation"] = dict(seconds=seconds, load_and_warmup_seconds=t1-t0,
                                peak_mib=peak(args.device), empty=sum(not r["de"].strip() for r in rows))
     save(args.out / "progress.json", meta)
 
@@ -294,7 +333,9 @@ def translate(args, meta, rows):
 def main(args):
     t0 = time.perf_counter()
     args.out.mkdir(exist_ok=True, parents=True)
-    if (args.out / "generated.jsonl").exists():
+    if (args.out / "generated.jsonl").exists() and not (
+        args.checkpoint and (args.out / "checkpoints/manifest.json").is_file()
+    ):
         raise FileExistsError("Use a new --out directory to preserve previous runs")
     args.keys = SEEDS[:1] if args.smoke else SEEDS
     args.tokens = 4 if args.smoke else 32
@@ -304,20 +345,28 @@ def main(args):
         packages={name: importlib.metadata.version(name) for name in ("transformers", "tokenizers", "pyarrow", "scipy")},
         gpu=torch.cuda.get_device_name(args.device) if args.device.startswith("cuda") else None,
     )
+    store = None
+    if args.checkpoint:
+        from research.diffusion.checkpoints import Checkpoints
+        store = Checkpoints.open(args, meta, __file__)
     save(args.out / "progress.json", meta)
     print(meta, flush=True)
     tok, tables, split = prepare(args, meta)
     print("Training and data ready", meta["fit"], flush=True)
-    rows = generate(args, meta, tok, tables, split)
+    if store:
+        store.check("inputs", dict(sources=meta["source_sha256"], tables=meta["fit"]["table_sha256"]))
+    rows = generate(args, meta, tok, tables, split, store)
     gc.collect()
     torch.cuda.empty_cache()
-    measure_quality(args, meta, rows)
+    measure_quality(args, meta, rows, store)
     gc.collect()
     torch.cuda.empty_cache()
-    translate(args, meta, rows)
+    translate(args, meta, rows, store)
     gc.collect()
     torch.cuda.empty_cache()
     meta["pre_report_seconds"] = time.perf_counter()-t0
+    if store:
+        meta["checkpoint"] = dict(loaded=store.hits, written=store.misses, batch_seconds=store.elapsed)
     save(args.out / "progress.json", meta)
     from research.diffusion.report import analyse
     analyse(args.out, tok, tables, rows, meta)
@@ -333,5 +382,6 @@ if __name__ == "__main__":
     p.add_argument("--device", default="cpu")
     p.add_argument("--model", default="mdlm", choices=["mdlm", "distilgpt2"])
     p.add_argument("--batch", type=int, default=48)
+    p.add_argument("--checkpoint", action="store_true", help="Save and reuse local batch outputs atomically")
     p.add_argument("--smoke", action="store_true", help="Debug only on a subset of the tuning prompts")
     main(p.parse_args())

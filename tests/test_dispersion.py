@@ -229,3 +229,73 @@ def test_gap_selector_and_shared_inverse_null():
         detect(x[:, 0], g, method) for method in
         ("initial_inversions", "inversions", "raw_inversions", "gaps", "h1")
     }) == 1
+
+
+def test_trend_quality_counts_sources_and_reference_average():
+    from research.dispersion.trend_quality import quality
+
+    rng = np.random.default_rng(7630)
+    x = normalized(rng, (4, 3, 2, 8))
+    f = rng.random((4, 3, 2))
+    numbers = f.copy()
+    numbers[1] = np.nan
+    selected = {
+        (2, n, "test"): np.full((4, 3), n, dtype=int) for n in (0, 1)
+    }
+    meta = {
+        "source": x[:, :, 0], "numbers": numbers, "f1": f,
+        "ids": np.arange(480, 492).reshape(4, 3),
+    }
+    result = quality(x, selected, meta)["2"]["test"]
+    assert result["within_quality_limits"]
+    for field in ("cosine", "lexical_f1", "digit_retention"):
+        assert result[field]["chosen_minus_uniform"]["delta"] == pytest.approx(0.0)
+    assert result["digit_retention"]["units_with_measure"] == 9
+    assert result["digit_retention"]["chosen_minus_uniform"]["n_sources"] == 3
+
+
+def test_h5_equal_budget_uses_exactly_one_candidate_per_source():
+    from research.dispersion.trend import direction, encode
+    from wassermark.assignment import assign_items
+
+    rng = np.random.default_rng(7630)
+    x = normalized(rng, (6, 3, 24))
+    g = direction(42, 6, 24, "h5")
+    marked = encode(x, g, "h5")
+    np.testing.assert_array_equal(np.sort(marked.order), np.arange(len(x)))
+    np.testing.assert_array_equal(encode(x[:, :1], g, "h5").order, assign_items(x[:, 0], g))
+
+
+def test_cards_reject_misaligned_sources(tmp_path):
+    import json
+    from research.dispersion.cards_eval import load_outputs
+
+    samples = [
+        {"id": i, "variant": j, "prompt_ids": [i] * 16, "completion_ids": [j] * 32}
+        for i in range(120) for j in range(4)
+    ]
+
+    def emit(model):
+        (tmp_path / f"{model}.jsonl").write_text(
+            "".join(json.dumps(s) + "\n" for s in samples)
+        )
+
+    emit("distilgpt2")
+    emit("mdlm")
+    assert len(load_outputs(tmp_path)["mdlm"]) == 480
+    for j in range(4):
+        samples[j]["prompt_ids"] = [999] * 16
+    emit("mdlm")
+    with pytest.raises(ValueError, match="same sources"):
+        load_outputs(tmp_path)
+
+
+def test_cards_relative_quality_with_known_changes():
+    from research.dispersion.cards_eval import paired_quality
+
+    metrics = {k: np.zeros((10, 12, 4)) for k in ("repeat3", "nll", "cosine_to_prompt")}
+    metrics["nll"][:, :, -1] = 0.4
+    first = np.zeros((10, 12), dtype=int)
+    assert paired_quality(first, metrics)["passed"]
+    assert paired_quality(first + 3, metrics)["nll"]["change"]["delta"] == pytest.approx(0.3)
+    assert not paired_quality(first + 3, metrics)["passed"]
