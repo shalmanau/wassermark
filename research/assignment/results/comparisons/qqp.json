@@ -1,0 +1,87 @@
+{
+  "subset": {
+    "alpha": 0.01,
+    "conditional": {
+      "threshold_a": 2.6041477848473993,
+      "threshold_b": 2.3623546817274392,
+      "alpha": 0.01,
+      "test_n": 1200,
+      "fpr_delta": 0.0008333333333333326,
+      "a": {
+        "fp": 9,
+        "tp": 1069,
+        "fpr": 0.0075,
+        "tpr": 0.8908333333333334,
+        "fpr_lo": 0.003435045410315705,
+        "fpr_hi": 0.01418940040994155,
+        "fpr_upper_one_sided": 0.013051121716414852,
+        "tpr_lo": 0.871805739064735,
+        "tpr_hi": 0.9079196913985581,
+        "auroc": 0.9957756944444445
+      },
+      "b": {
+        "fp": 8,
+        "tp": 828,
+        "fpr": 0.006666666666666667,
+        "tpr": 0.69,
+        "fpr_lo": 0.0028824578101381737,
+        "fpr_hi": 0.013093527317660683,
+        "fpr_upper_one_sided": 0.01199663348473846,
+        "tpr_lo": 0.6629734919061661,
+        "tpr_hi": 0.7160919078370567,
+        "auroc": 0.9872208333333333
+      },
+      "tpr_difference": {
+        "delta": 0.20083333333333334,
+        "lo": 0.17666666666666667,
+        "hi": 0.22583333333333333,
+        "n_sources": 1200,
+        "n_pairs": 1200,
+        "confidence": 0.95,
+        "draws": 5000,
+        "seed": 40517
+      },
+      "mcnemar": {
+        "a_only": 253,
+        "b_only": 12,
+        "n_sources": 1200,
+        "p": 6.884267309053095e-60
+      }
+    },
+    "conditional_pass": true,
+    "H7_X": {
+      "trans": 0.9716666666666667,
+      "trans_delete": 0.54
+    },
+    "path_pass": true
+  },
+  "metadata": {
+    "subset": {
+      "lang": "qqp",
+      "n": 12,
+      "seed": 2027,
+      "full_lists": 3000,
+      "per_half": 1200,
+      "indices_sha256": "fe8c10172fe5d3ec5493befeb05135f5132192c995376582363af15d5379e837",
+      "embeddings_sha256": "6e79b8e34c6c0df46a3956e8ed1af72782ec1ed1fc9411d657e0c101ae9a7108",
+      "seconds": 129.51253007300147
+    },
+    "external": {
+      "lang": "qqp",
+      "seed": 2027,
+      "n": 12,
+      "full_lists": 3000,
+      "per_half": 1200,
+      "indices_sha256": "fe8c10172fe5d3ec5493befeb05135f5132192c995376582363af15d5379e837",
+      "embeddings_sha256": "6e79b8e34c6c0df46a3956e8ed1af72782ec1ed1fc9411d657e0c101ae9a7108",
+      "errors": {
+        "global_max": 1.3322676295501878e-15,
+        "local_max": 1.1102230246251565e-15
+      },
+      "semfield_blocks3": {
+        "embed_mean_cpu_ms": 0.8308419370833334,
+        "read_mean_cpu_ms": 0.03992485486111111
+      }
+    }
+  }
+}
