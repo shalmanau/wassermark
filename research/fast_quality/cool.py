@@ -104,13 +104,15 @@ def reveal(net, initial, writer, limit):
                     break
                 logits, _ = net.block_logits(block, pads, slots, cache=cache)
                 calls += 1
-                _, take = take_slots(logits, view == MASK, base.THRESHOLD)
+                guesses, take = take_slots(logits, view == MASK, base.THRESHOLD)
                 picked = take[0].nonzero().flatten().tolist()
                 for k in picked:
                     stop = start+j+k
                     if stop < left or int(ids[0, stop]) != MASK:
                         raise ValueError('Invalid confirmation')
                     prefix = ids[0, left:stop].tolist()
+                    if hasattr(writer, 'preview'):
+                        writer.preview(guesses[0], k)
                     view[0, k] = writer.draw(logits[0, k], prefix, grouped=len(picked)>1)
         if start+BLOCK < ids.size(1) and pending().any():
             commit(start, start+BLOCK)

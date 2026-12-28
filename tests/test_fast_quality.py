@@ -61,3 +61,53 @@ def test_same_seed_and_serialization(net):
         assert a['ids'] == b['ids']
         assert a['tokens'] <= 8 and a['aligned'] <= a['raced']
         assert json.loads(json.dumps(a, allow_nan=False))['arm'] == arm
+
+
+def test_draft_does_not_replace_real_masks():
+    from research.fast_quality.draft import fill
+    from wassermark.qwen25 import END
+    prefix=[3,4,MASK,5,MASK]
+    guesses=[10,20,30,40,50,60,70,80]
+    assert fill(prefix,guesses,4)==[3,4,20,5,40]
+    assert prefix==[3,4,MASK,5,MASK]
+    assert fill(prefix,guesses,1) is None
+    guesses[1]=END
+    assert fill(prefix,guesses,4) is None
+    assert fill([6,7,END],guesses,4) is None
+    assert fill([MASK,6],guesses,6)==[50,6]
+
+
+def test_draft_same_plain_and_local_at_full_prefix(net):
+    from research.fast_quality import draft
+    from wassermark.projector import QwenProjector
+    import numpy as np
+    tokens = torch.arange(151936,dtype=torch.float32)
+    logits = -torch.abs((tokens-99)/3)
+    for arm in ('local','plain'):
+        one = draft.Sampler(net.tokenizer,1,arm)
+        other = Tempered(net.tokenizer,arm,one.seed)
+        other.reader = draft.base.reader(net.tokenizer,'local',one.key)
+        other.project = QwenProjector(other.reader)
+        for prefix in ([],[100],[100,MASK],[100,99],[MASK,32,104]):
+            one.preview(torch.tensor([99]*8),4)
+            assert one.draw(logits,prefix,grouped=False)==other.draw(logits,prefix,grouped=False)
+        assert one.raced==other.raced
+        np.testing.assert_equal(one.entropy,other.entropy)
+    speculative=draft.Sampler(net.tokenizer,1,'draft')
+    speculative.preview(torch.tensor([100]*8),4)
+    speculative.draw(logits,[100,MASK],grouped=False)
+    assert speculative.missing==speculative.filled==1
+
+
+def test_draft_four_arms_serialize(net):
+    from research.fast_quality import draft
+    q=dict(draft.base.WARMUP,answer='heat')
+    for arm in draft.ARMS:
+        a=draft.generate(net,q,arm,3,limit=8)
+        b=draft.generate(net,q,arm,3,limit=8)
+        assert a['ids']==b['ids'] and a['seed']==58603 and a['key']==3313
+        assert a['draft_matches']<=a['tentative']<=a['filled']<=a['unavailable']
+        assert a['draft_matches']<=a['aligned']<=a['raced']
+        assert json.loads(json.dumps(a,allow_nan=False))['arm']==arm
+        if arm!='draft':
+            assert not a['tentative']
