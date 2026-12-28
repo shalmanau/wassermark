@@ -139,7 +139,7 @@ def embeddings(root, model):
             tmp.replace(path)
         if x.shape != (3, N, 384) or not np.allclose(np.linalg.norm(x, axis=2), 1.0, atol=1e-5):
             raise ValueError(f"invalid vectors in {path.name}")
-        report["embedding_sha256"][i] = hashlib.sha256(x.astype("<f4").tobytes()).hexdigest()
+        report["embedding_sha256"][str(i)] = hashlib.sha256(x.astype("<f4").tobytes()).hexdigest()
         result[i] = x.astype(float)
         print("article", i, "encoded", flush=True)
     return result, lengths, report
