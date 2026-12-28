@@ -17,19 +17,19 @@ CONFIG = [("s8", "one", .01), ("s8", "one", .001), ("s8", "two", .001),
           ("s7", "guard", .001), ("s7", "two", .001)]
 
 
-def run(corpus, out):
+def run(corpus, out, *, configs=CONFIG, make_reader=reader):
     info = json.loads((Path(__file__).parents[1]/"false_positive"/"data.json").read_bytes())
     raw = corpus.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == info["data_sha256"]
     rows = [json.loads(row) for row in raw.splitlines()]
     stats = []
-    m = len(CONFIG)*len(SEEDS)*len(info["groups"])
-    for family, mode, alpha in CONFIG:
+    m = len(configs)*len(SEEDS)*len(info["groups"])
+    for family, mode, alpha in configs:
         group_hits = []
         for seed in SEEDS:
             key = np.random.default_rng([72819,seed]).bytes(39)
             start = time.process_time_ns()
-            codec = reader(family, mode, alpha, key)
+            codec = make_reader(family, mode, alpha, key)
             init = (time.process_time_ns()-start)/1e6
             entry = dict(family=family, mode=mode, alpha=alpha, seed=seed, nominal=codec.false_alarm,
                          init_ms=init)
