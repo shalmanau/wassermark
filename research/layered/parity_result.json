@@ -1,0 +1,987 @@
+{
+  "results": {
+    "0.01": {
+      "0": {
+        "clean": {
+          "n": 72,
+          "right": 36,
+          "found": 42,
+          "wrong": 0,
+          "absent": 30,
+          "partial": 6
+        },
+        "forced": {
+          "n": 360,
+          "right": 180,
+          "found": 210,
+          "wrong": 0,
+          "absent": 150,
+          "partial": 30
+        },
+        "p64": {
+          "n": 72,
+          "absent": 70,
+          "found": 2,
+          "wrong": 0,
+          "right": 0,
+          "partial": 2
+        },
+        "p96": {
+          "n": 72,
+          "absent": 69,
+          "found": 3,
+          "wrong": 0,
+          "right": 3
+        },
+        "p128": {
+          "n": 72,
+          "absent": 63,
+          "found": 9,
+          "wrong": 0,
+          "right": 9
+        },
+        "p160": {
+          "n": 63,
+          "right": 12,
+          "found": 12,
+          "wrong": 0,
+          "absent": 51
+        },
+        "p192": {
+          "n": 57,
+          "right": 24,
+          "found": 27,
+          "wrong": 0,
+          "absent": 30,
+          "partial": 3
+        }
+      },
+      "8": {
+        "clean": {
+          "n": 72,
+          "right": 15,
+          "found": 43,
+          "wrong": 0,
+          "absent": 29,
+          "partial": 28
+        },
+        "forced": {
+          "n": 360,
+          "right": 84,
+          "found": 199,
+          "wrong": 0,
+          "absent": 161,
+          "partial": 115
+        },
+        "p64": {
+          "n": 72,
+          "absent": 65,
+          "found": 7,
+          "wrong": 0,
+          "right": 0,
+          "partial": 7
+        },
+        "p96": {
+          "n": 72,
+          "partial": 13,
+          "found": 14,
+          "wrong": 1,
+          "right": 0,
+          "absent": 58
+        },
+        "p128": {
+          "n": 72,
+          "absent": 55,
+          "found": 17,
+          "wrong": 0,
+          "right": 6,
+          "partial": 11
+        },
+        "p160": {
+          "n": 63,
+          "partial": 11,
+          "found": 17,
+          "wrong": 0,
+          "right": 6,
+          "absent": 46
+        },
+        "p192": {
+          "n": 57,
+          "right": 9,
+          "found": 33,
+          "wrong": 0,
+          "absent": 24,
+          "partial": 24
+        }
+      }
+    },
+    "0.001": {
+      "0": {
+        "clean": {
+          "n": 72,
+          "right": 36,
+          "found": 36,
+          "wrong": 0,
+          "absent": 36
+        },
+        "forced": {
+          "n": 360,
+          "right": 180,
+          "found": 180,
+          "wrong": 0,
+          "absent": 180
+        },
+        "p64": {
+          "n": 72,
+          "absent": 72,
+          "found": 0,
+          "wrong": 0,
+          "right": 0
+        },
+        "p96": {
+          "n": 72,
+          "absent": 69,
+          "found": 3,
+          "wrong": 0,
+          "right": 3
+        },
+        "p128": {
+          "n": 72,
+          "absent": 63,
+          "found": 9,
+          "wrong": 0,
+          "right": 9
+        },
+        "p160": {
+          "n": 63,
+          "right": 12,
+          "found": 12,
+          "wrong": 0,
+          "absent": 51
+        },
+        "p192": {
+          "n": 57,
+          "right": 24,
+          "found": 24,
+          "wrong": 0,
+          "absent": 33
+        }
+      },
+      "8": {
+        "clean": {
+          "n": 72,
+          "right": 15,
+          "found": 36,
+          "wrong": 0,
+          "absent": 36,
+          "partial": 21
+        },
+        "forced": {
+          "n": 360,
+          "right": 84,
+          "found": 159,
+          "wrong": 0,
+          "absent": 201,
+          "partial": 75
+        },
+        "p64": {
+          "n": 72,
+          "absent": 72,
+          "found": 0,
+          "wrong": 0,
+          "right": 0
+        },
+        "p96": {
+          "n": 72,
+          "absent": 66,
+          "found": 6,
+          "wrong": 0,
+          "right": 0,
+          "partial": 6
+        },
+        "p128": {
+          "n": 72,
+          "absent": 63,
+          "found": 9,
+          "wrong": 0,
+          "right": 6,
+          "partial": 3
+        },
+        "p160": {
+          "n": 63,
+          "partial": 6,
+          "found": 12,
+          "wrong": 0,
+          "right": 6,
+          "absent": 51
+        },
+        "p192": {
+          "n": 57,
+          "right": 9,
+          "found": 21,
+          "wrong": 0,
+          "absent": 36,
+          "partial": 12
+        }
+      }
+    }
+  },
+  "by_arm": {
+    "0.01": {
+      "0": {
+        "ar8": {
+          "clean": {
+            "n": 18,
+            "right": 12,
+            "found": 15,
+            "wrong": 0,
+            "absent": 3,
+            "partial": 3
+          },
+          "forced": {
+            "n": 90,
+            "right": 60,
+            "found": 75,
+            "wrong": 0,
+            "absent": 15,
+            "partial": 15
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "ar16": {
+          "clean": {
+            "n": 18,
+            "absent": 6,
+            "found": 12,
+            "wrong": 0,
+            "right": 9,
+            "partial": 3
+          },
+          "forced": {
+            "n": 90,
+            "absent": 30,
+            "found": 60,
+            "wrong": 0,
+            "right": 48,
+            "partial": 12
+          },
+          "p128": {
+            "n": 18,
+            "absent": 18,
+            "found": 0,
+            "wrong": 0,
+            "right": 0
+          }
+        },
+        "fast8": {
+          "clean": {
+            "n": 18,
+            "right": 12,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 57,
+            "found": 60,
+            "wrong": 0,
+            "absent": 30,
+            "partial": 3
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "fast16": {
+          "clean": {
+            "n": 18,
+            "right": 3,
+            "found": 3,
+            "wrong": 0,
+            "absent": 15
+          },
+          "forced": {
+            "n": 90,
+            "right": 15,
+            "found": 15,
+            "wrong": 0,
+            "absent": 75
+          },
+          "p128": {
+            "n": 18,
+            "right": 3,
+            "found": 3,
+            "wrong": 0,
+            "absent": 15
+          }
+        }
+      },
+      "8": {
+        "ar8": {
+          "clean": {
+            "n": 18,
+            "right": 6,
+            "found": 15,
+            "wrong": 0,
+            "absent": 3,
+            "partial": 9
+          },
+          "forced": {
+            "n": 90,
+            "right": 33,
+            "found": 63,
+            "wrong": 0,
+            "absent": 27,
+            "partial": 30
+          },
+          "p128": {
+            "n": 18,
+            "absent": 11,
+            "found": 7,
+            "wrong": 0,
+            "right": 3,
+            "partial": 4
+          }
+        },
+        "ar16": {
+          "clean": {
+            "n": 18,
+            "absent": 6,
+            "found": 12,
+            "wrong": 0,
+            "right": 0,
+            "partial": 12
+          },
+          "forced": {
+            "n": 90,
+            "absent": 30,
+            "found": 60,
+            "wrong": 0,
+            "right": 6,
+            "partial": 54
+          },
+          "p128": {
+            "n": 18,
+            "absent": 14,
+            "found": 4,
+            "wrong": 0,
+            "right": 0,
+            "partial": 4
+          }
+        },
+        "fast8": {
+          "clean": {
+            "n": 18,
+            "right": 6,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6,
+            "partial": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 30,
+            "found": 60,
+            "wrong": 0,
+            "absent": 30,
+            "partial": 30
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "fast16": {
+          "clean": {
+            "n": 18,
+            "right": 3,
+            "found": 4,
+            "wrong": 0,
+            "absent": 14,
+            "partial": 1
+          },
+          "forced": {
+            "n": 90,
+            "right": 15,
+            "found": 16,
+            "wrong": 0,
+            "absent": 74,
+            "partial": 1
+          },
+          "p128": {
+            "n": 18,
+            "partial": 3,
+            "found": 3,
+            "wrong": 0,
+            "right": 0,
+            "absent": 15
+          }
+        }
+      }
+    },
+    "0.001": {
+      "0": {
+        "ar8": {
+          "clean": {
+            "n": 18,
+            "right": 12,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 60,
+            "found": 60,
+            "wrong": 0,
+            "absent": 30
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "ar16": {
+          "clean": {
+            "n": 18,
+            "absent": 9,
+            "found": 9,
+            "wrong": 0,
+            "right": 9
+          },
+          "forced": {
+            "n": 90,
+            "absent": 42,
+            "found": 48,
+            "wrong": 0,
+            "right": 48
+          },
+          "p128": {
+            "n": 18,
+            "absent": 18,
+            "found": 0,
+            "wrong": 0,
+            "right": 0
+          }
+        },
+        "fast8": {
+          "clean": {
+            "n": 18,
+            "right": 12,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 57,
+            "found": 57,
+            "wrong": 0,
+            "absent": 33
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "fast16": {
+          "clean": {
+            "n": 18,
+            "right": 3,
+            "found": 3,
+            "wrong": 0,
+            "absent": 15
+          },
+          "forced": {
+            "n": 90,
+            "right": 15,
+            "found": 15,
+            "wrong": 0,
+            "absent": 75
+          },
+          "p128": {
+            "n": 18,
+            "right": 3,
+            "found": 3,
+            "wrong": 0,
+            "absent": 15
+          }
+        }
+      },
+      "8": {
+        "ar8": {
+          "clean": {
+            "n": 18,
+            "right": 6,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6,
+            "partial": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 33,
+            "found": 51,
+            "wrong": 0,
+            "absent": 39,
+            "partial": 18
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "ar16": {
+          "clean": {
+            "n": 18,
+            "absent": 9,
+            "found": 9,
+            "wrong": 0,
+            "right": 0,
+            "partial": 9
+          },
+          "forced": {
+            "n": 90,
+            "absent": 45,
+            "found": 45,
+            "wrong": 0,
+            "right": 6,
+            "partial": 39
+          },
+          "p128": {
+            "n": 18,
+            "absent": 18,
+            "found": 0,
+            "wrong": 0,
+            "right": 0
+          }
+        },
+        "fast8": {
+          "clean": {
+            "n": 18,
+            "right": 6,
+            "found": 12,
+            "wrong": 0,
+            "absent": 6,
+            "partial": 6
+          },
+          "forced": {
+            "n": 90,
+            "right": 30,
+            "found": 48,
+            "wrong": 0,
+            "absent": 42,
+            "partial": 18
+          },
+          "p128": {
+            "n": 18,
+            "absent": 15,
+            "found": 3,
+            "wrong": 0,
+            "right": 3
+          }
+        },
+        "fast16": {
+          "clean": {
+            "n": 18,
+            "right": 3,
+            "found": 3,
+            "wrong": 0,
+            "absent": 15
+          },
+          "forced": {
+            "n": 90,
+            "right": 15,
+            "found": 15,
+            "wrong": 0,
+            "absent": 75
+          },
+          "p128": {
+            "n": 18,
+            "partial": 3,
+            "found": 3,
+            "wrong": 0,
+            "right": 0,
+            "absent": 15
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "0.01": {
+      "clean": {
+        "right-right": 15,
+        "absent-absent": 29,
+        "right-partial": 21,
+        "partial-partial": 6,
+        "absent-partial": 1
+      },
+      "forced": {
+        "right-right": 84,
+        "absent-absent": 149,
+        "right-partial": 96,
+        "partial-absent": 12,
+        "partial-partial": 18,
+        "absent-partial": 1
+      },
+      "p64": {
+        "absent-absent": 63,
+        "partial-absent": 2,
+        "absent-partial": 7
+      },
+      "p96": {
+        "absent-partial": 10,
+        "absent-absent": 58,
+        "right-partial": 3,
+        "absent-wrong": 1
+      },
+      "p128": {
+        "absent-absent": 55,
+        "absent-partial": 8,
+        "right-right": 6,
+        "right-partial": 3
+      },
+      "p160": {
+        "right-partial": 6,
+        "absent-absent": 46,
+        "absent-partial": 5,
+        "right-right": 6
+      },
+      "p192": {
+        "right-right": 9,
+        "absent-absent": 24,
+        "absent-partial": 6,
+        "partial-partial": 3,
+        "right-partial": 15
+      }
+    },
+    "0.001": {
+      "clean": {
+        "right-right": 15,
+        "absent-absent": 36,
+        "right-partial": 21
+      },
+      "forced": {
+        "right-right": 84,
+        "absent-absent": 180,
+        "right-partial": 75,
+        "right-absent": 21
+      },
+      "p64": {
+        "absent-absent": 72
+      },
+      "p96": {
+        "absent-absent": 66,
+        "right-partial": 3,
+        "absent-partial": 3
+      },
+      "p128": {
+        "absent-absent": 63,
+        "right-right": 6,
+        "right-partial": 3
+      },
+      "p160": {
+        "right-partial": 6,
+        "absent-absent": 51,
+        "right-right": 6
+      },
+      "p192": {
+        "right-right": 9,
+        "absent-absent": 33,
+        "right-partial": 12,
+        "right-absent": 3
+      }
+    }
+  },
+  "criteria": {
+    "original": false,
+    "prefix": false
+  },
+  "gate": false,
+  "cpu_seconds": 7.615929336000001,
+  "digests": {
+    "limit": 512,
+    "sha256": {
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "questions": "65af68ca95393e3e99ffbffad60ee746e1cc12f7ec8b3ede5ecda5a812a4e6bc",
+      "run": "e6ecfcf722f1d2860aea3e7548a5f474ea8677e8f503ae66b21f51a2e3559991",
+      "ar": "dc393ae5781ea4c80feb476203a8df092d810ed664d8d6032e768869505aaeaa",
+      "fast": "3ef9018434d50f3d4b5321d2b573abd43fe51f0c5c64d82df86f289af6d7130e"
+    },
+    "metadata": {
+      "data": "65af68ca95393e3e99ffbffad60ee746e1cc12f7ec8b3ede5ecda5a812a4e6bc",
+      "system": "Write a detailed science explanation in natural English for a curious student. Start with the direct answer, then explain the underlying mechanism step by step in connected prose. Use the relevant evidence and examples in the reference, in your own words. Use about 220 words in three paragraphs. Give no title or list. Do not repeat yourself or mention the reference. End with a complete sentence.",
+      "arms": [
+        "plain",
+        "local",
+        "local8",
+        "local16",
+        "clockmark"
+      ],
+      "keys": [
+        3211,
+        3253,
+        3299
+      ],
+      "device": "cuda",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "numpy": "2.1.3",
+      "temp": 0.85,
+      "top": 64,
+      "limit": 512,
+      "threshold": 0.9,
+      "subblock": 8,
+      "dtype": "float16",
+      "initial": [
+        {
+          "name": "Tesla T4",
+          "free": 15526068224,
+          "allocated": 0,
+          "peak": 0,
+          "reserved": 0
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15526068224,
+          "allocated": 0,
+          "peak": 0,
+          "reserved": 0
+        }
+      ],
+      "models": {
+        "ar": {
+          "family": "ar",
+          "name": "Qwen2.5-7B-Instruct",
+          "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 80.17505213799998,
+          "load_s": 66.40248916400003,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7659651072,
+              "allocated": 7793307136,
+              "peak": 7793317888,
+              "reserved": 7849639936
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7944863744,
+              "allocated": 7483015168,
+              "peak": 7483018752,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 33
+          },
+          "widths": [
+            1056,
+            960,
+            928,
+            1216,
+            1056,
+            960
+          ],
+          "warm_s": 2.8936735139999996,
+          "warm_devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7617708032,
+              "allocated": 7802875392,
+              "peak": 7820457472,
+              "reserved": 7879000064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7902920704,
+              "allocated": 7492583424,
+              "peak": 7510273024,
+              "reserved": 7593787392
+            }
+          ],
+          "n": 30,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7355564032,
+              "allocated": 7802875392,
+              "peak": 8008017920,
+              "reserved": 8141144064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7634485248,
+              "allocated": 7492583424,
+              "peak": 7698434560,
+              "reserved": 7862222848
+            }
+          ],
+          "forwards": 7100,
+          "peak_kib": 5058268,
+          "cleared": [
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 8008017920,
+              "reserved": 8141144064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 7698434560,
+              "reserved": 7862222848
+            }
+          ]
+        },
+        "fast": {
+          "family": "fast",
+          "name": "Fast_dLLM_v2_7B",
+          "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 60.36266591200001,
+          "load_s": 70.43582458000003,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7626096640,
+              "allocated": 7802875392,
+              "peak": 7802893312,
+              "reserved": 7870611456
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7932280832,
+              "allocated": 7492583424,
+              "peak": 7492587008,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 32
+          },
+          "widths": [
+            1056,
+            960,
+            928,
+            1216,
+            1056,
+            960
+          ],
+          "warm_s": 3.8999554820001094,
+          "warm_devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7615610880,
+              "allocated": 7802875392,
+              "peak": 7823206400,
+              "reserved": 7879000064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7902920704,
+              "allocated": 7492583424,
+              "peak": 7508765696,
+              "reserved": 7593787392
+            }
+          ],
+          "n": 30,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7420575744,
+              "allocated": 7802875392,
+              "peak": 7915867648,
+              "reserved": 8074035200
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7722565632,
+              "allocated": 7492583424,
+              "peak": 7606243328,
+              "reserved": 7774142464
+            }
+          ],
+          "forwards": 6984,
+          "peak_kib": 6727820,
+          "cleared": [
+            {
+              "name": "Tesla T4",
+              "free": 15471542272,
+              "allocated": 9568256,
+              "peak": 7915867648,
+              "reserved": 8074035200
+            },
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 7606243328,
+              "reserved": 7774142464
+            }
+          ]
+        }
+      },
+      "elapsed_s": 1412.4014793249999
+    }
+  },
+  "seeds": [
+    3613,
+    3631,
+    3659
+  ],
+  "mask": 8,
+  "maximum_beta": 0.001
+}
