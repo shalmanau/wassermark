@@ -13,6 +13,7 @@ from wassermark.evaluation import (
     holm_adjust,
     key_pvalues,
     mcnemar_exact,
+    np_threshold,
     paired_delta,
     rank_auc,
     rate,
@@ -46,6 +47,18 @@ def test_threshold_matches_rank_exhaustively():
         p = empirical_pvalues(null, scores)
         for alpha in (0.2, 0.3999, 0.4, 0.6, 0.8, 0.99):
             assert np.array_equal(p <= alpha, scores > empirical_threshold(null, alpha))
+
+
+def test_np_threshold_high_confidence_is_a_different_target():
+    # A maximum order statistic can first certify 0.1% with 95% confidence
+    # at n=2995 under an iid continuous null.
+    with pytest.raises(ValueError, match="insufficient"):
+        np_threshold(np.arange(2994), 0.001)
+    assert np_threshold(np.arange(2995), 0.001) == 2994
+    assert np_threshold(np.arange(10000), 0.001) == 9995
+    assert empirical_threshold(np.arange(10000), 0.001) == 9990
+    # P(Bin(3, 0.5) < 2) = 0.5. Equality at the limit is admissible.
+    assert np_threshold([1, 2, 3], 0.5, 0.5) == 2
 
 
 def test_exact_exchangeable_ranks_and_ties():

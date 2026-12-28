@@ -11,7 +11,7 @@ from collections.abc import Iterable
 from numbers import Integral
 
 import numpy as np
-from scipy.stats import beta, binomtest
+from scipy.stats import beta, binom, binomtest
 
 
 def _scores(values, *, ndim: int = 1) -> np.ndarray:
@@ -85,6 +85,30 @@ def empirical_threshold(calibration, alpha: float) -> float:
     if rank == 0:
         raise ValueError("insufficient calibration rows to resolve this alpha")
     return float(np.partition(null, -rank)[-rank])
+
+
+def np_threshold(calibration, alpha: float, confidence: float = 0.95) -> float:
+    """Neyman–Pearson order statistic for a high-confidence FPR bound.
+
+    With probability at least confidence over an iid null calibration set,
+    the population probability of score > threshold is at most alpha. Fix
+    the key and scoring rule first and use the same null population at test
+    time. See Tong et al., arXiv:1608.03109, Proposition 1.
+    """
+    null = _scores(calibration)
+    alpha = _probability(alpha)
+    delta = 1 - _probability(confidence)
+    # Find the largest descending rank r with P(Bin(n, alpha) < r) <= delta.
+    lo, hi = 0, len(null) + 1
+    while hi - lo > 1:
+        r = (lo + hi) // 2
+        if binom.cdf(r - 1, len(null), alpha) <= delta:
+            lo = r
+        else:
+            hi = r
+    if not lo:
+        raise ValueError("insufficient calibration rows for this confidence and alpha")
+    return float(np.partition(null, -lo)[-lo])
 
 
 def key_pvalues(observed, references) -> np.ndarray:
