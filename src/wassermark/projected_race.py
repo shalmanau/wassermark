@@ -26,6 +26,13 @@ class ProjectedRace:
     def ids(self, text):
         return self.tok.encode(lexical_text(text), add_special_tokens=False).ids
 
+    def address(self, prefix):
+        """Stable interface for position-based and local methods."""
+        return len(prefix)
+
+    def matches(self, ids, seen):
+        return sum(i < len(ids) and ids[i] == v for i, v in seen.items())
+
     def detect(self, text):
         ids = self.ids(text)
         count = len(words(text))
@@ -84,7 +91,7 @@ def next_codes(race, ids, candidates, vocab=151643):
             continue
         row = race.ids(decoded)
         out.append(row[idx] if len(row)>idx and row[:idx]==base else None)
-    return idx,out
+    return race.address(base),out
 
 
 def distribution(logits, recent, temperature=.90, k=64, penalty=1.07):
@@ -169,7 +176,7 @@ def generate_ar(model, race, messages, *, seed, mode, bit, limit=218, temperatur
     if '\ufffd' in text or llm.detokenize(output).decode('utf-8','replace').strip()!=text:
         raise MarkError('Нарушена граница кодировки текста.')
     ids = race.ids(text)
-    match = sum(i<len(ids) and ids[i]==v for i,v in seen.items())
+    match = race.matches(ids,seen)
     return text,dict(mode=mode, seed=seed, bit=bit, tokens=len(output), seconds=seconds,
                      first=first, sampler=control_time, entropy=float(np.mean(h)),
                      races=len(used), matching=match, raw_collisions=collisions,

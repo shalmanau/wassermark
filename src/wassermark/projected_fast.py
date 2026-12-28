@@ -64,7 +64,7 @@ class PrefixChoice:
                         continue
                     v = read(head+[tok])
                     codes.append(v[n] if len(v)>n and v[:n]==base else None)
-                j,_ = compete(p,codes,n,state.number,state.race,state.used,state.rng)
+                j,_ = compete(p,codes,state.race.address(base),state.number,state.race,state.used,state.rng)
                 out = torch.full_like(scores,-torch.inf)
                 out[0,candidates[j]]=0
                 return out
