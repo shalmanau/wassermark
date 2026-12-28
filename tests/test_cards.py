@@ -94,3 +94,52 @@ def test_cli_roundtrip_offline(tmp_path,monkeypatch,capsys):
     assert main(['mark',str(source),*opts])==2
     source.write_text(json.dumps(['y'*129]*12))
     assert main(['mark',str(source),*opts])==2
+
+
+@pytest.mark.parametrize('profile',['u6','r6'])
+def test_six_anchors_work_without_original_length(tmp_path,profile):
+    from wassermark.fractional import mark, detect
+    key=tmp_path/'relative.wmkey'
+    write_key(key,profile=profile)
+    marker=CardMarker.load(key)
+    assert marker.profile==profile and marker.key.shape==(6,384)
+    assert marker.relative
+    for n in (3,7,9,12,16,24,32):
+        x=np.random.default_rng(59+n).normal(size=(n,384))
+        order=marker.order(x)
+        np.testing.assert_array_equal(order,mark(x,marker.key,geometry=profile[0].upper()))
+        observed=x[order[1:]]
+        reading=marker.detect(observed)
+        assert not hasattr(reading,'n_slots')
+        assert reading.n_items==n-1 and reading.valid
+        assert reading.pvalue==detect(observed,marker.key,geometry=profile[0].upper()).pvalue
+    assert not marker.detect(np.ones((9,384))).valid
+    with pytest.raises(ValueError):
+        write_key(tmp_path/'bad.wmkey',12,profile=profile)
+    with pytest.raises(ValueError):
+        CardMarker(np.eye(7),profile)
+    with pytest.raises(ValueError):
+        marker.order(np.eye(33,384))
+
+
+def test_demo_relative_cli(tmp_path,monkeypatch,capsys):
+    from wassermark import cli
+    class Encoder:
+        def __init__(self,path):
+            self.tokenizer=SimpleNamespace(encode=lambda x:SimpleNamespace(overflowing=False))
+        def encode(self,s):
+            return np.random.default_rng(int(s)+17).standard_normal(384)
+    monkeypatch.setattr(cli,'MiniLM',Encoder)
+    source=tmp_path/'source.json'
+    target=tmp_path/'marked.json'
+    records=[str(i) for i in range(13)]
+    source.write_text(json.dumps(records))
+    opts=['--model',str(tmp_path),'--demo-relative']
+    assert main(['mark',str(source),*opts,'--out',str(target)])==0
+    rows=json.loads(target.read_text())
+    assert Counter(records)==Counter(rows)
+    target.write_text(json.dumps(rows[1:-2]))
+    assert main(['detect',str(target),*opts])==0
+    result=json.loads(capsys.readouterr().out)
+    assert result['n_items']==10 and result['mode']=='u6:random-key-normal' and result['demo_key']
+    assert 0<result['pvalue']<=1 and 'n_slots' not in result

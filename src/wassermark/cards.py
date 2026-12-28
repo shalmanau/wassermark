@@ -5,6 +5,7 @@ sampled keys, not arbitrary reused-key text distributions.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 import os
 from pathlib import Path
@@ -14,6 +15,19 @@ import numpy as np
 
 from .assignment import Detection, assign_items, calibrated_pvalue, slot_key, slot_scores
 from .smooth import smooth_log, smooth_reference, smooth_root
+from . import fractional
+
+RELATIVE={'u6':'U','r6':'R'}
+PROFILES=('ma1','iid',*RELATIVE)
+
+
+@dataclass(frozen=True)
+class RelativeResult:
+    valid: bool
+    n_items: int
+    z: float | None
+    pvalue: float
+    mode: str
 
 
 def _check_slots(n):
@@ -22,15 +36,24 @@ def _check_slots(n):
 
 
 def _check_profile(profile):
-    if profile not in ('iid','ma1'):
-        raise ValueError('Choose iid (H5a) or ma1 (H5b).')
+    if profile not in PROFILES:
+        raise ValueError('Choose ma1, iid, u6 or r6.')
 
 
-def write_key(path,slots=12,profile='ma1'):
-    """Draw independent Gaussian directions and write a new owner-only file."""
-    _check_slots(slots)
+def _directions(slots,profile):
     _check_profile(profile)
-    base=slot_key(secrets.randbits(256),slots,384)
+    if profile in RELATIVE:
+        if slots is not None:
+            raise ValueError('Relative profiles do not take a slot count.')
+        return 6
+    n=12 if slots is None else slots
+    _check_slots(n)
+    return n
+
+
+def write_key(path,slots=None,profile='ma1'):
+    """Draw independent Gaussian directions and write a new owner-only file."""
+    base=slot_key(secrets.randbits(256),_directions(slots,profile),384)
     with os.fdopen(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb') as stream:
         np.savez(stream,base=base,profile=profile,version=1)
 
@@ -43,7 +66,7 @@ def _reference(m,n,profile):
 
 
 class CardMarker:
-    """One encoder-agnostic interface for H5a and H5b. Use normalized vectors."""
+    """One encoder-agnostic interface for H5a, H5b and H8. Use normalized vectors."""
 
     def __init__(self,base,profile='ma1'):
         base=np.asarray(base,dtype=np.float64)
@@ -52,7 +75,13 @@ class CardMarker:
         _check_slots(len(base))
         _check_profile(profile)
         self.profile=profile
-        self.key=smooth_root(len(base),profile)@base
+        self.relative=profile in RELATIVE
+        if self.relative:
+            if len(base)!=6:
+                raise ValueError('relative profiles require six anchors')
+            self.key=base.copy()
+        else:
+            self.key=smooth_root(len(base),profile)@base
         self.key.flags.writeable=False
 
     @classmethod
@@ -63,13 +92,15 @@ class CardMarker:
             return cls(data['base'],str(data['profile']))
 
     @classmethod
-    def demo(cls,slots=12,profile='ma1',dim=384):
+    def demo(cls,slots=None,profile='ma1',dim=384):
         """Public directions used by the illustrative website. Do not deploy."""
-        _check_slots(slots)
-        return cls(slot_key(2027,slots,dim),profile)
+        return cls(slot_key(2027,_directions(slots,profile),dim),profile)
 
     def order(self,embeddings):
         """Return a permutation of all rows or None if safe marking is impossible."""
+        _check_slots(len(embeddings))
+        if self.relative:
+            return fractional.mark(embeddings,self.key,geometry=RELATIVE[self.profile])
         if len(embeddings)!=len(self.key):
             raise ValueError('marking requires exactly the number of items in the key')
         return assign_items(embeddings,self.key)
@@ -78,6 +109,10 @@ class CardMarker:
         """One predeclared test. Original text, generator and prompt are not inputs."""
         m,n=len(embeddings),len(self.key)
         _check_slots(m)
+        if self.relative:
+            result=fractional.detect(embeddings,self.key,geometry=RELATIVE[self.profile])
+            return RelativeResult(not result.abstained,m,result.z,result.pvalue,
+                                  f'{self.profile}:random-key-normal')
         s=slot_scores(embeddings,self.key)
         mode=f'{self.profile}:random-key-mc-19999'
         if s is None:
