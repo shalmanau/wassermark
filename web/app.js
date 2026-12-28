@@ -127,7 +127,7 @@ document.addEventListener('click',e=>{
   const page=link.dataset.page||({'/chat':'chat','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
   if(!page)return;
   e.preventDefault();
-  if(page==='chat'&&link.search==='?study=order')setMode('semantic');
+  if(page==='chat'&&link.search==='?study=order'){setMode('semantic');setPayload('data');}
   switchView(page,true,link.hash);
   if(page==='detector'&&link.search==='?example=list')loadExample(true);
 });
@@ -141,40 +141,55 @@ window.addEventListener('popstate',readPage);
 readPage();
 for(let i=0;i<=15;i++)$('code').add(new Option(String(i),String(i)));
 $('code').value='10';
+const hasData=()=>document.querySelector('input[name=payload]:checked').value==='data';
+function setPayload(value){
+  document.querySelector('input[name=payload][value="'+value+'"]').checked=true;
+  update();
+}
 function settings(){
-  const conf={channel:mode()};
-  if(conf.channel==='words')conf.number=Number($('bit').value);
-  if(conf.channel==='semantic')conf.number=$('code').value===''?null:Number($('code').value);
-  return conf;
+  const channel=mode();
+  if(channel==='plain')return {channel};
+  const number=hasData()?Number($(channel==='words'?'bit':'code').value):null;
+  return {channel,number};
 }
 function update(){
   const type=mode();
   for(const node of all('[data-mode]'))node.setAttribute('aria-pressed',String(node.dataset.mode===type));
-  $('word-fields').hidden=type!=='words';
-  $('code-fields').hidden=type!=='semantic';
+  const data=hasData();
+  $('payload-fields').hidden=type==='plain';
+  document.querySelector('.mobile-payload').hidden=type==='plain';
+  for(const node of all('[data-payload]'))node.setAttribute('aria-pressed',String((node.dataset.payload==='data')===data));
+  $('only-tip').hidden=data;
+  $('word-fields').hidden=type!=='words'||!data;
+  $('code-fields').hidden=type!=='semantic'||!data;
+  $('welcome-tip').textContent=type==='plain'?'Обычный ответ без водяного знака.':
+    data?(type==='words'?'Передайте один бит через выбор слов.':'Передайте число от 0 до 15 в порядке идей.'):
+      (type==='words'?'Метка в обычном ответе без скрытого сообщения.':'Метка в порядке независимых идей без скрытого сообщения.');
   $('manual').disabled=type==='plain'||!!running;
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
-    words:'Обычный ответ. Модель немного чаще выбирает слова, соответствующие вашему биту.',
-    semantic:'Модель предложит независимые идеи. Программа изменит их порядок, чтобы передать число от 0 до 15.',
+    words:'Модель пишет связный ответ. Короткого текста может не хватить для обнаружения метки.',
+    semantic:'Модель предложит независимые идеи. Метку несёт их порядок.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
   }[type];
   $('current-mode').textContent={words:'Текст',semantic:'Список',plain:'Без метки'}[type];
   $('current-model').textContent=initialModels[selected]||'Модель';
   $('model-note').textContent=selected==='fast'?'Для русского запроса используем перевод на английский и обратно. Черновик виден в процессе.':
     selected==='ar'?'Быстрая малая модель. Может ошибаться в фактах и русском языке.':'Локальная генерация. Первый ответ может занять больше времени.';
-  const label={plain:'Метка выключена',words:'Бит '+$('bit').value+' в выборе слов',
-    semantic:$('code').value===''?'Список с меткой':'Код '+$('code').value+' в порядке списка'}[type];
+  const label=type==='plain'?'Без метки':!data?'Только метка · '+(type==='words'?'текст':'список'):
+    type==='words'?'Бит '+$('bit').value+' в выборе слов':'Код '+$('code').value+' в порядке списка';
   $('summary').replaceChildren(icon(type==='semantic'?'list':type==='plain'?'message':'scan',16),label);
   $('question').placeholder=type==='semantic'?'Задайте тему для 12 независимых пунктов…':'Напишите сообщение…';
   $('send').disabled=!running&&!selected;
 }
-$('modes').onchange=$('code').onchange=$('bit').onchange=update;
+$('payload-mode').onchange=$('modes').onchange=$('code').onchange=$('bit').onchange=update;
 function setMode(m){document.querySelector('input[name=channel][value="'+m+'"]').checked=true;update();}
 all('[data-mode]').forEach(node=>node.onclick=()=>setMode(node.dataset.mode));
+all('[data-payload]').forEach(node=>node.onclick=()=>setPayload(node.dataset.payload));
 $('summary').onclick=()=>{
   if(matchMedia('(max-width:850px)').matches)drawer(true);
   if(mode()==='plain')document.querySelector('input[name=channel]:checked').focus();
+  else if(!hasData())document.querySelector('input[name=payload]:checked').focus();
   else $(mode()==='words'?'bit':'code').focus();
 };
 function renderModels(){
@@ -200,14 +215,14 @@ async function status(){
     $('connection').textContent='Нет связи';$('connection').parentElement.classList.add('off');
   }
 }
-if(study)setMode('semantic');
+if(study){setMode('semantic');setPayload('data');}
 update();status();setInterval(()=>{if(!document.hidden)status();},11000);
 function grow(){
   const q=$('question');q.style.height='auto';q.style.height=Math.min(160,q.scrollHeight)+'px';
 }
 $('question').oninput=grow;
 all('.starters button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.kind==='semantic')setMode('semantic');else if(mode()==='semantic')setMode('words');$('question').value=b.dataset.start;grow();$('question').focus();
+  if(b.dataset.kind==='semantic'){setMode('semantic');setPayload('data');}else if(mode()==='semantic')setMode('words');$('question').value=b.dataset.start;grow();$('question').focus();
 });
 function scrollFeed(){$('feed').scrollTop=$('feed').scrollHeight;}
 function toBottomIfNear(){
@@ -233,10 +248,10 @@ function addRow(kind,name,text=''){
 function finishRow(msg,out){
   msg.body.textContent=out.text;
   let label='Без метки';
-  if(['words','tokens'].includes(out.channel))label='Детектор прочитал '+out.number+' по выбору слов';
+  if(['words','tokens'].includes(out.channel))label=out.number===null?'Метка обнаружена · без данных':'Детектор прочитал '+out.number+' по выбору слов';
   if(out.channel==='semantic')label='Порядок '+out.count+' пунктов'+(out.number===null?' · только метка':' · код '+out.number);
   const a=el('div','status-line '+(out.warning?'warn':out.channel==='plain'?'':'good'));
-  a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?'Без метки. '+out.warning:label);
+  a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?out.warning:label);
   msg.row.append(a);
   const metrics=[];
   if(out.seconds)metrics.push('Генерация '+elapsed(out.seconds));
@@ -347,7 +362,7 @@ $('manual').onclick=()=>{
   if(running)return;
   drawer(false);
   $('manual-note').textContent=mode()==='semantic'?'Вставьте от 8 до 24 пунктов, по одному в каждой строке. '+$('summary').textContent+'.':
-                        'Подберём похожие по смыслу формулировки для передачи бита. В примере для этого есть набор редакторских вариантов. Для произвольного текста подходящих замен может не хватить.';
+                        (hasData()?'Попробуем передать бит через выбор слов. ':'Поставим метку без дополнительного числа. ')+'Для примера подготовлены редакторские варианты. Для произвольного текста замен может не хватить.';
   message('manual-alert');$('manual-modal').showModal();
 };
 $('quit-manual').onclick=()=>$('manual-modal').close();
@@ -412,12 +427,14 @@ function result(out){
     if(out.detected){
       if(out.number!==null)payload(out.number<2?'Прочитанный бит':'Прочитанное число',String(out.number));
       else explain('Метка без дополнительного числа.');
-      explain(out.channel==='words'?'В тексте найдено заданное сочетание слов. Регистр и оформление не влияют на проверку.':'Выбор слов заметно смещён к одной из двух групп. Это статистический сигнал, возможна ошибка.');
+      explain(out.channel==='words'?'В тексте найдено заданное сочетание слов. Регистр и оформление не влияют на проверку.':
+        out.number===null?'Обнаружена статистическая закономерность в выборе слов. Возможны случайные совпадения.':
+                         'По выбору слов детектор восстановил один бит. Это статистический сигнал, возможна ошибка.');
     }else{
-      explain(out.count<8?'Для проверки нужно хотя бы восемь слов. В столь коротком ответе недостаточно сигнала.':'В тексте не удалось уверенно прочитать бит. Это может быть ответ без метки, слишком короткий текст или результат правок.');
+      explain(out.count<8?'Для проверки нужно хотя бы восемь слов. В столь коротком ответе недостаточно сигнала.':'В тексте не удалось уверенно обнаружить метку. Это может быть ответ без метки, слишком короткий текст или результат правок.');
     }
     metric('Слов в тексте',out.count);
-    if(out.channel==='tokens'){metric('Разных частей слов',out.units);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');}
+    if(out.channel==='tokens'){metric('Фрагментов слов',out.units);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');}
     else metric('Способ','Выбор формулировок');
   }else if(out.channel==='semantic'){
     if(out.detected){

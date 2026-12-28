@@ -61,7 +61,7 @@ def compete(prob, codes, index, bit, race, used, rng):
     used.add(index)
     def score(c):
         u = race.uniform(index,c)
-        e = -math.log(u) if bit else -math.log1p(-u)
+        e = -math.log(u) if bit is None or bit else -math.log1p(-u)
         return e / sum(prob[j] for j in groups[c])
     chosen = min(groups,key=score)
     g = groups[chosen]
@@ -103,19 +103,19 @@ def distribution(logits, recent, temperature=.90, k=64, penalty=1.07):
 
 
 def generate_ar(model, race, messages, *, seed, mode, bit, limit=218, temperature=.9, k=64,
-                progress=lambda f,t:None, cancelled=lambda:False):
+                progress=lambda f,t:None, cancelled=lambda:False, length='original'):
     """Non-streaming llama.cpp scores, one evaluation per actual output token."""
     import time
     import numpy as np
     from .live_ar import prompt
     from .live_mark import MarkError
     from .prose_token import VOCAB
-    if mode not in ('raw','plain','marked') or bit not in (0,1):
+    if mode not in ('raw','plain','marked') or bit not in (None,0,1):
         raise ValueError('bad mode or bit')
     llm = model.llm
     turns = list(messages[-5:])
     while True:
-        prompt_text = prompt(turns,False,instruct=model.model=='ar4')
+        prompt_text = prompt(turns,False,instruct=model.model=='ar4',length=length)
         initial = llm.tokenize(prompt_text.encode(),special=True)
         if len(initial)+limit+4 < llm.n_ctx():
             break

@@ -35,7 +35,7 @@ def main(port):
 
         for channel, text, payloads in [
             ('semantic', ITEMS, [*range(16), None]),
-            ('words', session.get(base + 'example', timeout=10).json()['text'], [0, 1]),
+            ('words', session.get(base + 'example', timeout=10).json()['text'], [None, 0, 1]),
         ]:
             times = []
             for number in payloads:

@@ -54,7 +54,7 @@ class Detect(Params):
 
 class Message(Params):
     role: Literal['user', 'assistant']
-    content: str = Field(min_length=1, max_length=2600)
+    content: str = Field(min_length=1, max_length=14000)
 
 
 class Chat(Settings):
@@ -64,7 +64,11 @@ class Chat(Settings):
 
 
 def check(params: Settings):
+    if params.channel == 'plain' and params.number is not None:
+        raise MarkError('Без метки нельзя передать число.')
     if isinstance(params, Chat):
+        if params.channel=='words' and (params.as_list or params.number not in (0,1,None)):
+            raise MarkError('Выберите только метку или один бит для текста.')
         if params.messages[-1].role != 'user' or any(
                 row.role != ('user' if i % 2 == 0 else 'assistant')
                 for i, row in enumerate(reversed(params.messages))):
@@ -150,7 +154,15 @@ class Demo:
         if settings.channel == 'plain':
             return dict(text=text, channel='plain', ms=0)
         if settings.channel == 'words':
-            output, result = self.prose.embed(text,settings.number,allow_unmodified=source!='manual')
+            if source=='manual':
+                output, result = self.prose.embed(text,settings.number)
+            else:
+                output = text
+                result = self.prose.detect(text)
+                if not result['detected']:
+                    raise MarkError('Сигнал слабый. Детектор не подтвердил метку.')
+                if result['number']!=settings.number:
+                    raise MarkError('Прочитанный сигнал не совпал с выбранным. Передача не подтверждена.')
             result['text'] = output
         else:
             items = parse_lines(text) if source == 'manual' else generated_items(text)
@@ -203,15 +215,24 @@ class Demo:
                         last = now
 
                 as_list = data.as_list or data.channel == 'semantic'
-                extra = {}
-                if data.channel == 'words' and data.number in (0,1):
-                    extra['mark'] = self.prose.directions[data.number]
-                    extra['strength'] = 1.35
-                if data.model=='fast' and not as_list:
-                    extra['temperature'] = .5
-                    extra['prose'] = data.channel == 'words'
-                text = model.generate(messages, as_list=as_list, progress=show, **extra,
-                                      cancelled=stop.is_set, seed=secrets.randbelow(2**30))
+                seed = secrets.randbelow(2**30)
+                if data.channel == 'words':
+                    race = self.prose.reader(data.number)
+                    if data.model=='fast':
+                        text = model.generate(messages,as_list=False,seed=seed,progress=show,
+                            cancelled=stop.is_set,prose=True,temperature=.5,length='detailed',
+                            race=race,number=data.number)
+                    else:
+                        from .projected_race import generate_ar
+                        text,_ = generate_ar(model,race,messages,seed=seed,mode='marked',
+                            bit=data.number,limit=482,progress=show,cancelled=stop.is_set,
+                            length='detailed')
+                else:
+                    kwargs = {'length':'original' if as_list else 'detailed'}
+                    if data.model=='fast' and not as_list:
+                        kwargs.update(temperature=.5,prose=True)
+                    text = model.generate(messages,as_list=as_list,progress=show,seed=seed,
+                                          cancelled=stop.is_set,**kwargs)
                 seconds = time.perf_counter()-start
                 if stop.is_set():
                     return
@@ -221,7 +242,7 @@ class Demo:
                 try:
                     output = self.mark(text, data, source=data.model)
                 except MarkError as err:
-                    output = dict(text=text, channel='plain', warning=str(err), ms=0.)
+                    output = dict(text=text, channel='unconfirmed', warning=str(err))
                 output.update(type='answer', seconds=round(seconds, 3), first=first,
                               total=round(time.perf_counter()-begin, 3), model=data.model)
                 events.put(output)
@@ -286,7 +307,7 @@ def app_for(service, docs, *, warm=False):
     @app.get('/api/live')
     def live():
         return dict(models=service.available(), busy=service.generation.locked(),
-                    encoder=service.channel is not None, clean_text=True)
+                    encoder=service.channel is not None, clean_text=True, presence=True)
 
     @app.get('/api/example')
     def example_text():

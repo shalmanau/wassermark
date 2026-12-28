@@ -187,38 +187,40 @@ def alternatives(text):
 
 
 class Prose:
-    """One-bit stochastic token shifts and a separate surface-choice channel."""
+    """One unsigned presence signal and an independent two-sided payload signal."""
 
     def __init__(self, models, root):
         from .prose_token import ProseToken
-        path = Path(models)/'Qwen3-0.6B'
-        self.code=WordCode.load(root)
-        seed=int.from_bytes(material(Path(root)/'unigram-v1.wmkey',8),'big')
-        pos=ProseToken(path,method='unigram',seed=seed)
-        neg=ProseToken(path,method='unigram',seed=seed)
-        neg._weights *= -1
-        self.directions=(neg,pos)
+        from .projected_race import ProjectedRace
+        self.code = WordCode.load(root)
+        tokenizer = ProseToken(Path(models)/'Qwen3-0.6B', method='unigram', seed=0).tok
+        self.presence = ProjectedRace(tokenizer, material(Path(root)/'presence-v1.wmkey',32))
+        self.data = ProjectedRace(tokenizer, material(Path(root)/'binary-v1.wmkey',32))
+
+    def reader(self, number):
+        if number is not None and (type(number) is not int or number not in (0,1)):
+            raise MarkError('Для обычного ответа доступен один бит или метка без данных.')
+        return self.presence if number is None else self.data
 
     def detect(self,text):
-        from .prose_token import VOCAB, hypergeom
-        raw=lexical_text(text)
-        result=self.code.detect(raw)
+        from scipy.special import gammaincc
+        result = self.code.detect(text)
         if result['detected']:
+            result['rule'] = 'phrases'
             return result
-        score=self.directions[1].detect(raw)
-        n=score['n_unique']
-        hits=score.get('n_green',0)
-        lower=float(hypergeom.cdf(hits,VOCAB,VOCAB//2,n)) if n else 1.
-        upper=score['pvalue']
-        tail=min(1.,2*min(lower,upper))
-        bound=min(1.,tail+ALPHA)
-        accepted=result['count']>=MIN_WORDS and score['valid'] and bound<=.01
-        return dict(channel='tokens',detected=bool(accepted),count=result['count'],units=n,
-                    number=int(upper<lower) if accepted else None,p=bound,alpha=.01)
+        marker = self.presence.detect(text)
+        message = self.data.detect(text)
+        n = marker['units']
+        one = float(gammaincc(n,marker['s1'])) if n and result['count']>=MIN_WORDS else 1.
+        presence = one <= message['p']
+        p = min(1.,ALPHA + 2*min(one,message['p']))
+        return dict(channel='tokens', detected=p<=.01, count=result['count'], units=n,
+                    rule='presence' if presence else 'binary',
+                    number=message['guess'] if p<=.01 and not presence else None, p=p, alpha=.01)
 
     def embed(self,text,number,*,allow_unmodified=False):
         if allow_unmodified:
             found=self.detect(text)
-            if found['detected'] and (number is None or found['number']==number):
+            if found['detected'] and found['number']==number:
                 return text,found
         return self.code.mark(text,alternatives(text),number)

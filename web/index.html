@@ -31,15 +31,23 @@
 </div>
 <p class="small" id="mode-note"></p>
 </fieldset>
-<div id="word-fields">
+<fieldset id="payload-fields">
+<legend>Водяной знак</legend>
+<div class="modes" id="payload-mode">
+<label><input type="radio" name="payload" value="only" checked><span>Только метка</span></label>
+<label><input type="radio" name="payload" value="data"><span>С данными</span></label>
+</div>
+<p class="small" id="only-tip">Детектор проверит наличие метки. Число не передаётся.</p>
+</fieldset>
+<div id="word-fields" hidden>
 <label class="label" for="bit">Скрытый бит</label>
 <select id="bit"><option value="1">1</option><option value="0">0</option></select>
-<p class="small">В коротком ответе может не хватить подходящих слов. Чат проверит сигнал перед показом результата.</p>
+<p class="small">Короткого ответа может не хватить для чтения бита.</p>
 </div>
 <div id="code-fields" hidden>
 <label for="code" class="label">Код из 4 бит</label>
-<div class="code-row"><select id="code"><option value="">Только метка</option></select><output id="bits">1010</output></div>
-<p class="small">Каждому числу соответствует свой порядок идей. Сохраняйте границы пунктов при перенаборе. <a href="/how.html#order">Разобрать на примере</a></p>
+<div class="code-row"><select id="code"></select><output id="bits">1010</output></div>
+<p class="small">Сохраняйте границы пунктов при перенаборе. <a href="/how.html#order">Разобрать на примере</a></p>
 </div>
 <div class="side-foot"><button id="manual" class="outline"><span class="icon" data-icon="pen"></span>Пометить свой текст</button>
 <a class="quiet" href="/how.html">Как устроена метка <span data-icon="arrow" aria-hidden="true"></span></a></div>
@@ -55,11 +63,15 @@
 <button type="button" data-mode="semantic">Список</button>
 <button type="button" data-mode="plain">Без метки</button>
 </div>
+<div class="mobile-modes mobile-payload" role="group" aria-label="Водяной знак">
+<button type="button" data-payload="only">Только метка</button>
+<button type="button" data-payload="data">С данными</button>
+</div>
 <div id="feed" class="feed">
 <section id="welcome" class="welcome">
 <svg id="print" viewBox="0 0 154 94" width="154" height="94" fill="none" aria-hidden="true"></svg>
 <h1>Спросите у модели</h1>
-<p>Спрячьте число в выборе слов<br class="wide"> или в порядке независимых идей.</p>
+<p id="welcome-tip">Поставьте метку в обычном ответе<br class="wide"> или в списке независимых идей.</p>
 <div class="starters">
 <button data-start="Почему мы видим полярное сияние? Объясни простыми словами." data-kind="words"><span data-icon="spark"></span>Объяснить полярное сияние<span data-icon="arrow"></span></button>
 <button id="story" data-start="Предложи идеи для школьного научного проекта." data-kind="semantic"><span data-icon="list"></span>Спрятать число в списке идей<span data-icon="arrow"></span></button>
@@ -72,7 +84,7 @@
 <div id="chat-alert" role="alert" hidden></div>
 <form id="send-form" class="composer">
 <textarea id="question" rows="2" maxlength="1500" placeholder="Напишите сообщение…" aria-label="Сообщение для модели"></textarea>
-<div class="composer-foot"><button id="summary" type="button" aria-label="Открыть настройки метки"></button><button class="send" id="send" type="submit" title="Отправить" aria-label="Отправить"><span data-icon="send"></span></button></div>
+<div class="composer-foot"><button id="summary" type="button" title="Открыть настройки метки"></button><button class="send" id="send" type="submit" title="Отправить" aria-label="Отправить"><span data-icon="send"></span></button></div>
 </form>
 <p class="fine" id="chat-tip">Модели могут ошибаться. Не вводите личные данные.</p>
 </div>
@@ -102,7 +114,7 @@
 </section>
 </div>
 <details class="faq"><summary>Что означает результат?</summary>
-<p>Проверка обычного текста основана на словах. Регистр букв, лишние пробелы, цифры и пунктуация игнорируются. Метка может не пережить замену слов. Если проверяете список, сохраните по одному пункту в строке и выберите режим «Список».</p>
+<p>Проверка обычного текста основана на словах. Регистр букв, лишние пробелы, цифры и пунктуация игнорируются. Замена слов может ослабить метку. Если проверяете список, сохраните по одному пункту в строке и выберите режим «Список».</p>
 <p>Совпадение может быть случайным. Наличие метки не подтверждает авторство, отсутствие метки не доказывает, что текст написал человек. <a href="/how.html">Как это работает</a></p>
 </details>
 </main>

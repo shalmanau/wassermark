@@ -15,7 +15,7 @@ SOURCES = {
 }
 
 
-def prompt(messages, as_list, *, instruct):
+def prompt(messages, as_list, *, instruct, length='original'):
     english = not re.search('[а-яёА-ЯЁ]', messages[-1]['content'])
     if english:
         task = ('Write exactly 12 short, varied, independent items in English to answer the request. '
@@ -28,6 +28,19 @@ def prompt(messages, as_list, *, instruct):
                 'заголовков, пояснений и заключения.' if as_list else
                 'Отвечай на русском языке, ясно и кратко, не более 4 коротких предложений. '
                 'Сразу переходи к ответу. Если не знаешь ответ, скажи об этом.')
+    if not as_list and length != 'original':
+        if english:
+            target = ('For an explanation, aim for six to nine substantive sentences. '
+                      'Explain the mechanism and use a helpful example when appropriate.')
+            task = ('Answer clearly and accurately in the requested language. '+target+
+                    ' Respect any explicit format or length in the question. Use connected prose unless asked otherwise. '
+                    'Do not pad, repeat yourself or invent facts.')
+        else:
+            target = ('Если нужно объяснение, дай развёрнутый ответ из шести-девяти содержательных предложений. '
+                      'Раскрой причины и приведи уместный пример.')
+            task = ('Отвечай ясно и точно по-русски. '+target+
+                    ' Если пользователь указал объём или формат, следуй им. По умолчанию пиши связным текстом. '
+                    'Избегай повторов, пустых фраз и выдуманных подробностей.')
     chunks = [f'<|im_start|>system\n{task}<|im_end|>\n']
     for i, msg in enumerate(messages):
         role = msg['role']
@@ -58,11 +71,11 @@ class LiveAR:
         self.llm = Llama(model_path=str(file), n_ctx=2304, n_batch=256, n_threads=threads,
                          n_threads_batch=threads, n_gpu_layers=0, verbose=False)
 
-    def generate(self, messages, *, as_list, seed, progress, cancelled, mark=None, strength=1.35):
-        limit = 340 if as_list else 218
+    def generate(self, messages, *, as_list, seed, progress, cancelled, mark=None, strength=1.35, length="original"):
+        limit = 340 if as_list else (482 if length=='detailed' else 218)
         turns = messages[-5:]
         while True:
-            text = prompt(turns, as_list, instruct=self.model == 'ar4')
+            text = prompt(turns, as_list, instruct=self.model == 'ar4',length=length)
             if len(self.llm.tokenize(text.encode(), special=True)) + limit + 4 < self.llm.n_ctx():
                 break
             if len(turns) <= 2:

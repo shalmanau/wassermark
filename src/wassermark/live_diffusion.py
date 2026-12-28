@@ -103,7 +103,7 @@ def _translator(path):
 
 
 @torch.inference_mode()
-def _translate(mt, texts, cancelled, limit):
+def _translate(mt, texts, cancelled, limit, *, choice=None):
     from transformers import StoppingCriteria, StoppingCriteriaList
 
     class Stop(StoppingCriteria):
@@ -113,13 +113,14 @@ def _translate(mt, texts, cancelled, limit):
 
     _cancel(cancelled)
     batch = mt.tokenizer(texts, return_tensors="pt", padding=True, truncation=True, max_length=256)
-    out = mt.net.generate(**batch, do_sample=False, num_beams=1, max_new_tokens=limit,
+    controls = {} if choice is None else dict(logits_processor=choice.translator(mt.tokenizer))
+    out = mt.net.generate(**batch, **controls, do_sample=False, num_beams=1, max_new_tokens=limit,
                           stopping_criteria=StoppingCriteriaList([Stop()]))
     _cancel(cancelled)
     return mt.tokenizer.batch_decode(out, skip_special_tokens=True)
 
 
-def _prompt(tok, messages, as_list, *, prose=False):
+def _prompt(tok, messages, as_list, *, prose=False, length="original"):
     if not messages or messages[-1].get("role") != "user":
         raise ValueError("The last message must be from the user")
     system = ("Give 12 distinct short items in English. Numbered list, one item per line. "
@@ -130,6 +131,10 @@ def _prompt(tok, messages, as_list, *, prose=False):
             raise ValueError("Choose either prose or a list")
         system = ("Answer in a single paragraph of four to six short, complete English sentences. "
                   "Be clear and give useful details. No heading or list.")
+    if not as_list and length != 'original':
+        amount = 'six to nine clear, substantive sentences'
+        system = ('Answer the question accurately in simple English. Use '+amount+
+                  ' in connected prose unless the user requested a different length or format. No filler.')
     start, end = "<|im_start|>", "<|im_end|>\n"
     enc = lambda text: tok.encode(text, add_special_tokens=False).ids
     text = enc(f"{start}system\n{system}{end}")
@@ -194,11 +199,13 @@ class LiveDiffusion:
         self.to_ru = _translator(models/"en-ru")
 
     def generate(self, messages, *, as_list: bool, seed: int, progress, cancelled,
-                 mark=None, strength=.85, temperature=None, prose=False) -> str:
+                 mark=None, strength=.85, temperature=None, prose=False, length='original',
+                 race=None, number=None) -> str:
         """Use temperature=.5 on both marked and matched unmarked comparisons."""
         return self._generate(messages, as_list=as_list, seed=seed, progress=progress,
                               cancelled=cancelled, mark=mark, strength=strength,
-                              temperature=temperature, prose=prose, english=False)
+                              temperature=temperature, prose=prose, english=False, length=length,
+                              race=race, number=number)
 
     def generate_english(self, messages, *, as_list=False, seed: int, progress, cancelled,
                          mark=None, strength=.85, temperature=None, prose=True) -> str:
@@ -208,7 +215,7 @@ class LiveDiffusion:
                               temperature=temperature, prose=prose, english=True)
 
     def _generate(self, messages, *, as_list, seed, progress, cancelled, mark, strength,
-                  temperature, prose, english):
+                  temperature, prose, english, length='original', race=None, number=None):
         _cancel(cancelled)
         if temperature is None:
             temperature = .5 if mark is not None else (.2 if as_list else .1)
@@ -234,9 +241,16 @@ class LiveDiffusion:
             translated = _translate(self.to_en, [messages[i]["content"] for i in ru], cancelled, 160)
             for i, text in zip(ru, translated, strict=True):
                 messages[i] = dict(role=messages[i]["role"], content=text)
-        prompt, prefix = _prompt(self.net.tokenizer, messages, as_list, prose=prose)
+        prompt, prefix = _prompt(self.net.tokenizer, messages, as_list, prose=prose, length=length)
+        choice = None
+        if race is not None:
+            from .projected_fast import PrefixChoice
+            choice = PrefixChoice(race,number,seed)
+            if len(messages)-1 not in ru or english:
+                requested['choice'] = choice
+        limit = (160 if as_list or prose else 56) if length=='original' or as_list else 208
         progress(.08, "")
-        out = self._sample(prompt, prefix, 160 if as_list or prose else 56, int(seed),
+        out = self._sample(prompt, prefix, limit, int(seed),
                            lambda f, text: progress(.08+.8*f, text), cancelled,
                            temperature=temperature, threshold=.5 if as_list else .55, **requested)
         if not out:
@@ -253,14 +267,16 @@ class LiveDiffusion:
                 translated = _translate(self.to_ru, lines, cancelled, 64)
                 out = "\n".join(f"{i}. {s}" for i, s in enumerate(translated, 1))
             else:
-                out = _translate(self.to_ru, [out], cancelled, 220 if prose else 120)[0]
+                max_out = (220 if prose else 120) if length=='original' else max(160,2*limit)
+                opt = {} if choice is None else {'choice':choice}
+                out = _translate(self.to_ru, [out], cancelled, max_out, **opt)[0]
         _cancel(cancelled)
         progress(1., out)
         return out
 
     @torch.inference_mode()
     def _sample(self, prompt, prefix, limit, seed, progress, cancelled, *,
-                temperature=.2, threshold=.7, subblock=8, shift=None):
+                temperature=.2, threshold=.7, subblock=8, shift=None, choice=None):
         rng = torch.Generator(device="cpu").manual_seed(seed)
         ids, past, pads, ends = fast.padding_plan([prompt], limit, self.net.device)
         offset = int(ends[0])
@@ -293,7 +309,10 @@ class LiveDiffusion:
             if ids[0, end] == fast.MASK:
                 selected, _ = _choose(scores, torch.ones((1, 1), dtype=torch.bool),
                                        rng, threshold, temperature, shift)
-                ids[0, end] = selected[0, 0]
+                if choice is not None and 0 <= end-offset < limit:
+                    choice.choose(scores[0], [end-offset], generated)
+                else:
+                    ids[0, end] = selected[0, 0]
             return update()
 
         if past and finalize(0, past):
@@ -309,6 +328,13 @@ class LiveDiffusion:
                     _cancel(cancelled)
                     scores, _ = self.net.block_logits(block, pads, slots, cache=cache)
                     chosen, take = _choose(scores, view == fast.MASK, rng, threshold, temperature, shift)
+                    if choice is not None:
+                        indices = torch.where(take[0])[0]
+                        slots_pos = (indices+start+j-offset).tolist()
+                        valid = [q for q,z in enumerate(slots_pos) if 0 <= z < limit]
+                        if valid:
+                            chosen[0,indices[valid]] = choice.choose(scores[0,indices[valid]],
+                                [slots_pos[q] for q in valid], generated)
                     view.copy_(torch.where(take, chosen, view))
                     if update():
                         return shown
