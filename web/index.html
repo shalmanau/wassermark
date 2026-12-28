@@ -6,40 +6,40 @@
 <meta name="color-scheme" content="light">
 <title>Чат · Wassermark</title>
 <link rel="icon" href="/lab/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/pages.css">
 <link rel="stylesheet" href="/lab/style.css">
 <script defer src="/lab/app.js"></script>
 </head>
 <body>
 <header><div class="top">
 <a class="brand" href="/chat" data-page="chat"><img src="/lab/mark.svg" width="33" height="33" alt="">Wassermark</a>
-<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/detector" data-page="detector">Детектор</a><a href="/how.html">Как это работает</a><a href="/results.html">Результаты</a></nav>
+<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/detector" data-page="detector">Детектор</a><a href="/how.html" data-page="how">Как это работает</a><a href="/results.html" data-page="results">Результаты</a></nav>
 <span class="local"><i></i><span id="connection">Подключение</span></span>
 </div></header>
+<div id="service-alert" role="alert" hidden></div>
 <noscript>Для работы чата нужен JavaScript.</noscript>
 <main id="chat" class="chat-layout">
 <aside id="controls">
 <div class="side-head"><h2>Настройки</h2><button class="link" id="close-settings" type="button">Готово</button></div>
 <fieldset id="model-group"><legend>Модель</legend><div class="models" id="models"></div><p id="model-note" class="small"></p></fieldset>
 <fieldset>
-<legend id="mode-label">Водяной знак</legend>
+<legend id="mode-label">Режим ответа</legend>
 <div class="modes" id="modes">
-<label><input type="radio" name="channel" value="packet" checked><span>Включён</span></label>
-<label id="order-mode" hidden><input type="radio" name="channel" value="semantic"><span>В порядке</span></label>
-<label><input type="radio" name="channel" value="plain"><span>Выключен</span></label>
+<label><input type="radio" name="channel" value="words" checked><span>Текст</span></label>
+<label id="order-mode"><input type="radio" name="channel" value="semantic"><span>Список</span></label>
+<label><input type="radio" name="channel" value="plain"><span>Без метки</span></label>
 </div>
 <p class="small" id="mode-note"></p>
 </fieldset>
-<div id="packet-fields">
-<label class="label" for="secret">Скрытая фраза <span>необязательно</span></label>
-<div class="control"><input id="secret" autocomplete="off" placeholder="Например, НПК 2026" maxlength="160"><span id="byte-count">0/160</span></div>
-<label class="check"><input type="checkbox" id="lock"> Защитить фразу паролем</label>
-<div id="password-wrap" hidden><label for="password" class="visually-hidden">Пароль для фразы</label><input id="password" maxlength="128" type="password" autocomplete="new-password" placeholder="Минимум 8 символов"></div>
-<p id="privacy" class="small"></p>
+<div id="word-fields">
+<label class="label" for="bit">Скрытый бит</label>
+<select id="bit"><option value="1">1</option><option value="0">0</option></select>
+<p class="small">В коротком ответе может не хватить подходящих слов. Чат проверит сигнал перед показом результата.</p>
 </div>
 <div id="code-fields" hidden>
 <label for="code" class="label">Код из 4 бит</label>
 <div class="code-row"><select id="code"><option value="">Только метка</option></select><output id="bits">1010</output></div>
-<p class="small">Только для независимых пунктов. Не выбирайте для инструкций, рейтингов или хронологии.</p>
+<p class="small">Каждому числу соответствует свой порядок идей. Сохраняйте границы пунктов при перенаборе. <a href="/how.html#order">Разобрать на примере</a></p>
 </div>
 <div class="side-foot"><button id="manual" class="outline"><span class="icon" data-icon="pen"></span>Пометить свой текст</button>
 <a class="quiet" href="/how.html">Как устроена метка <span data-icon="arrow" aria-hidden="true"></span></a></div>
@@ -54,11 +54,11 @@
 <section id="welcome" class="welcome">
 <svg id="print" viewBox="0 0 154 94" width="154" height="94" fill="none" aria-hidden="true"></svg>
 <h1>Спросите у модели</h1>
-<p>Добавьте к ответу скрытую фразу<br class="wide"> и прочитайте её в детекторе.</p>
+<p>Спрячьте число в выборе слов<br class="wide"> или в порядке независимых идей.</p>
 <div class="starters">
-<button data-start="Почему мы видим полярное сияние? Объясни простыми словами." data-kind="packet"><span data-icon="spark"></span>Объяснить полярное сияние<span data-icon="arrow"></span></button>
-<button id="story" data-start="Расскажи короткую историю о роботе, который научился мечтать." data-kind="packet"><span data-icon="pen"></span>Написать историю о роботе<span data-icon="arrow"></span></button>
-<button data-start="Придумай короткую загадку про время, не называя ответ." data-kind="packet"><span data-icon="message"></span>Придумать загадку<span data-icon="arrow"></span></button>
+<button data-start="Почему мы видим полярное сияние? Объясни простыми словами." data-kind="words"><span data-icon="spark"></span>Объяснить полярное сияние<span data-icon="arrow"></span></button>
+<button id="story" data-start="Предложи идеи для школьного научного проекта." data-kind="semantic"><span data-icon="list"></span>Спрятать число в списке идей<span data-icon="arrow"></span></button>
+<button data-start="Придумай короткую загадку про время, не называя ответ." data-kind="words"><span data-icon="message"></span>Придумать загадку<span data-icon="arrow"></span></button>
 </div>
 </section>
 <div id="messages" role="log" aria-label="Диалог"></div>
@@ -78,25 +78,30 @@
 <div class="det-grid">
 <section class="input-panel">
 <div class="panel-top"><label for="inspect">Ваш текст</label><div class="acts"><button id="paste" class="action"><span data-icon="clipboard"></span>Вставить</button><button id="clear" class="action">Очистить</button></div></div>
+<div class="modes test-mode" id="check-kind" role="group" aria-label="Что проверяем">
+<label><input type="radio" name="check-kind" value="auto" checked><span>Авто</span></label>
+<label><input type="radio" name="check-kind" value="words"><span>Текст</span></label>
+<label><input type="radio" name="check-kind" value="semantic"><span>Список</span></label>
+</div>
 <textarea id="inspect" maxlength="24000" rows="12" placeholder="Вставьте сюда ответ из чата или другой текст…" spellcheck="false"></textarea>
-<div class="input-meta"><span id="meta">0 символов</span><button id="example" class="link">Загрузить пример</button></div>
+<div class="input-meta"><span id="meta">0 символов</span><div class="acts"><button id="example" class="link">Пример текста</button><button id="example-list" class="link">Пример списка</button></div></div>
 <button class="primary" id="verify"><span data-icon="scan"></span>Проверить текст</button>
 <div id="det-alert" role="alert" hidden></div>
 <div class="edits"><h3>Проверить после правок</h3>
-<div id="edits"><button class="chip" data-edit="clean">Очистить символы</button><button class="chip" data-edit="change">Изменить слово</button><button class="chip" data-edit="drop" hidden>Убрать 3 пункта</button><button class="chip" data-edit="shuffle" hidden>Перемешать</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
+<div id="edits"><button class="chip" data-edit="clean">Оставить только слова</button><button class="chip" data-edit="change">Изменить слово</button><button class="chip" data-edit="drop" hidden>Убрать 3 пункта</button><button class="chip" data-edit="shuffle" hidden>Перемешать</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
 </section>
 <section class="result-panel" id="panel" aria-live="polite">
 <div class="panel-top"><h2>Результат</h2><span id="milliseconds"></span></div>
 <div id="result"></div>
-<form id="unlock" hidden><label class="label" for="unlock-key">Пароль к сообщению</label><div class="key-row"><input type="password" id="unlock-key" maxlength="128" autocomplete="off" placeholder="Введите пароль"><button class="primary">Открыть</button></div></form>
 <div id="plot" hidden></div>
 </section>
 </div>
 <details class="faq"><summary>Что означает результат?</summary>
-<p>Сервис записывает метку с помощью дополнительных символов Unicode и шифрования AES-GCM. Изменения видимого текста проверяются по контрольной сумме. Перевод, пересылка или очистка могут удалить пакет целиком.</p>
-<p>Если запись не найдена, это ещё не доказывает авторство человека. <a href="/how.html">Как это работает</a></p>
+<p>Проверка обычного текста основана на словах. Регистр букв, лишние пробелы, цифры и пунктуация игнорируются. Метка может не пережить замену слов. Если проверяете список, сохраните по одному пункту в строке и выберите режим «Список».</p>
+<p>Совпадение может быть случайным. Наличие метки не подтверждает авторство, отсутствие метки не доказывает, что текст написал человек. <a href="/how.html">Как это работает</a></p>
 </details>
 </main>
+<main id="info" hidden></main>
 <dialog id="manual-modal"><form id="manual-form">
 <div class="panel-top"><h2>Пометить свой текст</h2><button class="action" type="button" id="quit-manual" aria-label="Закрыть"><span data-icon="x"></span></button></div>
 <p class="small" id="manual-note"></p>

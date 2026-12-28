@@ -75,68 +75,97 @@ async function request(path,data,signal){
   return path==='chat'?r:r.json();
 }
 function human(err){return err instanceof TypeError?'Нет связи с сервером. Проверьте подключение и повторите запрос.':err.message;}
+const pages={chat:'Чат',detector:'Детектор',how:'Как это работает',results:'Результаты'};
+let viewSequence=0;
+function readPage(){
+  const name=location.pathname.split('/').pop().split('.')[0];
+  switchView(Object.hasOwn(pages,name)?name:'chat',false);
+}
+async function statusPage(page,seq){
+  try{
+    const response=await fetch('/'+page+'.html',{cache:'no-store'});
+    if(!response.ok)throw new Error('unavailable');
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    if(page==='results'){
+      const alert=doc.querySelector('.sheet .alert');
+      message('service-alert',alert&&document.documentElement.dataset.view!=='results'?alert.textContent:'');
+    }
+    if(viewSequence!==seq||page!==document.documentElement.dataset.view)return;
+    const sheet=doc.querySelector('.sheet');if(!sheet)throw new Error('no article');
+    const current=$('info').querySelector('.sheet');
+    if(current){
+      const expanded=[...current.querySelectorAll('details[open] summary')].map(e=>e.textContent);
+      for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary')?.textContent);
+    }
+    $('info').replaceChildren(sheet);
+  }catch{
+    if(viewSequence===seq&&page===document.documentElement.dataset.view)$('info').replaceChildren(el('p','sheet','Не удалось загрузить страницу. Повторите попытку.'));
+  }
+}
 function switchView(page,push=true){
-  if(push&&location.pathname!=='/'+page)history.pushState(null,'','/'+page+(study?'?study=order':''));
-  $('chat').hidden=page!=='chat';$('detector').hidden=page==='chat';
+  const seq=++viewSequence;
+  const path='/'+page+(['how','results'].includes(page)?'.html':'');
+  if(push&&location.pathname!==path)history.pushState(null,'',path+(study?'?study=order':''));
+  $('chat').hidden=page!=='chat';$('detector').hidden=page!=='detector';
+  $('info').hidden=page==='chat'||page==='detector';
   document.documentElement.dataset.view=page;
-  document.title=(page==='chat'?'Чат':'Детектор')+' · Wassermark';
+  document.title=pages[page]+' · Wassermark';
   for(const a of all('nav a[data-page]')){
     a.classList.toggle('active',a.dataset.page===page);
     if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   drawer(false); window.scrollTo(0,0);
+  if(!$('info').hidden){
+    $('info').replaceChildren(el('p','sheet','Загружаем…'));statusPage(page,seq);
+  }
+  if(page!=='results')statusPage('results',-1);
 }
-all('[data-page]').forEach(link=>link.addEventListener('click',e=>{
-  if(e.ctrlKey||e.shiftKey||e.metaKey||e.button)return;
-  e.preventDefault();switchView(link.dataset.page);
-}));
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||link.hash||e.ctrlKey||e.shiftKey||e.metaKey||e.button||link.target||link.origin!==location.origin||link.search)return;
+  const page=link.dataset.page||({'/chat':'chat','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
+  if(!page)return;
+  e.preventDefault();switchView(page);
+});
+setInterval(()=>{if(!document.hidden)statusPage('results',viewSequence);},45000);
 function drawer(show){$('controls').classList.toggle('open',show);$('shade').hidden=!show;
   $('open-settings').setAttribute('aria-expanded',String(show));}
 $('open-settings').onclick=()=>drawer(true);
 $('close-settings').onclick=$('shade').onclick=()=>{drawer(false);$('open-settings').focus();};
 window.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false);});
-window.addEventListener('popstate',()=>switchView(location.pathname.endsWith('/detector')?'detector':'chat',false));
-switchView(location.pathname.endsWith('/detector')?'detector':'chat',false);
+window.addEventListener('popstate',readPage);
+readPage();
 for(let i=0;i<=15;i++)$('code').add(new Option(String(i),String(i)));
 $('code').value='10';
 function settings(){
   const conf={channel:mode()};
-  if(conf.channel==='packet'){
-    conf.message=$('secret').value;conf.password=$('lock').checked?$('password').value:'';
-    if(new TextEncoder().encode(conf.message).length>160)throw new Error('В скрытой фразе больше 160 байт. Сократите её.');
-    if($('lock').checked&&(!conf.message||conf.password.length<8))throw new Error('Введите фразу и пароль длиной не менее 8 символов.');
-  }
+  if(conf.channel==='words')conf.number=Number($('bit').value);
   if(conf.channel==='semantic')conf.number=$('code').value===''?null:Number($('code').value);
   return conf;
 }
 function update(){
-  const type=mode(),message=$('secret').value,lock=$('lock').checked;
-  $('packet-fields').hidden=type!=='packet';
+  const type=mode();
+  $('word-fields').hidden=type!=='words';
   $('code-fields').hidden=type!=='semantic';
-  $('password-wrap').hidden=!lock;
-  $('privacy').textContent=lock?'Без пароля детектор увидит только факт записи. Используйте отдельный пароль для опыта.':'Без пароля фразу прочитает любой посетитель детектора.';
-  $('manual').disabled=type==='plain';
-  const bytes=new TextEncoder().encode(message).length;
-  $('byte-count').textContent=bytes+'/160 Б';
-  $('byte-count').classList.toggle('over',bytes>160);
+  $('manual').disabled=type==='plain'||!!running;
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
-    packet:'Метка сохраняется при копировании. Очистка специальных символов её удаляет.',
-    semantic:'Модель составит список. Метка передаётся только порядком пунктов, без скрытых символов.',
+    words:'Обычный ответ. Модель немного чаще выбирает слова, соответствующие вашему биту.',
+    semantic:'Модель предложит независимые идеи. Программа изменит их порядок, чтобы передать число от 0 до 15.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
   }[type];
-  $('current-mode').textContent={packet:'С меткой',semantic:'В порядке',plain:'Без метки'}[type];
+  $('current-mode').textContent={words:'Текст',semantic:'Список',plain:'Без метки'}[type];
   $('current-model').textContent=initialModels[selected]||'Модель';
   $('model-note').textContent=selected==='fast'?'Для русского запроса используем перевод на английский и обратно. Черновик виден в процессе.':
     selected==='ar'?'Быстрая малая модель. Может ошибаться в фактах и русском языке.':'Локальная генерация. Первый ответ может занять больше времени.';
-  const label={plain:'Метка выключена',packet:message?(lock?'Фраза под паролем':'Метка и скрытая фраза'):'Метка включена',
+  const label={plain:'Метка выключена',words:'Бит '+$('bit').value+' в выборе слов',
     semantic:$('code').value===''?'Список с меткой':'Код '+$('code').value+' в порядке списка'}[type];
   $('summary').replaceChildren(icon(type==='semantic'?'list':type==='plain'?'message':'scan',16),label);
   $('question').placeholder=type==='semantic'?'Задайте тему для 12 независимых пунктов…':'Напишите сообщение…';
   $('send').disabled=!running&&!selected;
 }
-$('modes').onchange=$('code').onchange=$('lock').onchange=$('secret').oninput=update;
-function setMode(m){document.querySelector('input[value="'+m+'"]').checked=true;update();}
+$('modes').onchange=$('code').onchange=$('bit').onchange=update;
+function setMode(m){document.querySelector('input[name=channel][value="'+m+'"]').checked=true;update();}
 function renderModels(){
   const root=$('models'); root.replaceChildren();
   if(!selected||!models.some(m=>m.id===selected))selected=models.find(m=>!m.failed)?.id||'';
@@ -160,23 +189,14 @@ async function status(){
     $('connection').textContent='Нет связи';$('connection').parentElement.classList.add('off');
   }
 }
-if(study){
-  $('order-mode').hidden=false;
-  $('mode-label').textContent='Опыт с независимыми пунктами';
-  $('story').dataset.start='Предложи идеи для школьного научного проекта.';
-  $('story').replaceChildren(icon('list'),'Идеи для школьного проекта',icon('arrow'));
-  $('welcome').querySelector('h1').textContent='Метка в порядке пунктов';
-  $('welcome').querySelector('p').textContent='Только для независимых идей, которые можно менять местами.';
-  $('welcome').querySelectorAll('button:not(#story)').forEach(b=>b.hidden=true);
-  setMode('semantic');
-}
+if(study)setMode('semantic');
 update();status();setInterval(()=>{if(!document.hidden)status();},11000);
 function grow(){
   const q=$('question');q.style.height='auto';q.style.height=Math.min(160,q.scrollHeight)+'px';
 }
 $('question').oninput=grow;
 all('.starters button').forEach(b=>b.onclick=()=>{
-  if(study)setMode('semantic');$('question').value=b.dataset.start;grow();$('question').focus();
+  if(b.dataset.kind==='semantic')setMode('semantic');else if(mode()==='semantic')setMode('words');$('question').value=b.dataset.start;grow();$('question').focus();
 });
 function scrollFeed(){$('feed').scrollTop=$('feed').scrollHeight;}
 function toBottomIfNear(){
@@ -202,7 +222,7 @@ function addRow(kind,name,text=''){
 function finishRow(msg,out){
   msg.body.textContent=out.text;
   let label='Без метки';
-  if(out.channel==='packet')label=out.protected?'Скрытая запись под паролем':'Метка в символах · AES-GCM';
+  if(['words','tokens'].includes(out.channel))label='Детектор прочитал '+out.number+' по выбору слов';
   if(out.channel==='semantic')label='Порядок '+out.count+' пунктов'+(out.number===null?' · только метка':' · код '+out.number);
   const a=el('div','status-line '+(out.warning?'warn':out.channel==='plain'?'':'good'));
   a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?'Без метки. '+out.warning:label);
@@ -226,7 +246,7 @@ function busy(value){
 $('reset').onclick=()=>{
   if(running)return;
   historyRows=[];$('messages').replaceChildren();$('welcome').hidden=false;
-  $('question').value='';$('password').value='';$('secret').value='';$('lock').checked=false;
+  $('question').value='';
   message('chat-alert');grow();update();$('question').focus();
 };
 $('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!running)$('send-form').requestSubmit();}};
@@ -273,7 +293,7 @@ $('send-form').onsubmit=async e=>{
     if(!result)throw new Error('Поток остановился до окончания ответа.');
     working.remove();finishRow(msg,result);
     if(isTranslation)msg.row.append(el('p','stats','Кириллица · OPUS-MT → Fast-dLLM → OPUS-MT'));
-    historyRows=messages.concat({role:'assistant',content:result.text.replace(/[\u{E0100}-\u{E0144}]/gu,'').slice(0,2450)});
+    historyRows=messages.concat({role:'assistant',content:result.text.slice(0,2450)});
     scrollFeed();
   }catch(err){
     working.remove();
@@ -286,11 +306,14 @@ $('manual').onclick=()=>{
   if(running)return;
   drawer(false);
   $('manual-note').textContent=mode()==='semantic'?'Вставьте от 8 до 24 пунктов, по одному в каждой строке. '+$('summary').textContent+'.':
-                        'Сохраним видимый текст и добавим пакет согласно настройкам чата. Не вводите личные данные.';
+                        'Подберём похожие по смыслу формулировки для передачи бита. В примере для этого есть набор редакторских вариантов. Для произвольного текста подходящих замен может не хватить.';
   message('manual-alert');$('manual-modal').showModal();
 };
 $('quit-manual').onclick=()=>$('manual-modal').close();
-$('fill-example').onclick=()=>{$('source').value=mode()==='semantic'?sample:'Луна отражает солнечный свет. С Земли мы видим разную часть её освещённой стороны.';};
+$('fill-example').onclick=async()=>{
+  try{$('source').value=mode()==='semantic'?sample:(await request('example')).text;}
+  catch(err){message('manual-alert',human(err));}
+};
 $('manual-form').onsubmit=async e=>{
   e.preventDefault();message('manual-alert');const btn=e.submitter;
   if(btn)btn.disabled=true;
@@ -303,7 +326,7 @@ $('manual-form').onsubmit=async e=>{
   finally{if(btn)btn.disabled=false;}
 };
 function inspect(text){
-  switchView('detector');setInspection(text,true);verify(true);
+  switchView('detector');checkKind('auto');setInspection(text,true);verify(true);
 }
 function displayNumber(value){
   if(value<1e-5)return value.toExponential(2).replace('.',',').replace('e-',' × 10⁻').replace(/(?<=⁻)\d+$/,s=>[...s].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join(''));
@@ -313,7 +336,7 @@ function empty(text='Здесь появится результат',tip='Узн
   const wrap=el('div','empty');
   wrap.append(icon('scan',36),el('strong','',text),el('p','',tip));
   $('result').replaceChildren(wrap);$('milliseconds').textContent='';
-  $('plot').hidden=$('unlock').hidden=true;
+  $('plot').hidden=true;
 }
 function showPlot(values){
   const max=Math.max(.15,...values.map(v=>Math.abs(v)));
@@ -334,31 +357,28 @@ function showPlot(values){
   box.replaceChildren(el('h3','','Вклад пунктов в оценку'),graph,el('p','small','Зелёные столбцы усиливают статистический сигнал, охристые ослабляют. Точное совпадение порядка проверяется отдельно.'));
 }
 function result(out){
-  const body=$('result');body.replaceChildren();$('unlock').hidden=true;$('plot').hidden=true;
+  const body=$('result');body.replaceChildren();$('plot').hidden=true;
   $('milliseconds').textContent=ms(out.ms);
-  const warn=out.damaged||out.intact===false||out.ambiguous;
+  const warn=out.ambiguous;
   const h=el('div','result-status '+(warn?'caution':out.detected?'':'missed'));
-  h.append(icon(warn?'warn':out.detected?'checked':'negative',26),
-    out.damaged?'Запись не читается':out.intact===false?'Запись найдена, текст изменён':out.detected?'Метка обнаружена':'Метка не обнаружена');
+  h.append(icon(warn?'warn':out.detected?'checked':'negative',26),out.detected?'Метка обнаружена':'Метка не обнаружена');
   body.append(h);
   const explain=text=>body.append(el('p','explanation',text));
   const metrics=el('div','metrics');
   const metric=(k,v)=>{const a=el('div','metric');a.append(el('span','',k),el('span','',v));metrics.append(a);};
   const payload=(title,value)=>{const p=el('div','payload');p.append(el('div','',title),el('strong','',value));body.append(p);};
-  if(out.damaged){
-    explain('Есть служебные символы, но целостность пакета не подтверждена. Его могли повредить или создать в другом экземпляре приложения.');
-  }else if(out.channel==='packet'){
-    explain(out.intact?'Пакет прошёл проверку AES-GCM. Видимое содержимое совпадает с тем, на которое поставили метку.':
-      'Пакет подлинный, но видимый текст отличается от исходного. Содержимое пакета относится к первоначальной версии.');
-    if(out.message===null){
-      $('unlock').hidden=false;
-      if(out.wrong_password)explain('Пароль не подошёл. Попробуйте ещё раз.');
-      else explain('Скрытая фраза защищена отдельным паролем.');
-    }else if(out.message)payload('Скрытая фраза',out.message);
-    else explain('Текст помечен без дополнительного сообщения.');
-    metric('Способ','Символы Unicode');metric('Источник записи',initialModels[out.source]||'Другая модель');
-    metric('Пароль',out.protected?'Используется':'Нет');metric('Служебных символов',out.extra);
-  }else if(out.channel==='semantic'&&(out.detected||study)){
+  if(out.channel==='words'||out.channel==='tokens'){
+    if(out.detected){
+      if(out.number!==null)payload(out.number<2?'Прочитанный бит':'Прочитанное число',String(out.number));
+      else explain('Метка без дополнительного числа.');
+      explain(out.channel==='words'?'В тексте найдено заданное сочетание слов. Регистр и оформление не влияют на проверку.':'Выбор слов заметно смещён к одной из двух групп. Это статистический сигнал, возможна ошибка.');
+    }else{
+      explain(out.count<8?'Для проверки нужно хотя бы восемь слов. В столь коротком ответе недостаточно сигнала.':'В тексте не удалось уверенно прочитать бит. Это может быть ответ без метки, слишком короткий текст или результат правок.');
+    }
+    metric('Слов в тексте',out.count);
+    if(out.channel==='tokens'){metric('Разных частей слов',out.units);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');}
+    else metric('Способ','Выбор формулировок');
+  }else if(out.channel==='semantic'){
     if(out.detected){
       if(out.ambiguous)explain('Несколько кодов дают один и тот же порядок. Данные не определены.');
       else if(out.number===null)explain('Обнаружена метка без дополнительного числа.');
@@ -370,7 +390,7 @@ function result(out){
     metric('Проверено вариантов',out.tested);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');
     showPlot(out.contributions);
   }else{
-    if(study)explain(out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
+    if(out.reason)explain(out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
   }
   if(metrics.childNodes.length)body.append(metrics);
 }
@@ -387,16 +407,16 @@ function updateInspector(){
 }
 function setInspection(text,original=false){
   clearTimeout(autoTimer);verifyRun++;$('inspect').value=text;
-  if(original){originals=text;$('unlock-key').value='';}
+  if(original){originals=text;}
   checkedText='';message('det-alert');updateInspector();empty();
 }
-async function verify(move=false,password=''){
+async function verify(move=false){
   clearTimeout(autoTimer);const text=$('inspect').value;
   if(!text.trim()){empty();return;}
   const id=++verifyRun;
   message('det-alert');$('verify').disabled=true;$('milliseconds').textContent='Проверяем…';
   try{
-    const out=await request('detect',{text,password});
+    const out=await request('detect',{text,kind:document.querySelector('input[name=check-kind]:checked').value});
     if(id!==verifyRun||text!==$('inspect').value)return;
     checkedText=text;result(out);
     if(move&&matchMedia('(max-width:850px)').matches)$('panel').scrollIntoView({block:'start',behavior:'smooth'});
@@ -404,14 +424,14 @@ async function verify(move=false,password=''){
   finally{if(id===verifyRun)updateInspector();}
 }
 $('verify').onclick=()=>verify(true);
-$('unlock').onsubmit=e=>{e.preventDefault();const p=$('unlock-key').value;$('unlock-key').value='';verify(false,p);};
+$('check-kind').onchange=()=>{if($('inspect').value.trim())verify(false);};
 $('inspect').oninput=e=>{
   const v=$('inspect').value;verifyRun++;clearTimeout(autoTimer);message('det-alert');
   if(!originals||e.inputType==='insertFromPaste'||!v.trim())originals=v;
-  if(checkedText!==v){$('unlock-key').value='';empty();}
+  if(checkedText!==v)empty();
   updateInspector();if(v.trim())autoTimer=setTimeout(()=>verify(false),390);
 };
-$('clear').onclick=()=>{setInspection('',true);$('inspect').focus();};
+$('clear').onclick=()=>{checkKind('auto');setInspection('',true);$('inspect').focus();};
 $('paste').onclick=async()=>{
   try{
     const value=await navigator.clipboard.readText();
@@ -420,21 +440,26 @@ $('paste').onclick=async()=>{
     setInspection(value,true);verify(true);
   }catch{$('inspect').focus();message('det-alert','Вставьте текст вручную с помощью Ctrl+V или ⌘V.');}
 };
-$('example').onclick=async()=>{
-  $('example').disabled=true;
+function checkKind(value){
+  document.querySelector('input[name=check-kind][value="'+value+'"]').checked=true;
+}
+async function loadExample(list){
+  const btn=list?$('example-list'):$('example');btn.disabled=true;
   try{
-    const out=await request('mark',study?{text:sample,channel:'semantic',number:10}:
-      {text:'Луна отражает солнечный свет. С Земли мы видим разную часть её освещённой стороны.',channel:'packet',message:'Группа 7'});
-    setInspection(out.text,true);verify(true);
+    const out=await request('mark',list?{text:sample,channel:'semantic',number:10}:
+      {text:(await request('example')).text,channel:'words',number:1});
+    checkKind(list?'semantic':'words');setInspection(out.text,true);verify(true);
   }catch(err){message('det-alert',human(err));}
-  finally{$('example').disabled=false;}
-};
+  finally{btn.disabled=false;}
+}
+$('example').onclick=()=>loadExample(false);
+$('example-list').onclick=()=>loadExample(true);
 all('[data-edit]').forEach(b=>b.onclick=()=>{
   const how=b.dataset.edit;
   let v=$('inspect').value,lines=v.split(/\r?\n/).filter(s=>s.trim());
   if(how==='clean'){
-    const before=v;v=v.replace(/[\u{E0100}-\u{E0144}]/gu,'');
-    if(v===before)notice('Служебных символов не обнаружено');
+    v=lines.map(line=>(line.toLowerCase().replace(/ё/g,'е').match(/[а-я]+|[a-z]+/gu)||[]).join(' ')).join('\n');
+    if(lines.length>=5&&/^[•*–—-] /m.test($('inspect').value))checkKind('semantic');
   }else if(how==='change'){
     const before=v;
     v=v.replace(/(\s)([а-яёa-z]{3,})/iu,(match,prefix,word)=>prefix+(word==='пример'?'опыт':'пример'));

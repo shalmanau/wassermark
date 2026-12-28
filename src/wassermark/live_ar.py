@@ -58,7 +58,7 @@ class LiveAR:
         self.llm = Llama(model_path=str(file), n_ctx=2304, n_batch=256, n_threads=threads,
                          n_threads_batch=threads, n_gpu_layers=0, verbose=False)
 
-    def generate(self, messages, *, as_list, seed, progress, cancelled):
+    def generate(self, messages, *, as_list, seed, progress, cancelled, mark=None, strength=1.35):
         limit = 340 if as_list else 218
         turns = messages[-5:]
         while True:
@@ -70,8 +70,13 @@ class LiveAR:
             turns = turns[2:]
         if cancelled():
             raise RuntimeError('cancelled')
+        temperature = .66 if as_list else .65
+        processors = None
+        if mark is not None:
+            from llama_cpp import LogitsProcessorList
+            processors = LogitsProcessorList([mark.llama_processor(temperature, strength)])
         stream = self.llm.create_completion(
-            prompt=text, temperature=.66 if as_list else .46, top_p=.9, top_k=32, repeat_penalty=1.07,
+            prompt=text, temperature=temperature, logits_processor=processors, top_p=.9, top_k=32, repeat_penalty=1.07,
             seed=seed, max_tokens=limit, stream=True, stop=['<|im_end|>', '<|im_start|>', '\n13.'] if as_list
             else ['<|im_end|>', '<|im_start|>'])
         parts = ['1. ' if as_list else '']

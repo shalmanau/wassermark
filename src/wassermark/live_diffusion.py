@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 
@@ -118,12 +119,17 @@ def _translate(mt, texts, cancelled, limit):
     return mt.tokenizer.batch_decode(out, skip_special_tokens=True)
 
 
-def _prompt(tok, messages, as_list):
+def _prompt(tok, messages, as_list, *, prose=False):
     if not messages or messages[-1].get("role") != "user":
         raise ValueError("The last message must be from the user")
     system = ("Give 12 distinct short items in English. Numbered list, one item per line. "
               "Use two or three words each, no explanations."
               if as_list else "Answer the question in simple English in one short sentence.")
+    if prose:
+        if as_list:
+            raise ValueError("Choose either prose or a list")
+        system = ("Answer in a single paragraph of four to six short, complete English sentences. "
+                  "Be clear and give useful details. No heading or list.")
     start, end = "<|im_start|>", "<|im_end|>\n"
     enc = lambda text: tok.encode(text, add_special_tokens=False).ids
     text = enc(f"{start}system\n{system}{end}")
@@ -149,7 +155,20 @@ def _cancel(cancelled):
         raise RuntimeError("Generation cancelled")
 
 
-def _choose(logits, open_slots, rng, threshold, temperature):
+def _conditional_logits(values, candidates, temperature, shift):
+    """Bias content after selecting slots. Keep every stopping probability."""
+    base = values / temperature
+    if shift is None:
+        return base
+    ordinary = candidates < fast.PAD
+    adjustment = shift[candidates.clamp_max(fast.PAD-1)] / temperature
+    content = base.masked_fill(~ordinary, -torch.inf)
+    normalizer = (torch.logsumexp(content+adjustment, -1, keepdim=True)
+                  - torch.logsumexp(content, -1, keepdim=True))
+    return torch.where(ordinary, base+adjustment-normalizer, base)
+
+
+def _choose(logits, open_slots, rng, threshold, temperature, shift=None):
     scores = logits[..., :fast.END+1].float()
     scores[..., fast.START] = -torch.inf
     confidence, top = scores.softmax(-1).max(dim=-1)
@@ -159,7 +178,8 @@ def _choose(logits, open_slots, rng, threshold, temperature):
     commit &= open_slots
     if temperature:
         values, candidates = scores[commit].topk(16)
-        sample = torch.multinomial((values/temperature).softmax(-1), 1, generator=rng)
+        adjusted = _conditional_logits(values, candidates, temperature, shift)
+        sample = torch.multinomial(adjusted.softmax(-1), 1, generator=rng)
         top[commit] = candidates.gather(1, sample).squeeze(-1)
     return top, commit
 
@@ -173,8 +193,35 @@ class LiveDiffusion:
         self.to_en = _translator(models/"ru-en")
         self.to_ru = _translator(models/"en-ru")
 
-    def generate(self, messages, *, as_list: bool, seed: int, progress, cancelled) -> str:
+    def generate(self, messages, *, as_list: bool, seed: int, progress, cancelled,
+                 mark=None, strength=.85, temperature=None, prose=False) -> str:
+        """Use temperature=.5 on both marked and matched unmarked comparisons."""
+        return self._generate(messages, as_list=as_list, seed=seed, progress=progress,
+                              cancelled=cancelled, mark=mark, strength=strength,
+                              temperature=temperature, prose=prose, english=False)
+
+    def generate_english(self, messages, *, as_list=False, seed: int, progress, cancelled,
+                         mark=None, strength=.85, temperature=None, prose=True) -> str:
+        """Return the English draft, before any optional output translation."""
+        return self._generate(messages, as_list=as_list, seed=seed, progress=progress,
+                              cancelled=cancelled, mark=mark, strength=strength,
+                              temperature=temperature, prose=prose, english=True)
+
+    def _generate(self, messages, *, as_list, seed, progress, cancelled, mark, strength,
+                  temperature, prose, english):
         _cancel(cancelled)
+        if temperature is None:
+            temperature = .5 if mark is not None else (.2 if as_list else .1)
+        if not math.isfinite(temperature) or temperature < 0 or (mark is not None and not temperature):
+            raise ValueError("A marked sample needs a positive finite temperature")
+        requested = {}
+        if mark is not None:
+            if as_list:
+                raise ValueError("Prose marking requires as_list=False")
+            delta = torch.from_numpy(mark.shift_numpy(temperature, strength))
+            if delta.shape != (fast.PAD,) or not torch.isfinite(delta).all():
+                raise ValueError("Expected one finite weight per ordinary Qwen BPE")
+            requested["shift"] = delta if strength else None
         if not messages or messages[-1].get("role") != "user":
             raise ValueError("The last message must be from the user")
         messages = messages[-3:]
@@ -187,14 +234,14 @@ class LiveDiffusion:
             translated = _translate(self.to_en, [messages[i]["content"] for i in ru], cancelled, 160)
             for i, text in zip(ru, translated, strict=True):
                 messages[i] = dict(role=messages[i]["role"], content=text)
-        prompt, prefix = _prompt(self.net.tokenizer, messages, as_list)
+        prompt, prefix = _prompt(self.net.tokenizer, messages, as_list, prose=prose)
         progress(.08, "")
-        out = self._sample(prompt, prefix, 160 if as_list else 56, int(seed),
+        out = self._sample(prompt, prefix, 160 if as_list or prose else 56, int(seed),
                            lambda f, text: progress(.08+.8*f, text), cancelled,
-                           temperature=.2 if as_list else .1, threshold=.5 if as_list else .55)
+                           temperature=temperature, threshold=.5 if as_list else .55, **requested)
         if not out:
             raise RuntimeError("The model ended before producing an answer")
-        if len(messages)-1 in ru:
+        if not english and len(messages)-1 in ru:
             progress(.9, out)
             if as_list:
                 # Translate lines independently to keep boundaries and numbering.
@@ -206,14 +253,14 @@ class LiveDiffusion:
                 translated = _translate(self.to_ru, lines, cancelled, 64)
                 out = "\n".join(f"{i}. {s}" for i, s in enumerate(translated, 1))
             else:
-                out = _translate(self.to_ru, [out], cancelled, 120)[0]
+                out = _translate(self.to_ru, [out], cancelled, 220 if prose else 120)[0]
         _cancel(cancelled)
         progress(1., out)
         return out
 
     @torch.inference_mode()
     def _sample(self, prompt, prefix, limit, seed, progress, cancelled, *,
-                temperature=.2, threshold=.7, subblock=8):
+                temperature=.2, threshold=.7, subblock=8, shift=None):
         rng = torch.Generator(device="cpu").manual_seed(seed)
         ids, past, pads, ends = fast.padding_plan([prompt], limit, self.net.device)
         offset = int(ends[0])
@@ -245,7 +292,7 @@ class LiveDiffusion:
                     coords[end-start-1:end-start], cache=cache, update=True)
             if ids[0, end] == fast.MASK:
                 selected, _ = _choose(scores, torch.ones((1, 1), dtype=torch.bool),
-                                       rng, threshold, temperature)
+                                       rng, threshold, temperature, shift)
                 ids[0, end] = selected[0, 0]
             return update()
 
@@ -261,7 +308,7 @@ class LiveDiffusion:
                         break
                     _cancel(cancelled)
                     scores, _ = self.net.block_logits(block, pads, slots, cache=cache)
-                    chosen, take = _choose(scores, view == fast.MASK, rng, threshold, temperature)
+                    chosen, take = _choose(scores, view == fast.MASK, rng, threshold, temperature, shift)
                     view.copy_(torch.where(take, chosen, view))
                     if update():
                         return shown

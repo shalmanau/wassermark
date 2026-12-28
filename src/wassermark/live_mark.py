@@ -34,6 +34,18 @@ def parse_lines(text):
             if (s := _PREFIX.sub('', unicodedata.normalize("NFC", row).strip(), count=1).strip())]
 
 
+def canonical_item(line):
+    """Letters in each item. Ignore styling, case, numerals and bullet conventions.
+
+    Keep all languages supported by MiniLM. Lines are the visible item boundaries.
+    """
+    s = unicodedata.normalize("NFC", line).casefold().replace("ё", "е")
+    result = " ".join(re.findall(r"[^\W\d_]+", s))
+    if not result:
+        raise MarkError("В каждом пункте нужны слова.")
+    return result
+
+
 def display_lines(items):
     return '\n'.join('• ' + line for line in items)
 
@@ -55,7 +67,7 @@ def material(path: Path, size: int):
 
 def load_book(directory, dim=384):
     # Fixed private Gaussian codebook for this instance. This is a statistical
-    # marker, not encryption. AES-GCM for the independent byte channel is separate.
+    # marker. No payload, source text or message log is stored on disk.
     words = material(Path(directory) / 'order-v1.wmkey', 32)
     return np.random.default_rng(int.from_bytes(words, 'big')).standard_normal((COUNT, 6, dim))
 
@@ -116,7 +128,8 @@ def _decode(assignment, order):
 class ListChannel:
     """No plaintext or list fingerprints are retained between requests."""
 
-    def __init__(self, encoder, book):
+    def __init__(self, encoder, book, *, words_only=False):
+        self.words_only = words_only
         self.encoder = encoder
         self.book = np.asarray(book, dtype=float)
         if self.book.ndim != 3 or self.book.shape[:2] != (COUNT, 6) or not np.isfinite(self.book).all():
@@ -127,6 +140,10 @@ class ListChannel:
             raise MarkError('В списке есть одинаковые строки. Нужны разные пункты.')
         if any(len(x) > 500 for x in items):
             raise MarkError('Один из пунктов длиннее 500 символов. Сократите его.')
+        if self.words_only:
+            items = [canonical_item(s) for s in items]
+            if len(set(items)) < len(items):
+                raise MarkError('Совпадают слова нескольких пунктов. Одних различий в цифрах недостаточно.')
         return np.stack([self.encoder.encode(x) for x in items])
 
     def mark(self, items, number=None):

@@ -1,4 +1,4 @@
-"""Private, stateless HTTP demo. Only docs/ is mounted, never the project root."""
+"""Private, stateless HTTP demo. Only web/ and docs/ are public."""
 from __future__ import annotations
 
 import argparse
@@ -25,7 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .live_ar import LiveAR, SOURCES
 from .live_mark import ListChannel, MarkError, display_lines, load_book, parse_lines
-from .live_packet import MAX_MESSAGE, PacketChannel, strip_packet
+from .wordcode import Prose, example
 from .minilm import MiniLM
 
 LOG = logging.getLogger('wassermark.server')
@@ -39,9 +39,7 @@ class Params(BaseModel):
 
 
 class Settings(Params):
-    channel: Literal['plain', 'packet', 'semantic']
-    message: str = Field(default='', max_length=160)
-    password: str = Field(default='', max_length=128)
+    channel: Literal['plain', 'words', 'semantic']
     number: int | None = Field(default=None, ge=0, le=15, strict=True)
 
 
@@ -51,7 +49,7 @@ class Manual(Settings):
 
 class Detect(Params):
     text: str = Field(min_length=1, max_length=24000)
-    password: str = Field(default='', max_length=128)
+    kind: Literal["auto","words","semantic"] = "auto"
 
 
 class Message(Params):
@@ -66,11 +64,6 @@ class Chat(Settings):
 
 
 def check(params: Settings):
-    if params.channel == 'packet':
-        if len(params.message.encode()) > MAX_MESSAGE:
-            raise MarkError('В сообщении больше 160 байт. Сократите его.')
-        if params.password and (len(params.password) < 8 or not params.message):
-            raise MarkError('Для защиты укажите фразу и пароль длиной от 8 символов.')
     if isinstance(params, Chat):
         if params.messages[-1].role != 'user' or any(
                 row.role != ('user' if i % 2 == 0 else 'assistant')
@@ -92,7 +85,7 @@ class Demo:
         self.encoder_path = Path(encoder)
         self.channel = None
         self.key = load_book(private)
-        self.packet = PacketChannel.load(private)
+        self.prose = Prose(models,private)
         self.lock = threading.Lock()
         self.encoder_lock = threading.Lock()
         self.generation = threading.Lock()
@@ -104,7 +97,7 @@ class Demo:
     def semantic(self):
         with self.encoder_lock:
             if self.channel is None:
-                self.channel = ListChannel(MiniLM(self.encoder_path), self.key)
+                self.channel = ListChannel(MiniLM(self.encoder_path), self.key, words_only=True)
         return self.channel
 
     def available(self):
@@ -156,9 +149,9 @@ class Demo:
         current = time.perf_counter()
         if settings.channel == 'plain':
             return dict(text=text, channel='plain', ms=0)
-        if settings.channel == 'packet':
-            text = self.packet.mark(text, settings.message, settings.password, source)
-            result = dict(text=text, channel='packet', protected=bool(settings.password))
+        if settings.channel == 'words':
+            output, result = self.prose.embed(text,settings.number,allow_unmodified=source!='manual')
+            result['text'] = output
         else:
             items = parse_lines(text) if source == 'manual' else generated_items(text)
             output, result = self.semantic().mark(items, settings.number)
@@ -170,14 +163,16 @@ class Demo:
         current = time.perf_counter()
         if not params.text.strip():
             raise MarkError('Вставьте непустой текст.')
-        result = self.packet.detect(params.text, params.password)
-        if result is None:
-            items = parse_lines(params.text)
-            if not 5 <= len(items) <= 32:
-                result = dict(channel='none', detected=False, count=len(items),
-                              reason='Скрытой записи нет. Для проверки порядка нужны 5–32 отдельных пункта.')
-            else:
-                result = self.semantic().detect(items)
+        items = parse_lines(params.text)
+        structured = len(re.findall(r"(?m)^\s*(?:[-*•–—]|\d{1,2}[).:])\s+",params.text)) >= 5
+        # Choose a single channel from the input structure before scoring.
+        # This lets a recipient type a list without bullets or numbered labels.
+        lines = params.text.strip().splitlines()
+        structured |= 5 <= len(lines) <= 32 and all(0 < len(s.strip()) <= 500 for s in lines)
+        if params.kind == 'semantic' or (params.kind == 'auto' and structured):
+            result = self.semantic().detect(items)
+        else:
+            result = self.prose.detect(params.text)
         result['ms'] = round((time.perf_counter() - current) * 1000, 2)
         return result
 
@@ -194,7 +189,7 @@ class Demo:
                 model = self.model(data.model)
                 if stop.is_set():
                     return
-                messages = [dict(role=r.role, content=strip_packet(r.content)) for r in data.messages]
+                messages = [dict(role=r.role, content=r.content) for r in data.messages]
                 start = time.perf_counter()
                 events.put(dict(type='phase', phase='generate'))
 
@@ -208,7 +203,14 @@ class Demo:
                         last = now
 
                 as_list = data.as_list or data.channel == 'semantic'
-                text = model.generate(messages, as_list=as_list, progress=show,
+                extra = {}
+                if data.channel == 'words' and data.number in (0,1):
+                    extra['mark'] = self.prose.directions[data.number]
+                    extra['strength'] = 1.35
+                if data.model=='fast' and not as_list:
+                    extra['temperature'] = .5
+                    extra['prose'] = data.channel == 'words'
+                text = model.generate(messages, as_list=as_list, progress=show, **extra,
                                       cancelled=stop.is_set, seed=secrets.randbelow(2**30))
                 seconds = time.perf_counter()-start
                 if stop.is_set():
@@ -284,7 +286,11 @@ def app_for(service, docs, *, warm=False):
     @app.get('/api/live')
     def live():
         return dict(models=service.available(), busy=service.generation.locked(),
-                    encoder=service.channel is not None, max_message=MAX_MESSAGE)
+                    encoder=service.channel is not None, clean_text=True)
+
+    @app.get('/api/example')
+    def example_text():
+        return dict(text=example()[0])
 
     @app.post('/api/mark')
     def mark(data: Manual):

@@ -199,3 +199,13 @@ dialog textarea{margin:15px 0;max-height:48vh}
   .chat-layout{height:calc(100dvh - 94px)}
 }
 @media(max-width:365px){nav a{font-size:12px}nav{gap:6px}.top{padding:0 10px}}
+
+#info .sheet{font-size:16px;line-height:1.58}
+#info .sheet a:not(.cta,.secondary){color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#service-alert{margin:0;text-align:center;border-radius:0}
+#service-alert:not([hidden])~.chat-layout{max-height:calc(100dvh - 128px)}
+
+#code-fields a{color:var(--green);text-decoration:underline}
+.test-mode{margin-top:12px;width:min(100%,290px)}
+.input-meta .acts{gap:14px;flex-wrap:wrap}
+#word-fields select{height:44px}

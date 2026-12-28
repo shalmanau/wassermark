@@ -141,3 +141,54 @@ def test_title_template_preserves_content_slots_and_block_boundaries(lead):
     assert events[-1] == (1., out)
     assert all(out.startswith(t) for _, t in events)
     assert events == sorted(events)
+
+
+def test_prose_can_return_draft_or_translation(monkeypatch):
+    chat = [dict(role="user", content="Почему вода замерзает?")]
+    d = live.LiveDiffusion.__new__(live.LiveDiffusion)
+    d.to_en, d.to_ru = "forward", "back"
+    d.net = Network(1, "")
+    calls = []
+    def translate(mt, texts, stopped, limit):
+        calls.append(mt)
+        if mt == "forward":
+            return ["Why does water freeze?"]
+        assert texts == ["An English draft."] and limit >= 160
+        return ["Переведённый текст."]
+    monkeypatch.setattr(live, "_translate", translate)
+    def sample(prompt, prefix, limit, seed, progress, stopped, **opts):
+        p = d.net.tokenizer.decode(prompt)
+        assert "Why does water freeze?" in p and "four to six" in p
+        assert not prefix and limit == 160
+        assert opts["temperature"] == .65
+        return "An English draft."
+    d._sample = sample
+    opts = dict(seed=33, progress=lambda *_: None, cancelled=lambda: False, temperature=.65)
+    assert d.generate_english(chat, **opts) == "An English draft."
+    assert calls == ["forward"]
+    assert d.generate(chat, as_list=False, prose=True, **opts) == "Переведённый текст."
+    assert calls == ["forward", "forward", "back"]
+    assert d.generate([dict(role="user", content="Why does water freeze?")],
+                      as_list=False, prose=True, **opts) == "An English draft."
+    assert calls == ["forward", "forward", "back"]
+    assert chat[0]["content"] == "Почему вода замерзает?"
+
+
+def test_bias_preserves_stop_probabilities_and_slot_order():
+    values = torch.tensor([[2., 3., 1., 0.], [1., 2., 4., 1.]])
+    ids = torch.tensor([[0, 1, END, PAD], [PAD, END, 4, 5]])
+    shift = torch.tensor([.65, -.65, 1., 1., .65, -.65])
+    # Use a full vocabulary as in the actual callback.
+    shift = torch.nn.functional.pad(shift, (0, PAD-len(shift)))
+    adjusted = live._conditional_logits(values, ids, .65, shift)
+    stop = ids >= PAD
+    assert torch.allclose(adjusted.softmax(-1)[stop], (values/.65).softmax(-1)[stop])
+    expected = values[0, 0]/.65 - values[0, 1]/.65 + 2.
+    assert torch.isclose(adjusted[0, 0]-adjusted[0, 1], expected)
+    logits = torch.zeros((1, 3, MASK+1))
+    logits[0, :, 0] = torch.tensor([10., 12., 11.])
+    def choose(delta):
+        return live._choose(logits.clone(), torch.ones((1, 3), dtype=torch.bool),
+                            torch.Generator().manual_seed(7), .95, .65, delta)[1]
+    assert torch.equal(choose(None), choose(shift))
+    assert choose(shift).tolist() == [[False, True, False]]
