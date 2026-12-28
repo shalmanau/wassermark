@@ -1,0 +1,32 @@
+{
+  "entry": "research/gfusion/marked.py",
+  "files": [
+    "research/gfusion/core.py",
+    "research/gfusion/sources.json",
+    "research/prose_race/prompts.json",
+    "research/gfusion/pilot.py",
+    "research/gfusion/questions.json",
+    "src/wassermark/__init__.py",
+    "src/wassermark/wordcode.py",
+    "src/wassermark/live_mark.py",
+    "src/wassermark/edges.py",
+    "src/wassermark/fractional.py",
+    "src/wassermark/projected_race.py",
+    "src/wassermark/local_race.py",
+    "src/wassermark/projector.py",
+    "src/wassermark/walsh_clock.py",
+    "src/wassermark/walsh_local.py",
+    "src/wassermark/clock_race.py",
+    "src/wassermark/prose_token.py"
+  ],
+  "deps": [
+    "transformers==4.57.6",
+    "scipy>=1.12"
+  ],
+  "args": [
+    "--temp",
+    "/kaggle/temp",
+    "--out",
+    "/kaggle/working/gfusion-mark"
+  ]
+}

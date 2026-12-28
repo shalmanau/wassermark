@@ -30,7 +30,7 @@ def checked_data(directory, name):
     return data
 
 
-def prepare(directory):
+def prepare(directory, questions=None):
     """Load verified tokenizer data. Render a single simple role sequence literally."""
     tok = Tokenizer.from_str(checked_data(directory, 'tokenizer.json').decode())
     roles = ('<s>', '</s>', '<|role_sep|>\n', '<|message_sep|>\n\n', '<|gigatoken_171|>')
@@ -47,7 +47,9 @@ def prepare(directory):
     bos, _, sep, boundary, _ = roles
     header = bos + 'developer system' + sep + preamble + boundary + 'user' + sep
     prompts = []
-    for question in json.loads(QUESTIONS.read_text())[:3]:
+    if questions is None:
+        questions = json.loads(QUESTIONS.read_text())[:3]
+    for question in questions:
         text = header + question + boundary + 'assistant' + sep
         ids = tok.encode(text, add_special_tokens=False).ids
         if ids[0] != 1 or ids[-1] != 128000 or MASK in ids or ids.count(128001) != 2:
@@ -160,7 +162,7 @@ def reveal(block, logits, *, gamma=.70, mask=MASK):
 
 
 @torch.inference_mode()
-def decode(net, prompt, *, limit=96, block_size=BLOCK, gamma=.70, mask=MASK, eos=EOS):
+def decode(net, prompt, *, limit=96, block_size=BLOCK, gamma=.70, mask=MASK, eos=EOS, sampler=None):
     """Greedy GFusion. EOS and output cap are applied to the visible text."""
     if mask in prompt or limit < 1 or block_size < 1:
         raise ValueError('Invalid decoding request')
@@ -184,7 +186,15 @@ def decode(net, prompt, *, limit=96, block_size=BLOCK, gamma=.70, mask=MASK, eos
             offsets, tokens = reveal(block, logits, gamma=gamma, mask=mask)
             first = int((block == mask).nonzero()[0].item())
             calls += 1
-            for offset, token in zip(offsets, tokens):
+            decisions = list(zip(offsets, tokens, strict=True))
+            if sampler is not None:
+                # The schedule is frozen before sampling. Sort only this fixed
+                # set so earlier confirmed IDs can inform the public address.
+                decisions.sort()
+            for offset, token in decisions:
+                if sampler is not None:
+                    prefix = x[prompt_length:start+offset].tolist()
+                    token = sampler.draw(logits[offset], prefix)
                 records.append(dict(step=calls, position=start + offset - prompt_length,
                                     token=token, ready=first == offset))
                 block[offset] = token
