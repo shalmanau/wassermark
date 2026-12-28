@@ -1,0 +1,173 @@
+{
+  "official": {
+    "mode": "official",
+    "revision": "25093b6f63300adfd57f72145083c8a528fe4f16",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "dtype": "bfloat16",
+    "threads": 2,
+    "mask": {
+      "evaluations": 160,
+      "cells": 918896,
+      "changed": 0
+    },
+    "checks": {},
+    "quickstart": {
+      "calls": 101,
+      "seconds": 160.98975733599946,
+      "cutoff": false,
+      "n": 119,
+      "stopped": true,
+      "text_sha256": "b60d82d7423ed09df6979a40ddbaee31f8a8b91ea0cd58ce97b82f224ecad66a"
+    },
+    "peak_bytes": 4157054976
+  },
+  "adapter": {
+    "mode": "adapter",
+    "revision": "25093b6f63300adfd57f72145083c8a528fe4f16",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "dtype": "bfloat16",
+    "threads": 2,
+    "mask": null,
+    "checks": {
+      "29": {
+        "direct0": {
+          "n": 607744,
+          "positions": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "direct1": {
+          "n": 607744,
+          "positions": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        }
+      },
+      "541": {
+        "direct0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "direct1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        }
+      },
+      "430": {
+        "direct0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "direct1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        }
+      },
+      "692": {
+        "direct0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache0": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "direct1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        },
+        "cache1": {
+          "n": 759680,
+          "positions": 5,
+          "max": 0.0,
+          "mean": 0.0,
+          "nonzero": 0,
+          "argmax_mismatch": 0
+        }
+      }
+    },
+    "quickstart": {
+      "calls": 101,
+      "seconds": 183.56895933899796,
+      "cutoff": false,
+      "n": 119,
+      "stopped": true,
+      "text_sha256": "b60d82d7423ed09df6979a40ddbaee31f8a8b91ea0cd58ce97b82f224ecad66a"
+    },
+    "peak_bytes": 3727642624
+  },
+  "n": 10331648,
+  "positions": 68,
+  "nonzero": 0,
+  "argmax_mismatch": 0,
+  "max_abs": 0.0,
+  "tokens_equal": true,
+  "text_equal": true,
+  "first_difference": null
+}
