@@ -40,9 +40,9 @@ def sync(device):
         torch.cuda.synchronize(device)
 
 
-def prompt(tokenizer,row):
+def prompt(tokenizer,row,system=SYSTEM):
     user = 'Question: '+row['prompt']+'\nReference: '+row['support']
-    return tokenizer.encode(chat_text(user, SYSTEM),add_special_tokens=False).ids
+    return tokenizer.encode(chat_text(user, system),add_special_tokens=False).ids
 
 
 def reader(tokenizer, arm, key):
@@ -183,10 +183,10 @@ def fast(net, initial, sampler, limit):
     return visible(generated[None,:])[0]
 
 
-def generate(net,row,arm,seed,green,key,limit=LIMIT):
+def generate(net,row,arm,seed,green,key,limit=LIMIT,*,system=SYSTEM):
     r=reader(net.tokenizer,arm,key)
     sampler=Sampler(r,arm,seed,green)
-    initial=prompt(net.tokenizer,row)
+    initial=prompt(net.tokenizer,row,system)
     sync(net.device)
     start=time.perf_counter()
     ids=(ar if net.family=='ar' else fast)(net,initial,sampler,limit)

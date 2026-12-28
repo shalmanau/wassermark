@@ -75,3 +75,20 @@ def test_full_gpu_pilot_record_on_a_tiny_network(tiny,family):
         assert row['source']=='warmup'
         assert row['model']==family and row['arm']==arm
         assert row['tokens']==len(row['ids'])<=8
+
+
+@pytest.mark.parametrize('family',['ar','fast'])
+def test_length_switches_only_prompt(tiny,family):
+    from research.length.generate import ARMS as CONDITIONS, KEYS, sample, clocks, paired
+    import json
+    net=Qwen25(tiny,Alphabet(),family)
+    kgw=clocks.KGW(KEYS[2])
+    tape=(clocks.Classes(net.tokenizer),clocks.secret(KEYS[2]))
+    for kind in ('short','long'):
+        for arm in CONDITIONS:
+            item=sample(net,paired.WARMUP,kind,2,arm,tape,kgw,limit=8)
+            row=json.loads(json.dumps(item,allow_nan=False))
+            assert row['source']=='warmup' and row['instruction']==kind
+            assert row['arm']==arm and row['model']==family
+            assert row['tokens']==len(row['ids'])<=8
+            assert row['seed']==97702 and row['key']==3299

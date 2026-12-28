@@ -73,9 +73,9 @@ class Trial:
         sync(device)
 
 
-def generate(net,row,arm,seed,tape,kgw,key=KEY,limit=LIMIT):
+def generate(net,row,arm,seed,tape,kgw,key=KEY,limit=LIMIT,*,system=SYSTEM):
     trial=Trial(arm,seed,tape,kgw)
-    initial=prompt(net.tokenizer,row)
+    initial=prompt(net.tokenizer,row,system)
     sync(net.device)
     start=time.perf_counter()
     ids=(ar if net.family=='ar' else fast)(net,initial,trial,limit)
