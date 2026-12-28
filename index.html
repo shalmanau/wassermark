@@ -6,32 +6,40 @@
 :root{color:#172938;background:#fff;font:17px/1.53 system-ui,sans-serif}
 body{max-width:780px;margin:1.75rem auto;padding:0 1.1rem}a{color:#1059a1}h1{font-size:2.1rem;letter-spacing:-.04em;margin-bottom:.3rem}h2{font-size:1.28rem;margin-top:1.7rem}p,li{margin:.65rem 0}small,footer{color:#526776}ul{padding-left:1.3rem}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #d5dfe6}.alert{background:#ffeded;color:#990e16;border-left:5px solid #bf101d;padding:.8rem}table{border-collapse:collapse;font-size:.92rem;width:100%}td,th{border-bottom:1px solid #dde4ec;text-align:left;padding:.45rem} .scroll{overflow:auto}
 .state{padding:.15rem 0 .15rem 1rem;border-left:3px solid #197355}.state strong{color:#155a45} th:first-child,td:first-child{padding-left:0}td{font-variant-numeric:tabular-nums} h1{margin-top:.55rem} @media(max-width:500px){:root{font-size:16px}body{margin:1.1rem auto}.scroll{font-size:.92rem}}
+summary{cursor:pointer;color:#154e7f;font-weight:550;padding:.6rem 0}details{border-top:1px solid #d5dfe6}details p{margin-top:0}td:not(:first-child),th:not(:first-child){text-align:right}td:nth-child(2){font-weight:650}th{vertical-align:bottom}td,th{overflow-wrap:normal}@media(max-width:500px){table{font-size:13px}td,th{padding:.32rem .24rem}th:nth-child(2){max-width:95px}}
 </style>
 <main>
-<small>НПК · Исследовательский журнал · 28.12.2026 · 20:01 Минск</small>
+<small>НПК · Исследовательский журнал · 28.12.2026 · 20:06 Минск</small>
 <h1>Wassermark</h1>
 <p>Можно ли распознать метку языковой модели после перевода или пересказа, не заставляя модель заново писать ответ?</p>
 <!-- blockers -->
-<p class="alert" role="alert">Задержка вычислений. Kaggle принял два приватных задания, но пока не выделил GPU. Продолжаем локально. Действий от вас не требуется.</p>
+<p class="alert" role="alert">Задержка вычислений. Два приватных задания Kaggle пока в очереди на GPU. Запущена местная проверка на CPU. Действий от вас не требуется.</p>
 <section class="state" aria-label="Статус">
 <strong>Идёт исследование</strong>
-<p>Подобраны пары Qwen на 0,6, 1,5 и 7 млрд параметров. Совпадают 151 643 обычных токена и все правила их объединения. Проверяем, как восстанавливать метку после потери нескольких пунктов.</p>
-<small>Тестов пройдено — 54 · Новые результаты появятся здесь автоматически.</small>
+<p>Сравниваем два способа генерации на одинаковых запросах и готовим независимую проверку перевода, удаления и перефразирования.</p>
+<small>Тестов пройдено — 97 · Новые результаты появятся здесь автоматически.</small>
 </section>
-<h2>Что обнаружил детектор</h2>
-<p>Первый пилот на 84 подборках из 12 реальных подписей Multi30K. Метка меняет порядок карточек и сохраняет каждое слово. Сами подборки собраны для опыта.</p>
-<div class="scroll"><table><thead><tr><th>Текст</th><th>Обнаружено</th><th>Доля</th></tr></thead><tbody>
-<tr><td>Английский оригинал</td><td>84 / 84</td><td>100%</td></tr>
-<tr><td>Немецкий перевод</td><td>63 / 84</td><td>75%</td></tr>
-<tr><td>Французский перевод</td><td>67 / 84</td><td>79,8%</td></tr>
-<tr><td>Другая подпись того же фото</td><td>30 / 84</td><td>35,7%</td></tr>
-<tr><td>Случайный порядок</td><td>1 / 84</td><td>1,2%</td></tr></tbody></table></div>
-<p><small>Первый ключ 2027, номинальный уровень 1%. Ложные тревоги на немецком 0/84. Выборка слишком мала для подтверждения уровня 1%. Более простая сортировка выявила 68/84 немецких переводов. Преимущество пока не доказано. <a href="https://github.com/shalmanau/wassermark/blob/main/research/semantic/pilot.json">Числа</a></small></p>
-<h2>Зачем усложнять сортировку</h2>
-<p>Порядок пунктов может быть закономерным и без маркировки. На искусственном примере с плавно меняющейся темой обычный детектор сработал для 39,57% из 20 000 случайных ключей. После коррекции взаимосвязи векторов — для 0,82%. Проверяем эффект на естественных последовательностях.</p>
-<h2>Что ещё проверили</h2>
-<p><strong>Перенос между языками.</strong> На 2 056 парах WMT16 корреляция оценок английского и немецкого текста составила 0,706 для двустороннего обучения, 0,445 для одностороннего и 0,121 для Unigram. Это проверка связи оценок, до внедрения метки. <a href="https://github.com/shalmanau/wassermark/blob/main/research/diffusion/wmt16.json">Данные</a></p>
-<p><strong>Ложные тревоги.</strong> На 16 190 заголовках AG News проверены 1 024 ключа. Для спортивных новостей при целевом 1% 95-й процентиль ошибок по ключам снизился с 3,19% до 1,36% после настройки порога на той же теме. При настройке на бизнесе он вырос до 3,90%. <a href="https://github.com/shalmanau/wassermark/blob/main/research/methods/news.json">Данные</a></p>
+<h2>Метка в порядке карточек</h2>
+<p>Программа распределяет готовые фразы по местам. Детектор проверяет все допустимые положения пропусков. Подходит для списков, где порядок свободный. Исходное число мест известно, ни одного нового слова не требуется.</p>
+<p><strong>Пилот.</strong> 84 подборки по 12 реальных подписей Multi30K. В таблице — число найденных меток из 84 при номинальном уровне ложных тревог 1%.</p>
+<div class="scroll"><table><thead><tr><th>Правка</th><th>С учётом пропусков</th><th>Без учёта</th><th>Сортировка</th></tr></thead><tbody>
+<tr><td>Нет</td><td>84</td><td>84</td><td>84</td></tr>
+<tr><td>Перевод на немецкий</td><td>81</td><td>82</td><td>63</td></tr>
+<tr><td>Перевод на французский</td><td>81</td><td>83</td><td>67</td></tr>
+<tr><td>Удалены 3 пункта</td><td>73</td><td>10</td><td>84</td></tr>
+<tr><td>Удаление и немецкий</td><td>48</td><td>10</td><td>47</td></tr>
+<tr><td>Перемешивание</td><td>1</td><td>2</td><td>0</td></tr>
+</tbody></table></div>
+<p><small>Первый ключ 2027. На немецком у нового детектора 1 ложная тревога из 84, при удалении и переводе 0 из 84. Столь малой выборки недостаточно для оценки редких ошибок. Вариант без учёта пропусков использует те же маркированные тексты, сортировка встраивает свою метку. <a href="https://github.com/shalmanau/wassermark/blob/main/research/assignment/pilot.json">Измерения</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/assignment/PROTOCOL.md">Протокол</a></small></p>
+<h2>Другие результаты</h2>
+<details><summary>Семантический выбор · 97,81% в дайджестах, 5,83% в упрощениях</summary>
+<p>При выборе одной из четырёх разных новостей и удалении двух пунктов из двенадцати найдено 97,81% меток при 0,81% ложных тревог. У SemField — 93,13% при 1,56%. На четырёх вариантах упрощения одной фразы ASSET после перевода осталось 5,83% обнаружений при номинальном 1%. Содержание и условия заметно отличаются. <a href="https://github.com/shalmanau/wassermark/tree/main/research/dispersion">Опыты</a></p></details>
+<details><summary>Токены · корреляция между языками 0,706</summary>
+<p>На 2 056 парах WMT16 корреляция оценок английского и немецкого текста составила 0,706 для двустороннего обучения, 0,445 для одностороннего и 0,121 для Unigram. Это проверка связи оценок до внедрения метки. <a href="https://github.com/shalmanau/wassermark/blob/main/research/diffusion/wmt16.json">Данные</a></p></details>
+<details><summary>Ложные тревоги · 16 190 заголовков, 1 024 ключа</summary>
+<p>Для спортивных новостей AG News при целевом 1% 95-й процентиль ошибок по ключам снизился с 3,19% до 1,36% после настройки порога на той же теме. При настройке на бизнесе он вырос до 3,90%. <a href="https://github.com/shalmanau/wassermark/blob/main/research/methods/news.json">Данные</a></p></details>
+<details><summary>Модели · три пары Qwen</summary>
+<p>Совпадают все 151 643 обычных токена и 151 387 правил объединения словаря. Сопоставляем Qwen3 0.6B с <a href="https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1">MDLM</a>, Qwen2.5 1.5B и 7B с <a href="https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_7B">Fast-dLLM v2</a>. Диффузионные модели дополнительно обучены, поэтому способ декодирования не единственное отличие.</p></details>
 <footer><a href="https://github.com/shalmanau/wassermark">Код</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/LOG.md">Журнал</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/PROTOCOL.md">Протокол</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/SOURCES.md">Источники</a>
 <p>Результат детектора сам по себе не доказывает авторство текста.</p></footer>
 </main><script src="refresh.js"></script></html>

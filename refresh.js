@@ -11,7 +11,13 @@
       const next = doc.querySelector("main");
       const now = document.querySelector("main");
       if (next && next.querySelector("h1")?.textContent === "Wassermark"
-          && now.innerHTML !== next.innerHTML) now.replaceWith(next);
+          && now.querySelector("small")?.textContent !== next.querySelector("small")?.textContent) {
+        const open = Array.from(now.querySelectorAll("details[open] summary"), s => s.textContent);
+        next.querySelectorAll("details").forEach(d => {
+          if (open.includes(d.querySelector("summary")?.textContent)) d.open = true;
+        });
+        now.replaceWith(next);
+      }
     } catch { /* The last good snapshot remains readable offline. */ }
     finally { pending = false; }
   }
