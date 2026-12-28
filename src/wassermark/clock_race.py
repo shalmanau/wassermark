@@ -46,11 +46,13 @@ class ClockRace:
         self.classes = classes
         self._key = key
 
-    def event(self, code: bytes, index: int) -> float:
+    def uniform(self, code: bytes, index: int) -> float:
         digest = hashlib.blake2b(struct.pack('<Q', index)+code, key=self._key,
                                 person=b'T1.visible', digest_size=8).digest()
-        u = ((int.from_bytes(digest, 'little') >> 12)+.5) * 2.**-52
-        return -math.log(u)
+        return ((int.from_bytes(digest, 'little') >> 12)+.5) * 2.**-52
+
+    def event(self, code: bytes, index: int) -> float:
+        return -math.log(self.uniform(code,index))
 
     def intervals(self, counts):
         """Return all completed, first completed and one pending clock per type."""
