@@ -1,0 +1,596 @@
+{
+  "models": {
+    "ar": {
+      "name": "Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "parameters": 7615616512,
+      "gpu": [
+        {
+          "name": "Tesla T4",
+          "peak": 7827384832
+        },
+        {
+          "name": "Tesla T4",
+          "peak": 7518161920
+        }
+      ]
+    },
+    "fast": {
+      "name": "Fast_dLLM_v2_7B",
+      "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+      "parameters": 7615616512,
+      "gpu": [
+        {
+          "name": "Tesla T4",
+          "peak": 7828715520
+        },
+        {
+          "name": "Tesla T4",
+          "peak": 7514163200
+        }
+      ]
+    }
+  },
+  "settings": {
+    "temp": 0.7,
+    "top": 64,
+    "threshold": 0.9,
+    "subblock": 8,
+    "limit": 192,
+    "dtype": "float16"
+  },
+  "rows": [
+    {
+      "model": "ar",
+      "source": "s13-00",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "The train's speed of 36 meters per second (m/s) tells us that every second, the train travels 36 meters. Over 365 seconds, the train would cover a distance of 36 m/s * 365 s = 13140 meters. This matches the given distance of 13140 meters, making the speed a reliable shortcut for calculating distance. However, this shortcut can be misleading if the train's speed varies, as it assumes constant speed throughout the journey.",
+        "PAWS": "The train speed of 36 m/s ( m/s ) tells us that the train travels 36 m per second every second . Over 365 seconds the train would reach a distance of 36m/s  365 s  = 13140 meters . This matches the distance of 13140 meters given and makes the speed a reliable shortcut for calculating distance . This shortcut can be misleading however if the speed of the train varies as it assumes a constant speed throughout the journey .",
+        "RU": "Скорость поезда 36 метров в секунду (м/с) говорит нам, что каждую секунду поезд движется 36 метров. Более 365 секунд поезд будет проложен на расстояние 36 м/с * 365 с = 13140 метров. Это соответствует указанному расстоянию в 13140 метров, что делает скорость надежным короче для расчета расстояния. Однако этот короткий путь может ввести в заблуждение, если скорость поезда меняется, так как он предполагает постоянную скорость на протяжении всего пути.",
+        "Back": "The speed of the train is 36 meters per second (m/s) tells us that every second the train moves 36 metres. The train will be spread over over 365 seconds and will be 36 m/s * 365 s = 13140 m. This corresponds to a specified distance of 13140 metres, making the speed reliable shorter for the calculation of the distance. However, this short distance may be misleading if the speed of the train changes because it implies constant speed throughout the journey.",
+        "Independent": "Скорость поезда 36 метров в секунду (м/с) означает, что каждую секунду он проходит 36 метров. За 365 секунд поезд прошёл бы 36 м/с × 365 с = 13 140 метров. Получилось ровно столько, сколько указано в условии, — 13 140 метров. Значит, по скорости можно быстро и надёжно вычислить расстояние. Однако если скорость поезда меняется, такой способ может ввести в заблуждение, ведь мы предполагаем, что на всём пути скорость постоянна."
+      },
+      "tokens": 110,
+      "capped": false,
+      "seconds": 7.230327240999941,
+      "prompt_tokens": 133
+    },
+    {
+      "model": "ar",
+      "source": "s13-00",
+      "arm": "plain",
+      "scores": {
+        "answers": false,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "The train's speed of 10 meters per second (m/s) tells us how far it travels because speed is distance divided by time. In 90 seconds, the train covers 900 meters (10 m/s × 90 s = 900 m), which aligns with the distance given. However, this shortcut can be misleading if the train's speed changes or if the path is not straight. For instance, if the track curves, the train might cover less distance than calculated based on straight-line speed.",
+        "PAWS": "The speed of the train of 10 m/s ( m/s ) tells how far it travels, because speed is the distance divided by time . In 90 seconds the train covers 900 m (10 m/s = 90 s = 9900 m) which aligns with the given distance . This shortcut can be misleading , however , if the speed of the train changes or the path is not straight . If the track curves, for example, the train may cover less distance than calculated on straight line speed .",
+        "RU": "Скорость поезда 10 метров в секунду (м/с) говорит нам, как далеко он движется, потому что скорость делится по времени. За 90 секунд поезд покрывает 900 метров (10 м/с × 90 с = 900 м), что соответствует указанному расстоянию. Однако этот короткий путь может ввести в заблуждение, если скорость поезда меняется или если путь не прямой. Например, если кривые путей будут иметь более низкую дистанцию, чем это будет рассчитано на основе скорости прямой.",
+        "Back": "The speed of the train is 10 meters per second (m/s) tells us how far it moves because it divides by time. In 90 seconds, the train covers 900 metres (10 m/s x 90 s = 900 m), which corresponds to the distance indicated. However, this short distance may be misleading if the speed of the train changes or if the path is not straight. For example, if the curves of the tracks are lower than the distance calculated by the speed of the straight line.",
+        "Independent": "Если поезд движется со скоростью 10 метров в секунду (м/с), по этой величине можно узнать, какой путь он пройдёт. Ведь скорость равна расстоянию, делённому на время. За 90 секунд поезд преодолеет 900 метров (10 м/с × 90 с = 900 м), что совпадает с указанным расстоянием. Однако такой простой расчёт может ввести в заблуждение, если скорость поезда меняется или путь идёт не по прямой. Например, на повороте поезд может пройти меньшее расстояние, чем мы получили, взяв для расчёта скорость движения по прямой."
+      },
+      "tokens": 111,
+      "capped": false,
+      "seconds": 7.237920766999991,
+      "prompt_tokens": 130
+    },
+    {
+      "model": "ar",
+      "source": "s13-01",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "To predict how much water the pump adds, you multiply the pump’s flow rate by the time it runs. For this example, the pump delivers 30 liters per minute (L/min) for 58 minutes. First, convert the time to minutes (it's already in minutes, so no change needed). Then, multiply 30 L/min by 58 min to get 1740 liters. This calculation tells you the pump adds 1740 liters of water to the tank, assuming no water is lost or removed.",
+        "PAWS": "To predict how much water adds the pump, multiply the flow rate of the pump by the time it runs . For this example the pump delivers for 58 minutes 30 liters (L/min) per minute . First, convert the time into minutes (it is already in minutes, so there is no change needed). Then multiply 30 L/Min by 58 Min to get 1740 Liters. This calculation tells you that the pump adds to the tank 1740 litres of water, assuming no water has been lost or removed .",
+        "RU": "Для предсказания количества воды, добавляемой насосом, умножается расход насоса на время его работы. Например, насос поставляет 30 литров в минуту (л/мин.) в течение 58 минут. Сначала преобразуйте время в минуты (он уже в минутах, так что никаких изменений не требуется). Затем умножайте 30 л/мин. на 58 мин. Этот расчет показывает, что насос добавляет в бак 1740 литров воды, если не будет потеряно или удалено воды.",
+        "Back": "The pump flow rate is multiplied by the pump response to predict the amount of water added by the pump. For example, the pump delivers 30 litres per minute (l/min) for 58 minutes. First, convert time into minutes (it's already in minutes, so no change is required). Then multiply 30 l/min by 58 min. This calculation shows that the pump adds 1740 litres of water to the tank if the water is not lost or removed.",
+        "Independent": "Чтобы узнать, сколько воды добавит насос, умножь его производительность на время работы. В этом примере насос подаёт по 30 литров в минуту (л/мин) в течение 58 минут. Сначала вырази время в минутах. Здесь оно уже дано в минутах, так что ничего переводить не нужно. Затем умножь 30 л/мин на 58 мин и получишь 1740 литров. Значит, насос добавит в бак 1740 литров воды, если вода не будет теряться и её не станут отбирать."
+      },
+      "tokens": 113,
+      "capped": false,
+      "seconds": 7.372709388999965,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "ar",
+      "source": "s13-01",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To predict how much water the pump adds, you can multiply the flow rate by the time. Here, the pump delivers 18 liters per minute (L/min) for 95 minutes. So, you calculate 18 L/min × 95 min = 1710 liters. This means the pump adds 1710 liters of water to the tank in 95 minutes, assuming no water is taken out.",
+        "PAWS": "To predict how much water adds the pump, multiply the flow rate by time . Here, the pump delivers for 95 minutes 18 liters per min (L/min) . So, you calculate 18 l/min  95 l/min = 1710 litres . This means that the pump adds in 95 minutes 1710 liters water to the tank assuming no water is removed .",
+        "RU": "Чтобы предсказать, сколько воды добавляет насос, можно умножать расход потока на время. Здесь насос доставляет 18 литров в минуту (л/мин.) на 95 минут. Итак, вы рассчитали 18 л/мин × 95 мин = 1710 литров. Это означает, что насос добавляет в бак 1 710 литров воды за 95 минут, если только вода не вырубается.",
+        "Back": "To predict how much water the pump adds, you can multiply the flow rate by time. Here, the pump delivers 18 litres per minute (L/min) for 95 minutes. So you calculated 18 l/min × 95 min = 1,710 litres. This means that the pump adds 1,710 litres of water to the tank in 95 minutes unless the water is shut down.",
+        "Independent": "Чтобы заранее узнать, сколько воды накачает насос, можно умножить расход воды на время работы. В нашем случае насос подаёт 18 литров в минуту (л/мин) в течение 95 минут. Получаем 18 л/мин × 95 мин = 1710 литров. Значит, за 95 минут воды в баке прибавится на 1710 литров, если из него не будут забирать воду."
+      },
+      "tokens": 91,
+      "capped": false,
+      "seconds": 5.955628182000055,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "ar",
+      "source": "s13-02",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "The power rating of an electrical device, like 260 watts, tells you how much energy it uses per second. In your example, the device uses 6760 watt-hours (Wh) of energy over 26 hours. To find the energy used, you multiply the power rating by the time: 260 watts * 26 hours = 6760 Wh. So, while the power rating (260 watts) describes the rate at which energy is consumed, the energy used (6760 Wh) is the total amount consumed over a specific period.",
+        "PAWS": "The power rating of an electric device, like 260 Watts, tells how much energy it consumes per second . In your example the device uses over 26 hours 6760 Watt-hours of energy (Wh) . To find the amount of energy used, multiply the power rating by time: 260 Watts * 26 Hours = 6760 Wh . While the power rating (260 Watts) describes the rate of consumption of energy, the energy used ( 6760 Wh ) is the total amount of energy consumed over a specified period .",
+        "RU": "Рейтинг мощности электрического устройства, как 260 Вт, показывает, сколько энергии он использует в секунду. В вашем примере, устройство использует 6760 ватт-час (Вт-ч) энергии в течение 26 часов. Чтобы найти используемую энергию, вы умножаете мощность на время: 260 Вт * 26 часов = 6760 Вт.ч. Таким образом, хотя показатель мощности (260 Вт) описывает скорость потребления энергии, использованная энергия (6760 Вт.ч) представляет собой общее количество потребляемой энергии за конкретный период.",
+        "Back": "The power rating of the electrical device, like 260 W, shows how much energy it uses per second. In your example, the device uses 6,760 watt-hours (Wh) of energy for 26 hours. To find the energy used, you multiply the power by time: 260 W * 26 hours = 6760 Wh. Thus, while the power (260 W) indicator describes the rate of energy consumption, the energy used (6,760 Wh) represents the total energy consumed over a given period.",
+        "Independent": "Номинальная мощность электроприбора, например 260 ватт, показывает, сколько энергии он расходует за секунду. В твоём примере прибор за 26 часов расходует 6760 ватт-часов (Вт·ч) энергии. Чтобы найти количество израсходованной энергии, умножь мощность на время. Получится 260 ватт × 26 часов = 6760 Вт·ч. Таким образом, номинальная мощность (260 ватт) показывает, как быстро расходуется энергия, а расход энергии (6760 Вт·ч) — это её общее количество за определённое время."
+      },
+      "tokens": 124,
+      "capped": false,
+      "seconds": 8.067146081000033,
+      "prompt_tokens": 120
+    },
+    {
+      "model": "ar",
+      "source": "s13-02",
+      "arm": "plain",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "The power rating of an electrical device, like 585 watts, tells you how much energy it uses per second. Over 4 hours, the device uses 2340 watt-hours (Wh) of energy. Power is like the speed at which energy is used, while energy is the total amount used. Imagine a faucet with a flow rate of 585 liters per minute (like our 585 watts) running for 4 hours. The total amount of water that comes out (our energy) would be 2340 liters (our Wh). So, while the power rating shows the rate of energy use, the energy shows the total amount used over time.",
+        "PAWS": "The power rating of an electric device, like 585 Watts, tells how much energy it consumes per second . The device uses 2340 Watt-hours of energy over 4 hours (Wh) . Power is like the speed with which energy is used , while energy is the entire amount used . Imagine a faucet running for 4 hours with a flow rate 585 Liters per Minute (like our 585 Watts) . The total amount of water which comes out (our energy ) would be 2340 Liters (our Wh ) . So while the power rating shows energy use rate, the energy shows the overall amount used over time .",
+        "RU": "Рейтинг мощности электрического устройства, как 585 Вт, показывает, сколько энергии он использует в секунду. В течение более 4 часов на этом устройстве используется 2340 ватт-часов (Вт-ч) энергии. Мощность похожа на скорость, при которой используется энергия, в то время как энергия - это общее количество. Представьте кран со скоростью 585 литров в минуту (как наши 585 ватт) в течение 4 часов. Общее количество воды, которая выпадает (наша энергия), составит 2340 литров (наш Вт.ч). Так что, хотя рейтинг мощности показывает скорость потребления энергии, энергия показывает общее количество, которое использовалось за время.",
+        "Back": "The power rating of the electrical device, like 585 W, shows how much energy it uses per second. For more than 4 hours, the device uses 2,340 watt hours (Wh) of energy. Power is similar to the speed at which energy is used, while energy is the total. Imagine a crane at 585 litres per minute (like our 585 watts) for four hours. The total amount of water that falls (our energy) is 2,340 litres (our Wh). So, while power rating shows the rate of energy consumption, energy shows the total amount that was used over time.",
+        "Independent": "Номинальная мощность электроприбора, например 585 ватт, показывает, сколько энергии он потребляет за секунду. За 4 часа прибор израсходует 2340 ватт-часов (Вт·ч) энергии. Мощность можно сравнить со скоростью расходования энергии, а энергия — это всё израсходованное количество. Представь, что из крана 4 часа течёт вода со скоростью 585 литров в минуту. Эти 585 литров в минуту соответствуют нашим 585 ваттам. Всего из крана вытечет 2340 литров. Этот объём соответствует энергии, а литры — нашим ватт-часам. Итак, номинальная мощность показывает, с какой скоростью расходуется энергия, а энергия — сколько всего израсходовано за определённое время."
+      },
+      "tokens": 142,
+      "capped": false,
+      "seconds": 9.223256738000032,
+      "prompt_tokens": 119
+    },
+    {
+      "model": "ar",
+      "source": "s13-03",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To find the area of a rectangle, we multiply its length by its width because area measures the total space inside the shape. If we had a rectangular plot 68 meters wide and 134 meters long, multiplying these dimensions (68 m * 134 m) gives us 9112 square meters (m²). Adding the dimensions (68 m + 134 m) would simply give us the perimeter, or total distance around the rectangle, which is 202 meters. Multiplication, not addition, captures how the width and length combine to cover the entire surface.",
+        "PAWS": "To find the surface area of a rectangle , we multiply its width by its length because the area measures the total area inside the shape . If we had a rectangle 68 m wide and 134 m long, multiplying this dimension (68 m x 134 m) would give us 9112 square meter (m2) Addition of dimensions (68 m x 134 m) simply gives us the perimeter, or the total distance around the rectangle which is 202 meters . Multiplication captures not addition, but how the width and the length combine to cover the whole surface.",
+        "RU": "Чтобы найти площадь прямоугольника, мы умножаем его длину на ширину, потому что площадь измеряет общее пространство внутри формы. Если у нас есть прямоугольный участок шириной 68 метров и длиной 134 метра, то умножение этих размеров (68 м · 134 м) дает нам 9112 квадратных метров (м2). Добавление размеров (68 м + 134 м) просто даст нам периметр, или общее расстояние вокруг прямоугольника, которое составляет 202 метра. Умножение, а не добавление, позволяет понять, как ширина и длина соединяются для охвата всей поверхности.",
+        "Back": "To find the area of the rectangle, we multiply it by the width because the area measures the total space within the shape. If we have a rectangular area of 68 meters wide and 134 metres long, the multiplication of these dimensions (68 m . 134 m) gives us 9112 square metres (m2). Adding dimensions (68 m + 134 m) would simply give us a perimeter, or the total distance around a rectangle of 202 m. Multiplying rather than adding makes it possible to understand how width and length are connected to cover the whole surface.",
+        "Independent": "Чтобы найти площадь прямоугольника, мы умножаем его длину на ширину, потому что площадь показывает, сколько всего места внутри фигуры. Возьмём прямоугольный участок шириной 68 метров и длиной 134 метра. Перемножив эти размеры (68 м × 134 м), получим 9112 квадратных метров (м²). Сложив размеры (68 м + 134 м), мы бы просто получили периметр, то есть полную длину пути вокруг прямоугольника, равную 202 метрам. Именно умножение позволяет учесть, как ширина и длина вместе определяют размер всей поверхности. Сложение этого не показывает."
+      },
+      "tokens": 126,
+      "capped": false,
+      "seconds": 8.264865493000002,
+      "prompt_tokens": 132
+    },
+    {
+      "model": "ar",
+      "source": "s13-03",
+      "arm": "plain",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To find the area of a rectangle, we multiply its length by its width because area measures the total space inside the shape. If we have a plot that is 33 meters in width and 124 meters in length, multiplying these dimensions (33 m * 124 m) gives us the total space, which is 4092 square meters (m²). Adding the dimensions (33 m + 124 m) would just give us the perimeter, or the total length of the boundary, not the space inside.",
+        "PAWS": "To find the surface area of a rectangle , we multiply its width by its length because the area measures the total area inside the shape . When we have a plot 33 meters in length and 124 meters in width , multiplying these measurements (33 m x 124 m ) gives us the total area of 4092 square meters ( m2) Addition of dimensions (33 m - 124 m) just gives us the perimeter or the total length of a boundary, not the interior space .",
+        "RU": "Чтобы найти площадь прямоугольника, мы умножаем его длину на ширину, потому что площадь измеряет общее пространство внутри формы. Если у нас есть участок шириной 33 метра и длиной 124 метра, то умножение этих размеров (33 м · 124 м) дает нам общее пространство, которое составляет 4092 кв. м (м2). Добавление размеров (33 м + 124 м) даст нам периметр, или общую длину границы, а не пространство внутри.",
+        "Back": "To find the area of the rectangle, we multiply it by the width because the area measures the total space within the shape. If we have a section of width 33 meters long and 124 metres long, the multiplication of these dimensions (33 m · 124 m) gives us a common space of 4,092 m2 (m2). Adding dimensions (33 m + 124 m) will give us a perimeter, or total length of the boundary, rather than space within.",
+        "Independent": "Чтобы найти площадь прямоугольника, мы умножаем его длину на ширину, потому что площадь показывает, сколько всего места внутри фигуры. Если ширина участка 33 метра, а длина 124 метра, то, перемножив эти величины (33 м × 124 м), мы узнаем, что участок занимает 4092 квадратных метра (м²). Сложив эти величины (33 м + 124 м), мы получили бы лишь периметр, то есть полную длину границы участка. Сколько места внутри, эта сумма не показывает."
+      },
+      "tokens": 114,
+      "capped": false,
+      "seconds": 7.4877339610000035,
+      "prompt_tokens": 132
+    },
+    {
+      "model": "ar",
+      "source": "s13-04",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To estimate gross ticket revenue, an event organizer multiplies the number of tickets sold by the price per ticket. In this case, with each ticket costing $47 and 13 tickets sold, the gross revenue is calculated as 13 tickets * $47/ticket = $611. Gross revenue is the total income from ticket sales, but profit is different because it also considers expenses like venue rental, staff wages, and marketing costs, which are not included in the gross revenue calculation.",
+        "PAWS": "To estimate the gross ticket revenue, an organizer multiplies by the price per ticket the number of tickets sold . In this case, with every ticket costing $47 , and 13 sold tickets, the gross revenue is determined as 13 tickets = $47 / ticket = $611 Gross revenue is the total revenue from ticket sales, but the profit is different as it also considers expenses such as venue rental, staff wages and marketing costs that are not included in the calculation of gross revenue .",
+        "RU": "Для оценки валовых поступлений от билетов организатор мероприятий увеличивает количество билетов, продаваемых по цене за билет. В этом случае, когда каждый билет стоит 47 долл. США и продано 13 билетов, валовые поступления исчисляются как 13 билетов * 47 долл. США/квартет = 611. Валовой доход представляет собой общий доход от продажи билетов, однако прибыль отличается, поскольку в нем также учитываются расходы, такие, как аренда места проведения, заработная плата персонала и расходы на маркетинг, которые не учитываются при расчете валовых поступлений.",
+        "Back": "To estimate gross ticket revenues, the event organizer increases the number of tickets sold at the price of the ticket. In this case, when each ticket is worth $47 and 13 tickets sold, gross revenue is calculated as 13 tickets * $47/Quarter = 611. Gross income represents total income from ticket sales, but profits are different because it also includes expenditures such as rent, staff salaries and marketing costs, which are not included in the calculation of gross revenue.",
+        "Independent": "Чтобы оценить валовую выручку от продажи билетов, организатор мероприятия умножает число проданных билетов на цену одного билета. В этом случае каждый билет стоит 47 долларов, а продано 13 билетов. Валовая выручка равна 13 билетов × 47 долларов за билет = 611 долларов. Валовая выручка — это весь доход от продажи билетов. Прибыль отличается тем, что при её расчёте учитывают ещё и расходы на аренду площадки, зарплату персонала и рекламу. В расчёт валовой выручки они не входят."
+      },
+      "tokens": 102,
+      "capped": false,
+      "seconds": 6.6499395460000414,
+      "prompt_tokens": 128
+    },
+    {
+      "model": "ar",
+      "source": "s13-04",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To estimate gross ticket revenue, an event organizer multiplies the number of tickets sold by the price per ticket. Here, with each ticket costing $23 and 71 tickets sold, the gross revenue of $1,633 is calculated (71 tickets * $23/ticket = $1,633). Gross revenue doesn't account for expenses like venue rental, marketing costs, or staff wages, so it's different from profit, which is what's left after subtracting these costs from the gross revenue.",
+        "PAWS": "To estimate the gross ticket revenue, an organizer multiplies by the price per ticket the number of tickets sold . Here, with each ticket containing $23 and 71 sold tickets, the gross revenue is calculated of $1,633 (71 tickets  $23/ticket  = $1,633) . Gross revenue does not account for expenses such as venue rental, marketing costs or staff wages so it is different from the profit, which is what is left after subtracting these expenses from the gross revenue .",
+        "RU": "Для оценки валовых поступлений от билетов организатор мероприятий увеличивает количество билетов, продаваемых по цене за билет. Здесь, когда каждый билет стоит 23 и 71 билет продан, валовой доход составляет 1633 долл. США (71 билет * 23 долл. США за билет = 1633 долл. США). Валовой доход не учитывает расходы, такие как аренда места, маркетинговые расходы или заработная плата персонала, так что он отличается от прибыли, которая остается после вычета этих расходов из валового дохода.",
+        "Back": "To estimate gross ticket revenues, the event organizer increases the number of tickets sold at the price of the ticket. Here, with a ticket worth 23 and 71 tickets sold, gross revenue is $1,633 (71 tickets * $23 per ticket = $1,633). Gross income does not take into account expenditures such as renting, marketing costs or staff salaries, so it is different from the profits that remain after deducting these expenditures from gross income.",
+        "Independent": "Чтобы оценить общую выручку от продажи билетов, организатор мероприятия умножает количество проданных билетов на цену одного билета. В нашем случае каждый билет стоил 23 доллара, а продали 71 билет. Выручка составила 71 × 23 = 1633 доллара. При подсчёте выручки не учитывают расходы на аренду площадки, рекламу и зарплату сотрудникам. Поэтому она отличается от прибыли. Прибыль — это то, что останется, если из выручки вычесть все эти расходы."
+      },
+      "tokens": 108,
+      "capped": false,
+      "seconds": 7.084850562000042,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "ar",
+      "source": "s13-05",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To scale a recipe, a baker multiplies the amount of flour by the number of loaves because each loaf requires the same amount of flour. For example, if each loaf needs 610 grams of flour, then for 37 loaves, the baker calculates 610 grams/loaf × 37 loaves = 22570 grams of flour. This ensures each loaf gets the right amount of flour, maintaining the recipe’s proportions.",
+        "PAWS": "To scale a recipe , a baker multiplyes the amount of the flour by the number of loafs because each loaf requires the exact same amount of flour . For example , if each loaf requires 610 grams of flour , then the baker calculates for 37 loaves 610 grams / loaf  37 loaves  22570 grams of flour . This ensures that each loaf receives the right amount of flour and maintains the proportions of the recipe .",
+        "RU": "Чтобы получить рецепт, пекарь умножает количество муки на количество хлеба, потому что каждый лепешка требует одинакового количества муки. Например, если каждому рулету нужно 610 граммов муки, то для 37 граммов пекарь вычисляет 610 граммов/блоф х 37 граммов муки = 22570 граммов муки. Это обеспечивает каждому рулету необходимое количество муки, сохраняя пропорции рецептов.",
+        "Back": "To get the recipe, the baker multiplys the amount of flour by the amount of bread, because each puff requires the same amount of flour. For example, if each roll needs 610 grams of flour, the baker calculates 610 grams/buff x 37 grams of flour = 22570 grams of flour for 37 grams. This provides each roll with the necessary amount of flour, keeping the proportion of the recipes.",
+        "Independent": "Чтобы пересчитать рецепт на нужное количество буханок, пекарь умножает норму муки на их число, ведь на каждую буханку уходит поровну муки. Например, если на одну буханку нужно 610 граммов муки, то для 37 буханок пекарь получит 610 г на буханку × 37 буханок = 22 570 г муки. Так на каждую буханку придётся нужное количество муки и пропорции рецепта сохранятся."
+      },
+      "tokens": 97,
+      "capped": false,
+      "seconds": 6.363237570000024,
+      "prompt_tokens": 131
+    },
+    {
+      "model": "ar",
+      "source": "s13-05",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "A baker can scale the amount of flour by the number of loaves because each loaf requires the same amount of ingredients. If one loaf needs 370 grams of flour, then 57 loaves will need 57 times that amount. So, 57 loaves × 370 grams/loaf = 21,090 grams of flour. This calculation shows that the total flour needed (21,090 grams) is simply the single loaf amount (370 grams) multiplied by the number of loaves (57), ensuring each loaf gets the correct portion of flour.",
+        "PAWS": "A baker can scale flour by the number of loafs because each loaf needs the same amount of ingredients . If one loaf requires 370 grams of flour then 57 loaves need that amount 57 times . So 57 loaves = 370 grams of flour = 21,090 grams . This calculation shows that the required total flour (21,090 g) is simply the single bread amount (370 grams) divided by the number of loafs (57) , ensuring that each loaf gets the correct amount of flour .",
+        "RU": "Пирожник может рассчитать количество муки по количеству хлеба, потому что каждый лепешка требует одинакового количества ингредиентов. Если одному руслу нужно 370 граммов муки, то 57 граммам нужно будет в 57 раз больше. Так, 57 мах х 370 граммов/лоб = 21 090 граммов муки. Этот расчет показывает, что общая требуемая мука (21 090 граммов) представляет собой просто однократную сумму (370 граммов), умноженную на количество мясных полей (57 граммов), что обеспечивает получение каждым рулетом правильной части муки.",
+        "Back": "The cake can calculate the amount of flour by the amount of bread, because each cake requires the same number of ingredients. If one rune needs 370 grams of flour, 57 grams will need 57 times the amount. Thus, 57 m x 370 grams/earth = 21,090 grams of flour. This calculation shows that the total flour required (21,090 grams) is just one sum (370 grams) multiplied by the number of meat fields (57 grams), which ensures that each roll receives the correct portion of flour.",
+        "Independent": "Пекарь может пересчитать количество муки по числу буханок, потому что на каждую уходит одинаковое количество ингредиентов. Если на одну буханку нужно 370 граммов муки, то на 57 буханок её понадобится в 57 раз больше. Получаем 57 буханок × 370 граммов на буханку = 21 090 граммов муки. Из этого расчёта видно, что для определения общего количества муки (21 090 граммов) достаточно умножить порцию на одну буханку (370 граммов) на число буханок (57). Так на каждую буханку придётся нужная порция муки."
+      },
+      "tokens": 129,
+      "capped": false,
+      "seconds": 8.449316338000017,
+      "prompt_tokens": 131
+    },
+    {
+      "model": "fast",
+      "source": "s13-00",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "A train's speed tells us how far it travels by multiplying it by the time it takes, which is known as the distance formula: distance = speed × time. In this hypothetical example, train speed is 36 m/s, and time is 365 seconds. Calculating distance (13140 m) confirms the train covers 13140 meters. However, this shortcut can be misleading when the speed is not constant, such as when the train accelerates or decelerates. In such cases, the average speed may better represent the distance traveled. For instance, if the train starts at 36 m/s and ends at 36 m/s, the calculated distance using the average speed might be less than the actual distance due to acceleration or deceleration. Therefore, when using the shortcut, it's essential to ensure the speed is constant or to account for any speed changes when calculating the distance.",
+        "PAWS": "The speed of a train tells us how far a train travels by multiplying by the time it takes , which is known as distance formula: distance  speed  time . In this hypothetical example, the train speed is 36 M/s and the time is 365 seconds . Calculating distance (13 140 m) confirms that the train covers 13 140 meters . This shortcut can be misleading however when speed is not constant such as when the train speeds or decelerates . In such cases the average speed may represent the distance traveled better. For example, if the train begins at 36 m/sec and ends at 36 mm/sec, the calculated distance with the average speed might be lower than the actual distance because of acceleration or decelerating . When using the shortcut, it is therefore essential to ensure that the speed is constant or account for any speed change when calculating the distance .",
+        "RU": "Скорость поезда показывает нам, как далеко он двигается, умножая его на время, которое называется формулой расстояния: расстояние = скорость х времени. В этом гипотетической модели скорость движения поезда составляет 36 м/с, а время - 365 секунд. Расчет расстояния (13140 м) подтверждает, что поезд покрывает 13140 метров. Однако этот короткий путь может ввести в заблуждение, когда скорость не является постоянной, например, когда поезд ускоряется или замедляется. В таких случаях средняя скорость может лучше отражать пройденное расстояние. Например, если поезд начинает движение со скоростью 36 м/с и заканчивается на скорости 36 м/с, то расчетное расстояние с использованием средней скорости может быть меньше фактического расстояния, обусловленного ускорением или замедлением. Поэтому при использовании этого короче важно обеспечить постоянную скорость или учитывать любые изменения скорости при расчете расстояния.",
+        "Back": "The speed of the train shows us how far it moves, multiplying it by time called distance formula: distance = speed x time. In this hypothetical model, the train speed is 36 m/s and time is 365 seconds. The calculation of the distance (13140 m) confirms that the train covers 13140 metres. However, this short distance may be misleading when the speed is not constant, for example when the train accelerates or slows down. In such cases, the average speed may better reflect the distance travelled. For example, if a train starts at 36 m/s and ends at 36 m/s, the design distance using average speed may be less than the actual distance due to acceleration or deceleration. Therefore, it is more important to ensure constant speed or to take into account any changes in speed in the calculation of distance.",
+        "Independent": "Чтобы узнать, какое расстояние прошёл поезд, нужно умножить его скорость на время в пути. Это и есть формула пути, по которой расстояние равно произведению скорости и времени. Предположим, что поезд движется со скоростью 36 м/с в течение 365 секунд. Расчёт расстояния (13 140 м) подтверждает, что поезд пройдёт 13 140 метров. Однако такой простой способ может ввести в заблуждение, когда скорость меняется, например при разгоне или торможении. В таких случаях средняя скорость может лучше отражать пройденное расстояние. Скажем, если в начале и конце пути скорость поезда равна 36 м/с, то из-за разгона или торможения расстояние, рассчитанное по средней скорости, может оказаться меньше фактического. Поэтому при таком расчёте важно убедиться, что скорость постоянна, или учесть все её изменения."
+      },
+      "tokens": 191,
+      "capped": false,
+      "seconds": 12.73926016900009,
+      "prompt_tokens": 133
+    },
+    {
+      "model": "fast",
+      "source": "s13-00",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": false,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "A train's speed does indeed tell us how far it travels through the formula distance = equal to speed multiplied by time. In your example, the train's speed is 10 meters per second (m/s) and it travels for 90 seconds. Using the formula, distance = 10 m/s * 90 s = 900 meters. This calculation is accurate as the train covers 900 meters in 90 seconds at a constant speed of 10 m/s. However, this shortcut can be misleading when dealing with accelerating trains or those with varying speeds, as the distance covered would not be accurately represented by simply multiplying speed by time.",
+        "PAWS": "The speed of a train indeed tells us how far he travels through the formula of distance = equal to the speed multiplied by the time . In your example, the speed of the train is 10 m/s ( m/s ) and travels for 90 seconds . Using the formula , distance = 10 mm/s * 90 mm = 900 meters . This calculation is accurate because the train covers 900 metres in 90 seconds with a constant speed of  10 m/s . This shortcut can however be misleading when dealing with fast trains or those with different speeds as the covered distance would not be accurately represented simply by multiplying speed by time .",
+        "RU": "Скорость поезда действительно говорит нам, как далеко он проходит через формулу расстояние = равна скорости, умноженной на время. В вашем примере скорость поезда составляет 10 метров в секунду (м/с), и она движется в течение 90 секунд. По формуле расстояние = 10 м/с ± 90 с = 900 метров. Этот расчет является точным, поскольку поезд покрывает 900 метров за 90 секунд при постоянной скорости 10 м/с. Однако этот короткий путь может ввести в заблуждение при рассмотрении вопросов ускорения поездов или поездов с различными скоростями движения, поскольку пройденное расстояние не будет точно отражено простым умножением скорости по времени.",
+        "Back": "The speed of the train really tells us how far it goes through the formula distance = equals the speed multiplied by time. In your example, the train speed is 10 metres per second (m/s) and it moves for 90 seconds. The distance is 10 m/s ± 90 s = 900 m by the formula. This calculation is accurate because the train covers 900 metres in 90 seconds at a steady speed of 10 m/s. However, this short distance may be misleading when considering the acceleration of trains or trains with different speeds, as the distance travelled will not be accurately reflected by a simple increase in speed over time.",
+        "Independent": "По скорости поезда действительно можно узнать, какой путь он проходит. Для этого есть формула, по которой расстояние равно скорости, умноженной на время. В твоём примере скорость поезда составляет 10 метров в секунду (м/с), а в пути он находится 90 секунд. По формуле получаем 10 м/с × 90 с = 900 метров. Расчёт верен, ведь за 90 секунд поезд при постоянной скорости 10 м/с проходит 900 метров. Однако если поезд разгоняется или его скорость меняется, этот простой способ может ввести в заблуждение. Умножив скорость на время, мы в таком случае не получим точное расстояние."
+      },
+      "tokens": 138,
+      "capped": false,
+      "seconds": 8.458204312000134,
+      "prompt_tokens": 130
+    },
+    {
+      "model": "fast",
+      "source": "s13-01",
+      "arm": "marked",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "To predict how much water a pump will add to a tank without observing a gauge, we can use the rate at which the pump delivers water and the duration of delivery. In this example, the pump delivers 30 L/min (liters per minute) for 58 minutes. To find the total volume of water added, we multiply the rate by the time: 30 L/min * 58 min = 1740 L. This calculation shows that the pump will add 1740 liters of water to the tank during the 58-minute period. The absence of outflow ensures that all water delivered by the pump accumulates in the tank.",
+        "PAWS": "To predict the amount of water a pump adds to a tank without watching a gauge, we could use the rate at which a pump delivers water and the length of the delivery . In this example the pump delivers for 58 minutes 30 L/min (litres per minute) . To find the total amount of water added, we multiplie the rate by the time : 30 L/min  58 min  = 1740 L . This calculation shows that during the period of 58 minutes the pump will add to the tank 1740 litres of water . The absence of a discharge ensures that all the water delivered by the pump accumulates in the tank .",
+        "RU": "Для прогнозирования того, сколько воды будет добавляться насосом в бак без наблюдения за его расходом, мы можем использовать скорость подачи насосом воды и продолжительность подачи. В этом примере насос обеспечивает доставку 30 л/мин. (литр в минуту) в течение 58 минут. Для того чтобы найти общий объем добавленной воды, мы умножаем скорость на время: 30 л/мин. * 58 мин. = 1740 л. Эти расчеты показывают, что в течение 58-минутного периода насос будет добавлять в бак 1740 литров воды. Отсутствие утечки обеспечивает накопление в цистерне всей воды, поставляемой насосом.",
+        "Back": "To predict how much water will be added by the pump to the tank without monitoring its flow, we can use pump delivery rates and delivery times. In this example, the pump delivers 30 l/min (litre per minute) for 58 minutes. To find the total amount of water added, we multiply the speed by time: 30 l/min * 58 min = 1740 l. These calculations indicate that during the 58-minute period the pump will add 1740 litres of water to the tank. The absence of leakage ensures that the tank contains all the water supplied by the pump.",
+        "Independent": "Чтобы заранее узнать, сколько воды накачает в бак насос, можно обойтись без показаний прибора. Достаточно знать, с какой скоростью насос подаёт воду и как долго он работает. В этом примере насос подаёт 30 л/мин (литров в минуту) в течение 58 минут. Общий объём добавленной воды найдём, умножив расход на время. Получаем 30 л/мин × 58 мин = 1740 л. Расчёт показывает, что за 58 минут насос добавит в бак 1740 литров воды. Поскольку оттока нет, вся вода, которую подаёт насос, накапливается в баке."
+      },
+      "tokens": 139,
+      "capped": false,
+      "seconds": 7.390618904999883,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "fast",
+      "source": "s13-01",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "To predict how much water a pump will add to a tank without observing a gauge, we can use the rate at which the pump delivers water and the duration of delivery. In this example, the pump delivers 18 L/min (liters per minute) for 95 minutes. To calculate the total volume of water added, we multiply the rate by the time: 18 L/min × 95 min = 1710 L. This calculation shows that the pump will add 1710 liters of water to the tank during the 95-minute period. The absence of outflow ensures that all water delivered by the pump accumulates in the tank.",
+        "PAWS": "To predict the amount of water a pump adds to a tank without watching a gauge, we could use the rate at which a pump delivers water and the length of the delivery . In this example the pump delivers for 95 minutes 18 L/min (litres per minute) . To calculate the total amount of water added, multiply the rate by time: 18 L/Min  95 Min = 1710 L . This calculation shows that during the 95 minute period, the pump will add to the tank 1710 litres of water . The absence of a discharge ensures that all the water delivered by the pump accumulates in the tank .",
+        "RU": "Для прогнозирования того, сколько воды будет добавляться насосом в бак без наблюдения за его расходом, мы можем использовать скорость подачи насосом воды и продолжительность подачи. В этом примере насос обеспечивает доставку 18 л/мин. (литр в минуту) в течение 95 минут. Для расчета общего объема добавленной воды мы умножаем скорость на время: 18 л/мин. × 95 мин = 1710 л. Эти расчеты показывают, что в течение 95-минутного периода насос будет добавлять в бак 1710 литров воды. Отсутствие утечки обеспечивает накопление в цистерне всей воды, поставляемой насосом.",
+        "Back": "To predict how much water will be added by the pump to the tank without monitoring its flow, we can use pump delivery rates and delivery times. In this example, the pump delivers 18 litres per minute (litre per minute) for 95 minutes. To calculate the total amount of water added, we multiply the speed by time: 18 l/min. These calculations indicate that during the 95-minute period the pump will add 17 to 10 litres of water to the tank. The absence of leakage ensures that the tank contains all the water supplied by the pump.",
+        "Independent": "Даже не глядя на показания прибора, можно предсказать, сколько воды насос добавит в бак. Для этого нужно знать, сколько воды он подаёт за единицу времени и как долго работает. В нашем примере насос подаёт 18 л/мин, то есть 18 литров в минуту, в течение 95 минут. Чтобы найти общий объём поступившей воды, умножим производительность на время. Получим 18 л/мин × 95 мин = 1710 л. Значит, за 95 минут насос добавит в бак 1710 литров воды. Поскольку оттока нет, вся вода, которую подаёт насос, накапливается в баке."
+      },
+      "tokens": 139,
+      "capped": false,
+      "seconds": 7.304128773999992,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "fast",
+      "source": "s13-02",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "The power rating of an electrical device represents the maximum power it can draw, while the energy used depends on the duration of operation. In your example, the device has a power rating of 260 watts (W), which is the maximum power it can consume at any given time. However, the energy used over 26 hours is 6760 watt-hours (Wh) or watt-seconds (Ws). This is because energy is the product of power and time. To illustrate, the device consumes 260 W for 26 hours, which equals 6760 Wh. If the device were to operate at a constant power rating of 260 W for a longer or, conversely, a shorter time, the energy used would change accordingly.",
+        "PAWS": "The power rating of an electric device represents the maximum power that it can draw , while the energy used varies depending on the duration of operation . In your example the device has a 260 watt (W) power rating , which is the maximum power that it can consume at any time . However, over 26 hours the energy used is 6760 watt hours (Wh) or Watt Seconds (Ws) . This is because energy is product of power and time . To illustrate the device consumes for 26 hours 260 W , which is equivalent to 6760 Wh . If the device was to operate for a longer time at a constant power of 260 W or, conversely , a shorter time at 260 W, the energy would change accordingly.",
+        "RU": "Рейтинг мощности электрического устройства представляет собой максимальную мощность, которую он может набрать, в то время как потребляемая энергия зависит от продолжительности работы. В вашем примере, устройство имеет мощность 260 Вт (W), что является максимальной мощностью, которую оно может потреблять в любой данный момент времени. Однако энергия, потребляемая в течение 26 часов, составляет 6760 Вт-час (Вт-ч) или ватт-секунд (Вт-с). Это потому, что энергия - продукт силы и времени. Для иллюстрации, устройство потребляет 260 Вт в течение 26 часов, что составляет 6760 Вт.ч. Если бы устройство функционировало с постоянной мощностью 260 Вт в течение более длительного или, наоборот, более короткого периода времени, то использованная энергия соответствующим образом изменилась бы.",
+        "Back": "The power rating of the electrical device is the maximum power it can gain, while the energy consumed depends on the running time. In your example, the device has a power of 260 W (W), which is the maximum power it can consume at any given time. However, the energy consumed for 26 hours is 6,760 Wh (Wh) or Wattsecond (Wh). That's because energy is a product of power and time. For illustration purposes, the device consumes 260 W for 26 hours, which is 6760 Wh. If the device were to operate at a constant capacity of 260 W for a longer or, alternatively, a shorter period of time, the energy used would change accordingly.",
+        "Independent": "Номинальная мощность электроприбора показывает максимальную мощность, которую он может потреблять, а расход энергии зависит от времени работы. В твоём примере номинальная мощность прибора равна 260 ваттам (Вт). Это максимальная мощность, которую он может потреблять в любой момент. За 26 часов прибор израсходует 6760 ватт-часов (Вт·ч) или ватт-секунд (Вт·с). Дело в том, что энергия равна произведению мощности и времени. Например, прибор потребляет 260 Вт в течение 26 часов, что даёт 6760 Вт·ч. Если бы он проработал при постоянной номинальной мощности 260 Вт дольше или, наоборот, меньше, расход энергии изменился бы соответственно."
+      },
+      "tokens": 160,
+      "capped": false,
+      "seconds": 10.528030213999955,
+      "prompt_tokens": 120
+    },
+    {
+      "model": "fast",
+      "source": "s13-02",
+      "arm": "plain",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": false,
+        "complete": false,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "The power rating of an electrical device, such as 585 watts in the given example, represents the rate at which it consumes energy, not the total energy consumption. The power rating is measured in watts (W), while energy is measured in watt-hours (Wh) or joules (J). In this case, the device's power rating is 585 watts, meaning it consumes energy at a rate of 585 watts. The total energy consumption is the product of the power rating and the time of use. Here, the device is used for 4 hours, resulting in a total energy consumption of 2340 watt-hours (Wh) or 2340000 joules (J). The energy used is calculated as follows: 585 W * 4 h = 2340 Wh. Therefore, the power rating and energy used are different because the power rating is the rate",
+        "PAWS": "The power rating of an electric device such as 585 Watts in the given example represents the rate at which energy is consumed and not the total energy consumption . Power rating is measured in Watts (W) while energy is measured in Watt Hours (Wh ) or Joules (J ) . In this case, the power rating of the device is 585 Watts, meaning that it consumes energy at the rate of 585 Watts . The energy consumption total is the product of the energy rating and time of use . Here the device is used for four hours, resulting in an energy consumption total of 2340 watt hours (Wh ) or 2340000 Joules (J ) . The used energy is calculated as follows : 585 W  4 h =  2340 Wh . The power rating and the energy used are therefore different because power rating is the rate .",
+        "RU": "Рейтинг мощности электрического устройства, например 585 Вт в данном примере, отражает скорость потребления энергии, а не общий расход энергии. Регулировка мощности измеряется в ваттах (WW), а энергия измеряется в ватт-часах (Wh) или джоулях (J). В этом случае мощность устройства составляет 585 ватт, что означает, что оно потребляет энергию со скоростью 585 ватт. Общий объем потребления энергии является результатом оценки мощности и времени использования. Здесь устройство используется в течение 4 часов, в результате чего общий расход энергии составляет 2340 ватт-час (Вт·ч) или 2340 000 джоулей (Дж). Использованная энергия рассчитывается следующим образом: 585 Вт ± 4 ч = 2340 Втч. Поэтому, рейтинг мощности и энергия отличаются, поскольку рейтинг мощности - это коэффициент.",
+        "Back": "The power rating of the electrical device, for example 585 W in this example, reflects the rate of energy consumption rather than the total energy consumption. Power adjustment is measured in Watts (WW) and energy is measured in Watt-hours (Wh) or Joules (J). In this case, the device has a capacity of 585 watts, which means it consumes energy at 585 watts. Total energy consumption is the result of an assessment of capacity and time of use. The device is used for 4 hours, resulting in a total energy consumption of 2,340 watt-hours (Wh) or 2340 000 joules (J). The energy used shall be calculated as follows: 585 W ± 4 h = 2340 Wh. Therefore, power and energy are different because power rating is a factor.",
+        "Independent": "Номинальная мощность электроприбора, в нашем примере 585 ватт, показывает, как быстро он расходует энергию. Общий расход энергии — другая величина. Мощность измеряют в ваттах (Вт), а энергию — в ватт-часах (Вт·ч) или джоулях (Дж). Здесь номинальная мощность прибора равна 585 ваттам, то есть он расходует энергию с мощностью 585 ватт. Чтобы найти общий расход энергии, умножают мощность на время работы. Прибор работал 4 часа и израсходовал 2340 ватт-часов, или 2 340 000 джоулей. Вот как мы получили этот результат. 585 Вт × 4 ч = 2340 Вт·ч. Итак, номинальная мощность и израсходованная энергия различаются, потому что номинальная мощность — это скорость"
+      },
+      "tokens": 192,
+      "capped": true,
+      "seconds": 11.855357472999913,
+      "prompt_tokens": 119
+    },
+    {
+      "model": "fast",
+      "source": "s13-03",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": false,
+        "complete": false,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "To find the area of a rectangular plot, we multiply its dimensions because the area represents the total amount of space within the shape, not its perimeter. Imagine filling the rectangle with unit squares (1 meter by 1 meter). The number of unit squares that fit inside the rectangle is the area. If you add the dimensions, you'd get the total length of the rectangle, not the space inside it. \n\nFor example, consider your hypothetical rectangular plot measuring 68 meters along the short side and 134 meters along the long side. If you add these dimensions, you get 202 meters, but this doesn't tell you how much space is inside the plot. Instead, you multiply the dimensions: 68 meters * 134 meters = 9122 square meters. This gives you the total area of the plot, which is the number of 1 meter by 1 meter unit squares that can fit inside",
+        "PAWS": "To find the surface area of a rectangle plot, we multiply their dimensions because the surface represents the total space within the shape , not its perimeter . Imagine filling the rectangle by unit squares (1 metre by 1 meter) . The number of units squares that fit within the rectangle is the area . If you add the dimensions you would get the total length of rectangle, not the space in it . Consider, for example, your hypothetical rectangular plot that measures 68 meters along the long side and 134 meters on the short side . If you add these dimensions you get 202 meters but this does not tell you how much space inside the plot is . Instead, multiply the dimensions by 68 meters  134 meters  = 9122 square meters . This gives you the total surface area of the plot which is the number of squares of 1 meter x 1 meter that can fit inside .",
+        "RU": "Чтобы найти площадь прямоугольного участка, мы умножаем его размеры, потому что площадь представляет собой общее количество пространства в форме, а не периметр. Представьте себе, как прямоугольник заполняется единицами квадратов (1 метр на 1 метр). Количество единиц квадратов, которые вписываются в прямоугольник, это площадь. Если добавить размеры, то получится полная длина прямоугольника, а не пространство внутри него. Например, рассмотрим гипотетический прямоугольный сюжет размером 68 метров вдоль короткой стороны и 134 метра вдоль длинной стороны. Если добавить эти размеры, то получится 202 метра, но это не говорит вам, сколько пространства внутри сюжета. Вместо этого, вы умножаете размеры: 68 метров * 134 метра = 9122 кв. метра. Это дает вам общую площадь участка, которая составляет 1 метр на 1 метр единиц квадратов, которые могут вместиться внутри",
+        "Back": "To find the area of the rectangular area, we multiply the size of the area because the area is the total amount of space in shape, not the perimeter. Imagine a rectangle filled with squares (1 meter per metre). The number of squares that fit into a rectangle is the area. If you add dimensions, you get the full length of the rectangle, not the space inside it. For example, consider a hypothetical rectangular plot measuring 68 metres along the short side and 134 metres along the long side. If you add these dimensions, you'll get 202 meters, but that doesn't tell you how much space is inside the story. Instead, you multiply the dimensions: 68 meters * 134 meters = 9,122 square metres. This gives you the total area of the area that is 1 metre per 1 metre squares that can be contained inside",
+        "Independent": "Чтобы найти площадь прямоугольного участка, мы перемножаем длины его сторон, ведь площадь показывает, сколько места внутри фигуры. Периметр этого не показывает. Представь, что прямоугольник заполнили единичными квадратами размером метр на метр. Сколько таких квадратов поместится внутри, такова и площадь. Если сложить размеры сторон, получится общая длина прямоугольника, а сколько в нём места, мы не узнаем.\n\nРассмотрим, например, твой воображаемый прямоугольный участок с короткой стороной 68 метров и длинной стороной 134 метра. Если сложить эти размеры, получится 202 метра, но по этой сумме нельзя сказать, сколько места внутри участка. Поэтому мы перемножаем размеры сторон. Получаем 68 м × 134 м = 9122 м². Это и есть общая площадь участка, то есть количество единичных квадратов размером метр на метр, которые могут поместиться внутри"
+      },
+      "tokens": 192,
+      "capped": true,
+      "seconds": 12.269387913999935,
+      "prompt_tokens": 132
+    },
+    {
+      "model": "fast",
+      "source": "s13-03",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": false,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To find the area of a rectangular plot, we multiply its dimensions because the area represents the total amount of space within the shape, not its perimeter. Imagine filling the rectangle with unit squares (1 meter by 1 meter). The number of unit squares that fit inside the rectangle is the area. If you add the dimensions, you'd get the total length of the rectangle, not the space inside it. \n\nFor example, consider your plot: 33 meters x 124 meters. If you add these dimensions, you get 157 meters, which is not the area. However, if you multiply them (33 * 124), you find there are 4092 unit squares in the rectangle, giving you the correct area of 4092 square meters.",
+        "PAWS": "To find the surface area of a rectangle plot, we multiply their dimensions because the surface represents the total space within the shape , not its perimeter . Imagine filling the rectangle by unit squares (1 metre by 1 meter) . The number of units squares that fit within the rectangle is the area . If you add the dimensions you would get the total length of rectangle, not the space in it . Consider, for example, your plot: 33 x 124 meters . If you add these dimensions you get 157 meters which is not the area . If you multiply them (33  124), however, you find that there are 4092 squares in the rectangle , giving you the correct surface of 4092 square meters .",
+        "RU": "Чтобы найти площадь прямоугольного участка, мы умножаем его размеры, потому что площадь представляет собой общее количество пространства в форме, а не периметр. Представьте себе, как прямоугольник заполняется единицами квадратов (1 метр на 1 метр). Количество единиц квадратов, которые вписываются в прямоугольник, это площадь. Если добавить размеры, то получится полная длина прямоугольника, а не пространство внутри него. Например, рассмотрим ваш участок: 33 метра x 124 метра. Если добавить эти размеры, то получится 157 метров, что не является зоной. Однако, если их умножить (33 * 124), то в прямоугольнике есть 4092 единичных квадрата, что дает вам правильную площадь 4092 квадратных метра.",
+        "Back": "To find the area of the rectangular area, we multiply the size of the area because the area is the total amount of space in shape, not the perimeter. Imagine a rectangle filled with squares (1 meter per metre). The number of squares that fit into a rectangle is the area. If you add dimensions, you get the full length of the rectangle, not the space inside it. For example, consider your plot: 33 meters x 124 metres. If you add these dimensions, you get 157 meters, which is not a zone. However, if you multiply them (33 * 124), there are 4,092 single squares in the rectangle, which gives you the correct area of 4,092 square metres.",
+        "Independent": "Чтобы найти площадь прямоугольного участка, мы перемножаем его размеры, потому что площадь показывает, сколько места внутри фигуры, а периметр — другая величина. Представь, что прямоугольник заполняют единичными квадратами размером 1 метр на 1 метр. Сколько таких квадратов поместится внутри, такова и площадь. Если сложить размеры, то получится общая длина прямоугольника. Сколько места внутри него, мы так не узнаем.\n\nВозьмём для примера твой участок размером 33 метра на 124 метра. Сложив эти величины, получим 157 метров. Это не площадь. А перемножив их (33 × 124), мы увидим, что в прямоугольнике помещаются 4092 единичных квадрата. Так мы получим правильное значение площади — 4092 квадратных метра."
+      },
+      "tokens": 164,
+      "capped": false,
+      "seconds": 10.703473235000047,
+      "prompt_tokens": 132
+    },
+    {
+      "model": "fast",
+      "source": "s13-04",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To estimate gross ticket revenue, an event organizer multiplies the cost per ticket by the number of tickets sold. In this example, each admission costs $47, and 13 tickets were sold, leading to a gross revenue of $611. Profit, however, is different because it includes only the revenue from ticket sales and not the costs associated with the event, such as venue rental, staff wages, and marketing expenses. Therefore, profit is calculated by subtracting these costs from the gross revenue. For instance, if the total costs were $200, the profit would be $411 - $200 = $211.",
+        "PAWS": "To estimate the gross ticket revenue , an event organizer multiplyes the cost of each ticket by the number of sold tickets . In this example, each ticket cost $47 and 13 tickets were sold , resulting in a gross revenue of $ 611 . However, the profit is different because it only includes the revenue from ticket sales , and not the costs related to the event, such as the venue rental, staff wages and marketing expenses . Therefore, the profit is calculated by excluding these costs from the gross income . For example, if the total cost was $200, the profit would equal $411 -- $200 = $211",
+        "RU": "Для оценки валовых поступлений от билетов организатор мероприятия умножает стоимость билета на количество проданных билетов. В этом примере каждый входной билет был продан на 47 долл. США и 13 билетов, в результате чего валовые поступления составили 611 долл. США. Однако прибыль отличается от прибыли, поскольку она включает только доходы от продажи билетов, а не расходы, связанные с проведением мероприятия, такие, как аренда места проведения, заработная плата персонала и расходы на маркетинг. Поэтому прибыль рассчитывается путем вычета этих расходов из валовых поступлений. Например, если бы общая сумма расходов составляла 200 долл. США, то прибыль составила бы 411 - 200 долл. США = 211 долл. США.",
+        "Back": "To estimate the gross ticket revenue, the event organizer multiplys the ticket cost by the number of tickets sold. In this example, each ticket was sold at $47 and 13 tickets, resulting in gross revenue of $611. However, profits are different from profits, as they include only the proceeds of ticket sales, not the costs of the event, such as renting the venue, staff salaries and marketing costs. The profits are therefore calculated by deducting these expenditures from gross revenue. For example, if the total cost was $200, the profit would be $411-$200 = $211.",
+        "Independent": "Чтобы оценить общую выручку от продажи билетов, организатор мероприятия умножает цену билета на количество проданных билетов. В этом примере вход стоил 47 долларов, а билетов продали 13. Выручка составила 611 долларов. Прибыль отличается от выручки тем, что в неё входят только поступления от продажи билетов, а расходы на проведение мероприятия, например на аренду площадки, зарплату сотрудникам и рекламу, в неё не входят. Поэтому для расчёта прибыли из общей выручки вычитают эти расходы. Если все расходы составили 200 долларов, то прибыль будет равна 411 − 200 = 211 долларов."
+      },
+      "tokens": 135,
+      "capped": false,
+      "seconds": 7.445265546999963,
+      "prompt_tokens": 128
+    },
+    {
+      "model": "fast",
+      "source": "s13-04",
+      "arm": "plain",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "To estimate gross ticket revenue, an event organizer multiplies the ticket price by the number of tickets sold. In this example, each admission costs $23, and 71 tickets were sold, resulting in a gross revenue of 23 * 71 = 1633 dollars. Gross revenue is different from profit because it only includes the total income generated from ticket sales, not the expenses associated with the event. Expenses such as venue rental, staff wages, and marketing costs must be deducted from gross revenue to calculate profit. In this case, if the total expenses were $500, the profit would be 1633 - 500 = 1113 dollars.",
+        "PAWS": "To estimate the gross ticket revenue, an organizer multiplies the price of the ticket by the number of sold tickets . In this example, each ticket cost $23 and 71 tickets sold, resulting in gross revenue of 23  71 = 1633 $ . Gross revenue is different from the profit because it includes only the total income generated by ticket sales, not the costs associated with the event . Expenses like venue rental, staff wages and marketing expenses must be deducted from the gross revenue to calculate profit . If the total expenses were $500 in this case, the profit would be 1 1333 -- 500 = 1113 dollars .",
+        "RU": "Для оценки валовых поступлений от билетов организатор мероприятия умножает стоимость билетов на количество проданных билетов. В этом примере каждый входной билет был продан на сумму 23 долл. США, а 71 билет, в результате чего валовой доход составил 23 * 71 = 1633 долл. США. Валовой доход отличается от прибыли, поскольку он включает лишь общий доход от продажи билетов, а не расходы, связанные с этим событием. Для расчета прибыли из валовых поступлений должны вычитаться такие расходы, как аренда места проведения, заработная плата персонала и расходы на маркетинг. В этом случае, если бы общая сумма расходов составляла 500 долл. США, прибыль составила бы 1633 - 500 долл. США = 1113 долл. США.",
+        "Back": "To estimate the gross ticket revenue, the event organizer multiplys the ticket cost by the number of tickets sold. In this example, each entry ticket was sold at $23 and 71 tickets, resulting in gross revenue of 23 * 71 = $1,633. Gross income is different from profits, as it includes only total income from ticket sales, not the costs associated with the event. The costs of renting the venue, staff salaries and marketing costs should be deducted from gross revenue. If the total cost were $500, the profits would be $1,633-500 = $1,113.",
+        "Independent": "Чтобы оценить валовую выручку от продажи билетов, организатор мероприятия умножает цену билета на количество проданных билетов. В этом примере вход стоит 23 доллара, и продан 71 билет. Валовая выручка составила 23 × 71 = 1633 доллара. Она отличается от прибыли тем, что учитывает только общую сумму, полученную от продажи билетов. Расходы на проведение мероприятия в неё не входят. Чтобы вычислить прибыль, из валовой выручки нужно вычесть затраты, например на аренду площадки, зарплату персонала и рекламу. В нашем случае при общих расходах в 500 долларов прибыль составила бы 1633 − 500 = 1113 долларов."
+      },
+      "tokens": 145,
+      "capped": false,
+      "seconds": 8.183340421000139,
+      "prompt_tokens": 129
+    },
+    {
+      "model": "fast",
+      "source": "s13-05",
+      "arm": "marked",
+      "scores": {
+        "answers": false,
+        "calculation": false,
+        "natural": true,
+        "complete": true,
+        "repetitive": false
+      },
+      "copies": {
+        "Clean": "A baker can scale the amount of flour in a recipe by the number of loaves because the amount of flour required is directly proportional to the number of loaves. In your example, each loaf requires 610 grams of flour. Therefore, for 37 loaves, the total amount of flour needed would be 37 (loaves) * 611 (grams/loaf) = 22570 grams. This calculation allows the baker to maintain the same ratio of ingredients to loaf, ensuring that the final product has the desired texture and quality.",
+        "PAWS": "A baker can scale flour amount in a recipe by number of loaves, because the amount of flour needed is directly proportional to number of loaves . In your example, every loaf requires 610 gram of flour . For 37 loaves, therefore the total amount of flour required would be 37 ( loaves)  611 ( grams/loaf ) = 22570 grams . This calculation allows bakers to maintain the same proportion of ingredients to the loaf and ensure that the final product has desired texture and quality .",
+        "RU": "Пирожник может рассчитать количество муки по рецепту по количеству хлеба, поскольку требуемое количество муки прямо пропорционально количеству хлеба. В вашем примере, каждый рулет требует 610 граммов муки. Таким образом, для 37 махов общий объем необходимой муки составит 37 (запасов) * 611 (грамм/забор) = 22 570 граммов. Этот расчет позволяет пекарю поддерживать такое же соотношение ингредиентов и рулетов, обеспечивая, чтобы конечный продукт имел желаемую текстуру и качество.",
+        "Back": "The pie can calculate the amount of flour by recipe for the amount of bread, since the required amount of flour is directly proportional to the amount of bread. In your example, each roll requires 610 grams of flour. Thus, for 37 mach, the total amount of flour required would be 37 (reserves) * 611 (grams/absorbing) = 22,570 grams. This calculation allows the baker to maintain the same ratio of ingredients to rolls, ensuring that the final product has the desired texture and quality.",
+        "Independent": "Пекарь может пересчитать количество муки в рецепте по числу буханок, потому что расход муки прямо пропорционален их количеству. В твоём примере на каждую буханку нужно 610 граммов муки. Тогда на 37 буханок всего понадобится 37 буханок × 611 граммов на буханку = 22 570 граммов. Так пекарь сохраняет прежнее соотношение количества ингредиентов и числа буханок, чтобы готовый хлеб получился нужной текстуры и качества."
+      },
+      "tokens": 119,
+      "capped": false,
+      "seconds": 6.557009353000012,
+      "prompt_tokens": 131
+    },
+    {
+      "model": "fast",
+      "source": "s13-05",
+      "arm": "plain",
+      "scores": {
+        "answers": true,
+        "calculation": true,
+        "natural": false,
+        "complete": false,
+        "repetitive": true
+      },
+      "copies": {
+        "Clean": "A baker can scale the amount of flour in a recipe by the number of loaves because the relationship between the amount of flour and the number of loaves is directly proportional. In this case, each loaf requires 370 grams of flour. To illustrate, let's consider a batch of 57 loaves. The total amount of flour needed for this batch is calculated by multiplying the number of loaves by the amount of flour per loaf, which gives us: 57 loaves * 370 grams/loaf = 21090 grams of flour. This relationship holds true for any number of loaves, allowing the baker to scale the recipe up or down as needed. For instance, if the baker wants to make 10 loaves, they would simply multiply the amount of flour per loaf by the desired of loaves, resulting in: 10 loaves * 370 grams/lo",
+        "PAWS": "A baker can scale flour amount in a recipe by number of loaves, because the relationship between flour amount and number of loaves is direct proportional . In this case, every loaf requires 370 grams flour . To illustrate, consider a 57 loaves batch . The total amount of flour required for this batch is calculated using the number of loaves multiplied by the flour amount per loaf , which gives us : 57 loaves  370 grams / loaf = 21090 grams flour . This relationship is true for any number of breads, enabling the baker to scale up or down the recipe as needed. For example, if a baker wanted to make 10 loaves they would simply multiply the flour amount per loaf by the desired number of loaves , resulting in : 10 loaves  370 grams per loaf",
+        "RU": "Пирожник может рассчитать количество муки по рецепту по количеству хлеба, поскольку соотношение между количеством муки и количеством хлеба прямо пропорционально. В этом случае каждый рулет требует 370 граммов муки. Давайте рассмотрим, как можно больше 57 луковиц. Общий объем муки, необходимой для этой партии, рассчитывается путем умножения количества мука на количество мука на мука на один хлеб, что дает нам: 57 махов * 370 граммов/лоб = 21090 граммов муки. Эти отношения действительны для любого количества хлебов, позволяя пекарю, когда это необходимо, рассчитать рецепты вверх или вниз. Например, если пекарь хочет сделать 10 хлебов, они просто умножают количество муки на один хлеб на желаемое количество хлеба, в результате чего: 10 хлебов * 370 граммов/ло",
+        "Back": "The cakemaker can calculate the amount of flour by recipe, as the ratio between the number of flour and the number of bread is directly proportional. In this case, each roll requires 370 grams of flour. Let's consider as many as 57 bulbs as possible. The total amount of flour required for this batch is calculated by multiplying the amount of flour by the amount of flour per bread, which gives us 57 mach * 370 grams/lube = 21090 grams of flour. This relationship is valid for any amount of bread, allowing the baker to calculate the recipes up or down when necessary. For example, if the baker wants to make 10 breads, they just multiply the amount of flour per bread per desired amount of bread, which means that: 10 breads * 370 grams/lo",
+        "Independent": "Пекарь может менять количество муки в рецепте в зависимости от числа буханок, потому что эти величины прямо пропорциональны. У нас на одну буханку требуется 370 граммов муки. Допустим, нужно испечь 57 буханок. Чтобы узнать, сколько всего муки понадобится на эту партию, умножим число буханок на количество муки для каждой. Получится 57 буханок × 370 г на буханку = 21 090 г муки. Эта зависимость сохраняется при любом числе буханок, поэтому пекарь может по мере необходимости увеличивать или уменьшать порции в рецепте. Например, чтобы испечь 10 буханок, достаточно умножить норму муки на одну буханку на нужное число буханок. Получится 10 буханок × 370 г на бух"
+      },
+      "tokens": 192,
+      "capped": true,
+      "seconds": 10.011944685999879,
+      "prompt_tokens": 131
+    }
+  ]
+}
