@@ -1,6 +1,6 @@
 # H4 · Когда узкая полоса действительно даёт сигнал
 
-[Теория и план](protocol.md) · [Реализация](../../src/wassermark/dispersion.py) · [Тесты](../../tests/test_dispersion.py) · [Тренд и порядок H4.4](trend_report.md) · [Модели H4.5](cards_plan.md)
+[Теория и план](protocol.md) · [Реализация](../../src/wassermark/dispersion.py) · [Тесты](../../tests/test_dispersion.py) · [Тренд и порядок H4.4](trend_report.md) · [Две модели H4.5](cards_report.md)
 
 ## Принцип и граница применимости
 

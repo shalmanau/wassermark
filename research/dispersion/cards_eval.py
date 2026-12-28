@@ -246,6 +246,7 @@ def study(root, models_dir, cache):
         ).hexdigest(),
         "device": c1["metadata"]["device"],
         "n_unique_source_lists": 10,
+        "distinct_16_token_prefixes": len({tuple(r["prompt_ids"]) for r in sources["mdlm"]}),
         "exact_intervals_by_count": [rate(i, 10) for i in range(11)],
         "models": {},
     }
@@ -259,7 +260,10 @@ def study(root, models_dir, cache):
                 not r["completion"].strip() for r in sources[model]
             ]).reshape(10, 12, 4),
         }
-        report = {"views": {}, "generation": c1["generators"][model]}
+        report = {
+            "views": {}, "generation": c1["generators"][model],
+            "distinct_completion_strings": len({r["completion"] for r in sources[model]}),
+        }
         for tag in ("completion", "text"):
             print(model, tag, flush=True)
             data = continuation if tag == "completion" else load_views(root / f"{model}-text.npz")

@@ -1,0 +1,5882 @@
+{
+  "distilgpt2": {
+    "blank": 11,
+    "primary_counts": [
+      10,
+      9,
+      0
+    ],
+    "original_detection_gate_still_passes": true,
+    "lost_two_in_primary": false,
+    "by_seed": [
+      {
+        "seed": 2027,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 5,
+                "lost": 2,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 4,
+                "filtered": 3,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 1,
+                "gained": 1
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 3,
+                "filtered": 2,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 9,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 1
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 1,
+                "filtered": 0,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 7,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 3,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 1
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 2,
+                "filtered": 1,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 6,
+                "lost": 1,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 7,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 9,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 1
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 7,
+                "filtered": 6,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 3,
+                "lost": 1,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 5,
+                "filtered": 4,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 9,
+                "filtered": 8,
+                "lost": 1,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 1
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 1
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 3,
+                "filtered": 2,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 7,
+                "filtered": 6,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 0,
+                "lost": 1,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 9,
+                "lost": 1,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 7,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 1,
+              "affected_lists": 1,
+              "0.01": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 2,
+              "affected_lists": 2,
+              "0.01": {
+                "original": 8,
+                "filtered": 7,
+                "lost": 1,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 3,
+              "affected_lists": 3,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "mdlm": {
+    "blank": 0,
+    "primary_counts": [
+      10,
+      9,
+      0
+    ],
+    "original_detection_gate_still_passes": true,
+    "lost_two_in_primary": false,
+    "by_seed": [
+      {
+        "seed": 2027,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 3,
+                "filtered": 3,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2027,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 3,
+                "filtered": 3,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2039,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "gaps",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 5,
+                "filtered": 5,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "h1",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 2,
+                "filtered": 2,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "h5",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 8,
+                "filtered": 8,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 10,
+                "filtered": 10,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 9,
+                "filtered": 9,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 6,
+                "filtered": 6,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 3,
+                "filtered": 3,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 2053,
+        "method": "dispersion",
+        "conditions": {
+          "en": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "en_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 4,
+                "filtered": 4,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "de_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 1,
+                "filtered": 1,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "ru_drop": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          },
+          "shuffle": {
+            "tp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 7,
+                "filtered": 7,
+                "lost": 0,
+                "gained": 0
+              }
+            },
+            "fp": {
+              "removed": 0,
+              "affected_lists": 0,
+              "0.01": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              },
+              "0.001": {
+                "original": 0,
+                "filtered": 0,
+                "lost": 0,
+                "gained": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
