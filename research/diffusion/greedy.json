@@ -1,0 +1,210 @@
+{
+  "ordinary_ids": 151643,
+  "active_ids": 33411,
+  "key": 17,
+  "delta": 0.5,
+  "gap": 0.6931471805599453,
+  "top_k": 64,
+  "tables_sha256": "1ff9c4bb8860afa1dff42809598111afd46209945f601a20bfef0d3663ea83e9",
+  "tune_sha256": "8ff3190aa03ff5dba1e63021bea9de545c3eb5078c8e2e7107e38fd08dfd3bf5",
+  "families": {
+    "ar": {
+      "sha256": "a7cee9255f05bec9b4aead30ac5f86d907f3b79d63a149613e5684e17d3cfaa5",
+      "sources": 24,
+      "native": 349,
+      "retokenized": 349,
+      "changed_length": 0,
+      "lexical": 297,
+      "active": 268,
+      "active_copied": 184,
+      "active_median": 10.0,
+      "active_answers": 24,
+      "score_mean": -0.31159567700763197,
+      "score_sd": 0.8186234400712886,
+      "groups": [
+        {
+          "n_answers": 12,
+          "tokens": 191,
+          "active": 145
+        },
+        {
+          "n_answers": 12,
+          "tokens": 158,
+          "active": 123
+        }
+      ]
+    },
+    "fast": {
+      "sha256": "f0d979f718c2359aa8fd94e3af464299ac5707b1f1642ee136e5bd1e1a0ef930",
+      "sources": 24,
+      "native": 568,
+      "retokenized": 567,
+      "changed_length": 1,
+      "lexical": 478,
+      "active": 431,
+      "active_copied": 198,
+      "active_median": 16.5,
+      "active_answers": 24,
+      "score_mean": -0.5701512723966881,
+      "score_sd": 1.0058748345478865,
+      "groups": [
+        {
+          "n_answers": 12,
+          "tokens": 293,
+          "active": 229
+        },
+        {
+          "n_answers": 12,
+          "tokens": 274,
+          "active": 202
+        }
+      ]
+    }
+  },
+  "reference": {
+    "sha256": "6f8f1bed520e3e3faeeebbe8308c83367ae7e10f4ea7b14e45d53190a389f6be",
+    "direct": [
+      {
+        "column": 31,
+        "target": 32,
+        "committed_here": false,
+        "top_id": 3015,
+        "p_top": 0.9590504902071187,
+        "margin": 4.0291290283203125,
+        "entropy_nats": 0.23171259499771926,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 38,
+        "target": 39,
+        "committed_here": true,
+        "top_id": 51330,
+        "p_top": 0.9992808996025601,
+        "margin": 8.169044494628906,
+        "entropy_nats": 0.007226661476474937,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 39,
+        "target": 40,
+        "committed_here": false,
+        "top_id": 47902,
+        "p_top": 0.6819723241575036,
+        "margin": 1.8759956359863281,
+        "entropy_nats": 1.2273727215071526,
+        "close_rivals": 0,
+        "active_top": false,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 43,
+        "target": 44,
+        "committed_here": false,
+        "top_id": 4152,
+        "p_top": 0.5474270617429137,
+        "margin": 1.0980358123779297,
+        "entropy_nats": 1.6346176667551044,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      }
+    ],
+    "cached": [
+      {
+        "column": 31,
+        "target": 32,
+        "committed_here": false,
+        "top_id": 3015,
+        "p_top": 0.9590499803601088,
+        "margin": 4.029115676879883,
+        "entropy_nats": 0.231714913810684,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 38,
+        "target": 39,
+        "committed_here": true,
+        "top_id": 51330,
+        "p_top": 0.9992808967546577,
+        "margin": 8.169038772583008,
+        "entropy_nats": 0.0072266864256382984,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 39,
+        "target": 40,
+        "committed_here": false,
+        "top_id": 47902,
+        "p_top": 0.6819720662896578,
+        "margin": 1.8759937286376953,
+        "entropy_nats": 1.227373839836866,
+        "close_rivals": 0,
+        "active_top": false,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      },
+      {
+        "column": 43,
+        "target": 44,
+        "committed_here": false,
+        "top_id": 4152,
+        "p_top": 0.5474259660981374,
+        "margin": 1.0980300903320312,
+        "entropy_nats": 1.6346198768610725,
+        "close_rivals": 0,
+        "active_top": true,
+        "competitors": 0,
+        "tau": null,
+        "any_delta": false,
+        "switch": false,
+        "regret": 0.0,
+        "gain": 0.0
+      }
+    ],
+    "same_decisions": true
+  },
+  "gate": true,
+  "short_warning": false
+}

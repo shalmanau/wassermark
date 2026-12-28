@@ -235,3 +235,114 @@ def test_bootstrap_and_forecast_ranking_share_key_and_source_axes():
     result = compare(pred, actual)
     assert result["leader_matches"] and result["spearman"] == pytest.approx(1.)
     assert not forecast(x, np.ones_like(y), indices)["defined"]
+
+
+def test_greedy_first_switch_margin_and_protected_candidates():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.greedy import first_switch
+
+    gaps = np.array([0., .1, .2, .5, .61, .8])
+    weights = np.array([-.5, 2., 0., .5, .65, 2.])
+    cls = np.array([1, 0, -1, 1, 1, 1])
+    # First alternative is protected by the case/space constraint. The second
+    # has no score, the last costs more than log(2), row 3 ties at delta=0.5.
+    result = first_switch(gaps, weights, cls)
+    assert result["competitors"] == 2 and result["tau"] == .5
+    assert result["any_delta"] and not result["switch"]
+    weights[4] = 1.
+    result = first_switch(gaps, weights, cls)
+    assert result["switch"] and result["tau"] == pytest.approx(.61 / 1.5)
+    assert result["regret"] == .61 and result["gain"] == 1.5
+    weights[0] = 0.
+    assert first_switch(gaps, weights, cls)["tau"] is None
+
+
+def test_greedy_clean_trace_switch_predicts_first_divergence():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.greedy import DELTA, MAX_GAP, first_switch
+
+    rng = np.random.default_rng(132)
+    # Four binary decisions whose future logits depend on the full prefix.
+    def decode(scores, weights, delta):
+        state = 0
+        out, switches = [], []
+        for _ in range(4):
+            x, w = scores[state], weights[state]
+            i = int(x.argmax())
+            order = [i, 1-i]
+            gap = x[i]-x[1-i]
+            switches.append(first_switch(np.array([0., gap]), w[order], np.ones(2))["tau"])
+            if gap <= MAX_GAP and x[1-i]+delta*w[1-i] > x[i]+delta*w[i]:
+                i = 1-i
+            state = 2*state+1+i
+            out.append(i)
+        return out, switches
+
+    for _ in range(128):
+        scores, weights = rng.normal(size=(2, 15, 2))
+        clean, tau = decode(scores, weights, 0.)
+        marked, _ = decode(scores, weights, DELTA)
+        assert (clean != marked) == any(t is not None and t < DELTA for t in tau)
+
+
+def test_greedy_observer_tracks_fast_boundary_and_hidden_tokens(monkeypatch, tmp_path):
+    import numpy as np
+    from types import SimpleNamespace
+    pytest.importorskip("transformers")
+    from research.diffusion.greedy_trace import TraceQwen, BOUNDARY, CONFIDENT, FALLBACK, save_trace
+    from wassermark.qwen25 import Qwen25, END
+
+    def fake_block(self, ids, padding, positions, *, cache=None, update=False):
+        past = 0 if cache is None else cache.get_seq_length()
+        targets = past+positions[None, :]+1-padding[:, None]
+        labels = torch.where(targets >= torch.tensor([34,39,65,41])[:, None], END, 42)
+        logits = torch.full((*labels.shape, END+1), -20.)
+        logits.scatter_(2, labels[:, :, None], 10)
+        # A low-confidence slot can be filled after simultaneous EOS, and
+        # forces a second pass instead of a fully parallel reveal.
+        logits[..., 64] = torch.where(targets == 33, 9.9, -20.)
+        state = SimpleNamespace(get_seq_length=lambda: past+ids.size(1)) if update else cache
+        return logits, state
+
+    monkeypatch.setattr(Qwen25, "block_logits", fake_block)
+    net = object.__new__(TraceQwen)
+    net.model = SimpleNamespace(config=SimpleNamespace(max_position_embeddings=256))
+    net.family, net.device = "fast", torch.device("cpu")
+    prompts = [[3]*n for n in (31, 32, 41, 12)]
+    out, calls = net.sample_fast(prompts, max_new_tokens=26)
+    assert out == [[42]*n for n in (3, 7, 24, 26)]
+    path = tmp_path/"batch.npz"
+    save_trace(path, net.events)
+    with np.load(path, allow_pickle=False) as data:
+        assert data["step"].max() <= calls
+        assert {BOUNDARY, CONFIDENT, FALLBACK} == set(data["kind"])
+        assert len(data["row"]) > sum(map(len, out))+3
+        assert (data["ids"][:, 0] == data["native"]).all()
+        assert data["logits"].shape == (len(net.events), 64)
+
+
+def test_greedy_observer_tracks_ar_stopping_and_removes_hook():
+    from types import SimpleNamespace
+    pytest.importorskip("transformers")
+    from research.diffusion.greedy_trace import TraceQwen
+    from wassermark.qwen25 import END, PAD
+
+    class LM(torch.nn.Module):
+        device = torch.device("cpu")
+
+        def forward(self, step):
+            scores = torch.full((2, 1, END+1), -15.)
+            scores[0, 0, (42, END, PAD)[step]] = 10
+            scores[1, 0, (43, 41, END)[step]] = 10
+            return SimpleNamespace(logits=scores)
+
+        def generate(self, input_ids, **kwargs):
+            emitted = [self(i).logits[:, -1].argmax(-1) for i in range(3)]
+            return torch.cat((input_ids, torch.stack(emitted, dim=1)), dim=1)
+
+    net = TraceQwen(LM(), None, "ar")
+    out, calls = net.sample_ar([[18], [3, 5]])
+    assert out == [[42], [43, 41]] and calls == 3 and len(net.events) == 5
+    assert not net.model._forward_hooks
