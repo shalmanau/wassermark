@@ -112,3 +112,59 @@ def test_sparse_and_invalid():
         ShortBCH(5, 32)
     with pytest.raises(ValueError):
         r.read_vector(-1)
+
+
+@pytest.mark.parametrize('protection,dims', [('guard',(31,41)),('two',(38,49))])
+def test_extended(protection,dims):
+    rng = random.Random(5291)
+    r = WordPayload(rng.randbytes(39), protection=protection)
+    assert r.false_alarm < .001
+    assert (r.short,r.long) == dims
+    for code in (r.byte,r.pair):
+        assert len(code.repair) == sum(math.comb(code.n,j) for j in range(r.t+1))
+        assert not any(code.syndrome(k) for k in code.columns)
+    for bits, value in [(0,None),(8,0),(8,255),(16,0),(16,65535)]:
+        goal, width = r.center(value,bits)
+        full = goal | ((rng.getrandbits(r.long) >> width) << width)
+        for q in range(5):
+            for _ in range(80):
+                mask = sum(1 << i for i in rng.sample(range(r.long), q))
+                hit = r.read_vector(full ^ mask)
+                damage = (mask & ((1 << width)-1)).bit_count()
+                if damage <= r.radius:
+                    assert hit.detected and hit.value == value and hit.bits == bits
+                elif protection == 'guard':
+                    assert not hit.detected
+
+
+def test_key_lengths_preserve_original_protocol():
+    with pytest.raises(ValueError):
+        WordPayload(key(), protection='two')
+    with pytest.raises(ValueError):
+        WordPayload(bytes(39))
+    with pytest.raises(ValueError):
+        WordPayload(bytes(39), protection='unknown')
+
+
+def test_public_example_with_two_retyped_words(tmp_path,capsys):
+    import json
+    from research.word_payload.cli import main
+    for extra, width, value in [([],0,None),(['--value','0'],8,0),
+                                (['--value','0','--bits','16'],16,0),(['--value','65535'],16,65535)]:
+        main(['encode',*extra])
+        raw=capsys.readouterr().out
+        w=words(raw)
+        w[2]='проверяем'
+        w[-1]='изменение'
+        p=tmp_path/'public.txt'
+        p.write_text('   '.join(w).upper())
+        main(['decode',str(p)])
+        v=json.loads(capsys.readouterr().out)
+        assert v['detected'] and v['bits']==width and v['value']==value
+        if width:
+            assert len(v['binary'])==width
+    k=tmp_path/'key.wmkey'
+    main(['keygen',str(k)])
+    assert len(k.read_bytes())==39 and not k.stat().st_mode&0o077
+    with pytest.raises(SystemExit):
+        main(['keygen',str(k)])

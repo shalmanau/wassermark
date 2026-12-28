@@ -1,4 +1,4 @@
-"""One-edit codes for marker-only, 8-bit and 16-bit text in a shared reader.
+"""One- and two-edit codes for marker-only, 8-bit and 16-bit text in a shared reader.
 
 A sender needs independent, contextually acceptable alternatives. The receiver
 only needs the words, the preselected profile, and the same key. This is a
@@ -17,9 +17,10 @@ from typing import Sequence
 from .wordcode import MIN_WORDS, words
 
 PROFILES = {.01: (24, 33), .001: (27, 38)}
-HEADER = 5
-TAG = (1 << HEADER) - 1
 KEY_BYTES = 37
+EXTENDED_KEY_BYTES = 39
+# Short width, long width, BCH design radius, allowed correction radius.
+EXTENDED = {'guard': (31, 41, 3, 2), 'two': (38, 49, 4, 4)}
 
 
 def bit_masks(n: int, radius=2):
@@ -63,8 +64,8 @@ class BinaryBasis:
         return len(self.pivots)
 
 
-def _column(x: int, m: int):
-    """Usual double-error BCH check columns (x,x^3) in a polynomial basis."""
+def _column(x: int, m: int, t: int = 2):
+    """Binary BCH check column (x,x^3,...,x^(2t-1)) in a polynomial basis."""
     poly = {5: 0b100101, 6: 0b1000011}[m]
 
     def product(a, b):
@@ -77,21 +78,27 @@ def _column(x: int, m: int):
             if a >> m:
                 a ^= poly
         return out
-    return x | (product(product(x, x), x) << m)
+    square = product(x, x)
+    current = x
+    out = 0
+    for i in range(t):
+        out |= current << (m*i)
+        current = product(current, square)
+    return out
 
 
 class ShortBCH:
-    """Systematic shortening of the binary distance-five BCH code.
+    """Systematic shortening of a binary BCH code of design distance 2t+1.
 
     Only the requested data indices are assigned. Unused data bits are zero.
     Decode once by syndrome. Do not iterate over the payload space.
     """
-    def __init__(self, n: int, count: int):
-        if not (1 <= n <= 63 and 1 <= count <= 2**n):
+    def __init__(self, n: int, count: int, t=2):
+        if not (1 <= n <= 63 and 1 <= count <= 2**n and t in (2, 3, 4)):
             raise ValueError('bad code parameters')
         self.n, self.count = n, count
         m = 5 if n <= 31 else 6
-        self.check = tuple(_column(j+1, m) for j in range(n))
+        self.check = tuple(_column(j+1, m, t) for j in range(n))
         basis = BinaryBasis()
         data = []
         columns = []
@@ -107,10 +114,10 @@ class ShortBCH:
         self.data = tuple(data)
         self.columns = tuple(columns)
         self.repair = {}
-        for mask in bit_masks(n):
+        for mask in bit_masks(n, t):
             syndrome = self.syndrome(mask)
             if syndrome in self.repair:
-                raise ArithmeticError('ambiguous two-error syndrome')
+                raise ArithmeticError('ambiguous error syndrome')
             self.repair[syndrome] = mask
 
     def syndrome(self, mask):
@@ -132,6 +139,12 @@ class ShortBCH:
         if index >= self.count:
             return None
         return index, error.bit_count()
+
+
+@lru_cache(maxsize=12)
+def _shared_code(n, count, t):
+    # The look-up tables contain no word hashes, key data or observations.
+    return ShortBCH(n, count, t)
 
 
 @dataclass(frozen=True)
@@ -182,20 +195,31 @@ def _message(value, bits):
 
 class WordPayload:
     """Blind, order-free statistical reader. Keep alpha fixed across a study."""
-    def __init__(self, key: bytes, *, alpha=.001):
-        if not isinstance(key, bytes) or len(key) != KEY_BYTES:
-            raise ValueError('expected 37 key bytes including an independent offset')
+    def __init__(self, key: bytes, *, alpha=.001, protection="one"):
+        key_size = KEY_BYTES if protection == 'one' else EXTENDED_KEY_BYTES
+        if not isinstance(key, bytes) or len(key) != key_size:
+            raise ValueError(f'expected {key_size} key bytes including an independent offset')
         if alpha not in PROFILES:
             raise ValueError('choose profile .01 or .001 before use')
         self.alpha = alpha
-        self.short, self.long = PROFILES[alpha]
+        self.protection = protection
+        if protection == 'one':
+            self.short, self.long = PROFILES[alpha]
+            self.t, self.radius = 2, 2
+        elif protection in EXTENDED:
+            self.short, self.long, self.t, self.radius = EXTENDED[protection]
+        else:
+            raise ValueError('unknown protection mode')
+        self.header = 2*self.t+1
+        self.tag = (1 << self.header)-1
+        self.min_output = MIN_WORDS+(1 if protection == 'one' else 2)
         self._key = key[:32]
         self._offset = int.from_bytes(key[32:], 'little') & ((1 << self.long) - 1)
-        self.byte = ShortBCH(self.short-HEADER, 257)
-        self.pair = ShortBCH(self.long-HEADER, 65536)
+        self.byte = _shared_code(self.short-self.header, 257, self.t)
+        self.pair = _shared_code(self.long-self.header, 65536, self.t)
         self._mass = tuple(sum(count*sum(math.comb(n, i) for i in range(r+1))/2**n
                                for count, n in [(257, self.short), (65536, self.long)])
-                           for r in range(3))
+                           for r in range(self.radius+1))
         if self._mass[-1] > alpha:
             raise ArithmeticError('profile exceeds stated false alarm budget')
         # A word table speeds up repeated queries. No document, message or
@@ -219,26 +243,26 @@ class WordPayload:
         """Return the target unshifted word vector and its active width."""
         bits, index = _message(value, bits)
         if bits == 16:
-            code = (self.pair.encode(index) << HEADER) | TAG
+            code = (self.pair.encode(index) << self.header) | self.tag
             return code ^ self._offset, self.long
-        code = self.byte.encode(index) << HEADER
+        code = self.byte.encode(index) << self.header
         return (code ^ self._offset) & ((1 << self.short)-1), self.short
 
     def read_vector(self, value):
         if type(value) is not int or not 0 <= value < (1 << self.long):
             raise ValueError('bad observation')
         shifted = value ^ self._offset
-        count = (shifted & TAG).bit_count()
-        if count <= 2:
-            point = (shifted & ((1 << self.short)-1)) >> HEADER
+        count = (shifted & self.tag).bit_count()
+        if count <= self.t:
+            point = (shifted & ((1 << self.short)-1)) >> self.header
             answer = self.byte.decode(point)
             cost = count
             long = False
         else:
-            answer = self.pair.decode(shifted >> HEADER)
-            cost = HEADER - count
+            answer = self.pair.decode(shifted >> self.header)
+            cost = self.header - count
             long = True
-        if answer is None or answer[1] + cost > 2:
+        if answer is None or answer[1] + cost > self.radius:
             return Read(False, None, 0, 1., None, 'outside')
         index, errors = answer
         distance = errors + cost
@@ -304,7 +328,7 @@ class Prepared:
         if mask is None:
             return None
         text = self.render(mask)
-        if len(words(text)) < MIN_WORDS+1:
+        if len(words(text)) < self.reader.min_output:
             return None
         answer = self.reader.decode(text)
         if (not answer.detected or answer.bits != bits or answer.value != value
