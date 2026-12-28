@@ -1,0 +1,361 @@
+{
+  "sha256": {
+    "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "questions": "cd5b0c7acefe3995ed3184957db98b5b5024de43a066713903b8d6f940ba1c19",
+    "metadata": "ae84f9a8ed89b38a562d91e819769465040293175eb8693645915b65be2a0aeb",
+    "ratings": "e4ab7fa2b7732cbb99d5bbffb855b05c7a87e124a80d4dfa999b780e8b16a36d",
+    "ballot": "6f9f129c453da9597805595ea7bdf94cc9ed29b59dd2db46109267b3f7b073d6",
+    "b5": "1ec59e3138ea0f140179ddea713e5a02bfbb4e4aa220ab91d8a0519da4cf7f07",
+    "b5_ratings": "b910df6a1279a9eb206e52fba24cf291a404de3fea8f59db95e53b4683e6db78"
+  },
+  "groups": {
+    "plain": {
+      "quality": {
+        "complete": 4,
+        "words": 361,
+        "answer": 4,
+        "copied": 0,
+        "repeated": 1,
+        "n": 4,
+        "strict": 1,
+        "failure": 0,
+        "facts": 2,
+        "language": 1,
+        "pairs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "usage": {
+        "tokens": 428,
+        "forwards": 378,
+        "seconds": 465.6969142489979,
+        "sampler": 1.023432241014234,
+        "capped": 0,
+        "decisions": 419,
+        "unavailable": 139,
+        "raced": 0,
+        "aligned": 0,
+        "fixed_boundary": 14,
+        "grouped": 101,
+        "units": 385,
+        "raw_entropy": 115.54518702007246,
+        "ms_per_bpe": 1088.0769024509298,
+        "entropy_nats": 0.27576416949897964
+      },
+      "local": {
+        "0.01": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        },
+        "0.001": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "strict": false,
+          "no_failure": true,
+          "complete": true
+        }
+      }
+    },
+    "greedy": {
+      "quality": {
+        "complete": 4,
+        "words": 332,
+        "answer": 4,
+        "copied": 0,
+        "repeated": 1,
+        "n": 4,
+        "strict": 0,
+        "failure": 0,
+        "facts": 1,
+        "language": 3,
+        "pairs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "usage": {
+        "tokens": 385,
+        "forwards": 337,
+        "seconds": 720.1712546660019,
+        "sampler": 0.0,
+        "capped": 0,
+        "decisions": 0,
+        "unavailable": 0,
+        "raced": 0,
+        "aligned": 0,
+        "fixed_boundary": 0,
+        "grouped": 0,
+        "units": 351,
+        "raw_entropy": 0.0,
+        "ms_per_bpe": 1870.5746874441606
+      },
+      "local": {
+        "0.01": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        },
+        "0.001": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "strict": false,
+          "no_failure": true,
+          "complete": true
+        }
+      }
+    },
+    "local": {
+      "quality": {
+        "complete": 4,
+        "words": 359,
+        "answer": 4,
+        "copied": 0,
+        "repeated": 1,
+        "n": 4,
+        "strict": 2,
+        "failure": 0,
+        "facts": 2,
+        "language": 2,
+        "pairs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "usage": {
+        "tokens": 415,
+        "forwards": 373,
+        "seconds": 511.7038979999961,
+        "sampler": 2.809176311984629,
+        "capped": 0,
+        "decisions": 407,
+        "unavailable": 105,
+        "raced": 274,
+        "aligned": 274,
+        "fixed_boundary": 13,
+        "grouped": 85,
+        "units": 377,
+        "raw_entropy": 116.84377098655776,
+        "ms_per_bpe": 1233.021440963846,
+        "entropy_nats": 0.2870854323994048
+      },
+      "local": {
+        "0.01": {
+          "hits": 2,
+          "forced": 10,
+          "started": 10,
+          "retained": 10,
+          "strict_hits": 1
+        },
+        "0.001": {
+          "hits": 0,
+          "forced": 1,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        }
+      },
+      "gate": {
+        "passed": true,
+        "checks": {
+          "strict": true,
+          "no_failure": true,
+          "complete": true,
+          "drop": true,
+          "clean": true,
+          "forced": true
+        }
+      }
+    },
+    "B5_plain": {
+      "quality": {
+        "complete": 4,
+        "words": 357,
+        "answer": 4,
+        "copied": 0,
+        "repeated": 3,
+        "n": 4,
+        "strict": 0,
+        "failure": 0,
+        "facts": 1,
+        "language": 0,
+        "pairs": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "usage": {
+        "tokens": 434,
+        "forwards": 382,
+        "seconds": 13.13529665599998,
+        "sampler": 0.17973483599962492,
+        "capped": 0,
+        "decisions": 438,
+        "unavailable": 0,
+        "raced": 0,
+        "aligned": 0,
+        "ms_per_bpe": 30.26566049769581
+      },
+      "local": {
+        "0.01": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        },
+        "0.001": {
+          "hits": 0,
+          "forced": 0,
+          "started": 0,
+          "retained": 0,
+          "strict_hits": 0
+        }
+      }
+    },
+    "B5_local": {
+      "quality": {
+        "complete": 4,
+        "words": 318,
+        "answer": 4,
+        "copied": 1,
+        "repeated": 1,
+        "n": 4,
+        "strict": 0,
+        "failure": 0,
+        "facts": 1,
+        "language": 1,
+        "pairs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "usage": {
+        "tokens": 374,
+        "forwards": 305,
+        "seconds": 11.152945229000068,
+        "sampler": 0.7415641869996534,
+        "capped": 0,
+        "decisions": 378,
+        "unavailable": 11,
+        "raced": 330,
+        "aligned": 330,
+        "ms_per_bpe": 29.82070916844938
+      },
+      "local": {
+        "0.01": {
+          "hits": 4,
+          "forced": 17,
+          "started": 20,
+          "retained": 17,
+          "strict_hits": 0
+        },
+        "0.001": {
+          "hits": 1,
+          "forced": 6,
+          "started": 5,
+          "retained": 5,
+          "strict_hits": 0
+        }
+      }
+    }
+  },
+  "meta": {
+    "arm_order": [
+      "greedy",
+      "plain",
+      "local"
+    ],
+    "data": "cd5b0c7acefe3995ed3184957db98b5b5024de43a066713903b8d6f940ba1c19",
+    "torch": "2.8.0+cpu",
+    "dtype": "bfloat16",
+    "cpu_threads": 2,
+    "peak_bytes": 3675406336
+  }
+}
