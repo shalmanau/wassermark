@@ -92,7 +92,7 @@ def count(hit, expected, null, stats):
         stats["null_numbers"] += 1
 
 
-def trial(data, encoder, i, seed, masks, swaps, timing):
+def trial(data, encoder, i, seed, masks, swaps, timing, *, factory=app.ListChannel):
     plan_i = [r for r in plan(i, masks, swaps) if r[0] in LABELS]
     names = {s: j for j, s in enumerate(data["en"][i])}
     stats = {label: Counter() for label in LABELS}
@@ -101,7 +101,7 @@ def trial(data, encoder, i, seed, masks, swaps, timing):
         base = rng.permutation(N)
         shuffle = rng.permutation(N)
         book = rng.standard_normal((app.COUNT, 6, 384))
-        channel = app.ListChannel(encoder, book)
+        channel = factory(encoder, book)
         input_items = rendered(data["en"][i, base], numbered=True)
         started = process_time_ns()
         try:
