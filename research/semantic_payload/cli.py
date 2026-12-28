@@ -1,4 +1,4 @@
-"""Research-only S6c teaching example with explicit, verified failure."""
+"""Research-only S6c / S6f teaching example with explicit, verified failure."""
 from __future__ import annotations
 
 import argparse
@@ -25,8 +25,8 @@ class TeachingExample:
     """A fixed classroom question. Use the same public test parameters at both ends."""
 
     def __init__(self, encoder, *, seed, bits, alpha):
-        if bits != 8 or alpha not in (.01, .001):
-            raise ValueError('expected 8 bits and a 1% or 0.1% level')
+        if bits not in (8, 16) or alpha not in (.01, .001):
+            raise ValueError('expected 8 or 16 bits and a 1% or 0.1% level')
         self.seed = seed
         self.bits = bits
         self.alpha = alpha
@@ -46,10 +46,15 @@ class TeachingExample:
         if type(value) is not int or not 0 <= value < 2**self.bits:
             raise ValueError('value does not fit configured width')
         plans = book(self.seed, self.bits).own(value)
-        source = candidate_texts(plans)
-        grids = grids_for(evaluate(source, self.reader))
-        slot = choices(plans, [grids['A'], grids['B']])['Pair8']
-        text = source['A'][slot]
+        if self.bits == 16:
+            from .confirm_prepare import author
+            texts, _, slot, _ = author(self.reader, plans)
+            text = texts[slot]
+        else:
+            source = candidate_texts(plans)
+            grids = grids_for(evaluate(source, self.reader))
+            slot = choices(plans, [grids['A'], grids['B']])['Pair8']
+            text = source['A'][slot]
         # Exactly one verified issue attempt, with no adaptive reselection.
         checked = self.read(text)
         if not checked.accepted or checked.value != value:
@@ -67,9 +72,11 @@ def execute(args, instance):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         'Public research seeds provide repeatable examples only. This experiment '
-        'does not provide confidentiality, authentication or an arbitrary chat channel.'))
+        'does not provide confidentiality, authentication or an arbitrary chat channel. '
+        'The 16-bit A8 option is limited to one classroom template. Rewriting in '
+        'a different style caused 5 failures in 12 tests. Use only one preset width.'))
     parser.add_argument('action', choices=('write','read'))
-    parser.add_argument('--bits', type=int, choices=(8,), default=8)
+    parser.add_argument('--bits', type=int, choices=(8, 16), default=8)
     parser.add_argument('--seed', type=int, required=True, help='public nonnegative test seed')
     parser.add_argument('--model', type=Path, required=True, help='local pinned MiniLM directory')
     parser.add_argument('--alpha', type=float, choices=(.01, .001), default=.01)

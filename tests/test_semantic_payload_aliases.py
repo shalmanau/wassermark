@@ -107,7 +107,7 @@ def test_cli_refusal_and_options():
     from research.semantic_payload.cli import TeachingExample
 
     with pytest.raises(ValueError):
-        TeachingExample(None, bits=16, seed=2027, alpha=.01)
+        TeachingExample(None, bits=12, seed=2027, alpha=.01)
     with pytest.raises(ValueError):
         TeachingExample(None, bits=8, seed=2027, alpha=.03)
     class SyntheticEncoder:
@@ -119,6 +119,10 @@ def test_cli_refusal_and_options():
         channel.write(256)
     with pytest.raises(ValueError):
         channel.write(-1)
+    wide = TeachingExample(SyntheticEncoder(), bits=16, seed=2027, alpha=.01)
+    assert not wide.read(' ... ').accepted
+    with pytest.raises(ValueError):
+        wide.write(65536)
 
 
 def test_confirm_distinct_uniform_labels():
