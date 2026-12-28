@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+live = ["sacremoses==0.1.1", "sentencepiece>=0.2", "fastapi>=0.116,<1", "uvicorn>=0.34,<1", "cryptography>=44,<51", "llama-cpp-python==0.3.38", "torch>=2.6", "transformers==4.57.6", "safetensors>=0.5"]
 research = ["pandas>=2.2,<4", "pyarrow>=16", "torch>=2.6", "transformers==4.57.6", "safetensors>=0.5",
             "sentencepiece>=0.2", "sacremoses==0.1.1", "einops==0.8.1"]
 
