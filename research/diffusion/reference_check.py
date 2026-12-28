@@ -29,7 +29,7 @@ def main():
 
     rng = np.random.default_rng(138)
     size = 50257
-    out = dict(unigram_masks=0, unigram_scores=0, dmark_draws=0, dmark_scores=0)
+    out = dict(unigram_masks=0, unigram_scores=0, dmark_draws=0, dmark_scores=0, predictive_draws=0)
     for key in SEEDS:
         official = UnigramUtils(SimpleNamespace(vocab_size=size, gamma=0.5, hash_key=key))
         table = markllm_unigram(size, key)
@@ -67,6 +67,24 @@ def main():
             z = calculate_zscore(seq[1:], official, [seq[0]])[1]
             assert np.isclose(pair.scores([seq])[0], z)
             out["dmark_scores"] += 1
+        # Qwen3 uses provisional top-1 guesses for neighbors inside a block.
+        # Exercise all combinations of known and unknown adjacent positions.
+        cfg = WatermarkConfig(vocab_size=vocab, ratio=0.5, delta=pair.delta,
+                              key=key, strategy="predict-bidirectional")
+        predictive = Watermark(cfg, SimpleNamespace(
+            get_row=lambda i: bits[i], get_col=lambda i: bits[:, i]
+        ))
+        extra = np.random.default_rng(5504+key)
+        for use_l, use_r in ((False, False), (False, True), (True, False), (True, True)):
+            for _ in range(15):
+                prev, nxt = extra.integers(0, vocab, size=2).tolist()
+                left, cur, right = torch.tensor(extra.normal(size=(3, vocab)), dtype=torch.float32)
+                expected = predictive.apply_once(cur, left, prev if use_l else None, right, nxt if use_r else None)
+                state = torch.tensor([[prev if use_l else left.argmax().item(), vocab + 1,
+                                       nxt if use_r else right.argmax().item()]])
+                shift = pair(state, torch.tensor([[1]]), torch.arange(vocab)[None, None])[0, 0]
+                assert int(expected) == (cur + shift).argmax().item()
+                out["predictive_draws"] += 1
     print(json.dumps(out, indent=2))
 
 
