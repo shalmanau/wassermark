@@ -1,0 +1,399 @@
+{
+  "inputs_sha256": {
+    "stats.json": "7ee25eb25036a5425a768a49b40710b64fb394dd937a2abaadca4b9c45d21158",
+    "ar-00.npz": "e166264e01a4b303a7b88fe1c2df108f7c6fc5abb56ae720507d4818885fcf95",
+    "ar-00.json": "cd5dc1e45d5e5ae0fb40e568be4a0d5dd5d72fd377c5a511014c0a04dfb5fc5c",
+    "ar-04.npz": "d1884103bad09f2c7823c3d679b1bd1daa9fff1fa8e0f1759b80e22f2c1265b6",
+    "ar-04.json": "a07495b7e9a800aa206c16f8e03e7adba52a678bfd96f44b667d326d318c127f",
+    "ar-08.npz": "3fb9104d981352ae81804cad5c0dec3da5f85c927f6df1e9420212787dd22534",
+    "ar-08.json": "fbfe6904f8ad914acd5a75c2985b96f84d03673ccd97e983b64b4ea68ed48b37",
+    "ar-12.npz": "c27cb176b3a4f365e93088699de0ef8fc0757e54b2da0a82700668dd32b796c9",
+    "ar-12.json": "da8156d06ab4ac817a350dd1131ed1371b438a1ebea4b38d648bfd63fd949d54",
+    "ar-16.npz": "1154b6b27d3cb6e5b7bc8a12bf0008a14cf3b937c53f1e8cbdffd14ffe764978",
+    "ar-16.json": "a63c0511e1309a154618733f186f5f5aa3a1a2626898d1a4349b0638f46cb69f",
+    "ar-20.npz": "656fdb0d078d317215efb27129f2f4501dad12c8bb0fbd681c52da71e2ef1ec5",
+    "ar-20.json": "8c4f7032db18f8ed46795459a58a20c24349b623b6e381aa057344f8b7ec0a82",
+    "fast-00.npz": "27f6a66178265631684093e7dd08a47a731afdac6f54613185e27c51162056b4",
+    "fast-00.json": "8992b63fdbf1ac0a4e1f62b6f240e9e8238d72a868c9847620fd27e0a84af2e6",
+    "fast-04.npz": "a637c6520f2c6485eeac5eb2a799fadc0209ea789e13217b316db9b946185b4f",
+    "fast-04.json": "5efcd3a3b91519b36195a253022996dc4375b175655310da3057e9fe67ff1c18",
+    "fast-08.npz": "89b10205925cc6275a189f6e34f0fda9711400a2cc6eb788765b346dc097093e",
+    "fast-08.json": "43987e601b6620ef267af54c57b787674ac52b52b91fee9b294ca054d0453b36",
+    "fast-12.npz": "3c0e9b0bd59a34071735a4f21430eea84ee471d99d082b5c8d10b325805bb18d",
+    "fast-12.json": "5e2e69ea58440c5d78974f728ec8b5ccd0e121e1204970959cb5479b31a32084",
+    "fast-16.npz": "848781ac43af2066734f0f6b72322ab1bf93f815e6745f2ee78c0bc07313ebe6",
+    "fast-16.json": "4575b5bea3c615b3b8295ebbd1fdaf4c2e5ce8b4af8f4f4e42e359c4b1b1c171",
+    "fast-20.npz": "febafaa1518f0580ccfbf2d783edb332a5bc6704c6a5c06420774b6172281094",
+    "fast-20.json": "520a207b3e23939fce22b4c5f2ba3900fbb50ad95ac773d186fff6255ea66540"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.1.3",
+    "tune_sha256": "8ff3190aa03ff5dba1e63021bea9de545c3eb5078c8e2e7107e38fd08dfd3bf5",
+    "cpu_threads": 2,
+    "batch": 4,
+    "max_new_tokens": 48,
+    "top_k": 64,
+    "dtype": "float32",
+    "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question."
+  },
+  "families": {
+    "ar": {
+      "audit": {
+        "text": 24,
+        "length": 24,
+        "calls": 24,
+        "equals_retokenized": 24,
+        "unique_ids": 9,
+        "ambiguous_ids": 15,
+        "invalid_utf8": 0
+      },
+      "matched": true,
+      "positions": {
+        "all": {
+          "n": 373,
+          "kinds": {
+            "ar": 373
+          },
+          "close": 30,
+          "lexical_competitor": 14,
+          "any_delta": 9,
+          "switches": 5,
+          "top": {
+            "mean": 0.884704829949902,
+            "median": 0.9977561297522889
+          },
+          "entropy": {
+            "mean": 0.39633274735533025,
+            "median": 0.018528232724246686
+          },
+          "margin": {
+            "mean": 6.668731607636562,
+            "median": 6.3632659912109375
+          }
+        },
+        "visible": {
+          "n": 349,
+          "kinds": {
+            "ar": 349
+          },
+          "close": 30,
+          "lexical_competitor": 14,
+          "any_delta": 9,
+          "switches": 5,
+          "top": {
+            "mean": 0.8779192101764085,
+            "median": 0.9959498431876684
+          },
+          "entropy": {
+            "mean": 0.4196836310189541,
+            "median": 0.034184984946334346
+          },
+          "margin": {
+            "mean": 6.461364735163385,
+            "median": 5.964086532592773
+          }
+        },
+        "stop": {
+          "n": 24,
+          "kinds": {
+            "ar": 24
+          },
+          "close": 0,
+          "lexical_competitor": 0,
+          "any_delta": 0,
+          "switches": 0,
+          "top": {
+            "mean": 0.983379050822787,
+            "median": 0.9999203360638401
+          },
+          "entropy": {
+            "mean": 0.05677198074680153,
+            "median": 0.0011911263794778912
+          },
+          "margin": {
+            "mean": 9.684191544850668,
+            "median": 10.469357967376709
+          }
+        },
+        "tail": {
+          "n": 0
+        }
+      },
+      "by_kind": {
+        "ar": {
+          "n": 373,
+          "kinds": {
+            "ar": 373
+          },
+          "close": 30,
+          "lexical_competitor": 14,
+          "any_delta": 9,
+          "switches": 5,
+          "top": {
+            "mean": 0.884704829949902,
+            "median": 0.9977561297522889
+          },
+          "entropy": {
+            "mean": 0.39633274735533025,
+            "median": 0.018528232724246686
+          },
+          "margin": {
+            "mean": 6.668731607636562,
+            "median": 6.3632659912109375
+          }
+        },
+        "boundary": {
+          "n": 0
+        },
+        "confident": {
+          "n": 0
+        },
+        "fallback": {
+          "n": 0
+        }
+      },
+      "sources": {
+        "n": 24,
+        "close": 15,
+        "lexical_competitor": 9,
+        "any_delta": 6,
+        "switch": 4,
+        "visible_first": 4
+      },
+      "groups": [
+        {
+          "n": 12,
+          "close": 7,
+          "lexical_competitor": 5,
+          "any_delta": 3,
+          "switch": 2,
+          "visible_first": 2
+        },
+        {
+          "n": 12,
+          "close": 8,
+          "lexical_competitor": 4,
+          "any_delta": 3,
+          "switch": 2,
+          "visible_first": 2
+        }
+      ],
+      "gate": false,
+      "seconds": 137.01368877600004,
+      "calls": 129
+    },
+    "fast": {
+      "audit": {
+        "text": 24,
+        "length": 24,
+        "calls": 24,
+        "equals_retokenized": 23,
+        "unique_ids": 8,
+        "ambiguous_ids": 16,
+        "invalid_utf8": 0
+      },
+      "matched": true,
+      "positions": {
+        "all": {
+          "n": 597,
+          "kinds": {
+            "fallback": 246,
+            "confident": 332,
+            "boundary": 19
+          },
+          "close": 63,
+          "lexical_competitor": 41,
+          "any_delta": 25,
+          "switches": 15,
+          "top": {
+            "mean": 0.8232988795066294,
+            "median": 0.926280322160645
+          },
+          "entropy": {
+            "mean": 0.6836560056939651,
+            "median": 0.4012159273837562
+          },
+          "margin": {
+            "mean": 3.8324591494485163,
+            "median": 3.2692317962646484
+          }
+        },
+        "visible": {
+          "n": 568,
+          "kinds": {
+            "fallback": 237,
+            "confident": 313,
+            "boundary": 18
+          },
+          "close": 62,
+          "lexical_competitor": 41,
+          "any_delta": 25,
+          "switches": 15,
+          "top": {
+            "mean": 0.8200908772344304,
+            "median": 0.9269859854146654
+          },
+          "entropy": {
+            "mean": 0.6893794175019075,
+            "median": 0.3964194046323507
+          },
+          "margin": {
+            "mean": 3.809994355053969,
+            "median": 3.2694931030273438
+          }
+        },
+        "stop": {
+          "n": 21,
+          "kinds": {
+            "confident": 12,
+            "fallback": 8,
+            "boundary": 1
+          },
+          "close": 1,
+          "lexical_competitor": 0,
+          "any_delta": 0,
+          "switches": 0,
+          "top": {
+            "mean": 0.8754380616275361,
+            "median": 0.9143911475843194
+          },
+          "entropy": {
+            "mean": 0.5712574789643411,
+            "median": 0.4616308477130078
+          },
+          "margin": {
+            "mean": 3.7961680548531667,
+            "median": 3.1801509857177734
+          }
+        },
+        "tail": {
+          "n": 8,
+          "kinds": {
+            "confident": 7,
+            "fallback": 1
+          },
+          "close": 0,
+          "lexical_competitor": 0,
+          "any_delta": 0,
+          "switches": 0,
+          "top": {
+            "mean": 0.9142016877653812,
+            "median": 0.9224765164798909
+          },
+          "entropy": {
+            "mean": 0.5723398999953258,
+            "median": 0.5052245437005853
+          },
+          "margin": {
+            "mean": 5.52272367477417,
+            "median": 3.8977584838867188
+          }
+        }
+      },
+      "by_kind": {
+        "ar": {
+          "n": 0
+        },
+        "boundary": {
+          "n": 19,
+          "kinds": {
+            "boundary": 19
+          },
+          "close": 6,
+          "lexical_competitor": 5,
+          "any_delta": 3,
+          "switches": 2,
+          "top": {
+            "mean": 0.7536292086921016,
+            "median": 0.9331656997756039
+          },
+          "entropy": {
+            "mean": 0.7879965133475135,
+            "median": 0.2886176570718111
+          },
+          "margin": {
+            "mean": 4.228966763145046,
+            "median": 3.3953781127929688
+          }
+        },
+        "confident": {
+          "n": 332,
+          "kinds": {
+            "confident": 332
+          },
+          "close": 0,
+          "lexical_competitor": 0,
+          "any_delta": 0,
+          "switches": 0,
+          "top": {
+            "mean": 0.9710287151783844,
+            "median": 0.985356851517672
+          },
+          "entropy": {
+            "mean": 0.17203170887830163,
+            "median": 0.09949923472029398
+          },
+          "margin": {
+            "mean": 5.566627384668373,
+            "median": 5.008270263671875
+          }
+        },
+        "fallback": {
+          "n": 246,
+          "kinds": {
+            "fallback": 246
+          },
+          "close": 57,
+          "lexical_competitor": 36,
+          "any_delta": 22,
+          "switches": 13,
+          "top": {
+            "mean": 0.6293046449637568,
+            "median": 0.6577677671216826
+          },
+          "entropy": {
+            "mean": 1.3660820093418626,
+            "median": 1.1801368990235317
+          },
+          "margin": {
+            "mean": 1.461412406549221,
+            "median": 1.3702764511108398
+          }
+        }
+      },
+      "sources": {
+        "n": 24,
+        "close": 19,
+        "lexical_competitor": 16,
+        "any_delta": 14,
+        "switch": 9,
+        "visible_first": 9
+      },
+      "groups": [
+        {
+          "n": 12,
+          "close": 10,
+          "lexical_competitor": 9,
+          "any_delta": 8,
+          "switch": 6,
+          "visible_first": 6
+        },
+        {
+          "n": 12,
+          "close": 9,
+          "lexical_competitor": 7,
+          "any_delta": 6,
+          "switch": 3,
+          "visible_first": 3
+        }
+      ],
+      "gate": true,
+      "seconds": 803.3920759990002,
+      "calls": 226
+    }
+  },
+  "gate": false
+}
