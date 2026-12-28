@@ -1,10 +1,13 @@
-from itertools import product
+from fractions import Fraction
+from itertools import combinations, product
 
 import numpy as np
 import pytest
 
 from research.asset_transfer.audit import sample, summarize
-from research.asset_transfer.capacity import masses, bounds, make_reader
+from research.asset_transfer.capacity import (
+    masses, bounds, make_reader, conditional_bounds, full_rank, affine_image, legacy_bounds
+)
 from research.asset_transfer.data import valid, constraints
 from research.asset_transfer.encode import Menu, affine, solve, encode
 from research.word_payload.pilot import CASES
@@ -73,3 +76,54 @@ def test_controls_and_blind_grades():
         summarize([[1,2,0,0]],['22 33'])
     with pytest.raises(ValueError):
         summarize([[1,2,0,0]],[])
+
+
+def test_joint_rank_for_short_output():
+    # Enough rows for d, too few for the reader's actual D.
+    assert legacy_bounds(6,29,10,1)[1] > 0
+    assert bounds(6,29,10,1) == (0.,0.)
+    F = full_rank(30,27)
+    assert bounds(8,29,10,1) == (float(F / (1 << 19)),)*2
+    assert bounds(8,37,10,1) == (float(F / (1 << 27)),)*2
+    assert bounds(20,37,10,3)[0] > legacy_bounds(20,37,10,3)[0]
+    with pytest.raises(ValueError):
+        bounds(20,37,10,3,affine=True)
+
+
+@pytest.mark.parametrize("s,b",[(2,1),(3,2),(3,3),(4,2)])
+def test_conditional_moments_by_enumeration(s,b):
+    domain = range(1 << s)
+    mappings = []
+    for rows in product(domain, repeat=b):
+        image = tuple(sum((((v & a).bit_count() & 1) << j) for j,a in enumerate(rows))
+                      for v in domain)
+        if len(set(image)) == 1 << b:
+            mappings.append(image)
+    assert full_rank(s,b) == Fraction(len(mappings),1 << (s*b))
+    for k in range(s+1):
+        exact = Fraction(sum(len(set(f[:1 << k])) for f in mappings),len(mappings)*(1 << b))
+        assert affine_image(s,b,k) == exact
+        assert conditional_bounds(s,b,1 << k,affine=True) == (exact,exact)
+    for m in range((1 << s)+1):
+        low, high = conditional_bounds(s,b,m)
+        # All sets for tiny dimensions, a deterministic sample for s=4.
+        options = combinations(domain,m) if s <= 3 else [range(m)]
+        for points in options:
+            exact = Fraction(sum(len({f[i] for i in points}) for f in mappings),
+                             len(mappings)*(1 << b))
+            assert low <= exact <= high
+            if m <= 3:
+                assert high == exact
+
+
+def test_old_forecast_gate_is_stable():
+    from research.asset_transfer.review import HERE, recalculate
+    for file in ("pilot.json","test_capacity.json"):
+        data = recalculate(HERE/file)
+        assert data["gate_before"] and data["gate_reviewed"]
+        for row in data["settings"]:
+            for name in ("byte","pair"):
+                low,high = row[name]["reviewed"]
+                assert 0. <= low <= high <= 1.
+                if row["method"] == "pair":
+                    assert low == high
