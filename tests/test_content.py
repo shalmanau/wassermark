@@ -80,3 +80,31 @@ def test_reduced_keys_and_direct_formulas():
     actual += [ndtr(-unit(a.sum(0))@v[0, 0]), ndtr(-np.sum(a*v[0, :3])/np.sqrt(3)),
                chi2.cdf(np.linalg.norm(proj@v[0, 0])**2, 2)]
     np.testing.assert_allclose(full[:, 0, 0], actual, atol=1e-12)
+
+
+def test_spectral_extremum_and_covariance():
+    from research.content.oscillation import proof, weights
+    assert proof() < 1.e-12
+    for m in (3, 7, 9):
+        idx = np.arange(m)
+        c = unit(weights(m)[0])
+        np.testing.assert_allclose(c, np.sqrt(2/m)*np.cos(np.pi*(m-1)*(idx+.5)/m), atol=1e-14)
+        assert np.dot(np.diff(c), np.diff(c)) == pytest.approx(2+2*np.cos(np.pi/m))
+        assert np.abs(np.sum(c)) < 1.e-13
+
+
+def test_replay_public_outputs():
+    import json
+    from pathlib import Path
+    from research.content.report import collect
+    root = Path(__file__).resolve().parents[1]/'research'/'content'
+    inputs = [json.loads((root/(name+'.json')).read_text()) for name in
+              ('scores', 'oscillation', 'summary', 'timing')]
+    a, b, summary, timing = inputs
+    assert collect(a, b) == summary
+    assert all(0 <= count <= summary['n_fresh']
+               for cell in summary['counts'].values() for rec in cell.values()
+               for row in rec['totals'] for count in row)
+    # Replication computed from full 384-dimensional source coordinates alone.
+    hits = [bool(r['marked']['0.01']['fixed'][0][0][0]) for r in b['rows']]
+    assert hits == timing['direct_hits_2027']
