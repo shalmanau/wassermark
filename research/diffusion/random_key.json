@@ -1,0 +1,1989 @@
+{
+  "forecast_sha256": "478b03b8753657683a00210941bcdc94aa6ff0009868617942a5169946b67c5c",
+  "trace_sha256": "a70affe08f700bac256e54aee9c9ed2016194fc981b3078903fbb4ddaecaa158",
+  "rank": 3,
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "methods": {
+    "unigram": {
+      "max_moment_error": 1.0658141036401503e-14,
+      "en": {
+        "n": 48,
+        "terms": {
+          "information": 17.611156638624255,
+          "first": 2.5492947006449307,
+          "second": 5.860569609580703,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.607471773854578,
+        "mean_cosine": 0.1845566151112325,
+        "mean_direction_norm": 0.4489376559869776,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.040482231281595636,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.06794416488011079,
+              "second": 0.3633679415335265,
+              "first_per_sqrt_2kl": 0.01619042410135914,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010162935882344681
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.04371352865533289,
+              "second": 0.17057773905645626,
+              "first_per_sqrt_2kl": 0.01041650256715321,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010104649314530456
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.011334745886661989,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.008583704890053374,
+              "second": 0.06097975736802875,
+              "first_per_sqrt_2kl": 0.0020454121818422127,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010206272500195373
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.004411092437038128,
+              "second": 0.017528998865673537,
+              "first_per_sqrt_2kl": 0.00105111980450364,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010105609647901327
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 4.800508624573241,
+              "second": 16.030046470530117,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.33021948164390186,
+            "mean_cosine": 0.6267188618732252,
+            "mean_direction_norm": 0.8485512043506385,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.06630124452831729,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.12794383851105298,
+                  "second": 0.9938974155619728,
+                  "first_per_sqrt_2kl": 0.008801056583125489,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.01008824571445417
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.08231577591534124,
+                  "second": 0.4665705325712505,
+                  "first_per_sqrt_2kl": 0.005662373506577344,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010056734122130382
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.019614071941710966,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.016163744954660688,
+                  "second": 0.1667940847888143,
+                  "first_per_sqrt_2kl": 0.001111878739896398,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010111582496198474
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.008306410115093508,
+                  "second": 0.04794596517363439,
+                  "first_per_sqrt_2kl": 0.0005713849629364399,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010057251932826512
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 10.182821729262653,
+              "second": 46.352851894694936,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.700460383697009,
+            "mean_cosine": -0.2920859025415579,
+            "mean_direction_norm": 0.17588511333774548,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.053470245919641675,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.27139401276077113,
+                  "second": 2.8739766779067013,
+                  "first_per_sqrt_2kl": 0.018668769754181493,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010187367658720421
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.17460792953504328,
+                  "second": 1.3491461072469935,
+                  "first_per_sqrt_2kl": 0.012011006435198883,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010120429262132628
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01672384902858334,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.03428647800111191,
+                  "second": 0.48230562046969666,
+                  "first_per_sqrt_2kl": 0.002358513207322638,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010236992419408058
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.017619527434899786,
+                  "second": 0.1386416581341439,
+                  "first_per_sqrt_2kl": 0.0012120197402791576,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010121529989721271
+                }
+              }
+            }
+          }
+        }
+      },
+      "de": {
+        "n": 48,
+        "terms": {
+          "information": 17.611156638624255,
+          "first": 0.5012390752828138,
+          "second": 0.08295494287447491,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.11944032602831225,
+        "mean_cosine": 0.12242369007280401,
+        "mean_direction_norm": 0.3751086907323715,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.038035094670237184,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.013359095112367382,
+              "second": 0.005143385172501319,
+              "first_per_sqrt_2kl": 0.0031833405541339737,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010031848008174428
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.008594898296773897,
+              "second": 0.0024144865673044716,
+              "first_per_sqrt_2kl": 0.0020480794602209234,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010020487649593669
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.01069004446369091,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.001687717116621495,
+              "second": 0.0008631536908450924,
+              "first_per_sqrt_2kl": 0.0004021663365712186,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010040241139534522
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.000867303373583546,
+              "second": 0.00024811873186721166,
+              "first_per_sqrt_2kl": 0.00020666983644047456,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010020674028006237
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 2.169714088417389,
+              "second": -36.22227439409096,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.14925123932182405,
+            "mean_cosine": 0.3680220694399606,
+            "mean_direction_norm": 0.7252699856467042,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.06282132877100342,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.05782752842534667,
+                  "second": -2.245859048022651,
+                  "first_per_sqrt_2kl": 0.003977865254447609,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.01003924729925375
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.03720474488646547,
+                  "second": -1.0542855185144135,
+                  "first_per_sqrt_2kl": 0.002559256223020414,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010025343126238165
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.018891647137607867,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.0073056227771761415,
+                  "second": -0.37689604441501695,
+                  "first_per_sqrt_2kl": 0.0005025423669100173,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010049362529111945
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.0037542969839978713,
+                  "second": -0.10834104004637239,
+                  "first_per_sqrt_2kl": 0.00025825221886842305,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010025568895167675
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 2.2776953612273303,
+              "second": -7.771941296648109,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.15667910222618817,
+            "mean_cosine": -0.27220870786228163,
+            "mean_direction_norm": 0.21411088039445533,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.05134632672977722,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.060705460663587625,
+                  "second": -0.48187710390227406,
+                  "first_per_sqrt_2kl": 0.004175833712842513,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.01004164432864463
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.039056332489115934,
+                  "second": -0.2262101233802403,
+                  "first_per_sqrt_2kl": 0.0026866240388463605,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.01002681272078154
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01609061317247955,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.007669205449363236,
+                  "second": -0.08086775281593696,
+                  "first_per_sqrt_2kl": 0.0005275526503890935,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.001005256393804263
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.003941139005719873,
+                  "second": -0.023245923049922266,
+                  "first_per_sqrt_2kl": 0.0002711047893744959,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010027055480838975
+                }
+              }
+            }
+          }
+        }
+      },
+      "cut": {
+        "n": 48,
+        "terms": {
+          "information": 17.611156638624255,
+          "first": 2.3511209002172144,
+          "second": 4.506219751368536,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.5602489125483224,
+        "mean_cosine": 0.18097141065714617,
+        "mean_direction_norm": 0.4450106810723262,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.039853758105053226,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.06266240857011157,
+              "second": 0.2793953325758132,
+              "first_per_sqrt_2kl": 0.014931833686570637,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010150111570775066
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.040315382453741666,
+              "second": 0.13115803208333285,
+              "first_per_sqrt_2kl": 0.009606757856047199,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.010096439950559583
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.011129650516739276,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.00791643585309915,
+              "second": 0.04688762447872913,
+              "first_per_sqrt_2kl": 0.0018864085541273504,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010189972046357226
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.004068188593059378,
+              "second": 0.013478130313661796,
+              "first_per_sqrt_2kl": 0.0009694092018374881,
+              "delta_local": 0.0023829013322818164,
+              "quadratic_local": 0.0010097323579045692
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 3.0363670141479666,
+              "second": 12.889347919772298,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.20886693888227717,
+            "mean_cosine": 0.6217749144575002,
+            "mean_direction_norm": 0.8463635069183483,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.06468035737060737,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.08092568544296103,
+                  "second": 0.7991673392396051,
+                  "first_per_sqrt_2kl": 0.005566751356691439,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010055856590524314
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.052065505195411914,
+                  "second": 0.3751573605528932,
+                  "first_per_sqrt_2kl": 0.003581504686638333,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010035903806264818
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.018908127940837512,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.010223721243662049,
+                  "second": 0.13411483202842714,
+                  "first_per_sqrt_2kl": 0.0007032737973372474,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010070644685298365
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.005253882796991555,
+                  "second": 0.03855211696412645,
+                  "first_per_sqrt_2kl": 0.000361406382015322,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010036231849598932
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 211.33387966349108,
+              "first": 5.830156848565723,
+              "second": -7.13172205087789,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.4010473728931522,
+            "mean_cosine": -0.3075315946315375,
+            "mean_direction_norm": 0.13910896457937885,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.049372482230954445,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.15538616939643868,
+                  "second": -0.4421821314058523,
+                  "first_per_sqrt_2kl": 0.010688771612671571,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010106783099173648
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.09997146599033385,
+                  "second": -0.20757590201285228,
+                  "first_per_sqrt_2kl": 0.006876880818320326,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.010068719697292337
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.015792372819766944,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.01963066327253234,
+                  "second": -0.0742062136021397,
+                  "first_per_sqrt_2kl": 0.0013503626297011165,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.0010134860696672555
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.010088029749933669,
+                  "second": -0.02133102344450807,
+                  "first_per_sqrt_2kl": 0.0006939397916668679,
+                  "delta_local": 0.0006878843628226123,
+                  "quadratic_local": 0.001006934351157607
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "one_way": {
+      "max_moment_error": 1.0658141036401503e-14,
+      "en": {
+        "n": 48,
+        "terms": {
+          "information": 11.2593138915219,
+          "first": 2.6472912019222106,
+          "second": 7.16753490577931,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.7889432284360872,
+        "mean_cosine": 0.04202343882530016,
+        "mean_direction_norm": 0.24896040618896223,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.03525577021830425,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.07055598156759421,
+              "second": 0.444402605563295,
+              "first_per_sqrt_2kl": 0.021027027114733907,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.010212243759984425
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.045393904355177636,
+              "second": 0.20861827096761298,
+              "first_per_sqrt_2kl": 0.013528248583793374,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.010136208911164459
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.009905121844222839,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.008913667937091092,
+              "second": 0.07457884959966712,
+              "first_per_sqrt_2kl": 0.002656442915833982,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.0010268956165216119
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.004580657621295188,
+              "second": 0.021438139908395347,
+              "first_per_sqrt_2kl": 0.001365123266182783,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.0010137464344659296
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": 2.0223085730476082,
+              "second": -19.939078699652356,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.17398060492992784,
+            "mean_cosine": 0.4691796450061094,
+            "mean_direction_norm": 0.7758123057509348,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.06187196453628396,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.05389885566813725,
+                  "second": -1.236265835205398,
+                  "first_per_sqrt_2kl": 0.004636955823236097,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010045912060759929
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.034677137851295746,
+                  "second": -0.5803468246320825,
+                  "first_per_sqrt_2kl": 0.0029832981479750186,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010029618216016011
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01843526574821165,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.006809295129070049,
+                  "second": -0.2074679190328432,
+                  "first_per_sqrt_2kl": 0.0005858083684611512,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010057813072778994
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.0034992384559034725,
+                  "second": -0.05963790402513238,
+                  "first_per_sqrt_2kl": 0.00030104190402293306,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.001002988349199281
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": 4.919287359150589,
+              "second": 23.130875805070353,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.42320969310800544,
+            "mean_cosine": -0.3050838878070171,
+            "mean_direction_norm": 0.14555783779905898,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.050344202153455114,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.13110954623575527,
+                  "second": 1.4341641320010543,
+                  "first_per_sqrt_2kl": 0.011279444922596416,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010113325181732484
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.08435251086649362,
+                  "second": 0.6732472711823789,
+                  "first_per_sqrt_2kl": 0.00725690483811512,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010072818192955172
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01588755451095213,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.016563683653222295,
+                  "second": 0.24067885688062202,
+                  "first_per_sqrt_2kl": 0.0014249851581812638,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010143389181608243
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.008511935187437066,
+                  "second": 0.06918458831822023,
+                  "first_per_sqrt_2kl": 0.0007322876700279787,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010073484794253455
+                }
+              }
+            }
+          }
+        }
+      },
+      "de": {
+        "n": 48,
+        "terms": {
+          "information": 11.2593138915219,
+          "first": 1.1452887952117152,
+          "second": 3.10930997815422,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.34131788710283273,
+        "mean_cosine": 0.01190978746604354,
+        "mean_direction_norm": 0.18026369636498535,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.03481219954157324,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.030524399834009813,
+              "second": 0.19278391719885857,
+              "first_per_sqrt_2kl": 0.009096852863648548,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.010091824637272661
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.019638613988195813,
+              "second": 0.0904995762241569,
+              "first_per_sqrt_2kl": 0.005852681227742238,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.010058928699892849
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.0098381152329438,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.0038562905377299444,
+              "second": 0.03235265182071619,
+              "first_per_sqrt_2kl": 0.001149248070788397,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.0010116361513264156
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.0019817146842633915,
+              "second": 0.009299964800519138,
+              "first_per_sqrt_2kl": 0.00059058874207217,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.0010059471864061222
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": -1.1450764683946204,
+              "second": -32.124952370697656,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": -0.09851172037613247,
+            "mean_cosine": 0.24012842961378236,
+            "mean_direction_norm": 0.6558172933144847,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.055126993065491,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": -0.030518740869486995,
+                  "second": -1.9918162554916146,
+                  "first_per_sqrt_2kl": -0.0026255483801719817,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.009973007416719765
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": -0.019634973155929138,
+                  "second": -0.9350288637015277,
+                  "first_per_sqrt_2kl": -0.001689210317841552,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.009982761876305922
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.016769799787242513,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": -0.0038555756142110097,
+                  "second": -0.3342630378149844,
+                  "first_per_sqrt_2kl": -0.0003316978361529786,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0009965593229237012
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": -0.001981347291189209,
+                  "second": -0.09608592529047089,
+                  "first_per_sqrt_2kl": -0.0001704566775276472,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0009982598752834582
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": -2.2432362150917546,
+              "second": 2.2624976733716395,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": -0.19298716274254624,
+            "mean_cosine": -0.31344242059276617,
+            "mean_direction_norm": 0.12214002028583983,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.050965422346336185,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": -0.059787050600572524,
+                  "second": 0.14027972996915986,
+                  "first_per_sqrt_2kl": -0.0051435213048562495,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.009948616699428566
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": -0.03846545106938258,
+                  "second": 0.06585225728115507,
+                  "first_per_sqrt_2kl": -0.003309209353678676,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.009966932276012547
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.015982583117624103,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": -0.007553178400346041,
+                  "second": 0.02354149312421579,
+                  "first_per_sqrt_2kl": -0.0006498051606711617,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.000993510660252255
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": -0.003881513698819507,
+                  "second": 0.006767144116040612,
+                  "first_per_sqrt_2kl": -0.0003339293075075748,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0009966632112013028
+                }
+              }
+            }
+          }
+        }
+      },
+      "cut": {
+        "n": 48,
+        "terms": {
+          "information": 11.2593138915219,
+          "first": 2.5670656104465834,
+          "second": 7.085148512850092,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.7650344732919542,
+        "mean_cosine": 0.04028741942894745,
+        "mean_direction_norm": 0.2455227719055357,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.03530827921689797,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.06841779769522927,
+              "second": 0.4392944717122572,
+              "first_per_sqrt_2kl": 0.020389807572724815,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.010205848880527366
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.04401825183019743,
+              "second": 0.20622033261501518,
+              "first_per_sqrt_2kl": 0.013118277915105288,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.01013209855578985
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.009890930036223098,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.008643541144106918,
+              "second": 0.07372161172247549,
+              "first_per_sqrt_2kl": 0.002575939983633219,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.001026086780405134
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.004441841775592641,
+              "second": 0.021191721712825698,
+              "first_per_sqrt_2kl": 0.0013237534987060762,
+              "delta_local": 0.0029801905731535383,
+              "quadratic_local": 0.001013331642505143
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": 2.18418380541551,
+              "second": -21.44993946524369,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.18790684310440112,
+            "mean_cosine": 0.5780603620322585,
+            "mean_direction_norm": 0.8267679671614,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.06483474332708093,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.058213177380424384,
+                  "second": -1.329942457600464,
+                  "first_per_sqrt_2kl": 0.005008119903421385,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010049589035216768
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.03745286150808316,
+                  "second": -0.624321938075384,
+                  "first_per_sqrt_2kl": 0.003222095573532299,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010031989916665474
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.019249005148611286,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.007354343617698439,
+                  "second": -0.22318856208296908,
+                  "first_per_sqrt_2kl": 0.0006326992668292499,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010062443986176273
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.003779334206724748,
+                  "second": -0.06415689764018065,
+                  "first_per_sqrt_2kl": 0.0003251387351473495,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010032276451937
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 135.1117666982628,
+              "first": 5.70958627606142,
+              "second": 24.14334121144471,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.4911996554075799,
+            "mean_cosine": -0.29138226501707637,
+            "mean_direction_norm": 0.17737897631115346,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.05070343600690491,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.15217270535250163,
+                  "second": 1.496939168404807,
+                  "first_per_sqrt_2kl": 0.013091523066212427,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.01013146919394933
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.09790400585133016,
+                  "second": 0.702716089300311,
+                  "first_per_sqrt_2kl": 0.008422749322279922,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.010084487543145346
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.0159385890543692,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.019224691294267175,
+                  "second": 0.25121365109640953,
+                  "first_per_sqrt_2kl": 0.0016539134855801162,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.0010166320999828347
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.009879404226816022,
+                  "second": 0.07221287842347837,
+                  "first_per_sqrt_2kl": 0.0008499319770664265,
+                  "delta_local": 0.0008603069148232903,
+                  "quadratic_local": 0.001008526043156861
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "h2": {
+      "max_moment_error": 3.552713678800501e-15,
+      "en": {
+        "n": 48,
+        "terms": {
+          "information": 10.839227858482756,
+          "first": 2.2250972011824364,
+          "second": 5.748340207395913,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.6758492162086901,
+        "mean_cosine": -0.007999184575485145,
+        "mean_direction_norm": 0.11402104383184768,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.03723490342559915,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.059303607022430864,
+              "second": 0.3564094768162474,
+              "first_per_sqrt_2kl": 0.018012829418489692,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.010181772366444792
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.03815441590185022,
+              "second": 0.16731119007646575,
+              "first_per_sqrt_2kl": 0.01158899128921766,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.010116661698448588
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.01059100684854907,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.0074921027066042496,
+              "second": 0.05981200027772826,
+              "first_per_sqrt_2kl": 0.002275645189487759,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0010230323571579583
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.0038501274228230596,
+              "second": 0.017193320050362414,
+              "first_per_sqrt_2kl": 0.0011694345755483252,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0010117736563866225
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 1.3014033655863253,
+              "second": -30.444347534262295,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.11410958595157221,
+            "mean_cosine": 0.29162590041199743,
+            "mean_direction_norm": 0.6846308679200771,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.05986881568817766,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.03468518756366568,
+                  "second": -1.8876151350154604,
+                  "first_per_sqrt_2kl": 0.003041264911559025,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010029687038106647
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.022315557828332874,
+                  "second": -0.8861131793322401,
+                  "first_per_sqrt_2kl": 0.0019566716449378354,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010019226089026887
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.017976607179020256,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.004381942358523403,
+                  "second": -0.31677619234013027,
+                  "first_per_sqrt_2kl": 0.00038421725455541983,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010037204018051797
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.0022518426535863127,
+                  "second": -0.09105922614106371,
+                  "first_per_sqrt_2kl": 0.00019744595689827208,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010019394558355797
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 1.983566929893974,
+              "second": 16.296360431663665,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.17392301807630348,
+            "mean_cosine": -0.3056123022341416,
+            "mean_direction_norm": 0.14419005972810264,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.05063689333854446,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.05286630788561096,
+                  "second": 1.0104094548867066,
+                  "first_per_sqrt_2kl": 0.004635421010224251,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010046742617786843
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.034012823157618846,
+                  "second": 0.4743218667240035,
+                  "first_per_sqrt_2kl": 0.0029823106887473965,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010030005439165858
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.015975554969315624,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.006678848526838293,
+                  "second": 0.16956510566485578,
+                  "first_per_sqrt_2kl": 0.0005856144683377433,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010059213265655954
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.0034322030640869857,
+                  "second": 0.0487425118292686,
+                  "first_per_sqrt_2kl": 0.00030094226040996394,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010030281595290855
+                }
+              }
+            }
+          }
+        }
+      },
+      "de": {
+        "n": 48,
+        "terms": {
+          "information": 10.839227858482756,
+          "first": 1.6836558341675036,
+          "second": 3.951891776458004,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.5113922552608519,
+        "mean_cosine": -0.00582066352649646,
+        "mean_direction_norm": 0.12302005377297455,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.040012519258157284,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.04487303471391414,
+              "second": 0.24502580391286483,
+              "first_per_sqrt_2kl": 0.013629699108959357,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.010137427264422306
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.02887015672765503,
+              "second": 0.11502376204558688,
+              "first_per_sqrt_2kl": 0.008768997950219393,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0100882205697045
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.011601583486449884,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.0056690208524163045,
+              "second": 0.04111979171430038,
+              "first_per_sqrt_2kl": 0.001721903788176192,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0010174087183287973
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.002913261269790638,
+              "second": 0.011820132014736546,
+              "first_per_sqrt_2kl": 0.0008848716113403187,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0010089032409013729
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 0.5420137007841657,
+              "second": -30.342365936971902,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.047524818678101,
+            "mean_cosine": -0.10541863400562786,
+            "mean_direction_norm": 0.4134441008114387,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.054447269826456715,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.014445826229522162,
+                  "second": -1.8812920562790298,
+                  "first_per_sqrt_2kl": 0.0012666382256023086,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010011943201877909
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.009294073154750455,
+                  "second": -0.8831449029615058,
+                  "first_per_sqrt_2kl": 0.0008149224656525976,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010007809738257952
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01705187877927455,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.0018250089535430975,
+                  "second": -0.31571506458752996,
+                  "first_per_sqrt_2kl": 0.0001600203453852995,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010014788406175923
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.0009378564728884532,
+                  "second": -0.09075419857167856,
+                  "first_per_sqrt_2kl": 8.223308517039832e-05,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010007874443727974
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 1.9785086760732398,
+              "second": 8.67036724563906,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.17347950051335181,
+            "mean_cosine": -0.30518649754010013,
+            "mean_direction_norm": 0.14529324431963409,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.0535642498757372,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.052731494585479564,
+                  "second": 0.5375814482669344,
+                  "first_per_sqrt_2kl": 0.004623600317066732,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010046442652826008
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.03392608774672945,
+                  "second": 0.25235970905157096,
+                  "first_per_sqrt_2kl": 0.002974705558711891,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010029844064230303
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.01676976429143721,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.006661816930591227,
+                  "second": 0.090215956153211,
+                  "first_per_sqrt_2kl": 0.0005841211047525251,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010058758906226954
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.00342345067262451,
+                  "second": 0.025933120453909896,
+                  "first_per_sqrt_2kl": 0.00030017483365183566,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010030117171894632
+                }
+              }
+            }
+          }
+        }
+      },
+      "cut": {
+        "n": 48,
+        "terms": {
+          "information": 10.839227858482756,
+          "first": 2.1797687140563102,
+          "second": 5.642682955605882,
+          "abstention": 0.0,
+          "active": 1.0
+        },
+        "eta": 0.6620811783540569,
+        "mean_cosine": -0.0017138068069626887,
+        "mean_direction_norm": 0.1384024235150853,
+        "levels": {
+          "0.01": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.01,
+              "gaussian_threshold": 2.3263478740408408,
+              "gaussian_power_ceiling": 0.1440043087072978,
+              "fixed_rows_fpr_key_sd": 0.03714428479509294,
+              "independent_keys_sd": 0.01436140661634507
+            },
+            "gaussian": {
+              "threshold": 2.3263478740408408,
+              "baseline": 0.01,
+              "first": 0.05809550573767774,
+              "second": 0.34985849958217957,
+              "first_per_sqrt_2kl": 0.01764588171572542,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.01017807267057998
+            },
+            "sphere3": {
+              "threshold": 1.6974097914174997,
+              "baseline": 0.01,
+              "first": 0.03737715459879666,
+              "second": 0.16423593010586512,
+              "first_per_sqrt_2kl": 0.011352906572478573,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.01011428666549227
+            }
+          },
+          "0.001": {
+            "geometry": {
+              "n_active": 48,
+              "alpha": 0.001,
+              "gaussian_threshold": 3.090232306167813,
+              "gaussian_power_ceiling": 0.022810181067840458,
+              "fixed_rows_fpr_key_sd": 0.01059685679842571,
+              "independent_keys_sd": 0.0045620718977236645
+            },
+            "gaussian": {
+              "threshold": 3.090232306167813,
+              "baseline": 0.001,
+              "first": 0.007339477607393547,
+              "second": 0.05871262700728779,
+              "first_per_sqrt_2kl": 0.0022292869658467824,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.001022563703650399
+            },
+            "sphere3": {
+              "threshold": 1.7285867059537394,
+              "baseline": 0.001,
+              "first": 0.00377169469133311,
+              "second": 0.016877298576314922,
+              "first_per_sqrt_2kl": 0.0011456114814046537,
+              "delta_local": 0.0030373918759573192,
+              "quadratic_local": 0.0010115339676777222
+            }
+          }
+        },
+        "groups": {
+          "raw": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 4.437796473384524,
+              "second": -7.480055769184919,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.3891146523100527,
+            "mean_cosine": 0.22458208013067038,
+            "mean_direction_norm": 0.6468667251435977,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.0637965372400785,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.1182767826786491,
+                  "second": -0.46377957237490514,
+                  "first_per_sqrt_2kl": 0.010370739046816674,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.01010352911071336
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.07609624075896475,
+                  "second": -0.21771450321789668,
+                  "first_per_sqrt_2kl": 0.0066722668429280586,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010066638977618897
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.019536839823316443,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.014942460469562623,
+                  "second": -0.07783065747714141,
+                  "first_per_sqrt_2kl": 0.001310184084633385,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010130719222570775
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.007678802476586428,
+                  "second": -0.022372891685966702,
+                  "first_per_sqrt_2kl": 0.0006732923814227391,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010067243235353845
+                }
+              }
+            }
+          },
+          "centered": {
+            "n": 4,
+            "terms": {
+              "information": 130.07073430179307,
+              "first": 8.26390204723671,
+              "second": 67.1667743061869,
+              "abstention": 0.0,
+              "active": 1.0
+            },
+            "eta": 0.7245950532252409,
+            "mean_cosine": -0.14140093933415354,
+            "mean_direction_norm": 0.3794065042924078,
+            "levels": {
+              "0.01": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.01,
+                  "gaussian_threshold": 2.3263478740408408,
+                  "gaussian_power_ceiling": 0.1440043087072978,
+                  "fixed_rows_fpr_key_sd": 0.05596853493752729,
+                  "independent_keys_sd": 0.049749371855331
+                },
+                "gaussian": {
+                  "threshold": 2.3263478740408408,
+                  "baseline": 0.01,
+                  "first": 0.22025069251840115,
+                  "second": 4.164484707968898,
+                  "first_per_sqrt_2kl": 0.019312010398481395,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010194720957831886
+                },
+                "sphere3": {
+                  "threshold": 1.6974097914174997,
+                  "baseline": 0.01,
+                  "first": 0.14170363232440605,
+                  "second": 1.9549561329558796,
+                  "first_per_sqrt_2kl": 0.012424850926282026,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.010125000006570593
+                }
+              },
+              "0.001": {
+                "geometry": {
+                  "n_active": 4,
+                  "alpha": 0.001,
+                  "gaussian_threshold": 3.090232306167813,
+                  "gaussian_power_ceiling": 0.022810181067840458,
+                  "fixed_rows_fpr_key_sd": 0.017225017529596126,
+                  "independent_keys_sd": 0.01580348062927911
+                },
+                "gaussian": {
+                  "threshold": 3.090232306167813,
+                  "baseline": 0.001,
+                  "first": 0.027825302581079563,
+                  "second": 0.6988763675272618,
+                  "first_per_sqrt_2kl": 0.002439776813604366,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.0010246664205624634
+                },
+                "sphere3": {
+                  "threshold": 1.7285867059537394,
+                  "baseline": 0.001,
+                  "first": 0.014299184716371854,
+                  "second": 0.20089622495045079,
+                  "first_per_sqrt_2kl": 0.0012537804116520928,
+                  "delta_local": 0.0008768195086091703,
+                  "quadratic_local": 0.001012615029876039
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "de_bootstrap": {
+    "boot": 3000,
+    "seed": 715,
+    "skipped": 0,
+    "ci95": {
+      "unigram": [
+        -0.040050916363612556,
+        0.2808815963872908
+      ],
+      "one_way": [
+        0.15020609099919607,
+        0.5444267257930318
+      ],
+      "h2": [
+        0.31075061856062375,
+        0.7176856293363425
+      ],
+      "h2_minus_best": [
+        -0.022940874641690576,
+        0.3614890784378897
+      ]
+    }
+  },
+  "decision": {
+    "eta": {
+      "unigram": 0.11944032602831225,
+      "one_way": 0.34131788710283273,
+      "h2": 0.5113922552608519
+    },
+    "gain": 0.17007436815801913,
+    "local_response_gate": false,
+    "gaussian_rank_gate": false
+  }
+}

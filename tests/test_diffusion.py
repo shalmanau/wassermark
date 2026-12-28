@@ -388,3 +388,63 @@ def test_companion_worker_matches_complete_batches_and_schedule(tmp_path):
     np.savez(b, **x, duration=200.)
     with pytest.raises(ValueError, match="Different draw"):
         equal_draw(a, b)
+
+
+@pytest.mark.parametrize("law", ["gaussian", "sphere3"])
+def test_random_key_local_power_and_abstention_match_quadrature(law):
+    import math
+    import numpy as np
+    from scipy.integrate import quad
+    from scipy.special import expit
+    from scipy.stats import norm
+    pytest.importorskip("tokenizers")
+    from research.diffusion.random_key import local_terms, path_features, power
+
+    # Position 1 committed first. It sets the scale of the next two logits.
+    # Three output directions are +/-e1 and the fourth output abstains.
+    first = np.array([-1., -1., 1., 1.])
+    second = np.array([-1., 1., -1., 1.])
+    amt = np.array([.5, .5, 2., 2.])
+    sign = np.array([1., 1., 0., -1.])
+    basis = np.eye(3)[0]
+    weights = np.array([-1., 1., -.5, .5, -2., 2.])[:, None]*basis*math.sqrt(3)
+    completion = np.array([[2, 0], [3, 0], [4, 1], [5, 1]])
+    positions = np.zeros((4, 1), dtype=int)
+    scores = np.zeros((4, 1, 2))
+    steps = [(positions+1, np.tile([0, 1], (4, 1, 1)), scores),
+             (positions, np.array([[2, 3], [2, 3], [4, 5], [4, 5]])[:, None, :], scores)]
+    s, c = path_features(completion, steps, weights)
+    np.testing.assert_allclose(s[:, 0], first+amt*second)
+    np.testing.assert_allclose(c[:, 0, 0], 1+amt**2)
+    means = {k: a.mean() for k, a in local_terms(s, c, sign[:, None]*basis).items()}
+    alpha = .10
+    expected = power(means, alpha, law)
+    upper = np.inf if law == "gaussian" else math.sqrt(3)
+
+    def actual(delta):
+        def weighted_density(x):
+            g1 = x*sign
+            p = expit(2*delta*g1*first)*expit(2*delta*g1*second*amt)
+            density = norm.pdf(x) if law == "gaussian" else 1/(2*math.sqrt(3))
+            return density*p[sign != 0].sum()
+        return quad(weighted_density, expected["threshold"], upper, epsabs=1e-14, epsrel=1e-14)[0]
+
+    h = 2.e-4
+    lower, base, higher = actual(-h), actual(0.), actual(h)
+    assert base == pytest.approx(expected["baseline"], abs=1e-12)
+    assert (higher-lower)/(2*h) == pytest.approx(expected["first"], abs=1e-6)
+    assert (higher+lower-2*base)/(h*h) == pytest.approx(expected["second"], abs=1e-6)
+
+
+def test_random_key_fpr_variance_accepts_equal_opposite_and_zero_directions():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.random_key import geometry
+
+    e = np.eye(3)[0]
+    v = np.stack((e, e, -e, 0*e))
+    for alpha in (.01, .001):
+        sample = geometry(v, alpha)
+        # Two rejections on g1>z, one on g1<-z, none on the remaining keys.
+        exact = 5*alpha/16-(3*alpha/4)**2
+        assert sample["fixed_rows_fpr_key_sd"]**2 == pytest.approx(exact, abs=1e-12)
