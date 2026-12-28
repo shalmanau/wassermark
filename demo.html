@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Метка в порядке вопросов · Wassermark</title>
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo/main.css">
+<script defer src="demo/data.js"></script>
+<script defer src="demo/math.js"></script>
+<script defer src="demo/app.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Wassermark</a> · Демонстрация</nav>
+<h1>Метка в порядке вопросов</h1>
+<p>Метка меняет только порядок 12 вопросов об астрономии. Переведите их или уберите несколько и сравните два детектора.</p>
+<noscript><p class="alert">Для расчёта нужен JavaScript. Можно скачать страницу вместе с папкой demo и открыть локально.</p></noscript>
+<section id="demo" hidden>
+  <div class="group" id="mark" role="group" aria-labelledby="markLabel">
+    <strong id="markLabel">Порядок</strong>
+    <div>
+      <button data-mark="original">Без метки</button>
+      <button data-mark="h5">Метка H5b</button>
+      <button data-mark="h1">Метка H1</button>
+    </div>
+  </div>
+  <div class="group" id="language" role="group" aria-labelledby="langLabel">
+    <strong id="langLabel">Карточки</strong>
+    <div>
+      <button data-variant="en" aria-label="English"><span class="long">English</span><span class="short">EN</span></button>
+      <button data-variant="ru" aria-label="Русский"><span class="long">Русский</span><span class="short">RU</span></button>
+      <button data-variant="be" aria-label="Беларуская"><span class="long">Беларуская</span><span class="short">BE</span></button>
+      <button data-variant="para">Пересказ EN</button>
+    </div>
+  </div>
+  <div class="group" id="edits" role="group" aria-labelledby="editLabel">
+    <strong id="editLabel">Правки</strong>
+    <div>
+      <button id="drop">Убрать 3</button>
+      <button id="swap">3 обмена</button>
+      <button id="mix">Перемешать</button>
+      <button id="undo" aria-label="Отменить последнюю правку" title="Отменить последнюю правку"><span class="long">Отменить</span><span class="short">↶</span></button>
+    </div>
+  </div>
+  <small>Выбор порядка вернёт все 12 вопросов, сохранив язык.</small>
+  <section class="results" aria-label="Результаты проверки">
+    <div class="toolbar">
+      <strong id="count"></strong>
+      <label>Порог <select id="alpha">
+        <option value="0.01">1%</option>
+        <option value="0.001">0,1%</option>
+      </select></label>
+    </div>
+    <div class="scores" aria-live="polite" aria-atomic="true">
+      <div id="h5">
+        <strong>H5b · Позиции</strong>
+        <div class="status"></div>
+        <span class="p"></span>
+      </div>
+      <div id="h1">
+        <strong>H1 · Сортировка</strong>
+        <div class="status"></div>
+        <span class="p"></span>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>Как читать результат</summary>
+    <p>Чем меньше <i>p</i>, тем реже такой сильный сигнал встретился бы при независимом случайном ключе. При <i>p</i> не выше выбранного порога показываем «Есть сигнал». Это не вероятность авторства. Порог относится к одной заранее выбранной проверке. После множества правок и выбора лучшего из двух тестов такая гарантия теряется.</p>
+    <p><b>H5b</b> назначает каждому вопросу место с учётом смысла. Соседние места похожи, и при проверке допускаются пропуски. Детектор знает исходную длину 12. Сейчас <span id="evidence"></span>. Для сравнения использованы 19 999 случайных матриц. До 1% показано точное значение рангового теста, выше — интервал шириной до 0,5 процентного пункта.</p>
+    <p><b>H1</b> сортирует вопросы по одному числу, зависящему от смысла и ключа. Детектор считает пары, где порядок нарушен. Сейчас таких пар <span id="pairs"></span>. Значение <i>p</i> вычислено по точному распределению числа нарушений среди всех перестановок.</p>
+    <p>Метка встроена в английский оригинал. Варианты карточек подготовлены заранее. Для всех 48 формулировок использована одна модель MiniLM. Браузер заново вычисляет порядок и оценки по сохранённым скалярным произведениям без отправки данных на сервер.</p>
+  </details>
+  <div class="heading">
+    <h2>Карточки</h2>
+    <button id="reset">Сбросить всё</button>
+  </div>
+  <small>Меняйте текст отдельной карточки через меню. Для перестановки используйте мышь или стрелки.</small>
+  <ol id="items"></ol>
+</section>
+<p id="error" class="alert" role="alert" hidden></p>
+<footer>
+  <p>Вопросы специально составлены для показа. Они не входят в научный тест. Демонстрационный ключ 2027 опубликован. Метод подходит только для независимых пунктов со свободным порядком.</p>
+  <a href="https://github.com/shalmanau/wassermark/blob/main/research/semantic/DEMO.md">Как повторить</a> ·
+  <a href="https://github.com/shalmanau/wassermark/blob/main/research/semantic/results/demo_check.json">Сверка с Python</a> ·
+  <a href="index.html">Результаты исследования</a>
+</footer>
+</main>
+</body>
+</html>
