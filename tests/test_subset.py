@@ -43,3 +43,27 @@ def test_subset_matches_individual_controls():
                     else:
                         ref=evidence_log(slot_scores(row,key,whiten=method=='W_cond'),conditional=True)
                     assert results[method][i,label]==pytest.approx(ref,abs=1.e-9)
+
+def test_merge_safety_and_gates():
+    from research.assignment.comparisons import merge,external_report,diagnostics,subset_report
+    r=np.random.default_rng(1285)
+    x=r.normal(size=(300,2))
+    good=x.copy()
+    good[150:,1]+=10
+    other=x.copy()
+    other[150:,1]=-100
+    scores={}
+    for s in ('trans','trans_delete','trans_swap'):
+        merge(scores,{s:dict(W_dp=good,M_dp=good,W_linear=good,M_linear=good,W_cond=good,
+                             W_diag=other,M_diag=other,H7_X=good,semfield_blocks3=other,
+                             raw_rank=other,raw_trend=other,U_linear6=good)})
+    with pytest.raises(ValueError):
+        merge(scores,{'trans':{'W_dp':good}})
+    with pytest.raises(ValueError):
+        merge(scores,{'trans':{'other':x[:20]}})
+    with pytest.raises(ValueError):
+        external_report({'rus':scores})
+    both=external_report(dict(rus=scores,qqp=scores))
+    assert all(x['passed'] for x in both['comparisons'])
+    assert subset_report(scores)['path_pass']
+    assert diagnostics(scores,scores)['linear']['W_linear']['useful']
