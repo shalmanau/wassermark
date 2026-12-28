@@ -74,3 +74,50 @@ def test_impossible_and_zero_support():
     out = posterior([(0, 1), (1, 2)], np.eye(2), cond)
     assert out.mass == 1.
     assert out.tc == 0.
+
+
+def test_data_builder_without_source_rows():
+    from research.semantic_payload.span_data import allowed, balanced, documents, section
+
+    assert section('{"test":[1],"val": [2]}', 'val') == [2]
+    assert allowed('Please play music')
+    assert not allowed('a'*2+'@example.edu')
+    assert not allowed('digit 1234567')
+    d = balanced(True)
+    assert d.shape == (22, 10)
+    for row in d.T:
+        assert np.array_equal(np.bincount(row), np.full(11,2))
+    names = np.array([f'word {i}' for i in range(440)]).reshape(10,11,4)
+    examples = documents(names, True)
+    ids = {x for e in examples for key in ('query','sibling_query') for x in e[key]}
+    assert len(ids) == 440
+
+
+def test_repeated_matches_keep_positions():
+    from research.semantic_payload.span_reader import make_windows
+
+    spans, records, factors = make_windows('This is short. This is short.')
+    assert records.count('this is short') == 2
+    assert spans[0].tolist() == [0,3]
+    assert spans[3].tolist() == [3,6]
+    for size in (3,6,9,12,18):
+        assert factors[factors[:,0]==size,1].sum() == pytest.approx(1.)
+
+
+def test_same_costs_if_quotes_change():
+    from research.semantic_payload.span_reader import SpanReader
+
+    class Demo:
+        def encode(self, text):
+            rng = np.random.default_rng(sum(ord(c) for c in text))
+            v = rng.normal(size=16)
+            return v / np.linalg.norm(v)
+
+    train = np.array([f'something {i}' for i in range(1760)]).reshape(10,11,16)
+    reader = SpanReader(Demo(),train)
+    a = ' '.join(f'“word the new {i}”' for i in range(10))
+    b = a.replace('“','').replace('”','')
+    before, _ = reader.read(a)
+    after, _ = reader.read(b)
+    for name in before:
+        assert np.array_equal(before[name].costs, after[name].costs)

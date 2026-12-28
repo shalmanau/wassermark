@@ -119,3 +119,14 @@ def test_cli_refusal_and_options():
         channel.write(256)
     with pytest.raises(ValueError):
         channel.write(-1)
+
+
+def test_confirm_distinct_uniform_labels():
+    from research.semantic_payload.confirm_prepare import labels, external_ids, PER_KEY
+
+    m = labels()
+    assert len(set(m)) == 96
+    assert min(m) >= 0 and max(m) < 65536
+    groups = external_ids()
+    assert len(set(groups)) == 12
+    assert np.bincount(np.array(groups)//PER_KEY).tolist() == [4,4,4]
