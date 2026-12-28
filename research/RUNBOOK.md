@@ -56,3 +56,28 @@ kaggle kernels output "$KAGGLE_USER/wassermark-qwen-check" -p "$ROOT/result"
 | H2c-2 | [diffusion/qwen_fact.json](diffusion/qwen_fact.json) | `--data tune.jsonl <путь>` | `--cpu` |
 
 Вариант для T4 собирается без `--cpu`, при отправке через CLI указывается `--accelerator NvidiaTeslaT4` и лимит времени. Не дублировать задание, остающееся в очереди. Сохранить `source_manifest.json` и сверить версию перед переносом результатов. Полученные JSONL с текстами держать вне репозитория. Нулевые наблюдения и ошибки сохранять в отчёте. Хронология в [LOG.md](LOG.md). По уточнённому запросу пользователя работа с GitHub Pages и интерфейсом приостановлена. Продолжаются испытания основной научной программы. Вести журналы в research/, исходники и отчёты отправлять в main.
+
+## Продолжение после R2
+
+Текстовые входы, кэши моделей и ключи держим вне репозитория. Все инструкции рассчитаны на запуск из корня. Для исследований нужна установка `python -m pip install -e '.[research]'`. Тексты демонстрации двух исправленных предложений доступны без загрузки модели.
+
+```bash
+python -m research.sentence_payload.cli encode --value 2026 > "$ROOT/sky.txt"
+python -m research.sentence_payload.demo 3 11 < "$ROOT/sky.txt" | python -m research.sentence_payload.cli decode
+python -m research.payload_wide.cli encode research/payload_wide/example.txt --key 2027 --value 176 --bits 16 > "$ROOT/list.txt"
+python -m research.payload_wide.cli decode "$ROOT/list.txt" --key 2027 --alpha 0.001
+```
+
+У S9n подготовленный рассказ о небе. Для списка у S4 семантически независимые компоненты. Не смешивайте односегментные нормализованные строки [B6](false_positive/RESULTS.md) и полные ответы [S9n](sentence_payload/NEG_PLAN.md). Параметры, порядок подготовки, публикация только хешей и агрегатов приведены в [S8](syndrome_words/README.md) и [S9n](sentence_payload/README.md).
+
+| Задача | План и подробности |
+|---|---|
+| Слепая оценка 216 ответов и однословные изменения | [B5q](paired_prose/RESULTS_QUALITY.md) |
+| Проверка перефраза и перевода | [R1](rewriting/PLAN.md), [английский](rewriting/EN.md), [русский](rewriting/RU.md), [контроль по 21 мысли](rewriting/EDITORIAL.md) |
+| 120 ответов с контролем длины | [R2L](length/RESULTS.md), сборка [пилота](length/pilot.json) |
+| Реальное встраивание 8 и 16 бит | [R2S](walsh_clock/R2S.md), [профиль](walsh_clock/r2s.json), [7B](qwen7/PLAN.md) |
+| Проверка наличия без числа и поиск обеих ширин | [S5-L0](joint_payload/PLAN.md) |
+| Передача через содержание, без перестановки списка | [S6](semantic_payload/README.md) |
+| Два байта в порядке фраз, пропуски и перевод | [S4](payload_wide/README.md) |
+
+Тестирование всех установленных модулей — `python -m pytest -q`. Учесть, что отдельные эксперименты зависят от сетевых весов и оборудования. Параметры CUDA и контрольные суммы указаны в каталогах. Никогда не загружать локальные ключи в бандл ноутбука. После записи всех ответов зарегистрированных пилотов для анализа сверить идентификаторы источников, точную версию модели и токенизацию. При несовпадении Plain не объединять его как общий контроль.
