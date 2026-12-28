@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
+from wassermark.minilm import MiniLM
+
 
 def norm(text):
     return re.sub(r"\W+", "", text.casefold())
@@ -79,44 +81,6 @@ def load(root, dataset):
     if dataset == "paws":
         return list(unique(paws(root)))
     raise ValueError(dataset)
-
-
-class MiniLM:
-    """One deterministic mean-pooled, L2-normalized vector per input."""
-
-    def __init__(self, path):
-        import onnxruntime as ort
-        from tokenizers import Tokenizer
-
-        onnx = path / "onnx/model_quint8_avx2.onnx"
-        tokenizer = path / "tokenizer.json"
-        files = {
-            onnx: "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
-            tokenizer: "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
-        }
-        for file, digest in files.items():
-            if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
-                raise ValueError(f"Unexpected model artifact {file}")
-        self.tokenizer = Tokenizer.from_file(str(tokenizer))
-        self.tokenizer.enable_truncation(max_length=128)
-        self.tokenizer.no_padding()
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = opts.inter_op_num_threads = 1
-        opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
-        self.session = ort.InferenceSession(
-            str(onnx), sess_options=opts, providers=["CPUExecutionProvider"]
-        )
-
-    def encode(self, text):
-        tokens = self.tokenizer.encode(text)
-        inputs = {
-            "input_ids": np.asarray([tokens.ids], dtype=np.int64),
-            "attention_mask": np.asarray([tokens.attention_mask], dtype=np.int64),
-            "token_type_ids": np.asarray([tokens.type_ids], dtype=np.int64),
-        }
-        hidden = self.session.run(["last_hidden_state"], inputs)[0]
-        vector = hidden[0].mean(axis=0)
-        return vector / np.linalg.norm(vector)
 
 
 def build(model, rows, out):

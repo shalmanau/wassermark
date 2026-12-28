@@ -7,7 +7,6 @@ import hashlib
 import json
 from pathlib import Path
 import time
-from itertools import chain
 
 import numpy as np
 
