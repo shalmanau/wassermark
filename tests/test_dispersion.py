@@ -337,3 +337,27 @@ def test_cards_speed_comparison_checks_sources_and_batch():
     candidates[3]["completion"] = "   "
     with pytest.raises(ValueError, match="empty"):
         verify_generation({"mdlm": candidates}, b)
+
+
+def test_full_headline_words_are_required():
+    from research.dispersion.descriptions import repeats, words
+
+    title = words("A new approach to risk")
+    assert repeats(title, words("Reuters – A NEW approach, to risk. More later."))
+    assert not repeats(title, words("A new approach to risky behavior"))
+    assert not repeats(title, words("A new and bold approach to risk"))
+    assert not repeats(title, words(""))
+
+
+def test_description_groups_do_not_mix_clean_controls():
+    from research.dispersion.descriptions import bucket, columns
+
+    base = np.arange(6 * 12 * 4).reshape(6, 12, 4)
+    clean = columns(base)
+    for group in range(6):
+        for variant in range(4):
+            np.testing.assert_array_equal(clean[4 * group + variant], base[group, :, variant])
+    mask = np.array([True, False, False, True, True, False])
+    tp = np.array([True, True, True, False, False, True])
+    fp = np.repeat(~mask, 4)
+    assert bucket(mask, tp, fp) == {"groups": 3, "tp": 1, "negatives": 12, "fp": 0}
