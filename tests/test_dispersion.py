@@ -123,3 +123,16 @@ def test_reject_invalid_inputs():
         span_energy([], [0])
     with pytest.raises(ValueError):
         analytic_pvalue(np.ones((5, 2)), np.ones((4, 2)), "trait_pos")
+
+
+def test_replacement_energy_matches_direct_recomputation():
+    from research.dispersion.refinement import replacement_pvalues
+
+    rng = np.random.default_rng(7630)
+    for n in (1, 4, 12):
+        others = normalized(rng, (n, 64))
+        candidates = np.vstack([normalized(rng, (5, 64)), others[0]])
+        g = key_for(42, 64, n + 1, "dispersion")
+        p = replacement_pvalues(others, candidates, g)
+        ref = [analytic_pvalue(np.vstack([others, x]), g) for x in candidates]
+        np.testing.assert_allclose(p, ref, rtol=1e-10, atol=1e-13)

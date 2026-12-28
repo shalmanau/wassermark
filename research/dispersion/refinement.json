@@ -1,0 +1,280 @@
+{
+  "reuses_pilot": true,
+  "gate_h4_3": false,
+  "summary": {
+    "en": {
+      "auroc": {
+        "initial": 0.8389583333333333,
+        "refined": 0.850625,
+        "joint": 0.89375
+      },
+      "refined_minus_initial": {
+        "delta": 0.011666666666666665,
+        "lo": 0.006458333333333333,
+        "hi": 0.017083333333333336,
+        "n_sources": 40
+      },
+      "refined_minus_joint": {
+        "delta": -0.04312500000000001,
+        "lo": -0.08146354166666668,
+        "hi": -0.0037447916666667374,
+        "n_sources": 40
+      }
+    },
+    "de": {
+      "auroc": {
+        "initial": 0.70375,
+        "refined": 0.708125,
+        "joint": 0.765625
+      },
+      "refined_minus_initial": {
+        "delta": 0.004375,
+        "lo": -0.011666666666666669,
+        "hi": 0.019791666666666666,
+        "n_sources": 40
+      },
+      "refined_minus_joint": {
+        "delta": -0.0575,
+        "lo": -0.10979687500000003,
+        "hi": -0.005833333333333336,
+        "n_sources": 40
+      }
+    }
+  },
+  "by_seed": [
+    {
+      "seed": 42,
+      "language": "en",
+      "method": "initial",
+      "auroc": 0.82375,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 8,
+      "tp_at_analytic_0.1pct": 3,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 42,
+      "language": "en",
+      "method": "refined",
+      "auroc": 0.83625,
+      "changed": 105,
+      "slots": 480,
+      "tp_at_analytic_1pct": 8,
+      "tp_at_analytic_0.1pct": 3,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 42,
+      "language": "en",
+      "method": "joint",
+      "auroc": 0.9175,
+      "changed": 286,
+      "slots": 480,
+      "tp_at_analytic_1pct": 3,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 42,
+      "language": "de",
+      "method": "initial",
+      "auroc": 0.68875,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 1,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 42,
+      "language": "de",
+      "method": "refined",
+      "auroc": 0.709375,
+      "changed": 105,
+      "slots": 480,
+      "tp_at_analytic_1pct": 1,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 42,
+      "language": "de",
+      "method": "joint",
+      "auroc": 0.779375,
+      "changed": 286,
+      "slots": 480,
+      "tp_at_analytic_1pct": 0,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "en",
+      "method": "initial",
+      "auroc": 0.848125,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 10,
+      "tp_at_analytic_0.1pct": 2,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "en",
+      "method": "refined",
+      "auroc": 0.853125,
+      "changed": 98,
+      "slots": 480,
+      "tp_at_analytic_1pct": 12,
+      "tp_at_analytic_0.1pct": 2,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "en",
+      "method": "joint",
+      "auroc": 0.8625,
+      "changed": 285,
+      "slots": 480,
+      "tp_at_analytic_1pct": 3,
+      "tp_at_analytic_0.1pct": 1,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "de",
+      "method": "initial",
+      "auroc": 0.715625,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 4,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 1,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "de",
+      "method": "refined",
+      "auroc": 0.71375,
+      "changed": 98,
+      "slots": 480,
+      "tp_at_analytic_1pct": 3,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 1,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 1729,
+      "language": "de",
+      "method": "joint",
+      "auroc": 0.748125,
+      "changed": 285,
+      "slots": 480,
+      "tp_at_analytic_1pct": 1,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "en",
+      "method": "initial",
+      "auroc": 0.845,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 6,
+      "tp_at_analytic_0.1pct": 2,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "en",
+      "method": "refined",
+      "auroc": 0.8625,
+      "changed": 122,
+      "slots": 480,
+      "tp_at_analytic_1pct": 6,
+      "tp_at_analytic_0.1pct": 2,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "en",
+      "method": "joint",
+      "auroc": 0.90125,
+      "changed": 286,
+      "slots": 480,
+      "tp_at_analytic_1pct": 2,
+      "tp_at_analytic_0.1pct": 1,
+      "fp_at_analytic_1pct": 1,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "de",
+      "method": "initial",
+      "auroc": 0.706875,
+      "changed": 0,
+      "slots": 480,
+      "tp_at_analytic_1pct": 2,
+      "tp_at_analytic_0.1pct": 1,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "de",
+      "method": "refined",
+      "auroc": 0.70125,
+      "changed": 122,
+      "slots": 480,
+      "tp_at_analytic_1pct": 2,
+      "tp_at_analytic_0.1pct": 1,
+      "fp_at_analytic_1pct": 0,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    },
+    {
+      "seed": 2026,
+      "language": "de",
+      "method": "joint",
+      "auroc": 0.769375,
+      "changed": 286,
+      "slots": 480,
+      "tp_at_analytic_1pct": 1,
+      "tp_at_analytic_0.1pct": 0,
+      "fp_at_analytic_1pct": 1,
+      "fp_at_analytic_0.1pct": 0,
+      "n": 40
+    }
+  ]
+}
