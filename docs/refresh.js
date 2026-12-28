@@ -17,6 +17,7 @@
           if (open.includes(d.querySelector("summary")?.textContent)) d.open = true;
         });
         now.replaceWith(next);
+        document.dispatchEvent(new Event("journal-updated"));
       }
     } catch { /* The last good snapshot remains readable offline. */ }
     finally { pending = false; }
