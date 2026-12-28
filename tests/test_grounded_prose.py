@@ -40,3 +40,14 @@ def test_temperature():
     assert gen.Temperature(Reader(),.75).draw(torch.tensor([0.,.75,-.75]),7,[])==7
     with pytest.raises(ValueError):
         gen.Temperature(Reader(),0.)
+
+
+def test_s13_prompts():
+    from pathlib import Path
+    from research.grounded_prose.examples import requests
+    tasks=requests(Path('research/semantic_examples/pilot.jsonl'))
+    assert len(tasks)==12
+    assert {t['channel'] for t in tasks}=={'plain'}
+    assert {t['bits'] for t in tasks}=={0}
+    assert [t['seed'] for t in tasks[::2]]==[t['seed'] for t in tasks[1::2]]
+    assert {t['arm'] for t in tasks}=={'plain','marked'}
