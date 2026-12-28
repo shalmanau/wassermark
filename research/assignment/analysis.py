@@ -45,6 +45,8 @@ def rank_weight(scores,m,alpha):
 
 def null_p(name,scores,m,n):
     """Secondary checks. Order-only p-values require shuffled null inputs."""
+    if name in ('U_linear6','R_linear6','U_step6','R_step6','left6','left3','H7_X'):
+        return 'gaussian',ndtr(-scores)
     if name.endswith(('_trend','_diag','_linear')):
         return 'gaussian',ndtr(-scores)
     if name.endswith(('_refit','_rank')):
