@@ -1,0 +1,3357 @@
+{
+  "meta": {
+    "lang": "en",
+    "documents": 192,
+    "sentences": 663,
+    "distinct": 614,
+    "library": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "sentencepiece": "0.2.3"
+    },
+    "para": {
+      "processed": 614,
+      "elapsed": 1319.0664813069998,
+      "empty": 0
+    },
+    "forward": {
+      "processed": 614,
+      "elapsed": 339.4128948819998,
+      "empty": 0
+    },
+    "roundtrip": {
+      "processed": 606,
+      "elapsed": 235.11104938900098,
+      "empty": 0
+    }
+  },
+  "sha256": "b7a7af2046c7fbd33ab5773cae5f5b2fa7910b602fa28935a21b00bfb6cb4872",
+  "transformations": {
+    "middle": {
+      "n": 192,
+      "changed": 192,
+      "mean_distance": 0.13209998980416474,
+      "mean_cosine": 0.9927355563268065,
+      "median_worst_sentence": 0.9878431856632233
+    },
+    "para": {
+      "n": 192,
+      "changed": 192,
+      "mean_distance": 0.2973322581801015,
+      "mean_cosine": 0.9799149089182416,
+      "median_worst_sentence": 0.9740045666694641
+    },
+    "forward": {
+      "n": 192,
+      "changed": 192,
+      "mean_distance": 1.0000864391971485,
+      "mean_cosine": 0.8786505588019887,
+      "median_worst_sentence": 0.8566154539585114
+    },
+    "roundtrip": {
+      "n": 192,
+      "changed": 192,
+      "mean_distance": 0.3958797128464868,
+      "mean_cosine": 0.8989463768278559,
+      "median_worst_sentence": 0.862290233373642
+    },
+    "ar": {
+      "middle": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.19808228450865814,
+        "mean_cosine": 0.9906668917586406,
+        "median_worst_sentence": 0.9880693554878235
+      },
+      "para": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.30947494317953234,
+        "mean_cosine": 0.9827824638535579,
+        "median_worst_sentence": 0.9800430238246918
+      },
+      "forward": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 1.000719094802555,
+        "mean_cosine": 0.8766527896126112,
+        "median_worst_sentence": 0.8703286945819855
+      },
+      "roundtrip": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.39942148590973153,
+        "mean_cosine": 0.8949507735669613,
+        "median_worst_sentence": 0.8768301904201508
+      }
+    },
+    "fast": {
+      "middle": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.06611769509967132,
+        "mean_cosine": 0.9948042208949724,
+        "median_worst_sentence": 0.9872787296772003
+      },
+      "para": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.2851895731806706,
+        "mean_cosine": 0.9770473539829254,
+        "median_worst_sentence": 0.9618916213512421
+      },
+      "forward": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.999453783591742,
+        "mean_cosine": 0.8806483279913664,
+        "median_worst_sentence": 0.8414551615715027
+      },
+      "roundtrip": {
+        "n": 96,
+        "changed": 96,
+        "mean_distance": 0.3923379397832421,
+        "mean_cosine": 0.9029419800887505,
+        "median_worst_sentence": 0.8475647270679474
+      }
+    }
+  },
+  "detection": {
+    "ar": {
+      "0.01": {
+        "local": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "absolute": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        },
+        "scan": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "raw": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        },
+        "unigram": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        },
+        "unigram_z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 6,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        },
+        "hist": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "first": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "cluster": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "direction": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "energy": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "pairs": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "0.001": {
+        "local": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "absolute": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "scan": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "raw": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "unigram": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "unigram_z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        },
+        "hist": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "first": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "cluster": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "direction": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "energy": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "pairs": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        }
+      }
+    },
+    "fast": {
+      "0.01": {
+        "local": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 11,
+              "retained": 11
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 9,
+              "retained": 9
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "absolute": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 11,
+              "retained": 11
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "scan": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 11,
+              "retained": 11
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "raw": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "unigram": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 6
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          }
+        },
+        "unigram_z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 9,
+              "retained": 9
+            },
+            "plain": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 9,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 4,
+              "retained": 2
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            }
+          }
+        },
+        "hist": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "first": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "cluster": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "direction": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "energy": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 8,
+              "retained": 8
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "pairs": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "0.001": {
+        "local": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 6,
+              "retained": 6
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "absolute": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 11,
+              "retained": 11
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "scan": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 11,
+              "retained": 11
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "raw": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "unigram": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 5,
+              "retained": 5
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 3,
+              "retained": 3
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "unigram_z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 7,
+              "retained": 7
+            },
+            "plain": {
+              "n": 12,
+              "hits": 2,
+              "retained": 1
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 6,
+              "retained": 6
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "hist": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "first": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "cluster": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "direction": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 6,
+              "retained": 6
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "energy": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 4,
+              "retained": 4
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "pairs": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        },
+        "z": {
+          "clean": {
+            "marked": {
+              "n": 12,
+              "hits": 2,
+              "retained": 2
+            },
+            "plain": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            }
+          },
+          "middle": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "para": {
+            "marked": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "forward": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 0
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          },
+          "roundtrip": {
+            "marked": {
+              "n": 12,
+              "hits": 1,
+              "retained": 1
+            },
+            "plain": {
+              "n": 12,
+              "hits": 0,
+              "retained": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
