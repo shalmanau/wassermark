@@ -222,5 +222,5 @@ def test_synthetic_end_to_end_and_batch_stability(tmp_path):
     publish_csv(tmp_path/'test.csv',rows)
     with (tmp_path/'test.csv').open() as fp:
         table=list(csv.DictReader(fp))
-    assert len(rows)==len(table)==7*13*2*2
+    assert len(rows)==len(table)==7*15*2*2
     assert {r['mode'] for r in table}=={'gaussian','gaussian_mc','cal','insufficient','markov','uniform_order'}

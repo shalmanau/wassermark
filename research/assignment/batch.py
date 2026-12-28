@@ -14,6 +14,7 @@ from scipy.optimize import linear_sum_assignment
 
 from wassermark.smooth import smooth_log, smooth_root
 from wassermark.assignment import slot_key
+from wassermark.linear import score as linear_score
 
 SKIP = -1.e100
 SEEDS = (2027,2039,2053)
@@ -137,7 +138,7 @@ def embed(features):
     return orders
 
 
-def score(features,orders,source_ok=None):
+def score(features,orders,source_ok=None,*,linear=False):
     """Larger score = stronger signal. A failed embedding cannot count as a TP."""
     out={}
     def add(name,value,method,extra=True):
@@ -160,6 +161,8 @@ def score(features,orders,source_ok=None):
         ordered=gather(s,orders[method])
         profile='ma1' if method=='M' else 'iid'
         add(method+'_dp',smooth_log(ordered,profile),method)
+        if linear and method in ('W','M'):
+            add(method+'_linear',linear_score(ordered,profile=profile),method)
         # Diagonal under correlated slots has variance m-1 for full observed
         # prefix of m>=2 slots. All m diagonal terms are in distinct rows.
         variance=m-1 if method=='M' else m
@@ -168,7 +171,7 @@ def score(features,orders,source_ok=None):
     return out
 
 
-def evaluate_batch(x,y,seed,attacks,*,labels=('en','trans')):
+def evaluate_batch(x,y,seed,attacks,*,labels=('en','trans'),linear=False):
     """Yield condition -> {detector: [unmarked, marked] arrays} and order checks."""
     if x.shape!=y.shape:
         raise ValueError('paired tensors must have the same shape')
@@ -196,7 +199,7 @@ def evaluate_batch(x,y,seed,attacks,*,labels=('en','trans')):
             for perm in [neg,*pos.values()]:
                 if not (np.sort(perm,axis=-1)==np.arange(perm.shape[1])).all():
                     raise ArithmeticError('dropped IDs differ across methods')
-            original=score(f,dict.fromkeys(pos,neg))
-            marked=score(f,pos,source.ok)
+            original=score(f,dict.fromkeys(pos,neg),linear=linear)
+            marked=score(f,pos,source.ok,linear=linear)
             name=label if attack=='none' else f'{label}_{attack}'
             yield name,{k:np.column_stack([original[k],marked[k]]) for k in original}

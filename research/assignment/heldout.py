@@ -58,7 +58,7 @@ def evaluate(data,lang,n,seed,batch=192):
     for i in range(0,b,batch):
         region=slice(i,min(b,i+batch))
         plans={name:Attack(plan.keep[region],plan.positions[region]) for name,plan in design.items()}
-        for name,methods in evaluate_batch(rows[region,:,0],rows[region,:,1],seed,plans):
+        for name,methods in evaluate_batch(rows[region,:,0],rows[region,:,1],seed,plans,linear=True):
             dest=scores.setdefault(name,{})
             for method,vals in methods.items():
                 if method not in dest:
