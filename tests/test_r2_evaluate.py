@@ -27,6 +27,8 @@ def test_preserve_number_and_reject_wrong_tag():
     x,y,z = Decision(.0001,True), Decision(.002,False), Decision(.6,True)
     result = outcomes([(x,x,'222'),(x,z,'111'),(z,x,'221'),(y,x,'222')],'auto',8)
     assert result['raw_exact']==3
-    assert result['0.01']==dict(accepted=3, correct=2,wrong=1,refused=1,started=3,retained=1,strict_correct=1)
-    assert result['0.001']==dict(accepted=2, correct=2,wrong=0,refused=2,started=3,retained=1,strict_correct=1)
+    assert result['0.01']==dict(accepted=3, correct=2,wrong=1,refused=1,started=3,retained=1,strict_correct=1,
+                                 facts_correct=1,language_correct=1,detailed_correct=1)
+    assert result['0.001']==dict(accepted=2, correct=2,wrong=0,refused=2,started=3,retained=1,strict_correct=1,
+                                 facts_correct=1,language_correct=1,detailed_correct=1)
     assert 'strict_correct' not in outcomes([(x,x,None)],'auto',8)['0.01']

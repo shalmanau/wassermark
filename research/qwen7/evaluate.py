@@ -131,6 +131,9 @@ def outcomes(items, method, bits):
                  started=baseline,retained=retained)
         if all(z is not None for _,_,z in items):
             m['strict_correct'] = sum(x.correct(alpha) and z.startswith('22') for x,_,z in items)
+            m['facts_correct'] = sum(x.correct(alpha) and z[0]=='2' for x,_,z in items)
+            m['language_correct'] = sum(x.correct(alpha) and z[1]=='2' for x,_,z in items)
+            m['detailed_correct'] = sum(x.correct(alpha) and z=='222' for x,_,z in items)
         result[str(alpha)] = m
     return result
 
