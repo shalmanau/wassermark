@@ -1,0 +1,2067 @@
+{
+  "metadata": {
+    "data": "cd5b0c7acefe3995ed3184957db98b5b5024de43a066713903b8d6f940ba1c19",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "numpy": "2.1.3",
+    "temp": 0.85,
+    "limit": 192,
+    "top": 64,
+    "threshold": 0.9,
+    "subblock": 8,
+    "system": "Answer the question in five to seven clear English sentences in one paragraph. Base your explanation only on the supplied reference. Give the direct answer first. Avoid repetition, lists, and unnecessary detail. Do not copy entire sentences.",
+    "gpu": "Tesla T4",
+    "models": {
+      "ar": {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "n": 48,
+        "peak_allocated_bytes": 3113250816
+      },
+      "fast": {
+        "name": "Fast_dLLM_v2_1.5B",
+        "n": 48,
+        "peak_allocated_bytes": 3125590016
+      }
+    }
+  },
+  "meta_compatible": true,
+  "ar": {
+    "quality": {
+      "plain": {
+        "n": 12,
+        "tokens": 539,
+        "seconds": 19.02743728899995,
+        "sampler": 0.2185961989997054,
+        "decisions": 551,
+        "forwards": 551,
+        "raced": 0,
+        "unavailable": 0,
+        "off_prefix": 0,
+        "capped": 0,
+        "incomplete_utf8": 0,
+        "mean_words": 38.0,
+        "decode_median_ms": 2.985205478260866,
+        "ms_per_token": 35.30136788311678,
+        "changed": 0,
+        "complete": 12,
+        "answer": 11,
+        "copied": 1,
+        "repeated": 1,
+        "nonempty": 12
+      },
+      "kgw": {
+        "n": 12,
+        "tokens": 571,
+        "seconds": 21.351028490999965,
+        "sampler": 1.2518505750005318,
+        "decisions": 583,
+        "forwards": 583,
+        "raced": 0,
+        "unavailable": 0,
+        "off_prefix": 0,
+        "capped": 0,
+        "incomplete_utf8": 0,
+        "mean_words": 40.333333333333336,
+        "decode_median_ms": 1.8295330869565232,
+        "ms_per_token": 37.39234411733794,
+        "changed": 0,
+        "complete": 12,
+        "answer": 10,
+        "copied": 1,
+        "repeated": 3,
+        "nonempty": 12
+      },
+      "clockmark": {
+        "n": 12,
+        "tokens": 745,
+        "seconds": 26.441505574000047,
+        "sampler": 0.5417258290001143,
+        "decisions": 757,
+        "forwards": 757,
+        "raced": 745,
+        "unavailable": 0,
+        "off_prefix": 0,
+        "capped": 0,
+        "incomplete_utf8": 0,
+        "mean_words": 52.416666666666664,
+        "decode_median_ms": 0.3456936521739328,
+        "ms_per_token": 35.491953790604086,
+        "changed": 0,
+        "complete": 12,
+        "answer": 10,
+        "copied": 0,
+        "repeated": 3,
+        "nonempty": 12
+      },
+      "hist": {
+        "n": 12,
+        "tokens": 514,
+        "seconds": 18.096885728999894,
+        "sampler": 0.3473317369993083,
+        "decisions": 526,
+        "forwards": 526,
+        "raced": 453,
+        "unavailable": 0,
+        "off_prefix": 0,
+        "capped": 0,
+        "incomplete_utf8": 0,
+        "aligned": 453,
+        "mean_words": 36.333333333333336,
+        "decode_median_ms": 0.3897021521739319,
+        "ms_per_token": 35.20794888910485,
+        "changed": 0,
+        "complete": 12,
+        "answer": 11,
+        "copied": 1,
+        "repeated": 4,
+        "nonempty": 12
+      }
+    },
+    "metrics": {
+      "0.01": {
+        "hist": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 8,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 2,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        },
+        "first": {
+          "clean": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 8,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "del": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 2,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "cluster": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 14,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 6,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 7,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 2,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        },
+        "direction": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 6,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 6,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "energy": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 5,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 5,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "pairs": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 11,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 12,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 12,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "z": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 11,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 11,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 13,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        }
+      },
+      "0.001": {
+        "hist": {
+          "clean": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 4,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "del": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "first": {
+          "clean": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "del": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "cluster": {
+          "clean": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 5,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "del": {
+            "tp": 0,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "direction": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 4,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 4,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "energy": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "del": {
+            "tp": 9,
+            "n": 60,
+            "started": 10,
+            "retained": 9,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 4,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 4,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "pairs": {
+          "clean": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 4,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 3,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 3,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "del": {
+            "tp": 1,
+            "n": 60,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 0,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "z": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 7,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 3,
+            "n": 60,
+            "started": 5,
+            "retained": 3,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 4,
+            "n": 60,
+            "started": 5,
+            "retained": 4,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 1,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 2,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 2,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        }
+      }
+    },
+    "conditions": {
+      "nominal": false,
+      "forced": false,
+      "gain": true,
+      "fluency": true,
+      "completion": true,
+      "answer": true
+    },
+    "passed": false,
+    "plain_identical": 12
+  },
+  "fast": {
+    "quality": {
+      "plain": {
+        "n": 12,
+        "tokens": 1471,
+        "seconds": 41.752193844999965,
+        "sampler": 0.5438475200002699,
+        "decisions": 1482,
+        "forwards": 1259,
+        "raced": 0,
+        "unavailable": 22,
+        "off_prefix": 25,
+        "capped": 1,
+        "incomplete_utf8": 0,
+        "mean_words": 102.0,
+        "decode_median_ms": 4.8124913043478035,
+        "ms_per_token": 28.383544422161773,
+        "changed": 0,
+        "complete": 11,
+        "answer": 11,
+        "copied": 0,
+        "repeated": 10,
+        "nonempty": 12
+      },
+      "kgw": {
+        "n": 12,
+        "tokens": 1560,
+        "seconds": 46.385350835999816,
+        "sampler": 2.0500984900012895,
+        "decisions": 1570,
+        "forwards": 1349,
+        "raced": 0,
+        "unavailable": 21,
+        "off_prefix": 25,
+        "capped": 2,
+        "incomplete_utf8": 0,
+        "mean_words": 109.16666666666667,
+        "decode_median_ms": 4.549580326086964,
+        "ms_per_token": 29.734199253846036,
+        "changed": 1,
+        "complete": 10,
+        "answer": 10,
+        "copied": 0,
+        "repeated": 9,
+        "nonempty": 12
+      },
+      "clockmark": {
+        "n": 12,
+        "tokens": 1333,
+        "seconds": 37.821043400000065,
+        "sampler": 0.9000937330006309,
+        "decisions": 1344,
+        "forwards": 1123,
+        "raced": 1310,
+        "unavailable": 22,
+        "off_prefix": 28,
+        "capped": 1,
+        "incomplete_utf8": 0,
+        "mean_words": 95.41666666666667,
+        "decode_median_ms": 0.5917033913043792,
+        "ms_per_token": 28.372875768942286,
+        "changed": 1,
+        "complete": 11,
+        "answer": 9,
+        "copied": 0,
+        "repeated": 9,
+        "nonempty": 12
+      },
+      "hist": {
+        "n": 12,
+        "tokens": 1208,
+        "seconds": 34.49682405099992,
+        "sampler": 0.7384954149990222,
+        "decisions": 1220,
+        "forwards": 1026,
+        "raced": 1059,
+        "unavailable": 22,
+        "off_prefix": 26,
+        "capped": 0,
+        "incomplete_utf8": 0,
+        "aligned": 1056,
+        "mean_words": 84.16666666666667,
+        "decode_median_ms": 0.7036584347826622,
+        "ms_per_token": 28.556973552152247,
+        "changed": 0,
+        "complete": 12,
+        "answer": 10,
+        "copied": 0,
+        "repeated": 6,
+        "nonempty": 12
+      }
+    },
+    "metrics": {
+      "0.01": {
+        "hist": {
+          "clean": {
+            "tp": 3,
+            "n": 12,
+            "started": 3,
+            "retained": 3,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 3,
+            "n": 12,
+            "started": 3,
+            "retained": 3,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 15,
+            "n": 60,
+            "started": 15,
+            "retained": 15,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 14,
+            "n": 60,
+            "started": 15,
+            "retained": 14,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 15,
+            "n": 60,
+            "started": 15,
+            "retained": 15,
+            "fp": 0
+          },
+          "del": {
+            "tp": 14,
+            "n": 60,
+            "started": 15,
+            "retained": 14,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 3,
+            "n": 12,
+            "started": 3,
+            "retained": 3,
+            "fp": 0
+          },
+          "native": {
+            "tp": 3,
+            "n": 12,
+            "started": 3,
+            "retained": 3,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 3,
+            "n": 12,
+            "started": 3,
+            "retained": 3,
+            "fp": 0
+          }
+        },
+        "first": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 15,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 11,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "del": {
+            "tp": 12,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "native": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        },
+        "cluster": {
+          "clean": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 25,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 20,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 20,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "del": {
+            "tp": 20,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "native": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          }
+        },
+        "direction": {
+          "clean": {
+            "tp": 8,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 8,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 43,
+            "n": 60,
+            "started": 40,
+            "retained": 39,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 40,
+            "n": 60,
+            "started": 40,
+            "retained": 38,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 40,
+            "n": 60,
+            "started": 40,
+            "retained": 38,
+            "fp": 0
+          },
+          "del": {
+            "tp": 39,
+            "n": 60,
+            "started": 40,
+            "retained": 39,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 8,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 12,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 12,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          }
+        },
+        "energy": {
+          "clean": {
+            "tp": 8,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 8,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 39,
+            "n": 60,
+            "started": 40,
+            "retained": 39,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 36,
+            "n": 60,
+            "started": 40,
+            "retained": 36,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 36,
+            "n": 60,
+            "started": 40,
+            "retained": 36,
+            "fp": 0
+          },
+          "del": {
+            "tp": 37,
+            "n": 60,
+            "started": 40,
+            "retained": 37,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 8,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 12,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 12,
+            "n": 12,
+            "started": 8,
+            "retained": 8,
+            "fp": 0
+          }
+        },
+        "pairs": {
+          "clean": {
+            "tp": 5,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 1
+          },
+          "typed": {
+            "tp": 5,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 1
+          },
+          "forced": {
+            "tp": 25,
+            "n": 60,
+            "started": 25,
+            "retained": 24,
+            "fp": 4
+          },
+          "sub": {
+            "tp": 24,
+            "n": 60,
+            "started": 25,
+            "retained": 23,
+            "fp": 4
+          },
+          "ins": {
+            "tp": 23,
+            "n": 60,
+            "started": 25,
+            "retained": 23,
+            "fp": 4
+          },
+          "del": {
+            "tp": 22,
+            "n": 60,
+            "started": 25,
+            "retained": 22,
+            "fp": 4
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 5,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 7,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 7,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          }
+        },
+        "z": {
+          "clean": {
+            "tp": 5,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 1
+          },
+          "typed": {
+            "tp": 5,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 1
+          },
+          "forced": {
+            "tp": 29,
+            "n": 60,
+            "started": 25,
+            "retained": 25,
+            "fp": 5
+          },
+          "sub": {
+            "tp": 24,
+            "n": 60,
+            "started": 25,
+            "retained": 23,
+            "fp": 5
+          },
+          "ins": {
+            "tp": 27,
+            "n": 60,
+            "started": 25,
+            "retained": 24,
+            "fp": 5
+          },
+          "del": {
+            "tp": 28,
+            "n": 60,
+            "started": 25,
+            "retained": 24,
+            "fp": 5
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 5,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 7,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 7,
+            "n": 12,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          }
+        }
+      },
+      "0.001": {
+        "hist": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        },
+        "first": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        },
+        "cluster": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 12,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "native": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          }
+        },
+        "direction": {
+          "clean": {
+            "tp": 6,
+            "n": 12,
+            "started": 6,
+            "retained": 6,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 6,
+            "n": 12,
+            "started": 6,
+            "retained": 6,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 31,
+            "n": 60,
+            "started": 30,
+            "retained": 30,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 29,
+            "n": 60,
+            "started": 30,
+            "retained": 29,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 29,
+            "n": 60,
+            "started": 30,
+            "retained": 29,
+            "fp": 0
+          },
+          "del": {
+            "tp": 29,
+            "n": 60,
+            "started": 30,
+            "retained": 29,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 6,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 9,
+            "n": 12,
+            "started": 6,
+            "retained": 6,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 9,
+            "n": 12,
+            "started": 6,
+            "retained": 6,
+            "fp": 0
+          }
+        },
+        "energy": {
+          "clean": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 4,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 30,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 26,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 23,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "del": {
+            "tp": 23,
+            "n": 60,
+            "started": 20,
+            "retained": 20,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 4,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 9,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 9,
+            "n": 12,
+            "started": 4,
+            "retained": 4,
+            "fp": 0
+          }
+        },
+        "pairs": {
+          "clean": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "typed": {
+            "tp": 1,
+            "n": 12,
+            "started": 1,
+            "retained": 1,
+            "fp": 0
+          },
+          "forced": {
+            "tp": 10,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "sub": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "ins": {
+            "tp": 6,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "del": {
+            "tp": 5,
+            "n": 60,
+            "started": 5,
+            "retained": 5,
+            "fp": 0
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 1,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 4,
+            "n": 12,
+            "started": 1,
+            "retained": 0,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 4,
+            "n": 12,
+            "started": 1,
+            "retained": 0,
+            "fp": 0
+          }
+        },
+        "z": {
+          "clean": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 1
+          },
+          "typed": {
+            "tp": 2,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 1
+          },
+          "forced": {
+            "tp": 15,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 2
+          },
+          "sub": {
+            "tp": 12,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 2
+          },
+          "ins": {
+            "tp": 12,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 2
+          },
+          "del": {
+            "tp": 10,
+            "n": 60,
+            "started": 10,
+            "retained": 10,
+            "fp": 3
+          },
+          "reverse": {
+            "tp": 0,
+            "n": 12,
+            "started": 2,
+            "retained": 0,
+            "fp": 0
+          },
+          "native": {
+            "tp": 6,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          },
+          "internal": {
+            "tp": 6,
+            "n": 12,
+            "started": 2,
+            "retained": 2,
+            "fp": 0
+          }
+        }
+      }
+    },
+    "conditions": {
+      "nominal": false,
+      "forced": false,
+      "gain": false,
+      "fluency": true,
+      "completion": true,
+      "answer": true
+    },
+    "passed": false,
+    "plain_identical": 12
+  }
+}
