@@ -81,3 +81,25 @@ def test_invalid_boundaries_and_empty():
         c.column(1,-1)
     with pytest.raises(ValueError):
         c.read_vector(1<<c.long)
+
+
+@pytest.mark.parametrize("profile", WIDTHS)
+def test_supported_positions(profile):
+    from wassermark.sentence_payload import AlignedSentencePayload
+    mode, alpha = profile
+    codec = AlignedSentencePayload(bytes(range(38)), protection=mode, alpha=alpha)
+    assert not codec.supports(1) and codec.size(1)==0
+    assert codec.supports(21)
+    assert codec.size(32)==codec.size(48)==codec.false_alarm
+    assert codec.size(21)<codec.false_alarm
+    x,_=codec.center(42,8)
+    for i in range(32):
+        m=codec.aligned(x^codec.column(i,1),21)
+        assert m.detected == (i<21)
+        if codec.t == 2:
+            m=codec.aligned(x^codec.column(i,1)^codec.column(7,3),21)
+            assert m.detected == (i<21)
+    assert codec.prepare([["One short sentence with more than eight different words."]]).solve() is None
+    assert codec.decode("Алый зелёный жёлтый оранжевый красный синий голубой белый.").reason == "rank"
+    for j in range(32):
+        assert codec.ranks[j] <= min(codec.long,5*j)

@@ -209,3 +209,72 @@ class SentencePrepared(Prepared):
                 columns.append(a ^ b)
         self.parts, self.columns = tuple(flat), tuple(columns)
         self._build_bases()
+
+
+class AlignedSentencePayload(SentencePayload):
+    """S9n. Reject unsupported positions and lengths that cannot span D bits."""
+
+    def __init__(self, key: bytes, *, alpha=.001, protection="one"):
+        super().__init__(key, alpha=alpha, protection=protection)
+        from .word_payload import BinaryBasis
+        a = BinaryBasis()
+        self.ranks = [0]
+        for i in range(32):
+            for j in range(5):
+                a.add(self.column(i,1 << j), 5*i+j)
+            self.ranks.append(a.rank)
+
+    def supports(self, n):
+        if type(n) is not int or n < 0:
+            raise ValueError("invalid sentence count")
+        return self.ranks[min(32,n)] == self.long
+
+    def size(self, n, radius=None):
+        if not self.supports(n):
+            return 0.
+        radius = self.t if radius is None else radius
+        if radius not in range(self.t+1):
+            raise ValueError("invalid error weight")
+        return self._mass[0] * sum(comb(min(32,n),k)*31**k for k in range(radius+1))
+
+    def aligned(self, value, n):
+        if not self.supports(n):
+            return Read(False, None, 0, 1., None, "rank")
+        if type(value) is not int or not 0 <= value < 1 << self.long:
+            raise ValueError("bad observation")
+        s = (value ^ self._offset) & self.tag
+        packed = self._repair[s]
+        # For two errors the larger index is always the outer, high field.
+        last = packed >> (15 if packed >= 1024 else 5)
+        if last >= n:
+            return Read(False, None, 0, 1., None, "unobserved")
+        answer = self.read_vector(value)
+        if not answer.detected:
+            return answer
+        return Read(True, answer.value, answer.bits, self.size(n, answer.distance),
+                    answer.distance, answer.reason)
+
+    def decode(self, text):
+        blocks = segments(text)
+        if sum(map(len, blocks)) < MIN_WORDS:
+            return Read(False, None, 0, 1., None, "short")
+        if not self.supports(len(blocks)):
+            return Read(False, None, 0, 1., None, "rank")
+        seq = (reduce(xor,map(self._color,b),0) for b in blocks)
+        return self.aligned(self.observation(seq),len(blocks))
+
+    def prepare(self, parts):
+        return AlignedPrepared(self, parts)
+
+
+class AlignedPrepared(SentencePrepared):
+    def __init__(self, reader, parts):
+        parts = tuple(parts)
+        super().__init__(reader, parts)
+        self.supported = reader.supports(len(parts))
+
+    def solve(self, value=None, *, bits=None):
+        if not self.supported:
+            self.reader.center(value, bits)  # still reject invalid payloads
+            return None
+        return super().solve(value, bits=bits)

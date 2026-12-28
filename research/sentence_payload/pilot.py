@@ -55,11 +55,11 @@ def edits(src, alt):
     yield "added", " ".join(src+["Об этом часто спрашивают дети."])
 
 
-def test(src, alt, mode, alpha):
+def test(src, alt, mode, alpha, codec=SentencePayload):
     checks, attempts = {}, []
     for seed in SEEDS:
         key=np.random.default_rng([72819,seed]).bytes(39)
-        r=SentencePayload(key[:38], protection=mode, alpha=alpha)
+        r=codec(key[:38], protection=mode, alpha=alpha)
         p=r.prepare(src)
         for bits,v in CASES:
             out=p.encode(v,bits=bits)
