@@ -12,7 +12,7 @@
 <body>
 <header><div class="top">
 <a class="brand" href="/chat" data-page="chat"><img src="/lab/mark.svg" width="33" height="33" alt="">Wassermark</a>
-<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/detector" data-page="detector">Детектор</a><a href="/">Исследование</a></nav>
+<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/detector" data-page="detector">Детектор</a><a href="/how.html">Как это работает</a><a href="/results.html">Результаты</a></nav>
 <span class="local"><i></i><span id="connection">Подключение</span></span>
 </div></header>
 <noscript>Для работы чата нужен JavaScript.</noscript>
@@ -21,11 +21,11 @@
 <div class="side-head"><h2>Настройки</h2><button class="link" id="close-settings" type="button">Готово</button></div>
 <fieldset id="model-group"><legend>Модель</legend><div class="models" id="models"></div><p id="model-note" class="small"></p></fieldset>
 <fieldset>
-<legend>Как поставить метку</legend>
+<legend id="mode-label">Водяной знак</legend>
 <div class="modes" id="modes">
-<label><input type="radio" name="channel" value="packet" checked><span>В символах</span></label>
-<label><input type="radio" name="channel" value="semantic"><span>В порядке</span></label>
-<label><input type="radio" name="channel" value="plain"><span>Выкл.</span></label>
+<label><input type="radio" name="channel" value="packet" checked><span>Включён</span></label>
+<label id="order-mode" hidden><input type="radio" name="channel" value="semantic"><span>В порядке</span></label>
+<label><input type="radio" name="channel" value="plain"><span>Выключен</span></label>
 </div>
 <p class="small" id="mode-note"></p>
 </fieldset>
@@ -42,22 +42,22 @@
 <p class="small">Только для независимых пунктов. Не выбирайте для инструкций, рейтингов или хронологии.</p>
 </div>
 <div class="side-foot"><button id="manual" class="outline"><span class="icon" data-icon="pen"></span>Пометить свой текст</button>
-<a class="quiet" href="/demo.html">Как работает порядок <span data-icon="arrow" aria-hidden="true"></span></a></div>
+<a class="quiet" href="/how.html">Как устроена метка <span data-icon="arrow" aria-hidden="true"></span></a></div>
 </aside>
 <div id="shade" hidden></div>
 <section class="conversation" aria-label="Чат с моделью">
 <div class="chat-bar">
-<button class="chip" id="open-settings"><span class="icon" data-icon="sliders"></span><span id="current-model">Модель</span><span id="current-mode">В символах</span></button>
+<button class="chip" id="open-settings"><span class="icon" data-icon="sliders"></span><span id="current-model">Модель</span><span id="current-mode">С меткой</span></button>
 <button class="action" id="reset"><span class="icon" data-icon="plus"></span>Новый чат</button>
 </div>
 <div id="feed" class="feed">
 <section id="welcome" class="welcome">
 <svg id="print" viewBox="0 0 154 94" width="154" height="94" fill="none" aria-hidden="true"></svg>
 <h1>Спросите у модели</h1>
-<p>Получите ответ с меткой и проверьте,<br class="wide"> что сохранилось после правок.</p>
+<p>Добавьте к ответу скрытую фразу<br class="wide"> и прочитайте её в детекторе.</p>
 <div class="starters">
 <button data-start="Почему мы видим полярное сияние? Объясни простыми словами." data-kind="packet"><span data-icon="spark"></span>Объяснить полярное сияние<span data-icon="arrow"></span></button>
-<button data-start="Предложи идеи для школьного научного проекта." data-kind="semantic"><span data-icon="list"></span>Спрятать число в 12 идеях<span data-icon="arrow"></span></button>
+<button id="story" data-start="Расскажи короткую историю о роботе, который научился мечтать." data-kind="packet"><span data-icon="pen"></span>Написать историю о роботе<span data-icon="arrow"></span></button>
 <button data-start="Придумай короткую загадку про время, не называя ответ." data-kind="packet"><span data-icon="message"></span>Придумать загадку<span data-icon="arrow"></span></button>
 </div>
 </section>
@@ -78,12 +78,12 @@
 <div class="det-grid">
 <section class="input-panel">
 <div class="panel-top"><label for="inspect">Ваш текст</label><div class="acts"><button id="paste" class="action"><span data-icon="clipboard"></span>Вставить</button><button id="clear" class="action">Очистить</button></div></div>
-<textarea id="inspect" maxlength="24000" rows="12" placeholder="Вставьте ответ целиком. В списке каждый пункт должен быть на отдельной строке." spellcheck="false"></textarea>
+<textarea id="inspect" maxlength="24000" rows="12" placeholder="Вставьте сюда ответ из чата или другой текст…" spellcheck="false"></textarea>
 <div class="input-meta"><span id="meta">0 символов</span><button id="example" class="link">Загрузить пример</button></div>
 <button class="primary" id="verify"><span data-icon="scan"></span>Проверить текст</button>
 <div id="det-alert" role="alert" hidden></div>
 <div class="edits"><h3>Проверить после правок</h3>
-<div id="edits"><button class="chip" data-edit="clean">Очистить символы</button><button class="chip" data-edit="drop">Убрать 3 пункта</button><button class="chip" data-edit="shuffle">Перемешать</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
+<div id="edits"><button class="chip" data-edit="clean">Очистить символы</button><button class="chip" data-edit="change">Изменить слово</button><button class="chip" data-edit="drop" hidden>Убрать 3 пункта</button><button class="chip" data-edit="shuffle" hidden>Перемешать</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
 </section>
 <section class="result-panel" id="panel" aria-live="polite">
 <div class="panel-top"><h2>Результат</h2><span id="milliseconds"></span></div>
@@ -93,9 +93,8 @@
 </section>
 </div>
 <details class="faq"><summary>Что означает результат?</summary>
-<p>Проверяются два вида метки этой лаборатории. Скрытый пакет использует дополнительные символы Unicode и AES-GCM. Изменения видимого текста проверяются по контрольной сумме. Перевод, пересылка или очистка могут удалить пакет целиком.</p>
-<p>Для списка детектор сопоставляет смысл пунктов с 17 вариантами порядка. Один вариант означает метку без данных, остальные передают число 0–15. Точное совпадение возможно и на чужом тексте. Статистическое совпадение после правок слабее, число может быть прочитано ошибочно.</p>
-<p>Порог 1% относится к случайной книге кодов, независимой от проверяемого списка. Для повторных запросов на одном ключе частота ошибок может отличаться. Отсутствие сигнала не доказывает, что текст написал человек. <a href="/demo.html">Разобрать пример по пунктам</a></p>
+<p>Сервис записывает метку с помощью дополнительных символов Unicode и шифрования AES-GCM. Изменения видимого текста проверяются по контрольной сумме. Перевод, пересылка или очистка могут удалить пакет целиком.</p>
+<p>Если запись не найдена, это ещё не доказывает авторство человека. <a href="/how.html">Как это работает</a></p>
 </details>
 </main>
 <dialog id="manual-modal"><form id="manual-form">

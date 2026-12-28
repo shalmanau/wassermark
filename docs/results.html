@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Результаты · Wassermark</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg"><meta name="color-scheme" content="light">
+<script src="page.js"></script><link rel="stylesheet" href="pages.css">
+</head><body>
+<main>
+<header class="site"><div class="top">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="33" height="33">Wassermark</a>
+<nav aria-label="Разделы"><a href="/chat" class="online">Чат</a><a href="/detector" class="online">Детектор</a><a href="index.html" class="offline">Обзор</a><a href="demo.html" class="offline">Демо</a><a href="how.html" class="">Как это работает</a><a href="results.html" class=" active" aria-current="page">Результаты</a></nav>
+<span class="local"><i></i><span class="online">Локально</span><span class="offline">НПК</span></span>
+</div></header>
+<article class="sheet">
+<h1>Результаты</h1>
+<p class="lead">Что получилось на обычных ответах и какие ограничения ещё остаются.</p>
+<section class="panel"><h2>Копирование и правки</h2><p>На живом ответе Qwen3 4B детектор прочитал скрытую фразу за 0,32 мс. Это время одного измерения на сервере. Отдельно проверили перенос через буфер обмена, верный и неверный пароли.</p>
+<div class="case"><p>После изменения видимого текста детектор сообщил о правке. После очистки дополнительных символов запись исчезла.</p></div>
+<p class="muted">Этот способ подходит для передачи точной копии. Устойчивость после пересказа он не даёт.</p></section>
+<section class="panel"><h2>Перевод обычного текста</h2>
+<p>В отдельном опыте модель дописывала английский текст. В каждом продолжении было 32 токена — слова или их части. Мы слегка меняли вероятность их выбора. После перевода на немецкий детектор нашёл лишь небольшую часть меток.</p>
+<div class="endpoint"><div class="n">Наш метод<div class="bar"><i style="width:11.11%"></i></div></div><b>11,11%</b></div>
+<div class="endpoint"><div class="n">Метод сравнения<div class="bar control"><i style="width:4.17%"></i></div></div><b>4,17%</b></div>
+<p>Примерно один из ста немаркированных текстов получал ложную тревогу. Результат слишком слабый для надёжной проверки обычной переписки.</p>
+<p class="muted">Диффузионная модель MDLM, 288 исходных запросов, три ключа. Наш вариант учитывал связи между словами обоих языков в двух направлениях. Для сравнения использовали связь в одном направлении. <a href="https://github.com/shalmanau/wassermark/blob/main/research/diffusion/mdlm.md">Протокол и все измерения</a></p></section>
+<small>НПК · Исследовательский журнал · 28.12.2026 · 22:11 Минск</small>
+<!-- blockers -->
+<section class="state" aria-label="Статус">
+<strong>Сейчас проверяем связный текст</strong>
+<p>Измеряем, можно ли сохранить метку в обычном ответе после перевода или пересказа, не меняя смысл и порядок предложений.</p>
+<small>Автопроверки кода пройдены — 337. Страница обновляется автоматически.</small>
+</section>
+<details><summary>Отдельный опыт с независимыми пунктами</summary><p>На 6 000 списках с русским переводом и тремя удалёнными пунктами плавная шкала нашла 4 637 меток, разбиение на группы — 2 692, простая сортировка — 4 971. Ложных тревог у них было 65, 62 и 34. Эти цифры относятся только к спискам, где порядок можно выбирать свободно.</p><p><a href="archive.html">Таблицы и ранние опыты</a></p></details>
+<details><summary>Что делают исследовательские группы</summary><p>Группа генерации сравнивает модели и изучает выбор слов. Группа семантики проверяет сохранение смысла при смене формулировки. Группа статистики проверяет частоту ошибок и условия теоретических выводов. Координатор сводит результаты на одинаковых примерах и проверяет рабочую демонстрацию.</p></details><footer class="meta"><a href="https://github.com/shalmanau/wassermark">Код на GitHub</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/LOG.md">Журнал работы</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/SOURCES.md">Статьи и данные</a></footer>
+</article></main><script src="refresh.js"></script></body></html>

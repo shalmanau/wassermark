@@ -1,4 +1,5 @@
 'use strict';
+const study = new URLSearchParams(location.search).get('study')==='order';
 const $ = id => document.getElementById(id);
 const all = sel => [...document.querySelectorAll(sel)];
 const icons = {
@@ -75,7 +76,7 @@ async function request(path,data,signal){
 }
 function human(err){return err instanceof TypeError?'Нет связи с сервером. Проверьте подключение и повторите запрос.':err.message;}
 function switchView(page,push=true){
-  if(push&&location.pathname!=='/'+page)history.pushState(null,'','/'+page);
+  if(push&&location.pathname!=='/'+page)history.pushState(null,'','/'+page+(study?'?study=order':''));
   $('chat').hidden=page!=='chat';$('detector').hidden=page==='chat';
   document.documentElement.dataset.view=page;
   document.title=(page==='chat'?'Чат':'Детектор')+' · Wassermark';
@@ -120,15 +121,15 @@ function update(){
   $('byte-count').classList.toggle('over',bytes>160);
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
-    packet:'Ответ с невидимой записью AES-GCM. Очистка символов стирает метку.',
+    packet:'Метка сохраняется при копировании. Очистка специальных символов её удаляет.',
     semantic:'Модель составит список. Метка передаётся только порядком пунктов, без скрытых символов.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
   }[type];
-  $('current-mode').textContent={packet:'В символах',semantic:'В порядке',plain:'Без метки'}[type];
+  $('current-mode').textContent={packet:'С меткой',semantic:'В порядке',plain:'Без метки'}[type];
   $('current-model').textContent=initialModels[selected]||'Модель';
   $('model-note').textContent=selected==='fast'?'Для русского запроса используем перевод на английский и обратно. Черновик виден в процессе.':
     selected==='ar'?'Быстрая малая модель. Может ошибаться в фактах и русском языке.':'Локальная генерация. Первый ответ может занять больше времени.';
-  const label={plain:'Метка выключена',packet:message?(lock?'Фраза под паролем':'Метка и скрытая фраза'):'Метка в символах',
+  const label={plain:'Метка выключена',packet:message?(lock?'Фраза под паролем':'Метка и скрытая фраза'):'Метка включена',
     semantic:$('code').value===''?'Список с меткой':'Код '+$('code').value+' в порядке списка'}[type];
   $('summary').replaceChildren(icon(type==='semantic'?'list':type==='plain'?'message':'scan',16),label);
   $('question').placeholder=type==='semantic'?'Задайте тему для 12 независимых пунктов…':'Напишите сообщение…';
@@ -159,13 +160,23 @@ async function status(){
     $('connection').textContent='Нет связи';$('connection').parentElement.classList.add('off');
   }
 }
+if(study){
+  $('order-mode').hidden=false;
+  $('mode-label').textContent='Опыт с независимыми пунктами';
+  $('story').dataset.start='Предложи идеи для школьного научного проекта.';
+  $('story').replaceChildren(icon('list'),'Идеи для школьного проекта',icon('arrow'));
+  $('welcome').querySelector('h1').textContent='Метка в порядке пунктов';
+  $('welcome').querySelector('p').textContent='Только для независимых идей, которые можно менять местами.';
+  $('welcome').querySelectorAll('button:not(#story)').forEach(b=>b.hidden=true);
+  setMode('semantic');
+}
 update();status();setInterval(()=>{if(!document.hidden)status();},11000);
 function grow(){
   const q=$('question');q.style.height='auto';q.style.height=Math.min(160,q.scrollHeight)+'px';
 }
 $('question').oninput=grow;
 all('.starters button').forEach(b=>b.onclick=()=>{
-  setMode(b.dataset.kind);$('question').value=b.dataset.start;grow();$('question').focus();
+  if(study)setMode('semantic');$('question').value=b.dataset.start;grow();$('question').focus();
 });
 function scrollFeed(){$('feed').scrollTop=$('feed').scrollHeight;}
 function toBottomIfNear(){
@@ -347,7 +358,7 @@ function result(out){
     else explain('Текст помечен без дополнительного сообщения.');
     metric('Способ','Символы Unicode');metric('Источник записи',initialModels[out.source]||'Другая модель');
     metric('Пароль',out.protected?'Используется':'Нет');metric('Служебных символов',out.extra);
-  }else if(out.channel==='semantic'){
+  }else if(out.channel==='semantic'&&(out.detected||study)){
     if(out.detected){
       if(out.ambiguous)explain('Несколько кодов дают один и тот же порядок. Данные не определены.');
       else if(out.number===null)explain('Обнаружена метка без дополнительного числа.');
@@ -359,7 +370,7 @@ function result(out){
     metric('Проверено вариантов',out.tested);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');
     showPlot(out.contributions);
   }else{
-    explain(out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
+    if(study)explain(out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
   }
   if(metrics.childNodes.length)body.append(metrics);
 }
@@ -369,7 +380,9 @@ function updateInspector(){
   $('meta').textContent='Символов '+[...v].length+' · строк '+n;
   $('verify').disabled=!v.trim();
   for(const b of all('[data-edit]')){
-    const name=b.dataset.edit;b.disabled=name==='restore'?(!originals||v===originals):name==='drop'?n<8:name==='shuffle'?n<2:!v.trim();
+    const name=b.dataset.edit;
+    if(name==='drop'||name==='shuffle')b.hidden=n<5;
+    b.disabled=name==='restore'?(!originals||v===originals):name==='drop'?n<8:name==='shuffle'?n<2:!v.trim();
   }
 }
 function setInspection(text,original=false){
@@ -410,7 +423,8 @@ $('paste').onclick=async()=>{
 $('example').onclick=async()=>{
   $('example').disabled=true;
   try{
-    const out=await request('mark',{text:sample,channel:'semantic',number:10});
+    const out=await request('mark',study?{text:sample,channel:'semantic',number:10}:
+      {text:'Луна отражает солнечный свет. С Земли мы видим разную часть её освещённой стороны.',channel:'packet',message:'Группа 7'});
     setInspection(out.text,true);verify(true);
   }catch(err){message('det-alert',human(err));}
   finally{$('example').disabled=false;}
@@ -421,6 +435,10 @@ all('[data-edit]').forEach(b=>b.onclick=()=>{
   if(how==='clean'){
     const before=v;v=v.replace(/[\u{E0100}-\u{E0144}]/gu,'');
     if(v===before)notice('Служебных символов не обнаружено');
+  }else if(how==='change'){
+    const before=v;
+    v=v.replace(/(\s)([а-яёa-z]{3,})/iu,(match,prefix,word)=>prefix+(word==='пример'?'опыт':'пример'));
+    if(v===before)v+=' Пример.';
   }else if(how==='drop'){
     const drop=[.16,.5,.83].map(f=>Math.floor(f*lines.length));
     v=lines.filter((_,i)=>!drop.includes(i)).join('\n');

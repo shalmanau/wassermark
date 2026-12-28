@@ -20,7 +20,7 @@ def update(page, task, tests, alert="", title="Идёт исследование
 {warning}<section class="state" aria-label="Статус">
 <strong>{html.escape(title)}</strong>
 <p>{html.escape(task)}</p>
-<small>Тестов пройдено — {tests} · Новые результаты появятся здесь автоматически.</small>
+<small>Автопроверки кода пройдены — {tests}. Страница обновляется автоматически.</small>
 </section>'''
     text, count = re.subn(r"<!-- blockers -->.*?</section>", lambda _: state, text, flags=re.S)
     if count != 1:
@@ -37,4 +37,5 @@ if __name__ == "__main__":
     p.add_argument("--title", default="Идёт исследование")
     p.add_argument("--alert", default="")
     args = p.parse_args()
-    update(Path(__file__).resolve().parents[1] / "docs" / "index.html", **vars(args))
+    for page in ("index.html", "results.html"):
+        update(Path(__file__).resolve().parents[1] / "docs" / page, **vars(args))
