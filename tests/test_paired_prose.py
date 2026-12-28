@@ -60,3 +60,18 @@ def test_known_fast_boundary_and_stop(length):
     assert seq==list(range(33,45))
     assert s.forwards<len(seq)
     assert s.decisions==13
+
+
+@pytest.mark.parametrize('family',['ar','fast'])
+def test_full_gpu_pilot_record_on_a_tiny_network(tiny,family):
+    import json
+    from research.paired_prose.run import WARMUP,KEY,generate
+    from wassermark.prose_token import _unigram
+    net=Qwen25(tiny,Alphabet(),family)
+    mask=torch.tensor(_unigram(KEY)>0,dtype=torch.float32)
+    for arm in ARMS:
+        item=generate(net,WARMUP,arm,40001,mask,KEY,limit=8)
+        row=json.loads(json.dumps(item,allow_nan=False))
+        assert row['source']=='warmup'
+        assert row['model']==family and row['arm']==arm
+        assert row['tokens']==len(row['ids'])<=8

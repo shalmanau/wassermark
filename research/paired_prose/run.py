@@ -32,6 +32,7 @@ LIMIT = 192
 THRESHOLD = .90
 KEY = 3011
 SUBBLOCK = 8
+WARMUP = {'source': 'warmup', 'prompt': 'Why does ice melt?', 'support': 'Heat can melt ice.'}
 
 
 def sync(device):
@@ -224,9 +225,8 @@ def run(data, models, out, device):
         net=Qwen25.load(fetch(models,name),device=device)
         assert family==net.family
         green=torch.tensor(_unigram(KEY)>0,dtype=torch.float32,device=net.device)
-        warm={'prompt':'Why does ice melt?','support':'Heat can melt ice.'}
-        generate(net,warm,'plain',40001,green,KEY,limit=8)
-        generate(net,warm,'local',40001,green,KEY,limit=8)
+        generate(net,WARMUP,'plain',40001,green,KEY,limit=8)
+        generate(net,WARMUP,'local',40001,green,KEY,limit=8)
         if device.startswith('cuda'):
             torch.cuda.reset_peak_memory_stats(device)
         count=0
