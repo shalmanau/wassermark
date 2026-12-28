@@ -1,0 +1,4214 @@
+{
+  "sha256": {
+    "trace": "7ee25eb25036a5425a768a49b40710b64fb394dd937a2abaadca4b9c45d21158",
+    "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "profile": "bfc4089dfd4a8bd2869601ed6737a55e5985f88b7bdfff801f0a59c0929e9956",
+    "01-raw.npz": "bbc2d79ce9e0dbde44e9f75276167b75533a1626bc88cee8e6bb899f81b8ec58",
+    "03-raw.npz": "ca35d8e08dd5168c21c1626c2609a8cc6bf099cfbe5cd6bf98d58672ac921240",
+    "05-raw.npz": "432e0b3dbe0dbe89b67d233a1ed8ef389d5711fa17b1cd20f48d65889902eb22",
+    "07-raw.npz": "5db565f5fa18a0be8c4039399e6ba584163908d701fee9205b8bfdf610d776a5",
+    "09-raw.npz": "0c32aa32b4cbee52a2d8333428d1d811ede8dd59242bf7a3ee389ded8e7924a9",
+    "11-raw.npz": "79ff942fefcaf0770d9a8bd4547cf0663049a645826f9dee69990e519f10a85c"
+  },
+  "seed": 73723,
+  "groups": {
+    "long": {
+      "sources": 6,
+      "repeats": 192,
+      "trials": 1152,
+      "levels": {
+        "0.01": {
+          "clean": {
+            "hits": {
+              "full": 689,
+              "bag": 658,
+              "global": 598,
+              "F": 658,
+              "F-first": 674,
+              "C": 315,
+              "D": 713,
+              "cluster": 718,
+              "excess": 635
+            },
+            "by_source": {
+              "full": [
+                134,
+                132,
+                130,
+                61,
+                164,
+                68
+              ],
+              "bag": [
+                134,
+                123,
+                120,
+                60,
+                160,
+                61
+              ],
+              "global": [
+                134,
+                109,
+                106,
+                48,
+                145,
+                56
+              ],
+              "F": [
+                145,
+                118,
+                117,
+                53,
+                160,
+                65
+              ],
+              "F-first": [
+                140,
+                122,
+                122,
+                56,
+                165,
+                69
+              ],
+              "C": [
+                81,
+                56,
+                54,
+                23,
+                76,
+                25
+              ],
+              "D": [
+                156,
+                124,
+                129,
+                68,
+                168,
+                68
+              ],
+              "cluster": [
+                151,
+                127,
+                133,
+                68,
+                168,
+                71
+              ],
+              "excess": [
+                144,
+                113,
+                111,
+                54,
+                152,
+                61
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.026909722222222224,
+                "wins": 52,
+                "losses": 21,
+                "positive": 5,
+                "negative": 0,
+                "se_sources": 0.008860972329982533,
+                "sign_randomization": 0.0625
+              },
+              "global": {
+                "gain": 0.07899305555555555,
+                "wins": 130,
+                "losses": 39,
+                "positive": 5,
+                "negative": 0,
+                "se_sources": 0.018990389311129768,
+                "sign_randomization": 0.0625
+              },
+              "F": {
+                "gain": 0.026909722222222224,
+                "wins": 94,
+                "losses": 63,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.01936756254103402,
+                "sign_randomization": 0.21875
+              },
+              "F-first": {
+                "gain": 0.013020833333333336,
+                "wins": 71,
+                "losses": 56,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.013090093573711324,
+                "sign_randomization": 0.40625
+              },
+              "C": {
+                "gain": 0.32465277777777773,
+                "wins": 428,
+                "losses": 54,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.04342360611350967,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": -0.020833333333333332,
+                "wins": 66,
+                "losses": 90,
+                "positive": 2,
+                "negative": 3,
+                "se_sources": 0.021642280614232533,
+                "sign_randomization": 0.5
+              },
+              "cluster": {
+                "gain": -0.025173611111111115,
+                "wins": 48,
+                "losses": 77,
+                "positive": 1,
+                "negative": 5,
+                "se_sources": 0.015239258575436418,
+                "sign_randomization": 0.15625
+              },
+              "excess": {
+                "gain": 0.046875,
+                "wins": 108,
+                "losses": 54,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.022861360029696562,
+                "sign_randomization": 0.125
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 676,
+              "bag": 622,
+              "global": 580,
+              "F": 631,
+              "F-first": 628,
+              "C": 308,
+              "D": 671,
+              "cluster": 674,
+              "excess": 608
+            },
+            "by_source": {
+              "full": [
+                131,
+                130,
+                129,
+                61,
+                158,
+                67
+              ],
+              "bag": [
+                126,
+                122,
+                116,
+                53,
+                148,
+                57
+              ],
+              "global": [
+                130,
+                109,
+                101,
+                44,
+                141,
+                55
+              ],
+              "F": [
+                136,
+                122,
+                110,
+                47,
+                152,
+                64
+              ],
+              "F-first": [
+                136,
+                114,
+                116,
+                48,
+                156,
+                58
+              ],
+              "C": [
+                79,
+                57,
+                51,
+                23,
+                71,
+                27
+              ],
+              "D": [
+                147,
+                120,
+                124,
+                54,
+                166,
+                60
+              ],
+              "cluster": [
+                144,
+                126,
+                123,
+                55,
+                164,
+                62
+              ],
+              "excess": [
+                138,
+                115,
+                109,
+                47,
+                145,
+                54
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.046875,
+                "wins": 72,
+                "losses": 18,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.005705443307345481,
+                "sign_randomization": 0.03125
+              },
+              "global": {
+                "gain": 0.08333333333333333,
+                "wins": 135,
+                "losses": 39,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.019301308485676804,
+                "sign_randomization": 0.03125
+              },
+              "F": {
+                "gain": 0.0390625,
+                "wins": 109,
+                "losses": 64,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.01787857303709087,
+                "sign_randomization": 0.09375
+              },
+              "F-first": {
+                "gain": 0.041666666666666664,
+                "wins": 104,
+                "losses": 56,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.017010345435994296,
+                "sign_randomization": 0.09375
+              },
+              "C": {
+                "gain": 0.3194444444444444,
+                "wins": 425,
+                "losses": 57,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.04418735320928349,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": 0.004340277777777781,
+                "wins": 89,
+                "losses": 84,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.02207320369528304,
+                "sign_randomization": 0.90625
+              },
+              "cluster": {
+                "gain": 0.0017361111111111112,
+                "wins": 64,
+                "losses": 62,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.016939320718958983,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.05902777777777777,
+                "wins": 114,
+                "losses": 46,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.019885862587883826,
+                "sign_randomization": 0.0625
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 687,
+              "bag": 666,
+              "global": 599,
+              "F": 660,
+              "F-first": 666,
+              "C": 320,
+              "D": 718,
+              "cluster": 724,
+              "excess": 641
+            },
+            "by_source": {
+              "full": [
+                137,
+                130,
+                125,
+                62,
+                162,
+                71
+              ],
+              "bag": [
+                134,
+                130,
+                122,
+                60,
+                160,
+                60
+              ],
+              "global": [
+                134,
+                107,
+                108,
+                48,
+                145,
+                57
+              ],
+              "F": [
+                145,
+                116,
+                120,
+                53,
+                160,
+                66
+              ],
+              "F-first": [
+                140,
+                118,
+                121,
+                56,
+                165,
+                66
+              ],
+              "C": [
+                81,
+                58,
+                55,
+                23,
+                76,
+                27
+              ],
+              "D": [
+                156,
+                126,
+                130,
+                68,
+                167,
+                71
+              ],
+              "cluster": [
+                151,
+                127,
+                135,
+                68,
+                168,
+                75
+              ],
+              "excess": [
+                144,
+                116,
+                113,
+                54,
+                152,
+                62
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.018229166666666668,
+                "wins": 51,
+                "losses": 30,
+                "positive": 5,
+                "negative": 0,
+                "se_sources": 0.008152331167967986,
+                "sign_randomization": 0.0625
+              },
+              "global": {
+                "gain": 0.07638888888888891,
+                "wins": 127,
+                "losses": 39,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.014018492526518302,
+                "sign_randomization": 0.03125
+              },
+              "F": {
+                "gain": 0.0234375,
+                "wins": 95,
+                "losses": 68,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.015725947058273775,
+                "sign_randomization": 0.21875
+              },
+              "F-first": {
+                "gain": 0.018229166666666668,
+                "wins": 85,
+                "losses": 64,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.01223311738191168,
+                "sign_randomization": 0.21875
+              },
+              "C": {
+                "gain": 0.3185763888888889,
+                "wins": 423,
+                "losses": 56,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.03833032961762369,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": -0.026909722222222224,
+                "wins": 60,
+                "losses": 91,
+                "positive": 1,
+                "negative": 4,
+                "se_sources": 0.01654778929744744,
+                "sign_randomization": 0.125
+              },
+              "cluster": {
+                "gain": -0.03211805555555556,
+                "wins": 42,
+                "losses": 79,
+                "positive": 1,
+                "negative": 5,
+                "se_sources": 0.012208453813714699,
+                "sign_randomization": 0.0625
+              },
+              "excess": {
+                "gain": 0.03993055555555556,
+                "wins": 102,
+                "losses": 56,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.015949561219244242,
+                "sign_randomization": 0.0625
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 10,
+              "bag": 8,
+              "global": 8,
+              "F": 9,
+              "F-first": 12,
+              "C": 7,
+              "D": 10,
+              "cluster": 12,
+              "excess": 11
+            },
+            "by_source": {
+              "full": [
+                3,
+                2,
+                2,
+                1,
+                0,
+                2
+              ],
+              "bag": [
+                1,
+                3,
+                2,
+                1,
+                0,
+                1
+              ],
+              "global": [
+                2,
+                2,
+                2,
+                1,
+                0,
+                1
+              ],
+              "F": [
+                2,
+                2,
+                2,
+                1,
+                0,
+                2
+              ],
+              "F-first": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                3
+              ],
+              "C": [
+                2,
+                1,
+                1,
+                0,
+                2,
+                1
+              ],
+              "D": [
+                3,
+                0,
+                2,
+                2,
+                1,
+                2
+              ],
+              "cluster": [
+                2,
+                2,
+                3,
+                1,
+                1,
+                3
+              ],
+              "excess": [
+                2,
+                3,
+                2,
+                1,
+                1,
+                2
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.001736111111111111,
+                "wins": 4,
+                "losses": 2,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0021960261528947084,
+                "sign_randomization": 0.75
+              },
+              "global": {
+                "gain": 0.001736111111111111,
+                "wins": 4,
+                "losses": 2,
+                "positive": 2,
+                "negative": 0,
+                "se_sources": 0.001098013076447354,
+                "sign_randomization": 0.5
+              },
+              "F": {
+                "gain": 0.0008680555555555555,
+                "wins": 5,
+                "losses": 4,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.0008680555555555556,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": -0.001736111111111111,
+                "wins": 4,
+                "losses": 6,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.0017361111111111112,
+                "sign_randomization": 0.625
+              },
+              "C": {
+                "gain": 0.0026041666666666665,
+                "wins": 8,
+                "losses": 5,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.0026041666666666665,
+                "sign_randomization": 0.53125
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 6,
+                "losses": 6,
+                "positive": 1,
+                "negative": 2,
+                "se_sources": 0.0023292374765622815,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": -0.001736111111111111,
+                "wins": 5,
+                "losses": 7,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.0017361111111111112,
+                "sign_randomization": 0.625
+              },
+              "excess": {
+                "gain": -0.0008680555555555555,
+                "wins": 4,
+                "losses": 5,
+                "positive": 1,
+                "negative": 2,
+                "se_sources": 0.0016006153571689044,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        },
+        "0.001": {
+          "clean": {
+            "hits": {
+              "full": 394,
+              "bag": 368,
+              "global": 321,
+              "F": 373,
+              "F-first": 381,
+              "C": 111,
+              "D": 417,
+              "cluster": 436,
+              "excess": 357
+            },
+            "by_source": {
+              "full": [
+                86,
+                77,
+                77,
+                18,
+                111,
+                25
+              ],
+              "bag": [
+                75,
+                75,
+                72,
+                18,
+                107,
+                21
+              ],
+              "global": [
+                81,
+                63,
+                57,
+                15,
+                88,
+                17
+              ],
+              "F": [
+                96,
+                67,
+                68,
+                19,
+                99,
+                24
+              ],
+              "F-first": [
+                88,
+                72,
+                72,
+                21,
+                107,
+                21
+              ],
+              "C": [
+                38,
+                15,
+                17,
+                5,
+                30,
+                6
+              ],
+              "D": [
+                105,
+                79,
+                76,
+                21,
+                117,
+                19
+              ],
+              "cluster": [
+                108,
+                80,
+                77,
+                22,
+                124,
+                25
+              ],
+              "excess": [
+                92,
+                61,
+                66,
+                20,
+                96,
+                22
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.022569444444444444,
+                "wins": 49,
+                "losses": 23,
+                "positive": 5,
+                "negative": 0,
+                "se_sources": 0.007917884896521793,
+                "sign_randomization": 0.0625
+              },
+              "global": {
+                "gain": 0.06336805555555557,
+                "wins": 104,
+                "losses": 31,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.017400129764398347,
+                "sign_randomization": 0.03125
+              },
+              "F": {
+                "gain": 0.018229166666666664,
+                "wins": 69,
+                "losses": 48,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.01787857303709087,
+                "sign_randomization": 0.4375
+              },
+              "F-first": {
+                "gain": 0.011284722222222222,
+                "wins": 68,
+                "losses": 55,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.007773824019874346,
+                "sign_randomization": 0.25
+              },
+              "C": {
+                "gain": 0.2456597222222222,
+                "wins": 311,
+                "losses": 28,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.05618271224057087,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": -0.01996527777777778,
+                "wins": 59,
+                "losses": 82,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.018012937148249593,
+                "sign_randomization": 0.375
+              },
+              "cluster": {
+                "gain": -0.036458333333333336,
+                "wins": 29,
+                "losses": 71,
+                "positive": 0,
+                "negative": 4,
+                "se_sources": 0.018633899812498248,
+                "sign_randomization": 0.125
+              },
+              "excess": {
+                "gain": 0.03211805555555555,
+                "wins": 79,
+                "losses": 42,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.019553421058146336,
+                "sign_randomization": 0.1875
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 387,
+              "bag": 356,
+              "global": 297,
+              "F": 367,
+              "F-first": 364,
+              "C": 102,
+              "D": 391,
+              "cluster": 415,
+              "excess": 345
+            },
+            "by_source": {
+              "full": [
+                84,
+                77,
+                75,
+                17,
+                109,
+                25
+              ],
+              "bag": [
+                78,
+                70,
+                67,
+                16,
+                104,
+                21
+              ],
+              "global": [
+                77,
+                57,
+                53,
+                14,
+                83,
+                13
+              ],
+              "F": [
+                96,
+                67,
+                67,
+                19,
+                100,
+                18
+              ],
+              "F-first": [
+                84,
+                73,
+                70,
+                17,
+                99,
+                21
+              ],
+              "C": [
+                31,
+                16,
+                16,
+                4,
+                29,
+                6
+              ],
+              "D": [
+                93,
+                77,
+                73,
+                17,
+                112,
+                19
+              ],
+              "cluster": [
+                99,
+                78,
+                77,
+                21,
+                118,
+                22
+              ],
+              "excess": [
+                88,
+                61,
+                60,
+                20,
+                98,
+                18
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.026909722222222224,
+                "wins": 45,
+                "losses": 14,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.005280175807550538,
+                "sign_randomization": 0.03125
+              },
+              "global": {
+                "gain": 0.078125,
+                "wins": 120,
+                "losses": 30,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.0193013084856768,
+                "sign_randomization": 0.03125
+              },
+              "F": {
+                "gain": 0.017361111111111115,
+                "wins": 76,
+                "losses": 56,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.018422421381780987,
+                "sign_randomization": 0.375
+              },
+              "F-first": {
+                "gain": 0.01996527777777778,
+                "wins": 71,
+                "losses": 48,
+                "positive": 4,
+                "negative": 0,
+                "se_sources": 0.007889283171876225,
+                "sign_randomization": 0.125
+              },
+              "C": {
+                "gain": 0.24739583333333334,
+                "wins": 308,
+                "losses": 23,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.05547547396647961,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": -0.0034722222222222225,
+                "wins": 68,
+                "losses": 72,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.010730234125251698,
+                "sign_randomization": 0.75
+              },
+              "cluster": {
+                "gain": -0.024305555555555552,
+                "wins": 34,
+                "losses": 62,
+                "positive": 1,
+                "negative": 5,
+                "se_sources": 0.013625983937742073,
+                "sign_randomization": 0.15625
+              },
+              "excess": {
+                "gain": 0.036458333333333336,
+                "wins": 84,
+                "losses": 42,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.018585310682045327,
+                "sign_randomization": 0.15625
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 383,
+              "bag": 361,
+              "global": 319,
+              "F": 366,
+              "F-first": 377,
+              "C": 108,
+              "D": 412,
+              "cluster": 430,
+              "excess": 350
+            },
+            "by_source": {
+              "full": [
+                85,
+                73,
+                71,
+                19,
+                112,
+                23
+              ],
+              "bag": [
+                75,
+                72,
+                69,
+                18,
+                106,
+                21
+              ],
+              "global": [
+                81,
+                60,
+                59,
+                15,
+                88,
+                16
+              ],
+              "F": [
+                96,
+                67,
+                65,
+                19,
+                98,
+                21
+              ],
+              "F-first": [
+                88,
+                73,
+                66,
+                21,
+                107,
+                22
+              ],
+              "C": [
+                38,
+                15,
+                12,
+                5,
+                30,
+                8
+              ],
+              "D": [
+                105,
+                75,
+                71,
+                21,
+                117,
+                23
+              ],
+              "cluster": [
+                108,
+                78,
+                74,
+                22,
+                123,
+                25
+              ],
+              "excess": [
+                92,
+                61,
+                61,
+                20,
+                95,
+                21
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.019097222222222224,
+                "wins": 43,
+                "losses": 21,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.007686091535131479,
+                "sign_randomization": 0.03125
+              },
+              "global": {
+                "gain": 0.05555555555555555,
+                "wins": 98,
+                "losses": 34,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.016118742206159945,
+                "sign_randomization": 0.03125
+              },
+              "F": {
+                "gain": 0.014756944444444446,
+                "wins": 70,
+                "losses": 53,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.017658050888709986,
+                "sign_randomization": 0.4375
+              },
+              "F-first": {
+                "gain": 0.005208333333333335,
+                "wins": 64,
+                "losses": 58,
+                "positive": 3,
+                "negative": 2,
+                "se_sources": 0.007241893616185491,
+                "sign_randomization": 0.5625
+              },
+              "C": {
+                "gain": 0.2387152777777778,
+                "wins": 307,
+                "losses": 32,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.05701347653457595,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": -0.02517361111111111,
+                "wins": 55,
+                "losses": 84,
+                "positive": 0,
+                "negative": 4,
+                "se_sources": 0.016272279657821326,
+                "sign_randomization": 0.125
+              },
+              "cluster": {
+                "gain": -0.04079861111111111,
+                "wins": 32,
+                "losses": 79,
+                "positive": 0,
+                "negative": 6,
+                "se_sources": 0.01724352541088043,
+                "sign_randomization": 0.03125
+              },
+              "excess": {
+                "gain": 0.028645833333333332,
+                "wins": 78,
+                "losses": 45,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.01914844771172114,
+                "sign_randomization": 0.1875
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 0,
+              "bag": 0,
+              "global": 1,
+              "F": 1,
+              "F-first": 3,
+              "C": 0,
+              "D": 2,
+              "cluster": 2,
+              "excess": 1
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "F-first": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "C": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "cluster": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": -0.0008680555555555555,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.0008680555555555556,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.0008680555555555555,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.0008680555555555556,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": -0.0026041666666666665,
+                "wins": 0,
+                "losses": 3,
+                "positive": 0,
+                "negative": 3,
+                "se_sources": 0.0011646187382811407,
+                "sign_randomization": 0.25
+              },
+              "C": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": -0.001736111111111111,
+                "wins": 0,
+                "losses": 2,
+                "positive": 0,
+                "negative": 2,
+                "se_sources": 0.001098013076447354,
+                "sign_randomization": 0.5
+              },
+              "cluster": {
+                "gain": -0.001736111111111111,
+                "wins": 0,
+                "losses": 2,
+                "positive": 0,
+                "negative": 2,
+                "se_sources": 0.001098013076447354,
+                "sign_randomization": 0.5
+              },
+              "excess": {
+                "gain": -0.0008680555555555555,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.0008680555555555556,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        }
+      },
+      "full_median_cpu_ms": 1.921394,
+      "full_p95_cpu_ms": 4.782196949999992
+    },
+    "ar": {
+      "sources": 8,
+      "repeats": 64,
+      "trials": 512,
+      "levels": {
+        "0.01": {
+          "clean": {
+            "hits": {
+              "full": 18,
+              "bag": 23,
+              "global": 18,
+              "F": 21,
+              "F-first": 23,
+              "C": 11,
+              "D": 18,
+              "cluster": 19,
+              "excess": 23
+            },
+            "by_source": {
+              "full": [
+                2,
+                2,
+                2,
+                3,
+                5,
+                0,
+                2,
+                2
+              ],
+              "bag": [
+                2,
+                4,
+                2,
+                3,
+                6,
+                1,
+                2,
+                3
+              ],
+              "global": [
+                2,
+                1,
+                3,
+                3,
+                4,
+                1,
+                2,
+                2
+              ],
+              "F": [
+                2,
+                3,
+                3,
+                2,
+                4,
+                2,
+                3,
+                2
+              ],
+              "F-first": [
+                2,
+                3,
+                3,
+                3,
+                5,
+                2,
+                3,
+                2
+              ],
+              "C": [
+                0,
+                1,
+                4,
+                2,
+                2,
+                0,
+                0,
+                2
+              ],
+              "D": [
+                1,
+                1,
+                3,
+                2,
+                4,
+                2,
+                3,
+                2
+              ],
+              "cluster": [
+                2,
+                1,
+                3,
+                2,
+                4,
+                2,
+                3,
+                2
+              ],
+              "excess": [
+                2,
+                3,
+                4,
+                3,
+                4,
+                2,
+                3,
+                2
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": -0.009765625,
+                "wins": 2,
+                "losses": 7,
+                "positive": 0,
+                "negative": 4,
+                "se_sources": 0.0041101896938214935,
+                "sign_randomization": 0.125
+              },
+              "global": {
+                "gain": 0.0,
+                "wins": 6,
+                "losses": 6,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.005859375,
+                "wins": 5,
+                "losses": 8,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.005859374999999999,
+                "sign_randomization": 0.53125
+              },
+              "F-first": {
+                "gain": -0.009765625,
+                "wins": 5,
+                "losses": 10,
+                "positive": 0,
+                "negative": 4,
+                "se_sources": 0.0041101896938214935,
+                "sign_randomization": 0.125
+              },
+              "C": {
+                "gain": 0.013671875,
+                "wins": 14,
+                "losses": 7,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.008577246734899216,
+                "sign_randomization": 0.21875
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 7,
+                "losses": 7,
+                "positive": 4,
+                "negative": 3,
+                "se_sources": 0.006602767615066535,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": -0.001953125,
+                "wins": 6,
+                "losses": 7,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.006220283708037933,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": -0.009765625,
+                "wins": 3,
+                "losses": 8,
+                "positive": 1,
+                "negative": 4,
+                "se_sources": 0.005859374999999999,
+                "sign_randomization": 0.25
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 14,
+              "bag": 14,
+              "global": 10,
+              "F": 12,
+              "F-first": 10,
+              "C": 9,
+              "D": 10,
+              "cluster": 10,
+              "excess": 12
+            },
+            "by_source": {
+              "full": [
+                1,
+                3,
+                2,
+                1,
+                4,
+                1,
+                2,
+                0
+              ],
+              "bag": [
+                1,
+                3,
+                2,
+                1,
+                5,
+                1,
+                1,
+                0
+              ],
+              "global": [
+                1,
+                3,
+                2,
+                0,
+                3,
+                0,
+                1,
+                0
+              ],
+              "F": [
+                1,
+                3,
+                2,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              "F-first": [
+                1,
+                2,
+                2,
+                0,
+                4,
+                0,
+                1,
+                0
+              ],
+              "C": [
+                0,
+                2,
+                4,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                2,
+                2,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              "cluster": [
+                0,
+                2,
+                2,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              "excess": [
+                0,
+                3,
+                2,
+                0,
+                5,
+                1,
+                1,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0,
+                "wins": 3,
+                "losses": 3,
+                "positive": 1,
+                "negative": 1,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.0078125,
+                "wins": 5,
+                "losses": 1,
+                "positive": 4,
+                "negative": 0,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 0.125
+              },
+              "F": {
+                "gain": 0.00390625,
+                "wins": 5,
+                "losses": 3,
+                "positive": 3,
+                "negative": 1,
+                "se_sources": 0.00390625,
+                "sign_randomization": 0.625
+              },
+              "F-first": {
+                "gain": 0.0078125,
+                "wins": 6,
+                "losses": 2,
+                "positive": 4,
+                "negative": 0,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 0.125
+              },
+              "C": {
+                "gain": 0.009765625,
+                "wins": 11,
+                "losses": 6,
+                "positive": 6,
+                "negative": 1,
+                "se_sources": 0.006561370544812973,
+                "sign_randomization": 0.28125
+              },
+              "D": {
+                "gain": 0.0078125,
+                "wins": 7,
+                "losses": 3,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 0.21875
+              },
+              "cluster": {
+                "gain": 0.0078125,
+                "wins": 7,
+                "losses": 3,
+                "positive": 5,
+                "negative": 1,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 0.21875
+              },
+              "excess": {
+                "gain": 0.00390625,
+                "wins": 5,
+                "losses": 3,
+                "positive": 3,
+                "negative": 1,
+                "se_sources": 0.00390625,
+                "sign_randomization": 0.625
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 18,
+              "bag": 19,
+              "global": 16,
+              "F": 19,
+              "F-first": 21,
+              "C": 12,
+              "D": 16,
+              "cluster": 17,
+              "excess": 21
+            },
+            "by_source": {
+              "full": [
+                2,
+                2,
+                2,
+                3,
+                5,
+                0,
+                3,
+                1
+              ],
+              "bag": [
+                2,
+                3,
+                2,
+                3,
+                5,
+                0,
+                2,
+                2
+              ],
+              "global": [
+                2,
+                1,
+                3,
+                3,
+                3,
+                0,
+                2,
+                2
+              ],
+              "F": [
+                2,
+                3,
+                3,
+                2,
+                3,
+                1,
+                3,
+                2
+              ],
+              "F-first": [
+                2,
+                2,
+                3,
+                3,
+                4,
+                1,
+                4,
+                2
+              ],
+              "C": [
+                0,
+                1,
+                4,
+                2,
+                2,
+                1,
+                0,
+                2
+              ],
+              "D": [
+                1,
+                1,
+                3,
+                2,
+                3,
+                1,
+                3,
+                2
+              ],
+              "cluster": [
+                2,
+                1,
+                3,
+                2,
+                3,
+                1,
+                3,
+                2
+              ],
+              "excess": [
+                2,
+                3,
+                4,
+                3,
+                3,
+                1,
+                3,
+                2
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": -0.001953125,
+                "wins": 3,
+                "losses": 4,
+                "positive": 1,
+                "negative": 2,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.00390625,
+                "wins": 6,
+                "losses": 4,
+                "positive": 3,
+                "negative": 2,
+                "se_sources": 0.005718164489932811,
+                "sign_randomization": 0.75
+              },
+              "F": {
+                "gain": -0.001953125,
+                "wins": 5,
+                "losses": 6,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.006220283708037933,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": -0.005859375,
+                "wins": 5,
+                "losses": 8,
+                "positive": 1,
+                "negative": 4,
+                "se_sources": 0.0041101896938214935,
+                "sign_randomization": 0.375
+              },
+              "C": {
+                "gain": 0.01171875,
+                "wins": 14,
+                "losses": 8,
+                "positive": 5,
+                "negative": 3,
+                "se_sources": 0.010543774345809812,
+                "sign_randomization": 0.3828125
+              },
+              "D": {
+                "gain": 0.00390625,
+                "wins": 7,
+                "losses": 5,
+                "positive": 4,
+                "negative": 3,
+                "se_sources": 0.006435581805061828,
+                "sign_randomization": 0.765625
+              },
+              "cluster": {
+                "gain": 0.001953125,
+                "wins": 6,
+                "losses": 5,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.006220283708037933,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": -0.005859375,
+                "wins": 3,
+                "losses": 6,
+                "positive": 1,
+                "negative": 4,
+                "se_sources": 0.006561370544812973,
+                "sign_randomization": 0.5625
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 2,
+              "bag": 3,
+              "global": 3,
+              "F": 3,
+              "F-first": 2,
+              "C": 3,
+              "D": 3,
+              "cluster": 3,
+              "excess": 3
+            },
+            "by_source": {
+              "full": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "bag": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "global": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "F": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "F-first": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "C": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "cluster": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "excess": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": -0.001953125,
+                "wins": 2,
+                "losses": 3,
+                "positive": 1,
+                "negative": 2,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        },
+        "0.001": {
+          "clean": {
+            "hits": {
+              "full": 3,
+              "bag": 2,
+              "global": 2,
+              "F": 2,
+              "F-first": 2,
+              "C": 2,
+              "D": 3,
+              "cluster": 2,
+              "excess": 2
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "F-first": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "C": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              "cluster": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "excess": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": 0.001953125,
+                "wins": 2,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.001953125,
+                "wins": 2,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": 0.001953125,
+                "wins": 3,
+                "losses": 2,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.005474725689271368,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 2,
+                "losses": 2,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.001953125,
+                "wins": 2,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.001953125,
+                "wins": 2,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 3,
+              "bag": 4,
+              "global": 3,
+              "F": 2,
+              "F-first": 2,
+              "C": 2,
+              "D": 2,
+              "cluster": 2,
+              "excess": 2
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "bag": [
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "F-first": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "C": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "cluster": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": 0.001953125,
+                "wins": 2,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.0035403397155272095,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 3,
+              "bag": 1,
+              "global": 1,
+              "F": 1,
+              "F-first": 1,
+              "C": 2,
+              "D": 2,
+              "cluster": 1,
+              "excess": 1
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "F-first": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "C": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "cluster": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "excess": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.00390625,
+                "wins": 2,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.00390625,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.00390625,
+                "wins": 2,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.00390625,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": 0.00390625,
+                "wins": 3,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.004896743519750068,
+                "sign_randomization": 0.75
+              },
+              "F-first": {
+                "gain": 0.00390625,
+                "wins": 3,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.004896743519750068,
+                "sign_randomization": 0.75
+              },
+              "C": {
+                "gain": 0.001953125,
+                "wins": 3,
+                "losses": 2,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.005474725689271368,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": 0.001953125,
+                "wins": 3,
+                "losses": 2,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.005474725689271368,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.00390625,
+                "wins": 3,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.004896743519750068,
+                "sign_randomization": 0.75
+              },
+              "excess": {
+                "gain": 0.00390625,
+                "wins": 3,
+                "losses": 1,
+                "positive": 2,
+                "negative": 1,
+                "se_sources": 0.004896743519750068,
+                "sign_randomization": 0.75
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 1,
+              "bag": 0,
+              "global": 0,
+              "F": 0,
+              "F-first": 0,
+              "C": 1,
+              "D": 0,
+              "cluster": 0,
+              "excess": 0
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "F-first": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "C": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "cluster": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": 0.0,
+                "wins": 1,
+                "losses": 1,
+                "positive": 1,
+                "negative": 1,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.001953125,
+                "wins": 1,
+                "losses": 0,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        }
+      },
+      "full_median_cpu_ms": 0.3828675,
+      "full_p95_cpu_ms": 0.8844407999999998
+    },
+    "fast": {
+      "sources": 8,
+      "repeats": 64,
+      "trials": 512,
+      "levels": {
+        "0.01": {
+          "clean": {
+            "hits": {
+              "full": 47,
+              "bag": 44,
+              "global": 48,
+              "F": 57,
+              "F-first": 57,
+              "C": 32,
+              "D": 55,
+              "cluster": 58,
+              "excess": 55
+            },
+            "by_source": {
+              "full": [
+                4,
+                0,
+                8,
+                11,
+                7,
+                10,
+                4,
+                3
+              ],
+              "bag": [
+                3,
+                1,
+                7,
+                12,
+                6,
+                11,
+                2,
+                2
+              ],
+              "global": [
+                3,
+                1,
+                7,
+                9,
+                9,
+                15,
+                3,
+                1
+              ],
+              "F": [
+                6,
+                2,
+                8,
+                10,
+                10,
+                15,
+                4,
+                2
+              ],
+              "F-first": [
+                6,
+                3,
+                11,
+                10,
+                7,
+                14,
+                4,
+                2
+              ],
+              "C": [
+                4,
+                2,
+                5,
+                1,
+                8,
+                8,
+                3,
+                1
+              ],
+              "D": [
+                6,
+                2,
+                9,
+                8,
+                9,
+                14,
+                4,
+                3
+              ],
+              "cluster": [
+                6,
+                2,
+                10,
+                9,
+                11,
+                15,
+                4,
+                1
+              ],
+              "excess": [
+                6,
+                2,
+                8,
+                10,
+                10,
+                14,
+                3,
+                2
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.005859375,
+                "wins": 8,
+                "losses": 5,
+                "positive": 5,
+                "negative": 3,
+                "se_sources": 0.006561370544812973,
+                "sign_randomization": 0.5625
+              },
+              "global": {
+                "gain": -0.001953125,
+                "wins": 12,
+                "losses": 13,
+                "positive": 5,
+                "negative": 3,
+                "se_sources": 0.013349189412841167,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.01953125,
+                "wins": 9,
+                "losses": 19,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.011718749999999998,
+                "sign_randomization": 0.1875
+              },
+              "F-first": {
+                "gain": -0.01953125,
+                "wins": 10,
+                "losses": 20,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.010949451378542736,
+                "sign_randomization": 0.15625
+              },
+              "C": {
+                "gain": 0.029296875,
+                "wins": 36,
+                "losses": 21,
+                "positive": 5,
+                "negative": 2,
+                "se_sources": 0.02033770328587268,
+                "sign_randomization": 0.21875
+              },
+              "D": {
+                "gain": -0.015625,
+                "wins": 12,
+                "losses": 20,
+                "positive": 1,
+                "negative": 5,
+                "se_sources": 0.011436328979865622,
+                "sign_randomization": 0.28125
+              },
+              "cluster": {
+                "gain": -0.021484375,
+                "wins": 9,
+                "losses": 20,
+                "positive": 2,
+                "negative": 5,
+                "se_sources": 0.014142104796288154,
+                "sign_randomization": 0.265625
+              },
+              "excess": {
+                "gain": -0.015625,
+                "wins": 9,
+                "losses": 17,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.011048543456039804,
+                "sign_randomization": 0.265625
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 37,
+              "bag": 37,
+              "global": 39,
+              "F": 47,
+              "F-first": 47,
+              "C": 26,
+              "D": 44,
+              "cluster": 47,
+              "excess": 44
+            },
+            "by_source": {
+              "full": [
+                2,
+                0,
+                7,
+                11,
+                4,
+                9,
+                2,
+                2
+              ],
+              "bag": [
+                1,
+                1,
+                7,
+                9,
+                5,
+                10,
+                3,
+                1
+              ],
+              "global": [
+                2,
+                1,
+                7,
+                8,
+                7,
+                10,
+                3,
+                1
+              ],
+              "F": [
+                3,
+                1,
+                8,
+                9,
+                9,
+                12,
+                4,
+                1
+              ],
+              "F-first": [
+                3,
+                2,
+                10,
+                9,
+                6,
+                12,
+                4,
+                1
+              ],
+              "C": [
+                5,
+                1,
+                3,
+                2,
+                5,
+                8,
+                1,
+                1
+              ],
+              "D": [
+                3,
+                3,
+                7,
+                8,
+                7,
+                11,
+                4,
+                1
+              ],
+              "cluster": [
+                4,
+                1,
+                8,
+                9,
+                8,
+                12,
+                4,
+                1
+              ],
+              "excess": [
+                3,
+                2,
+                8,
+                8,
+                7,
+                11,
+                4,
+                1
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0,
+                "wins": 8,
+                "losses": 8,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.006602767615066535,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": -0.00390625,
+                "wins": 8,
+                "losses": 10,
+                "positive": 2,
+                "negative": 4,
+                "se_sources": 0.009681557797375822,
+                "sign_randomization": 0.8125
+              },
+              "F": {
+                "gain": -0.01953125,
+                "wins": 7,
+                "losses": 17,
+                "positive": 2,
+                "negative": 6,
+                "se_sources": 0.012085049010997608,
+                "sign_randomization": 0.203125
+              },
+              "F-first": {
+                "gain": -0.01953125,
+                "wins": 7,
+                "losses": 17,
+                "positive": 2,
+                "negative": 6,
+                "se_sources": 0.01012185108661666,
+                "sign_randomization": 0.140625
+              },
+              "C": {
+                "gain": 0.021484375,
+                "wins": 29,
+                "losses": 18,
+                "positive": 5,
+                "negative": 3,
+                "se_sources": 0.020444603908172286,
+                "sign_randomization": 0.421875
+              },
+              "D": {
+                "gain": -0.013671875,
+                "wins": 11,
+                "losses": 18,
+                "positive": 2,
+                "negative": 5,
+                "se_sources": 0.011601910092796756,
+                "sign_randomization": 0.34375
+              },
+              "cluster": {
+                "gain": -0.01953125,
+                "wins": 10,
+                "losses": 20,
+                "positive": 2,
+                "negative": 6,
+                "se_sources": 0.010949451378542736,
+                "sign_randomization": 0.1640625
+              },
+              "excess": {
+                "gain": -0.013671875,
+                "wins": 8,
+                "losses": 15,
+                "positive": 2,
+                "negative": 6,
+                "se_sources": 0.010824310681512735,
+                "sign_randomization": 0.3125
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 47,
+              "bag": 40,
+              "global": 45,
+              "F": 50,
+              "F-first": 50,
+              "C": 26,
+              "D": 47,
+              "cluster": 51,
+              "excess": 49
+            },
+            "by_source": {
+              "full": [
+                4,
+                1,
+                6,
+                12,
+                5,
+                9,
+                6,
+                4
+              ],
+              "bag": [
+                3,
+                1,
+                7,
+                12,
+                5,
+                8,
+                3,
+                1
+              ],
+              "global": [
+                3,
+                2,
+                7,
+                9,
+                8,
+                12,
+                3,
+                1
+              ],
+              "F": [
+                6,
+                1,
+                8,
+                10,
+                9,
+                11,
+                4,
+                1
+              ],
+              "F-first": [
+                6,
+                1,
+                11,
+                10,
+                6,
+                11,
+                4,
+                1
+              ],
+              "C": [
+                4,
+                1,
+                5,
+                1,
+                4,
+                6,
+                3,
+                2
+              ],
+              "D": [
+                6,
+                1,
+                9,
+                8,
+                8,
+                11,
+                4,
+                0
+              ],
+              "cluster": [
+                6,
+                1,
+                10,
+                9,
+                10,
+                11,
+                4,
+                0
+              ],
+              "excess": [
+                6,
+                2,
+                8,
+                10,
+                9,
+                10,
+                3,
+                1
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.013671875,
+                "wins": 10,
+                "losses": 3,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.008052940675034493,
+                "sign_randomization": 0.25
+              },
+              "global": {
+                "gain": 0.00390625,
+                "wins": 13,
+                "losses": 11,
+                "positive": 4,
+                "negative": 4,
+                "se_sources": 0.014390398390879048,
+                "sign_randomization": 0.921875
+              },
+              "F": {
+                "gain": -0.005859375,
+                "wins": 10,
+                "losses": 13,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.01383039478950193,
+                "sign_randomization": 0.765625
+              },
+              "F-first": {
+                "gain": -0.005859375,
+                "wins": 12,
+                "losses": 15,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.014745770381388182,
+                "sign_randomization": 0.8125
+              },
+              "C": {
+                "gain": 0.041015625,
+                "wins": 39,
+                "losses": 18,
+                "positive": 6,
+                "negative": 0,
+                "se_sources": 0.01979454229970753,
+                "sign_randomization": 0.03125
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 16,
+                "losses": 16,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.016440758775285974,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": -0.0078125,
+                "wins": 12,
+                "losses": 16,
+                "positive": 3,
+                "negative": 4,
+                "se_sources": 0.01820257414095992,
+                "sign_randomization": 0.765625
+              },
+              "excess": {
+                "gain": -0.00390625,
+                "wins": 10,
+                "losses": 12,
+                "positive": 3,
+                "negative": 5,
+                "se_sources": 0.014390398390879048,
+                "sign_randomization": 0.890625
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 3,
+              "bag": 3,
+              "global": 0,
+              "F": 4,
+              "F-first": 4,
+              "C": 7,
+              "D": 3,
+              "cluster": 3,
+              "excess": 3
+            },
+            "by_source": {
+              "full": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              "bag": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "F": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "F-first": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "C": [
+                0,
+                1,
+                1,
+                1,
+                1,
+                2,
+                1,
+                0
+              ],
+              "D": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "cluster": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "excess": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0,
+                "wins": 2,
+                "losses": 2,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.005859375,
+                "wins": 3,
+                "losses": 0,
+                "positive": 3,
+                "negative": 0,
+                "se_sources": 0.0028590822449664054,
+                "sign_randomization": 0.25
+              },
+              "F": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": -0.0078125,
+                "wins": 3,
+                "losses": 7,
+                "positive": 1,
+                "negative": 5,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 0.21875
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 1,
+                "losses": 1,
+                "positive": 1,
+                "negative": 1,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.0,
+                "wins": 1,
+                "losses": 1,
+                "positive": 1,
+                "negative": 1,
+                "se_sources": 0.0029528474453845875,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        },
+        "0.001": {
+          "clean": {
+            "hits": {
+              "full": 10,
+              "bag": 11,
+              "global": 12,
+              "F": 13,
+              "F-first": 14,
+              "C": 8,
+              "D": 12,
+              "cluster": 12,
+              "excess": 12
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                3,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                3,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                3,
+                3,
+                2,
+                4,
+                0,
+                0
+              ],
+              "F": [
+                1,
+                0,
+                2,
+                3,
+                3,
+                3,
+                1,
+                0
+              ],
+              "F-first": [
+                1,
+                0,
+                4,
+                3,
+                2,
+                3,
+                1,
+                0
+              ],
+              "C": [
+                1,
+                0,
+                1,
+                0,
+                3,
+                3,
+                0,
+                0
+              ],
+              "D": [
+                1,
+                0,
+                3,
+                2,
+                3,
+                2,
+                1,
+                0
+              ],
+              "cluster": [
+                1,
+                0,
+                3,
+                2,
+                3,
+                2,
+                1,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                3,
+                2,
+                3,
+                3,
+                1,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": -0.001953125,
+                "wins": 1,
+                "losses": 2,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": -0.00390625,
+                "wins": 3,
+                "losses": 5,
+                "positive": 1,
+                "negative": 1,
+                "se_sources": 0.006435581805061828,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.005859375,
+                "wins": 2,
+                "losses": 5,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.00506092554330833,
+                "sign_randomization": 0.5
+              },
+              "F-first": {
+                "gain": -0.0078125,
+                "wins": 1,
+                "losses": 5,
+                "positive": 0,
+                "negative": 3,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 0.25
+              },
+              "C": {
+                "gain": 0.00390625,
+                "wins": 10,
+                "losses": 8,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.009220263193001286,
+                "sign_randomization": 0.84375
+              },
+              "D": {
+                "gain": -0.00390625,
+                "wins": 3,
+                "losses": 5,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.00390625,
+                "sign_randomization": 0.625
+              },
+              "cluster": {
+                "gain": -0.00390625,
+                "wins": 3,
+                "losses": 5,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.00390625,
+                "sign_randomization": 0.625
+              },
+              "excess": {
+                "gain": -0.00390625,
+                "wins": 2,
+                "losses": 4,
+                "positive": 1,
+                "negative": 2,
+                "se_sources": 0.004896743519750068,
+                "sign_randomization": 0.75
+              }
+            }
+          },
+          "forced": {
+            "hits": {
+              "full": 10,
+              "bag": 6,
+              "global": 7,
+              "F": 9,
+              "F-first": 8,
+              "C": 4,
+              "D": 10,
+              "cluster": 8,
+              "excess": 9
+            },
+            "by_source": {
+              "full": [
+                1,
+                0,
+                3,
+                3,
+                1,
+                1,
+                1,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                1,
+                3,
+                1,
+                1,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                1,
+                3,
+                1,
+                2,
+                0,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                2,
+                2,
+                1,
+                4,
+                0,
+                0
+              ],
+              "F-first": [
+                0,
+                0,
+                2,
+                2,
+                1,
+                3,
+                0,
+                0
+              ],
+              "C": [
+                0,
+                0,
+                0,
+                0,
+                2,
+                2,
+                0,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                2,
+                3,
+                1,
+                4,
+                0,
+                0
+              ],
+              "cluster": [
+                0,
+                0,
+                2,
+                2,
+                1,
+                3,
+                0,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                2,
+                2,
+                1,
+                4,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0078125,
+                "wins": 5,
+                "losses": 1,
+                "positive": 3,
+                "negative": 0,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 0.25
+              },
+              "global": {
+                "gain": 0.005859375,
+                "wins": 5,
+                "losses": 2,
+                "positive": 3,
+                "negative": 1,
+                "se_sources": 0.00506092554330833,
+                "sign_randomization": 0.5
+              },
+              "F": {
+                "gain": 0.001953125,
+                "wins": 4,
+                "losses": 3,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.007492032132866937,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.00390625,
+                "wins": 4,
+                "losses": 2,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.005718164489932811,
+                "sign_randomization": 0.75
+              },
+              "C": {
+                "gain": 0.01171875,
+                "wins": 9,
+                "losses": 3,
+                "positive": 4,
+                "negative": 2,
+                "se_sources": 0.008734640537108554,
+                "sign_randomization": 0.34375
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 3,
+                "losses": 3,
+                "positive": 3,
+                "negative": 1,
+                "se_sources": 0.007232969529473057,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.00390625,
+                "wins": 4,
+                "losses": 2,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.005718164489932811,
+                "sign_randomization": 0.75
+              },
+              "excess": {
+                "gain": 0.001953125,
+                "wins": 4,
+                "losses": 3,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.007492032132866937,
+                "sign_randomization": 1.0
+              }
+            }
+          },
+          "reverse": {
+            "hits": {
+              "full": 12,
+              "bag": 9,
+              "global": 11,
+              "F": 13,
+              "F-first": 14,
+              "C": 5,
+              "D": 12,
+              "cluster": 12,
+              "excess": 12
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                4,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                3,
+                3,
+                2,
+                0,
+                1,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                3,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "F": [
+                1,
+                0,
+                2,
+                3,
+                3,
+                2,
+                2,
+                0
+              ],
+              "F-first": [
+                1,
+                0,
+                4,
+                3,
+                2,
+                2,
+                2,
+                0
+              ],
+              "C": [
+                1,
+                0,
+                1,
+                0,
+                2,
+                1,
+                0,
+                0
+              ],
+              "D": [
+                1,
+                0,
+                3,
+                2,
+                3,
+                1,
+                2,
+                0
+              ],
+              "cluster": [
+                1,
+                0,
+                3,
+                2,
+                3,
+                1,
+                2,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                3,
+                2,
+                3,
+                2,
+                2,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.005859375,
+                "wins": 3,
+                "losses": 0,
+                "positive": 2,
+                "negative": 0,
+                "se_sources": 0.0041101896938214935,
+                "sign_randomization": 0.5
+              },
+              "global": {
+                "gain": 0.001953125,
+                "wins": 3,
+                "losses": 2,
+                "positive": 1,
+                "negative": 0,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": -0.001953125,
+                "wins": 3,
+                "losses": 4,
+                "positive": 1,
+                "negative": 3,
+                "se_sources": 0.005474725689271368,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": -0.00390625,
+                "wins": 1,
+                "losses": 3,
+                "positive": 0,
+                "negative": 2,
+                "se_sources": 0.0025572409012030355,
+                "sign_randomization": 0.5
+              },
+              "C": {
+                "gain": 0.013671875,
+                "wins": 12,
+                "losses": 5,
+                "positive": 4,
+                "negative": 1,
+                "se_sources": 0.008052940675034493,
+                "sign_randomization": 0.25
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 3,
+                "losses": 3,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.005114481802406071,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.0,
+                "wins": 3,
+                "losses": 3,
+                "positive": 3,
+                "negative": 3,
+                "se_sources": 0.005114481802406071,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.0,
+                "wins": 3,
+                "losses": 3,
+                "positive": 2,
+                "negative": 2,
+                "se_sources": 0.00417595690488163,
+                "sign_randomization": 1.0
+              }
+            }
+          },
+          "wrong": {
+            "hits": {
+              "full": 0,
+              "bag": 0,
+              "global": 0,
+              "F": 0,
+              "F-first": 0,
+              "C": 1,
+              "D": 0,
+              "cluster": 0,
+              "excess": 0
+            },
+            "by_source": {
+              "full": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bag": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "global": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "F": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "F-first": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "C": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "cluster": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "excess": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "paired": {
+              "bag": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "global": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "F": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "F-first": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "C": {
+                "gain": -0.001953125,
+                "wins": 0,
+                "losses": 1,
+                "positive": 0,
+                "negative": 1,
+                "se_sources": 0.001953125,
+                "sign_randomization": 1.0
+              },
+              "D": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "cluster": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              },
+              "excess": {
+                "gain": 0.0,
+                "wins": 0,
+                "losses": 0,
+                "positive": 0,
+                "negative": 0,
+                "se_sources": 0.0,
+                "sign_randomization": 1.0
+              }
+            }
+          }
+        }
+      },
+      "full_median_cpu_ms": 0.680194,
+      "full_p95_cpu_ms": 2.1527165999999998
+    }
+  },
+  "gates": {
+    "F": false,
+    "excess": true,
+    "F_rare": true,
+    "global": true,
+    "clean": true
+  }
+}
