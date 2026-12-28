@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
+from scipy.special import gammaincc
 from wassermark.local_race import LocalRace
 from wassermark.live_ar import LiveAR
 from wassermark.projected_race import ProjectedRace, generate_ar
@@ -33,7 +34,9 @@ def run(models, out, scheme, threads):
             record = dict(model='ar4', question=i, key=key, scheme=scheme, text=text,
                           sha256=hashlib.sha256(text.encode()).hexdigest(), detector=d, generator=meta)
             destination.write_text(json.dumps(record,ensure_ascii=False,indent=2))
-            print(i,mode,d['count'],d['p'],d['guess']==bit,meta['seconds'],flush=True)
+            p = d['p'] if bit is not None else (float(gammaincc(d['units'],d['s1'])) if d['count']>=8 else 1.)
+            ok = p<=.01 and (bit is None or d['guess']==bit)
+            print(i,mode,d['count'],p,ok,meta['seconds'],flush=True)
 
 
 if __name__=='__main__':
