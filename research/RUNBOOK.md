@@ -75,9 +75,14 @@ python -m research.payload_wide.cli decode "$ROOT/list.txt" --key 2027 --alpha 0
 | Слепая оценка 216 ответов и однословные изменения | [B5q](paired_prose/RESULTS_QUALITY.md) |
 | Проверка перефраза и перевода | [R1](rewriting/PLAN.md), [английский](rewriting/EN.md), [русский](rewriting/RU.md), [контроль по 21 мысли](rewriting/EDITORIAL.md) |
 | 120 ответов с контролем длины | [R2L](length/RESULTS.md), сборка [пилота](length/pilot.json) |
-| Реальное встраивание 8 и 16 бит | [R2S](walsh_clock/R2S.md), [профиль](walsh_clock/r2s.json), [7B](qwen7/PLAN.md) |
-| Проверка наличия без числа и поиск обеих ширин | [S5-L0](joint_payload/PLAN.md) |
+| Реальное встраивание 8 и 16 бит | [R2S](walsh_clock/R2S.md), [профиль](walsh_clock/r2s.json), [7B](qwen7/RESULTS.md) |
+| Проверка наличия без числа и поиск обеих ширин | [S5-L0](joint_payload/README.md) |
 | Передача через содержание, без перестановки списка | [S6](semantic_payload/README.md) |
+| Сравнение при коротком учебном пояснении и известном факте | [R3](grounded_prose/RESULTS.md), [S11](local_reliability/CONFIRM.md) |
+| Проверка порога при отдельной выдаче числа | [S14](layered/SCREEN.md), [прореживание](layered/SPARSE.md), [аналогичные решения](layered/PRIOR.md) |
+| Исправление пропущенной, лишней или произвольной фразы | [S9b](sentence_sync/README.md), [масштабирование на ASSET](asset_transfer/README.md) |
+| Слова и массивы до 8 байтов, контроль по рангу | [S12](sentence_bytes/README.md), [теория](sentence_bytes/THEORY.md) |
+| Упорядочение ответов Qwen двух архитектур | [Q2](assignment/q2/README.md), [Q3](assignment/q3/README.md) |
 | Два байта в порядке фраз, пропуски и перевод | [S4](payload_wide/README.md) |
 
 Тестирование всех установленных модулей — `python -m pytest -q`. Учесть, что отдельные эксперименты зависят от сетевых весов и оборудования. Параметры CUDA и контрольные суммы указаны в каталогах. Никогда не загружать локальные ключи в бандл ноутбука. После записи всех ответов зарегистрированных пилотов для анализа сверить идентификаторы источников, точную версию модели и токенизацию. При несовпадении Plain не объединять его как общий контроль.
