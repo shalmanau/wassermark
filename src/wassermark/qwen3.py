@@ -174,12 +174,17 @@ class Qwen3:
     def sample(
         self, prompt_ids, *, max_new_tokens=64, steps=None, block_size=None, temperature=0.8,
         top_k=64, seed=42, bias: Bias = None, observe: Callable | None = None, stop_at_eos=True,
+        predict_neighbors=False, observe_predictions: Callable | None = None,
     ) -> Output:
         """Sample from lists of unequal-length prefixes, sharing the top-k hook.
 
         Greedy mode (temperature=0) is for unmarked engineering checks. With
         positive temperature, additions are in post-temperature logit units.
         EOS mass among the base candidates is preserved at each visited state.
+        predict_neighbors supplies raw top-1 guesses for unresolved tokens
+        inside the current block to a bidirectional pair control. Those guesses
+        are not committed. observe_predictions receives the corresponding
+        provisional state just before each ordinary observe callback.
         """
         if max_new_tokens < 1 or not 1 <= top_k <= ORDINARY:
             raise ValueError("Expected max_new_tokens >= 1 and 1 <= top_k <= 151643")
@@ -201,9 +206,12 @@ class Qwen3:
         finished = torch.zeros(b, dtype=torch.bool, device=self.device)
         calls, computed = 0, 0
 
-        def commit(values, choices, positions):
+        def commit(values, choices, positions, preview=None):
             nonlocal calls, computed
-            step = _draw(values, choices, state, positions, bias, rng, temperature == 0, observe)
+            if observe_predictions is not None:
+                observe_predictions(preview if preview is not None else state)
+            context = preview if predict_neighbors and preview is not None else state
+            step = _draw(values, choices, context, positions, bias, rng, temperature == 0, observe)
             state.scatter_(1, positions, step.ids)
             kl.scatter_(1, positions, step.kl)
             nll.scatter_(1, positions, step.base_nll)
@@ -244,10 +252,12 @@ class Qwen3:
                     confidence = values[..., 0] - torch.logsumexp(values, -1)
                     ranking = confidence.argsort(dim=1, descending=True, stable=True)
                     chosen = ranking[:, :count]
+                    preview = (state.scatter(1, order, choices[..., 0])
+                               if predict_neighbors or observe_predictions is not None else None)
                     positions = order.gather(1, chosen)
                     order = order.gather(1, ranking[:, count:])
                     ix = chosen.unsqueeze(-1).expand(-1, -1, top_k)
-                    commit(values.gather(1, ix), choices.gather(1, ix), positions)
+                    commit(values.gather(1, ix), choices.gather(1, ix), positions, preview)
                 if stop_at_eos:
                     finished |= (state[:, offset:offset+width] >= ORDINARY).any(-1)
                     if finished.all():

@@ -95,3 +95,146 @@ def test_invalid_block_budget():
     for steps, size in ((3, 4), (0, 1), (12, 4), (2, 3)):
         with pytest.raises(ValueError):
             net.sample([[1]], max_new_tokens=8, steps=steps, block_size=size)
+
+
+def test_predictive_bidir_preview_does_not_commit_unresolved_slots():
+    net = Qwen3(TinyAR(), None, "mdlm")
+    net.masked_logits = tiny_denoiser
+    seen = []
+
+    def bias(state, positions, candidates):
+        seen.append(state.clone())
+        return torch.zeros_like(candidates, dtype=torch.float32)
+
+    kwargs = dict(max_new_tokens=8, steps=4, block_size=4, temperature=.8,
+                  top_k=8, stop_at_eos=False, seed=3)
+    x = [[1, 2, 3]]
+    plain = net.sample(x, **kwargs)
+    paired = net.sample(x, bias=bias, predict_neighbors=True, **kwargs)
+    assert torch.equal(plain.ids, paired.ids)
+    assert seen[0][:, :4].lt(ORDINARY).all()
+    assert seen[0][:, 4:].ge(ORDINARY).all()
+    assert seen[2].lt(ORDINARY).all()
+
+
+def test_conditional_kl_matches_direct_calculation_with_stop_mass():
+    pytest.importorskip("tokenizers")
+    from research.diffusion.qwen_marks import fit_delta
+
+    logits = torch.tensor([[2., 4., 1., 1.], [1., -1., 2., 0.]], dtype=torch.float64)
+    shifts = torch.tensor([[3., -2., 1., 2.], [3., -2., 8., 4.]], dtype=torch.float64)
+    ids = torch.tensor([[9, 10, END_TEXT, IM_END], [END_TEXT, IM_END, 2, 4]])
+    fit = fit_delta(logits.numpy(), shifts.numpy(), (ids < ORDINARY).numpy())
+    assert fit["reached"]
+    delta = preserve_stop(logits, shifts * fit["delta"], ids)
+    p = logits.log_softmax(-1)
+    q = (logits + delta).log_softmax(-1)
+    assert (q.exp() * (q - p)).sum(-1).mean().item() == pytest.approx(.08, abs=2e-6)
+
+
+@pytest.mark.parametrize("family", ["ar", "mdlm"])
+def test_sciq_driver_matches_clean_and_excludes_hidden_tails(family, tmp_path):
+    pytest.importorskip("tokenizers")
+    from research.diffusion.qwen_marks import Trace
+    from research.diffusion.qwen_pilot import draw, settings, summarize
+    from research.qwen.prepare import SYSTEM
+
+    class Tok:
+        def encode_batch(self, texts, add_special_tokens):
+            assert all(SYSTEM in s and "gold" not in s for s in texts)
+            return [SimpleNamespace(ids=[1, 2, 3]) for _ in texts]
+
+        def decode_batch(self, seqs, skip_special_tokens):
+            return [" ".join(map(str, seq)) for seq in seqs]
+
+    net = Qwen3(TinyAR(), Tok(), family)
+    net.masked_logits = tiny_denoiser
+    inputs = [dict(source="item1", prompt="Question", answer="gold")]
+    trace = Trace()
+    seed = 41_017
+    records, stats = draw(net, inputs, seed, trace=trace)
+    clean = list(net.generate(inputs, seed=seed, system=SYSTEM, **settings(family)))
+    assert records[0]["completion"] == clean[0]["completion"]
+    assert records[0]["n_tokens"] == 2 and records[0]["through_stop"] == 3
+    assert not records[0]["hit_limit"] and not records[0]["answer_present"]
+    summary = summarize(records, [stats])
+    assert summary["visible_tokens"] == 2
+    assert summary["computed_tokens"] == (3 if family == "ar" else 16)
+    assert summary["kl"] == 0.
+    trace.save(tmp_path / "trace.npz")
+    mark = SimpleNamespace(bias=lambda delta: (torch.arange(ORDINARY) % 2).float() * delta)
+    result = trace.calibrate(mark)
+    assert result["states"] == 3 and result["reached"]
+
+
+def test_sciq_crossfit_excludes_the_current_block_and_rejects_ties():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.qwen_report import crossfit, BLOCK, N
+
+    null = np.arange(N, dtype=float)
+    marked = np.full(N, N - 3.)
+    result = crossfit(null, marked, null)
+    # First five 64-question blocks are tied with the third-highest score of
+    # their held-out controls. Only the last block passes its lower threshold.
+    assert result["tp"] == result["fp"] == BLOCK
+    assert result["strict_gt"] == [381.] * 5 + [317.]
+    with pytest.raises(ValueError):
+        crossfit(null[:-1], marked, null)
+
+
+def test_sciq_joint_gate_retains_the_worst_pair_across_models_and_methods():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.qwen_report import joint_gate, N, FAMILIES, METHODS
+
+    z = np.linspace(-1., 1., N)
+    z /= z.std(ddof=1)
+    pairs = {(family, method): (z, z + (.8 if method == "h2" else .4))
+             for family in FAMILIES for method in METHODS}
+    gate = joint_gate(pairs, draws=40)
+    assert gate["passed"] and gate["min_gain"] == pytest.approx(.4)
+    pairs["mdlm", "dmark_predict"] = (z, z+.7)
+    gate = joint_gate(pairs, draws=40)
+    assert gate["min_gain"] == pytest.approx(.1) and not gate["passed"]
+
+
+def test_original_bpe_repeat_bound_dominates_every_segmentation():
+    from itertools import product
+    pytest.importorskip("tokenizers")
+    from research.diffusion.qwen_engineering import upper_bound
+
+    vocab = {"a", "b", "ab", "ba", "aa"}
+    for n in (3, 4, 5):
+        by_string = {}
+        for parts in product(vocab, repeat=n):
+            text = "".join(parts)
+            triples = list(zip(parts, parts[1:], parts[2:]))
+            repeated = (len(triples)-len(set(triples)))/len(triples)
+            by_string[text] = max(repeated, by_string.get(text, 0.))
+        for text, worst in by_string.items():
+            assert worst <= upper_bound(text, n, vocab, width=2) <= 1.
+    assert upper_bound("\ufffd", 4, vocab, width=2) == 1.
+
+
+def test_fact_runner_uses_only_question_and_reference_and_preserves_ids():
+    pytest.importorskip("transformers")
+    from research.diffusion.qwen_fact import generate, input_text, metrics
+
+    class Tok:
+        def encode_batch(self, texts, add_special_tokens):
+            assert all("Question\n" in s and "Correct answer\nwater" in s for s in texts)
+            assert all("distractor" not in s for s in texts)
+            return [SimpleNamespace(ids=[1, 2, 3]) for _ in texts]
+
+        def decode_batch(self, seqs, skip_special_tokens):
+            return ["Liquid water" for _ in seqs]
+
+    rows = [dict(source=str(i), prompt=f"What {i}?", answer="water") for i in range(24)]
+    assert "distractor" not in input_text(dict(**rows[0], extra="distractor"))
+    outputs = list(generate(Qwen3(TinyAR(), Tok(), "ar"), rows))
+    assert [r["source"] for r in outputs] == [r["source"] for r in rows]
+    assert [outputs[i]["seed"] for i in (0, 8, 16)] == [41041, 41049, 41057]
+    stats = metrics(outputs)
+    assert stats["formal_gate"] and stats["answer_present"] == 24 and stats["bare_answer"] == 0
+    assert stats["mean_new_word_fraction"] == .5
