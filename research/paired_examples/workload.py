@@ -36,7 +36,7 @@ ARMS = ("plain", "direct", "local16", "lead")
 
 def parameters(i):
     d = i % 3
-    k = KEYS[i%3]
+    k = KEYS[(i+i//3)%3]
     value = int(np.random.default_rng([631803,i]).integers(65536))
     pair = select(d,key(k),16,value)
     control = unrank(int(np.random.default_rng([631804,i]).integers(P)))
