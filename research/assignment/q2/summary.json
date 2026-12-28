@@ -1,0 +1,883 @@
+{
+  "experiment": "q2",
+  "timing": {
+    "ar-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.41831949999999996,
+          1.8126343999999999
+        ],
+        "read_cpu_ms": [
+          0.588673,
+          1.544982299999996
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4233475,
+          0.8614010499999997
+        ],
+        "read_cpu_ms": [
+          0.5860635,
+          1.1497603499999944
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.370634,
+          0.6743633999999996
+        ],
+        "read_cpu_ms": [
+          0.316675,
+          0.5083992
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.119176,
+          0.24741614999999997
+        ],
+        "read_cpu_ms": [
+          0.0752715,
+          0.12482269999999994
+        ]
+      }
+    },
+    "ar-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.42681749999999996,
+          0.5121950500000001
+        ],
+        "read_cpu_ms": [
+          0.5936455,
+          0.66597155
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.43802949999999996,
+          0.5042759499999999
+        ],
+        "read_cpu_ms": [
+          0.6579805000000001,
+          0.7262205499999999
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.3598285,
+          0.4296945
+        ],
+        "read_cpu_ms": [
+          0.309935,
+          0.37342674999999986
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.11601700000000001,
+          0.16311664999999997
+        ],
+        "read_cpu_ms": [
+          0.07360900000000001,
+          0.11457250000000001
+        ]
+      }
+    },
+    "fast-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.41794450000000005,
+          0.48395614999999964
+        ],
+        "read_cpu_ms": [
+          0.5757585000000001,
+          0.6803343499999998
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4213795,
+          0.5200488
+        ],
+        "read_cpu_ms": [
+          0.6483965,
+          0.7778393499999998
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.34511650000000005,
+          0.44771114999999995
+        ],
+        "read_cpu_ms": [
+          0.2996945,
+          0.3932061999999999
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.11580199999999999,
+          0.18066754999999976
+        ],
+        "read_cpu_ms": [
+          0.072227,
+          0.12293294999999992
+        ]
+      }
+    },
+    "fast-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.40830049999999996,
+          0.7220122499999999
+        ],
+        "read_cpu_ms": [
+          0.5339915,
+          0.7027366999999999
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4063075,
+          0.5343538999999997
+        ],
+        "read_cpu_ms": [
+          0.639178,
+          0.8031851999999997
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.255829,
+          0.7462172999999998
+        ],
+        "read_cpu_ms": [
+          0.207758,
+          0.5246279499999988
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.11325299999999999,
+          0.18591664999999974
+        ],
+        "read_cpu_ms": [
+          0.071411,
+          0.11351729999999993
+        ]
+      }
+    }
+  },
+  "counts": {
+    "ar": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            29,
+            0,
+            0
+          ],
+          "en_swap": [
+            22,
+            1,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            23,
+            1,
+            0
+          ],
+          "de_swap": [
+            16,
+            1,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            14,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            31,
+            0,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            27,
+            1,
+            0
+          ],
+          "de_swap": [
+            26,
+            0,
+            0
+          ],
+          "ru": [
+            30,
+            0,
+            0
+          ],
+          "ru_delete": [
+            22,
+            0,
+            0
+          ],
+          "ru_swap": [
+            22,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            28,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            24,
+            0,
+            0
+          ],
+          "de_swap": [
+            30,
+            1,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            23,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            28,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            22,
+            0,
+            0
+          ],
+          "de_swap": [
+            30,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            23,
+            0,
+            0
+          ],
+          "en_swap": [
+            26,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            20,
+            0,
+            0
+          ],
+          "de_swap": [
+            24,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            1,
+            0
+          ],
+          "ru_delete": [
+            17,
+            0,
+            0
+          ],
+          "ru_swap": [
+            23,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "fast": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            31,
+            0,
+            0
+          ],
+          "en_swap": [
+            22,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            23,
+            0,
+            0
+          ],
+          "de_swap": [
+            17,
+            0,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            16,
+            0,
+            0
+          ],
+          "ru_swap": [
+            14,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            30,
+            1,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            23,
+            1,
+            0
+          ],
+          "de_swap": [
+            24,
+            0,
+            0
+          ],
+          "ru": [
+            29,
+            0,
+            0
+          ],
+          "ru_delete": [
+            19,
+            0,
+            0
+          ],
+          "ru_swap": [
+            23,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            1,
+            0
+          ],
+          "en_delete": [
+            27,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            19,
+            0,
+            0
+          ],
+          "de_swap": [
+            28,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            26,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            22,
+            0,
+            0
+          ],
+          "de_swap": [
+            27,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            22,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            1,
+            0
+          ],
+          "en_delete": [
+            16,
+            0,
+            0
+          ],
+          "en_swap": [
+            28,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            15,
+            0,
+            0
+          ],
+          "de_swap": [
+            22,
+            0,
+            0
+          ],
+          "ru": [
+            29,
+            1,
+            0
+          ],
+          "ru_delete": [
+            14,
+            0,
+            0
+          ],
+          "ru_swap": [
+            19,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "inputs": {
+    "ar-completion.npz": "589f3b90776da698441fe77d995359a30a057fea6f9035bcfba932b6ecd2ea35",
+    "ar-text.npz": "10d257f30e04ad957ca372570f3df302a167cf68b007e8b6224815fd1a6fd6b8",
+    "fast-completion.npz": "e3778d52ac2d3dbadb0c9d6e86baaf7e61d621ee133d9761e413b089ff297712",
+    "fast-text.npz": "82a860f0cec3663c3fdbc5f301c222cac1ffa980c884ebdd6d592af492a4bae1"
+  },
+  "paired_order_checks": 0,
+  "runtime": {
+    "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+    "inputs": {
+      "ar.jsonl": "27e850042d1b8529c18396499740a82f07e64835b3798dc413c6abfe97c01492",
+      "fast.jsonl": "60ba3d0bc550f353878c112ecc68949745de95604985926ed225c2a466aa840f"
+    },
+    "generation": {
+      "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question.",
+      "python": "3.13.18",
+      "device": "cpu",
+      "torch": "2.11.0+cpu",
+      "threads": 2,
+      "transformers": "4.57.6",
+      "batch": 4,
+      "split": "pilot",
+      "scale": "1.5B",
+      "temperature": 0,
+      "subblock": 8,
+      "block": 32,
+      "threshold": 0.9,
+      "max_new_tokens": 48,
+      "families": {
+        "ar": {
+          "n": 384,
+          "nonempty": 1.0,
+          "contains": 0.4947916666666667,
+          "repeat3": 0.020833333333333332,
+          "limit": 0.0,
+          "mean_tokens": 16.502604166666668,
+          "seconds": 1879.6399063479994,
+          "visible_tokens_per_second": 3.371390434198814,
+          "dtype": "torch.float32",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "peak_rss_process_kib": 9570572
+        },
+        "fast": {
+          "n": 384,
+          "nonempty": 1.0,
+          "contains": 0.4296875,
+          "repeat3": 0.125,
+          "limit": 0.20052083333333334,
+          "mean_tokens": 25.9921875,
+          "seconds": 14452.111278991999,
+          "visible_tokens_per_second": 0.690625736774437,
+          "dtype": "torch.float32",
+          "revision": "25093b6f63300adfd57f72145083c8a528fe4f16",
+          "peak_rss_process_kib": 9653488
+        }
+      }
+    },
+    "experiment": "q2",
+    "environment": {
+      "experiment": "q2",
+      "batch": 24,
+      "packages": {
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sentencepiece": "0.2.3",
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2",
+        "sacremoses": "0.1.1"
+      },
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "input": {
+        "ar.jsonl": "27e850042d1b8529c18396499740a82f07e64835b3798dc413c6abfe97c01492",
+        "fast.jsonl": "60ba3d0bc550f353878c112ecc68949745de95604985926ed225c2a466aa840f"
+      },
+      "source": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4"
+    },
+    "mt": {
+      "de": {
+        "seconds": 810.9515436430011,
+        "unique": 1475,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-de",
+          "6183067f769a302e3861815543b9f312c71b0ca4"
+        ]
+      },
+      "ru": {
+        "seconds": 668.8843337609942,
+        "unique": 1475,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-ru",
+          "bb09c99d180016eac6819df3dae68edb1690fdee"
+        ]
+      }
+    },
+    "outputs": {
+      "questions.npy": "ebd225dc4dc96f845735f660169862049dbc90c6bbb5974088e9d646d9772309",
+      "ar-completion.npz": "589f3b90776da698441fe77d995359a30a057fea6f9035bcfba932b6ecd2ea35",
+      "ar-text.npz": "10d257f30e04ad957ca372570f3df302a167cf68b007e8b6224815fd1a6fd6b8",
+      "fast-completion.npz": "e3778d52ac2d3dbadb0c9d6e86baaf7e61d621ee133d9761e413b089ff297712",
+      "fast-text.npz": "82a860f0cec3663c3fdbc5f301c222cac1ffa980c884ebdd6d592af492a4bae1"
+    },
+    "embedding": {
+      "seconds": 117.14798350299316,
+      "unique": 4686,
+      "rows": 4992
+    }
+  }
+}

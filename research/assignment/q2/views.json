@@ -1,0 +1,105 @@
+{
+  "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+  "inputs": {
+    "ar.jsonl": "27e850042d1b8529c18396499740a82f07e64835b3798dc413c6abfe97c01492",
+    "fast.jsonl": "60ba3d0bc550f353878c112ecc68949745de95604985926ed225c2a466aa840f"
+  },
+  "generation": {
+    "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question.",
+    "python": "3.13.18",
+    "device": "cpu",
+    "torch": "2.11.0+cpu",
+    "threads": 2,
+    "transformers": "4.57.6",
+    "batch": 4,
+    "split": "pilot",
+    "scale": "1.5B",
+    "temperature": 0,
+    "subblock": 8,
+    "block": 32,
+    "threshold": 0.9,
+    "max_new_tokens": 48,
+    "families": {
+      "ar": {
+        "n": 384,
+        "nonempty": 1.0,
+        "contains": 0.4947916666666667,
+        "repeat3": 0.020833333333333332,
+        "limit": 0.0,
+        "mean_tokens": 16.502604166666668,
+        "seconds": 1879.6399063479994,
+        "visible_tokens_per_second": 3.371390434198814,
+        "dtype": "torch.float32",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "peak_rss_process_kib": 9570572
+      },
+      "fast": {
+        "n": 384,
+        "nonempty": 1.0,
+        "contains": 0.4296875,
+        "repeat3": 0.125,
+        "limit": 0.20052083333333334,
+        "mean_tokens": 25.9921875,
+        "seconds": 14452.111278991999,
+        "visible_tokens_per_second": 0.690625736774437,
+        "dtype": "torch.float32",
+        "revision": "25093b6f63300adfd57f72145083c8a528fe4f16",
+        "peak_rss_process_kib": 9653488
+      }
+    }
+  },
+  "experiment": "q2",
+  "environment": {
+    "experiment": "q2",
+    "batch": 24,
+    "packages": {
+      "transformers": "4.57.6",
+      "numpy": "2.3.5",
+      "sentencepiece": "0.2.3",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.22.2",
+      "sacremoses": "0.1.1"
+    },
+    "torch": "2.8.0+cpu",
+    "threads": 1,
+    "input": {
+      "ar.jsonl": "27e850042d1b8529c18396499740a82f07e64835b3798dc413c6abfe97c01492",
+      "fast.jsonl": "60ba3d0bc550f353878c112ecc68949745de95604985926ed225c2a466aa840f"
+    },
+    "source": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4"
+  },
+  "mt": {
+    "de": {
+      "seconds": 810.9515436430011,
+      "unique": 1475,
+      "rows": 1536,
+      "empty": 0,
+      "model": [
+        "Helsinki-NLP/opus-mt-en-de",
+        "6183067f769a302e3861815543b9f312c71b0ca4"
+      ]
+    },
+    "ru": {
+      "seconds": 668.8843337609942,
+      "unique": 1475,
+      "rows": 1536,
+      "empty": 0,
+      "model": [
+        "Helsinki-NLP/opus-mt-en-ru",
+        "bb09c99d180016eac6819df3dae68edb1690fdee"
+      ]
+    }
+  },
+  "outputs": {
+    "questions.npy": "ebd225dc4dc96f845735f660169862049dbc90c6bbb5974088e9d646d9772309",
+    "ar-completion.npz": "589f3b90776da698441fe77d995359a30a057fea6f9035bcfba932b6ecd2ea35",
+    "ar-text.npz": "10d257f30e04ad957ca372570f3df302a167cf68b007e8b6224815fd1a6fd6b8",
+    "fast-completion.npz": "e3778d52ac2d3dbadb0c9d6e86baaf7e61d621ee133d9761e413b089ff297712",
+    "fast-text.npz": "82a860f0cec3663c3fdbc5f301c222cac1ffa980c884ebdd6d592af492a4bae1"
+  },
+  "embedding": {
+    "seconds": 117.14798350299316,
+    "unique": 4686,
+    "rows": 4992
+  }
+}
