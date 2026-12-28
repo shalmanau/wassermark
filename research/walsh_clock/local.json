@@ -1,0 +1,3843 @@
+{
+  "sha256": {
+    "trace": "7ee25eb25036a5425a768a49b40710b64fb394dd937a2abaadca4b9c45d21158",
+    "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "01-raw.npz": "bbc2d79ce9e0dbde44e9f75276167b75533a1626bc88cee8e6bb899f81b8ec58",
+    "03-raw.npz": "ca35d8e08dd5168c21c1626c2609a8cc6bf099cfbe5cd6bf98d58672ac921240",
+    "05-raw.npz": "432e0b3dbe0dbe89b67d233a1ed8ef389d5711fa17b1cd20f48d65889902eb22",
+    "07-raw.npz": "5db565f5fa18a0be8c4039399e6ba584163908d701fee9205b8bfdf610d776a5",
+    "09-raw.npz": "0c32aa32b4cbee52a2d8333428d1d811ede8dd59242bf7a3ee389ded8e7924a9",
+    "11-raw.npz": "79ff942fefcaf0770d9a8bd4547cf0663049a645826f9dee69990e519f10a85c"
+  },
+  "seed": 55031,
+  "n": 16,
+  "by_bits": {
+    "8": {
+      "ar": {
+        "draws": 16,
+        "median_draw_ms": 950.968728,
+        "off_prefix": 0,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 51.75,
+              "units": 58.5,
+              "issued": 57.0,
+              "matched": 55.25,
+              "read_ms": 1.23339825,
+              "matched_after_edit": 56.125,
+              "median_detect_ms": 0.839254,
+              "p95_detect_ms": 3.41064475
+            },
+            "reader": {
+              "clean": {
+                "exact": 0,
+                "correct_bits": 62,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 0,
+                "correct_bits": 62,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 0,
+                "correct_bits": 65,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 0,
+                "correct_bits": 58,
+                "tie": 1,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 1,
+                "correct_bits": 61,
+                "tie": 1,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 101.9375,
+              "units": 114.125,
+              "issued": 111.625,
+              "matched": 108.0,
+              "read_ms": 1.8484470625000002,
+              "matched_after_edit": 111.5625,
+              "median_detect_ms": 1.181387,
+              "p95_detect_ms": 4.44353325
+            },
+            "reader": {
+              "clean": {
+                "exact": 2,
+                "correct_bits": 72,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 2,
+                "correct_bits": 72,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 2,
+                "correct_bits": 74,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 2,
+                "correct_bits": 74,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 61,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 202.5,
+              "units": 228.3125,
+              "issued": 225.125,
+              "matched": 220.125,
+              "read_ms": 5.913330125,
+              "matched_after_edit": 226.25,
+              "median_detect_ms": 2.094811,
+              "p95_detect_ms": 20.75787725
+            },
+            "reader": {
+              "clean": {
+                "exact": 7,
+                "correct_bits": 92,
+                "tie": 1,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "typed": {
+                "exact": 7,
+                "correct_bits": 92,
+                "tie": 1,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "forced": {
+                "exact": 7,
+                "correct_bits": 91,
+                "tie": 0,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 4,
+                  "retained": 3
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 3,
+                  "retained": 1
+                }
+              },
+              "delete": {
+                "exact": 7,
+                "correct_bits": 91,
+                "tie": 0,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 4,
+                  "retained": 3
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 3,
+                  "retained": 1
+                }
+              },
+              "drop10": {
+                "exact": 6,
+                "correct_bits": 90,
+                "tie": 0,
+                "retained": 5,
+                "0.01": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 4,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 3,
+                  "retained": 1
+                }
+              }
+            },
+            "gain": 2
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 250.9375,
+              "units": 285.375,
+              "issued": 280.6875,
+              "matched": 272.8125,
+              "read_ms": 4.7057873125,
+              "matched_after_edit": 281.75,
+              "median_detect_ms": 2.5496005,
+              "p95_detect_ms": 11.568573
+            },
+            "reader": {
+              "clean": {
+                "exact": 9,
+                "correct_bits": 103,
+                "tie": 1,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "typed": {
+                "exact": 9,
+                "correct_bits": 103,
+                "tie": 1,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "forced": {
+                "exact": 8,
+                "correct_bits": 101,
+                "tie": 0,
+                "retained": 8,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "delete": {
+                "exact": 9,
+                "correct_bits": 103,
+                "tie": 0,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "drop10": {
+                "exact": 6,
+                "correct_bits": 90,
+                "tie": 0,
+                "retained": 6,
+                "0.01": {
+                  "accepted": 3,
+                  "exact": 2,
+                  "wrong": 1,
+                  "refused": 13,
+                  "started": 6,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 3,
+                  "retained": 1
+                }
+              }
+            },
+            "gain": 4
+          },
+          "349": {
+            "means": {
+              "tokens": 349.0,
+              "words": 270.25,
+              "units": 309.3125,
+              "issued": 304.5,
+              "matched": 295.125,
+              "read_ms": 3.9011261875,
+              "matched_after_edit": 305.25,
+              "median_detect_ms": 2.8039675,
+              "p95_detect_ms": 8.21737375
+            },
+            "reader": {
+              "clean": {
+                "exact": 10,
+                "correct_bits": 104,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                }
+              },
+              "typed": {
+                "exact": 10,
+                "correct_bits": 104,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                }
+              },
+              "forced": {
+                "exact": 9,
+                "correct_bits": 100,
+                "tie": 0,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 7,
+                  "exact": 6,
+                  "wrong": 1,
+                  "refused": 9,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 4,
+                  "retained": 4
+                }
+              },
+              "delete": {
+                "exact": 10,
+                "correct_bits": 104,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 4,
+                  "retained": 4
+                }
+              },
+              "drop10": {
+                "exact": 7,
+                "correct_bits": 98,
+                "tie": 0,
+                "retained": 6,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 6,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 4,
+                  "retained": 2
+                }
+              }
+            },
+            "gain": 4
+          }
+        }
+      },
+      "fast": {
+        "draws": 16,
+        "median_draw_ms": 1683.6645275,
+        "off_prefix": 131,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 53.125,
+              "units": 59.375,
+              "issued": 42.5625,
+              "matched": 41.5,
+              "read_ms": 0.94911525,
+              "matched_after_edit": 57.25,
+              "median_detect_ms": 0.8197455,
+              "p95_detect_ms": 1.5112755
+            },
+            "reader": {
+              "clean": {
+                "exact": 3,
+                "correct_bits": 83,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 3,
+                "correct_bits": 83,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 3,
+                "correct_bits": 77,
+                "tie": 1,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 3,
+                "correct_bits": 81,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 2,
+                "correct_bits": 75,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 108.625,
+              "units": 118.75,
+              "issued": 88.9375,
+              "matched": 86.875,
+              "read_ms": 2.357747,
+              "matched_after_edit": 115.375,
+              "median_detect_ms": 1.222052,
+              "p95_detect_ms": 7.410237
+            },
+            "reader": {
+              "clean": {
+                "exact": 3,
+                "correct_bits": 72,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 3,
+                "correct_bits": 72,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 3,
+                "correct_bits": 75,
+                "tie": 1,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 3,
+                "correct_bits": 79,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 3,
+                "correct_bits": 78,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 213.6875,
+              "units": 235.625,
+              "issued": 184.375,
+              "matched": 180.8125,
+              "read_ms": 2.6379658125,
+              "matched_after_edit": 232.8125,
+              "median_detect_ms": 2.2690045000000003,
+              "p95_detect_ms": 4.3104915
+            },
+            "reader": {
+              "clean": {
+                "exact": 12,
+                "correct_bits": 115,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 5,
+                  "retained": 5
+                }
+              },
+              "typed": {
+                "exact": 12,
+                "correct_bits": 115,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 5,
+                  "retained": 5
+                }
+              },
+              "forced": {
+                "exact": 11,
+                "correct_bits": 113,
+                "tie": 0,
+                "retained": 11,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 5,
+                  "retained": 5
+                }
+              },
+              "delete": {
+                "exact": 11,
+                "correct_bits": 113,
+                "tie": 0,
+                "retained": 11,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 5,
+                  "retained": 5
+                }
+              },
+              "drop10": {
+                "exact": 7,
+                "correct_bits": 96,
+                "tie": 0,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 6,
+                  "retained": 3
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 5,
+                  "retained": 1
+                }
+              }
+            },
+            "gain": 6
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 263.3125,
+              "units": 292.875,
+              "issued": 230.9375,
+              "matched": 226.125,
+              "read_ms": 4.2573656875,
+              "matched_after_edit": 288.4375,
+              "median_detect_ms": 2.8324345,
+              "p95_detect_ms": 9.814111749999999
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 13,
+                  "exact": 13,
+                  "wrong": 0,
+                  "refused": 3,
+                  "started": 13,
+                  "retained": 13
+                },
+                "0.001": {
+                  "accepted": 10,
+                  "exact": 10,
+                  "wrong": 0,
+                  "refused": 6,
+                  "started": 10,
+                  "retained": 10
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 13,
+                  "exact": 13,
+                  "wrong": 0,
+                  "refused": 3,
+                  "started": 13,
+                  "retained": 13
+                },
+                "0.001": {
+                  "accepted": 10,
+                  "exact": 10,
+                  "wrong": 0,
+                  "refused": 6,
+                  "started": 10,
+                  "retained": 10
+                }
+              },
+              "forced": {
+                "exact": 15,
+                "correct_bits": 124,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 12,
+                  "exact": 12,
+                  "wrong": 0,
+                  "refused": 4,
+                  "started": 13,
+                  "retained": 12
+                },
+                "0.001": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 10,
+                  "retained": 8
+                }
+              },
+              "delete": {
+                "exact": 15,
+                "correct_bits": 124,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 12,
+                  "exact": 12,
+                  "wrong": 0,
+                  "refused": 4,
+                  "started": 13,
+                  "retained": 12
+                },
+                "0.001": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 10,
+                  "retained": 8
+                }
+              },
+              "drop10": {
+                "exact": 12,
+                "correct_bits": 116,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 13,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 10,
+                  "retained": 2
+                }
+              }
+            },
+            "gain": 8
+          },
+          "568": {
+            "means": {
+              "tokens": 568.0,
+              "words": 449.4375,
+              "units": 508.8125,
+              "issued": 386.6875,
+              "matched": 377.75,
+              "read_ms": 16.177480562499998,
+              "matched_after_edit": 501.875,
+              "median_detect_ms": 5.3932415,
+              "p95_detect_ms": 49.53890775
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 15,
+                  "exact": 15,
+                  "wrong": 0,
+                  "refused": 1,
+                  "started": 16,
+                  "retained": 15
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 15,
+                  "exact": 15,
+                  "wrong": 0,
+                  "refused": 1,
+                  "started": 16,
+                  "retained": 15
+                }
+              },
+              "drop10": {
+                "exact": 13,
+                "correct_bits": 118,
+                "tie": 0,
+                "retained": 13,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 10,
+                  "wrong": 1,
+                  "refused": 5,
+                  "started": 16,
+                  "retained": 10
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 16,
+                  "retained": 6
+                }
+              }
+            },
+            "gain": 9
+          }
+        }
+      },
+      "long": {
+        "draws": 16,
+        "median_draw_ms": 1366.638913,
+        "off_prefix": 92,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 54.9375,
+              "units": 56.0625,
+              "issued": 49.0625,
+              "matched": 49.0625,
+              "read_ms": 1.2629245625,
+              "matched_after_edit": 53.6875,
+              "median_detect_ms": 1.084027,
+              "p95_detect_ms": 2.0691435
+            },
+            "reader": {
+              "clean": {
+                "exact": 10,
+                "correct_bits": 103,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 8,
+                  "retained": 8
+                },
+                "0.001": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 7,
+                  "retained": 7
+                }
+              },
+              "typed": {
+                "exact": 10,
+                "correct_bits": 103,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 8,
+                  "retained": 8
+                },
+                "0.001": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 7,
+                  "retained": 7
+                }
+              },
+              "forced": {
+                "exact": 10,
+                "correct_bits": 101,
+                "tie": 0,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 8,
+                  "retained": 8
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 7,
+                  "retained": 5
+                }
+              },
+              "delete": {
+                "exact": 11,
+                "correct_bits": 107,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 8,
+                  "retained": 8
+                },
+                "0.001": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 7,
+                  "retained": 4
+                }
+              },
+              "drop10": {
+                "exact": 9,
+                "correct_bits": 98,
+                "tie": 0,
+                "retained": 8,
+                "0.01": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 8,
+                  "retained": 5
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 7,
+                  "retained": 3
+                }
+              }
+            },
+            "gain": 3
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 111.4375,
+              "units": 114.8125,
+              "issued": 95.0625,
+              "matched": 94.9375,
+              "read_ms": 1.4952095,
+              "matched_after_edit": 111.625,
+              "median_detect_ms": 1.4066505,
+              "p95_detect_ms": 2.08077525
+            },
+            "reader": {
+              "clean": {
+                "exact": 15,
+                "correct_bits": 125,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 13,
+                  "exact": 13,
+                  "wrong": 0,
+                  "refused": 3,
+                  "started": 13,
+                  "retained": 13
+                },
+                "0.001": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 11,
+                  "retained": 11
+                }
+              },
+              "typed": {
+                "exact": 15,
+                "correct_bits": 125,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 13,
+                  "exact": 13,
+                  "wrong": 0,
+                  "refused": 3,
+                  "started": 13,
+                  "retained": 13
+                },
+                "0.001": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 11,
+                  "retained": 11
+                }
+              },
+              "forced": {
+                "exact": 15,
+                "correct_bits": 125,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 13,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 11,
+                  "retained": 9
+                }
+              },
+              "delete": {
+                "exact": 15,
+                "correct_bits": 125,
+                "tie": 1,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 12,
+                  "exact": 12,
+                  "wrong": 0,
+                  "refused": 4,
+                  "started": 13,
+                  "retained": 12
+                },
+                "0.001": {
+                  "accepted": 10,
+                  "exact": 10,
+                  "wrong": 0,
+                  "refused": 6,
+                  "started": 11,
+                  "retained": 10
+                }
+              },
+              "drop10": {
+                "exact": 14,
+                "correct_bits": 120,
+                "tie": 0,
+                "retained": 14,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 13,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 11,
+                  "retained": 6
+                }
+              }
+            },
+            "gain": 5
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 221.375,
+              "units": 231.5625,
+              "issued": 188.3125,
+              "matched": 187.5625,
+              "read_ms": 8.206689687499999,
+              "matched_after_edit": 227.6875,
+              "median_detect_ms": 2.612844,
+              "p95_detect_ms": 27.4950665
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "drop10": {
+                "exact": 15,
+                "correct_bits": 124,
+                "tie": 0,
+                "retained": 15,
+                "0.01": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 16,
+                  "retained": 14
+                },
+                "0.001": {
+                  "accepted": 13,
+                  "exact": 13,
+                  "wrong": 0,
+                  "refused": 3,
+                  "started": 16,
+                  "retained": 13
+                }
+              }
+            },
+            "gain": 6
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 278.0625,
+              "units": 288.375,
+              "issued": 236.4375,
+              "matched": 234.6875,
+              "read_ms": 4.4333351875,
+              "matched_after_edit": 283.9375,
+              "median_detect_ms": 3.457652,
+              "p95_detect_ms": 8.3552835
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "drop10": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 16,
+                  "retained": 14
+                }
+              }
+            },
+            "gain": 2
+          },
+          "415": {
+            "means": {
+              "tokens": 415.0,
+              "words": 359.6875,
+              "units": 375.375,
+              "issued": 288.25,
+              "matched": 286.25,
+              "read_ms": 5.253620874999999,
+              "matched_after_edit": 370.5,
+              "median_detect_ms": 4.7345705,
+              "p95_detect_ms": 8.12358175
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "drop10": {
+                "exact": 16,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 15,
+                  "exact": 15,
+                  "wrong": 0,
+                  "refused": 1,
+                  "started": 16,
+                  "retained": 15
+                }
+              }
+            },
+            "gain": 2
+          }
+        }
+      }
+    },
+    "16": {
+      "ar": {
+        "draws": 16,
+        "median_draw_ms": 1283.471806,
+        "off_prefix": 0,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 52.125,
+              "units": 59.0625,
+              "issued": 57.25,
+              "matched": 55.375,
+              "read_ms": 4.084072562499999,
+              "matched_after_edit": 56.875,
+              "median_detect_ms": 3.8662115000000004,
+              "p95_detect_ms": 5.876958500000001
+            },
+            "reader": {
+              "clean": {
+                "exact": 0,
+                "correct_bits": 128,
+                "tie": 1,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 0,
+                "correct_bits": 128,
+                "tie": 1,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 0,
+                "correct_bits": 127,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 0,
+                "correct_bits": 136,
+                "tie": 1,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 115,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 0,
+                  "wrong": 1,
+                  "refused": 15,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 102.1875,
+              "units": 114.75,
+              "issued": 111.9375,
+              "matched": 108.5,
+              "read_ms": 4.69091825,
+              "matched_after_edit": 112.375,
+              "median_detect_ms": 4.2730505,
+              "p95_detect_ms": 7.318751499999999
+            },
+            "reader": {
+              "clean": {
+                "exact": 0,
+                "correct_bits": 135,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 0,
+                "correct_bits": 135,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 0,
+                "correct_bits": 118,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 0,
+                "correct_bits": 138,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 0,
+                  "wrong": 1,
+                  "refused": 15,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 202.9375,
+              "units": 228.875,
+              "issued": 225.4375,
+              "matched": 220.5,
+              "read_ms": 5.501207,
+              "matched_after_edit": 226.1875,
+              "median_detect_ms": 5.338950499999999,
+              "p95_detect_ms": 6.796156
+            },
+            "reader": {
+              "clean": {
+                "exact": 1,
+                "correct_bits": 130,
+                "tie": 1,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 1,
+                "correct_bits": 130,
+                "tie": 1,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 1,
+                "correct_bits": 134,
+                "tie": 0,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 1,
+                "correct_bits": 140,
+                "tie": 0,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 133,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 251.4375,
+              "units": 286.1875,
+              "issued": 281.1875,
+              "matched": 273.5,
+              "read_ms": 6.4888683125,
+              "matched_after_edit": 283.5625,
+              "median_detect_ms": 5.5954715,
+              "p95_detect_ms": 10.09946175
+            },
+            "reader": {
+              "clean": {
+                "exact": 4,
+                "correct_bits": 155,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 4,
+                "correct_bits": 155,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 3,
+                "correct_bits": 148,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 4,
+                "correct_bits": 156,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 123,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "349": {
+            "means": {
+              "tokens": 349.0,
+              "words": 270.625,
+              "units": 310.0,
+              "issued": 304.5625,
+              "matched": 295.3125,
+              "read_ms": 7.4815945,
+              "matched_after_edit": 306.75,
+              "median_detect_ms": 6.314813,
+              "p95_detect_ms": 14.1361985
+            },
+            "reader": {
+              "clean": {
+                "exact": 5,
+                "correct_bits": 169,
+                "tie": 0,
+                "retained": 5,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 5,
+                "correct_bits": 169,
+                "tie": 0,
+                "retained": 5,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 4,
+                "correct_bits": 159,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 5,
+                "correct_bits": 171,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 136,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": -1
+          }
+        }
+      },
+      "fast": {
+        "draws": 16,
+        "median_draw_ms": 2146.7814045,
+        "off_prefix": 131,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 53.25,
+              "units": 59.6875,
+              "issued": 42.75,
+              "matched": 41.8125,
+              "read_ms": 5.3494923125,
+              "matched_after_edit": 57.125,
+              "median_detect_ms": 4.0373715,
+              "p95_detect_ms": 10.56336675
+            },
+            "reader": {
+              "clean": {
+                "exact": 0,
+                "correct_bits": 132,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 0,
+                "correct_bits": 132,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 0,
+                "correct_bits": 131,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 0,
+                "correct_bits": 131,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 128,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 108.125,
+              "units": 118.5625,
+              "issued": 88.625,
+              "matched": 86.6875,
+              "read_ms": 4.6115851249999995,
+              "matched_after_edit": 114.75,
+              "median_detect_ms": 3.893358,
+              "p95_detect_ms": 7.96412575
+            },
+            "reader": {
+              "clean": {
+                "exact": 1,
+                "correct_bits": 143,
+                "tie": 0,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "typed": {
+                "exact": 1,
+                "correct_bits": 143,
+                "tie": 0,
+                "retained": 1,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "forced": {
+                "exact": 0,
+                "correct_bits": 129,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 0,
+                "correct_bits": 134,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 0,
+                "correct_bits": 131,
+                "tie": 0,
+                "retained": 0,
+                "0.01": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 0,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 213.3125,
+              "units": 235.4375,
+              "issued": 183.1875,
+              "matched": 179.0625,
+              "read_ms": 5.4354736875,
+              "matched_after_edit": 232.5625,
+              "median_detect_ms": 5.070243,
+              "p95_detect_ms": 7.37751375
+            },
+            "reader": {
+              "clean": {
+                "exact": 5,
+                "correct_bits": 168,
+                "tie": 0,
+                "retained": 5,
+                "0.01": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 1,
+                  "retained": 1
+                }
+              },
+              "typed": {
+                "exact": 5,
+                "correct_bits": 168,
+                "tie": 0,
+                "retained": 5,
+                "0.01": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 1,
+                  "retained": 1
+                }
+              },
+              "forced": {
+                "exact": 4,
+                "correct_bits": 150,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 1,
+                  "retained": 0
+                }
+              },
+              "delete": {
+                "exact": 4,
+                "correct_bits": 142,
+                "tie": 0,
+                "retained": 4,
+                "0.01": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 1,
+                  "retained": 0
+                }
+              },
+              "drop10": {
+                "exact": 2,
+                "correct_bits": 134,
+                "tie": 0,
+                "retained": 2,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 0,
+                  "wrong": 1,
+                  "refused": 15,
+                  "started": 2,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 1,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 0
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 263.375,
+              "units": 293.375,
+              "issued": 230.0,
+              "matched": 224.5,
+              "read_ms": 6.1242318749999995,
+              "matched_after_edit": 289.1875,
+              "median_detect_ms": 5.680413,
+              "p95_detect_ms": 9.71424325
+            },
+            "reader": {
+              "clean": {
+                "exact": 11,
+                "correct_bits": 215,
+                "tie": 0,
+                "retained": 11,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "typed": {
+                "exact": 11,
+                "correct_bits": 215,
+                "tie": 0,
+                "retained": 11,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "forced": {
+                "exact": 10,
+                "correct_bits": 210,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "delete": {
+                "exact": 10,
+                "correct_bits": 212,
+                "tie": 0,
+                "retained": 10,
+                "0.01": {
+                  "accepted": 5,
+                  "exact": 4,
+                  "wrong": 1,
+                  "refused": 11,
+                  "started": 4,
+                  "retained": 4
+                },
+                "0.001": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 3,
+                  "retained": 3
+                }
+              },
+              "drop10": {
+                "exact": 3,
+                "correct_bits": 145,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 0,
+                  "wrong": 1,
+                  "refused": 15,
+                  "started": 4,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 3,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 2
+          },
+          "568": {
+            "means": {
+              "tokens": 568.0,
+              "words": 450.5625,
+              "units": 510.1875,
+              "issued": 385.375,
+              "matched": 375.125,
+              "read_ms": 8.804565875,
+              "matched_after_edit": 500.625,
+              "median_detect_ms": 7.873829,
+              "p95_detect_ms": 13.999057
+            },
+            "reader": {
+              "clean": {
+                "exact": 13,
+                "correct_bits": 232,
+                "tie": 0,
+                "retained": 13,
+                "0.01": {
+                  "accepted": 10,
+                  "exact": 9,
+                  "wrong": 1,
+                  "refused": 6,
+                  "started": 9,
+                  "retained": 9
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                }
+              },
+              "typed": {
+                "exact": 13,
+                "correct_bits": 232,
+                "tie": 0,
+                "retained": 13,
+                "0.01": {
+                  "accepted": 10,
+                  "exact": 9,
+                  "wrong": 1,
+                  "refused": 6,
+                  "started": 9,
+                  "retained": 9
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 6
+                }
+              },
+              "forced": {
+                "exact": 13,
+                "correct_bits": 241,
+                "tie": 0,
+                "retained": 13,
+                "0.01": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 9,
+                  "retained": 9
+                },
+                "0.001": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 6,
+                  "retained": 5
+                }
+              },
+              "delete": {
+                "exact": 12,
+                "correct_bits": 226,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 9,
+                  "retained": 9
+                },
+                "0.001": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 6,
+                  "retained": 5
+                }
+              },
+              "drop10": {
+                "exact": 3,
+                "correct_bits": 156,
+                "tie": 0,
+                "retained": 3,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 0,
+                  "wrong": 1,
+                  "refused": 15,
+                  "started": 9,
+                  "retained": 0
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 6,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 6
+          }
+        }
+      },
+      "long": {
+        "draws": 16,
+        "median_draw_ms": 1047.327215,
+        "off_prefix": 92,
+        "lengths": {
+          "64": {
+            "means": {
+              "tokens": 64.0,
+              "words": 54.9375,
+              "units": 56.1875,
+              "issued": 48.8125,
+              "matched": 48.8125,
+              "read_ms": 3.7542745,
+              "matched_after_edit": 53.75,
+              "median_detect_ms": 3.4910655,
+              "p95_detect_ms": 5.529168250000001
+            },
+            "reader": {
+              "clean": {
+                "exact": 9,
+                "correct_bits": 201,
+                "tie": 0,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 7,
+                  "retained": 7
+                },
+                "0.001": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                }
+              },
+              "typed": {
+                "exact": 9,
+                "correct_bits": 201,
+                "tie": 0,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 7,
+                  "retained": 7
+                },
+                "0.001": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                }
+              },
+              "forced": {
+                "exact": 9,
+                "correct_bits": 206,
+                "tie": 1,
+                "retained": 8,
+                "0.01": {
+                  "accepted": 5,
+                  "exact": 5,
+                  "wrong": 0,
+                  "refused": 11,
+                  "started": 7,
+                  "retained": 5
+                },
+                "0.001": {
+                  "accepted": 2,
+                  "exact": 2,
+                  "wrong": 0,
+                  "refused": 14,
+                  "started": 2,
+                  "retained": 2
+                }
+              },
+              "delete": {
+                "exact": 9,
+                "correct_bits": 204,
+                "tie": 1,
+                "retained": 8,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 7,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 3,
+                  "exact": 3,
+                  "wrong": 0,
+                  "refused": 13,
+                  "started": 2,
+                  "retained": 2
+                }
+              },
+              "drop10": {
+                "exact": 7,
+                "correct_bits": 182,
+                "tie": 1,
+                "retained": 7,
+                "0.01": {
+                  "accepted": 1,
+                  "exact": 1,
+                  "wrong": 0,
+                  "refused": 15,
+                  "started": 7,
+                  "retained": 1
+                },
+                "0.001": {
+                  "accepted": 0,
+                  "exact": 0,
+                  "wrong": 0,
+                  "refused": 16,
+                  "started": 2,
+                  "retained": 0
+                }
+              }
+            },
+            "gain": 1
+          },
+          "128": {
+            "means": {
+              "tokens": 128.0,
+              "words": 111.5625,
+              "units": 114.8125,
+              "issued": 94.4375,
+              "matched": 94.3125,
+              "read_ms": 3.9030919375,
+              "matched_after_edit": 111.8125,
+              "median_detect_ms": 3.7890475,
+              "p95_detect_ms": 4.6206885
+            },
+            "reader": {
+              "clean": {
+                "exact": 12,
+                "correct_bits": 226,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 11,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 9,
+                  "retained": 9
+                }
+              },
+              "typed": {
+                "exact": 12,
+                "correct_bits": 226,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 11,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 9,
+                  "retained": 9
+                }
+              },
+              "forced": {
+                "exact": 12,
+                "correct_bits": 232,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 11,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 7,
+                  "exact": 7,
+                  "wrong": 0,
+                  "refused": 9,
+                  "started": 9,
+                  "retained": 6
+                }
+              },
+              "delete": {
+                "exact": 12,
+                "correct_bits": 226,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 10,
+                  "exact": 10,
+                  "wrong": 0,
+                  "refused": 6,
+                  "started": 11,
+                  "retained": 10
+                },
+                "0.001": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 9,
+                  "retained": 8
+                }
+              },
+              "drop10": {
+                "exact": 9,
+                "correct_bits": 192,
+                "tie": 1,
+                "retained": 9,
+                "0.01": {
+                  "accepted": 6,
+                  "exact": 6,
+                  "wrong": 0,
+                  "refused": 10,
+                  "started": 11,
+                  "retained": 6
+                },
+                "0.001": {
+                  "accepted": 4,
+                  "exact": 4,
+                  "wrong": 0,
+                  "refused": 12,
+                  "started": 9,
+                  "retained": 4
+                }
+              }
+            },
+            "gain": 9
+          },
+          "256": {
+            "means": {
+              "tokens": 256.0,
+              "words": 220.875,
+              "units": 230.625,
+              "issued": 187.3125,
+              "matched": 186.375,
+              "read_ms": 6.1135068125,
+              "matched_after_edit": 225.875,
+              "median_detect_ms": 5.1633105,
+              "p95_detect_ms": 12.26416
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 14,
+                  "retained": 14
+                }
+              },
+              "drop10": {
+                "exact": 13,
+                "correct_bits": 229,
+                "tie": 0,
+                "retained": 13,
+                "0.01": {
+                  "accepted": 9,
+                  "exact": 9,
+                  "wrong": 0,
+                  "refused": 7,
+                  "started": 14,
+                  "retained": 9
+                },
+                "0.001": {
+                  "accepted": 8,
+                  "exact": 8,
+                  "wrong": 0,
+                  "refused": 8,
+                  "started": 14,
+                  "retained": 8
+                }
+              }
+            },
+            "gain": 9
+          },
+          "320": {
+            "means": {
+              "tokens": 320.0,
+              "words": 277.5,
+              "units": 287.3125,
+              "issued": 235.0625,
+              "matched": 233.125,
+              "read_ms": 5.2814990625,
+              "matched_after_edit": 284.5625,
+              "median_detect_ms": 5.328901500000001,
+              "p95_detect_ms": 6.075773750000001
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "drop10": {
+                "exact": 12,
+                "correct_bits": 227,
+                "tie": 0,
+                "retained": 12,
+                "0.01": {
+                  "accepted": 11,
+                  "exact": 11,
+                  "wrong": 0,
+                  "refused": 5,
+                  "started": 16,
+                  "retained": 11
+                },
+                "0.001": {
+                  "accepted": 10,
+                  "exact": 10,
+                  "wrong": 0,
+                  "refused": 6,
+                  "started": 16,
+                  "retained": 10
+                }
+              }
+            },
+            "gain": 6
+          },
+          "415": {
+            "means": {
+              "tokens": 415.0,
+              "words": 358.625,
+              "units": 374.0,
+              "issued": 286.875,
+              "matched": 284.875,
+              "read_ms": 6.16618575,
+              "matched_after_edit": 370.0,
+              "median_detect_ms": 6.220784,
+              "p95_detect_ms": 7.002325
+            },
+            "reader": {
+              "clean": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "typed": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "forced": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "delete": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                }
+              },
+              "drop10": {
+                "exact": 16,
+                "correct_bits": 256,
+                "tie": 0,
+                "retained": 16,
+                "0.01": {
+                  "accepted": 16,
+                  "exact": 16,
+                  "wrong": 0,
+                  "refused": 0,
+                  "started": 16,
+                  "retained": 16
+                },
+                "0.001": {
+                  "accepted": 14,
+                  "exact": 14,
+                  "wrong": 0,
+                  "refused": 2,
+                  "started": 16,
+                  "retained": 14
+                }
+              }
+            },
+            "gain": 3
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}
