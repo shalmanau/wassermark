@@ -1,0 +1,5730 @@
+{
+  "metrics": [
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 58,
+      "fpr": 0.009666666666666667,
+      "ci95": [
+        0.007348257316442015,
+        0.012478702978770947
+      ],
+      "spurious_payload": 39,
+      "rules": {
+        "scan": 11,
+        "scan_bit": 15,
+        "local": 8,
+        "local_bit": 12,
+        "robust_words": 12
+      },
+      "p": 0.6199137428025996,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 3,
+      "rules": {
+        "local": 2,
+        "scan": 1,
+        "local_bit": 1,
+        "scan_bit": 2
+      },
+      "p": 0.5544007148569448,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 64,
+      "fpr": 0.010666666666666666,
+      "ci95": [
+        0.008224052986410444,
+        0.013600941910521597
+      ],
+      "spurious_payload": 48,
+      "rules": {
+        "legacy": 40,
+        "local": 2,
+        "local_bit": 2,
+        "robust_words": 12,
+        "scan": 3,
+        "scan_bit": 5
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 2,
+      "rules": {
+        "local_bit": 1,
+        "scan_bit": 1,
+        "local": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 63,
+      "fpr": 0.0105,
+      "ci95": [
+        0.00807765706795136,
+        0.013414322354441963
+      ],
+      "spurious_payload": 42,
+      "rules": {
+        "abs": 13,
+        "local": 8,
+        "abs_bit": 18,
+        "local_bit": 12,
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 3,
+      "rules": {
+        "local": 2,
+        "abs_bit": 2,
+        "abs": 1,
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 73,
+      "fpr": 0.012166666666666666,
+      "ci95": [
+        0.009548517039128453,
+        0.015273761800160324
+      ],
+      "spurious_payload": 49,
+      "rules": {
+        "legacy": 40,
+        "abs": 13,
+        "abs_bit": 20
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 240,
+      "fpr": 0.04,
+      "ci95": [
+        0.0351831371806315,
+        0.04527034968297384
+      ],
+      "spurious_payload": 143,
+      "rules": {
+        "scan_bit": 75,
+        "scan": 47,
+        "local_bit": 56,
+        "local": 50,
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 26,
+      "fpr": 0.004333333333333333,
+      "ci95": [
+        0.0028325710623073384,
+        0.006342934944115347
+      ],
+      "spurious_payload": 16,
+      "rules": {
+        "local": 4,
+        "local_bit": 8,
+        "scan_bit": 8,
+        "scan": 6
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 12,
+      "fpr": 0.002,
+      "ci95": [
+        0.0010338428332347148,
+        0.0034909885851809592
+      ],
+      "spurious_payload": 12,
+      "rules": {
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 47,
+      "fpr": 0.007833333333333333,
+      "ci95": [
+        0.005761153004198099,
+        0.010403204129593087
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 47
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 6
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 76,
+      "fpr": 0.012666666666666666,
+      "ci95": [
+        0.009992519776382061,
+        0.015828903322817316
+      ],
+      "spurious_payload": 76,
+      "rules": {
+        "scan_bit": 76
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "scan_bit": 8
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 50
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 4
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 57,
+      "fpr": 0.0095,
+      "ci95": [
+        0.007202923839951235,
+        0.012291045437347417
+      ],
+      "spurious_payload": 57,
+      "rules": {
+        "local_bit": 57
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "local_bit": 8
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 40,
+      "fpr": 0.006666666666666667,
+      "ci95": [
+        0.00476691101002973,
+        0.009067153525716746
+      ],
+      "spurious_payload": 29,
+      "rules": {
+        "legacy": 40
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 67,
+      "fpr": 0.011166666666666667,
+      "ci95": [
+        0.008664201777109111,
+        0.014159860249781669
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 67
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 7
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 91,
+      "fpr": 0.015166666666666667,
+      "ci95": [
+        0.01222836382374426,
+        0.01858905921034605
+      ],
+      "spurious_payload": 91,
+      "rules": {
+        "abs_bit": 91
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "abs_bit": 8
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 67,
+      "fpr": 0.011166666666666667,
+      "ci95": [
+        0.008664201777109111,
+        0.014159860249781669
+      ],
+      "spurious_payload": 43,
+      "rules": {
+        "scan": 15,
+        "local": 9,
+        "scan_bit": 23,
+        "robust_words": 14,
+        "local_bit": 6
+      },
+      "p": 0.19771813253753157,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "scan_bit": 3,
+        "scan": 2,
+        "local_bit": 1
+      },
+      "p": 0.5544007148569448,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 75,
+      "fpr": 0.0125,
+      "ci95": [
+        0.009844389518365707,
+        0.01564398307214584
+      ],
+      "spurious_payload": 54,
+      "rules": {
+        "legacy": 43,
+        "robust_words": 14,
+        "scan": 6,
+        "scan_bit": 10,
+        "local_bit": 2
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan_bit": 1,
+        "scan": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 75,
+      "fpr": 0.0125,
+      "ci95": [
+        0.009844389518365707,
+        0.01564398307214584
+      ],
+      "spurious_payload": 46,
+      "rules": {
+        "abs": 20,
+        "local": 9,
+        "abs_bit": 26,
+        "robust_words": 14,
+        "local_bit": 6
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "abs": 3,
+        "abs_bit": 5,
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 91,
+      "fpr": 0.015166666666666667,
+      "ci95": [
+        0.01222836382374426,
+        0.01858905921034605
+      ],
+      "spurious_payload": 54,
+      "rules": {
+        "legacy": 43,
+        "abs": 22,
+        "abs_bit": 26
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 250,
+      "fpr": 0.041666666666666664,
+      "ci95": [
+        0.0367511363990296,
+        0.04703385375567898
+      ],
+      "spurious_payload": 149,
+      "rules": {
+        "scan_bit": 90,
+        "scan": 66,
+        "local_bit": 45,
+        "local": 35,
+        "robust_words": 14
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 30,
+      "fpr": 0.005,
+      "ci95": [
+        0.003375945809405491,
+        0.0071301776370825696
+      ],
+      "spurious_payload": 21,
+      "rules": {
+        "scan": 8,
+        "scan_bit": 16,
+        "local_bit": 5,
+        "local": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 14,
+      "fpr": 0.0023333333333333335,
+      "ci95": [
+        0.0012762238734284627,
+        0.003911840866873834
+      ],
+      "spurious_payload": 14,
+      "rules": {
+        "robust_words": 14
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 66,
+      "fpr": 0.011,
+      "ci95": [
+        0.008517328977265357,
+        0.01397370735077403
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 66
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 8
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 90,
+      "fpr": 0.015,
+      "ci95": [
+        0.012078566856500389,
+        0.018405777343594335
+      ],
+      "spurious_payload": 90,
+      "rules": {
+        "scan_bit": 90
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 16,
+      "fpr": 0.0026666666666666666,
+      "ci95": [
+        0.0015249748188802892,
+        0.004326896740939301
+      ],
+      "spurious_payload": 16,
+      "rules": {
+        "scan_bit": 16
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 35,
+      "fpr": 0.005833333333333334,
+      "ci95": [
+        0.00406639478521217,
+        0.008103502545100536
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 35
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 46,
+      "fpr": 0.007666666666666666,
+      "ci95": [
+        0.005618273402157688,
+        0.01021315853633189
+      ],
+      "spurious_payload": 46,
+      "rules": {
+        "local_bit": 46
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "local_bit": 5
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 43,
+      "fpr": 0.007166666666666667,
+      "ci95": [
+        0.005191266592421581,
+        0.009641439289433448
+      ],
+      "spurious_payload": 28,
+      "rules": {
+        "legacy": 43
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 75,
+      "fpr": 0.0125,
+      "ci95": [
+        0.009844389518365707,
+        0.01564398307214584
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 75
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 11,
+      "fpr": 0.0018333333333333333,
+      "ci95": [
+        0.0009155375171417471,
+        0.0032779665562911813
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 11
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 100,
+      "fpr": 0.016666666666666666,
+      "ci95": [
+        0.013580700617966452,
+        0.020234494433688525
+      ],
+      "spurious_payload": 100,
+      "rules": {
+        "abs_bit": 100
+      }
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 16,
+      "fpr": 0.0026666666666666666,
+      "ci95": [
+        0.0015249748188802892,
+        0.004326896740939301
+      ],
+      "spurious_payload": 16,
+      "rules": {
+        "abs_bit": 16
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 67,
+      "fpr": 0.011166666666666667,
+      "ci95": [
+        0.008664201777109111,
+        0.014159860249781669
+      ],
+      "spurious_payload": 42,
+      "rules": {
+        "local_bit": 16,
+        "robust_words": 12,
+        "scan": 11,
+        "local": 14,
+        "scan_bit": 14
+      },
+      "p": 0.19771813253753157,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 3,
+      "rules": {
+        "scan": 1,
+        "scan_bit": 1,
+        "local_bit": 2
+      },
+      "p": 0.8489300107514578,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 65,
+      "fpr": 0.010833333333333334,
+      "ci95": [
+        0.008370611524907999,
+        0.013787402384650371
+      ],
+      "spurious_payload": 48,
+      "rules": {
+        "local_bit": 4,
+        "robust_words": 12,
+        "scan": 5,
+        "legacy": 37,
+        "scan_bit": 4,
+        "local": 3
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 64,
+      "fpr": 0.010666666666666666,
+      "ci95": [
+        0.008224052986410444,
+        0.013600941910521597
+      ],
+      "spurious_payload": 41,
+      "rules": {
+        "abs_bit": 13,
+        "local_bit": 16,
+        "robust_words": 12,
+        "local": 14,
+        "abs": 9
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "abs": 2,
+        "local_bit": 2,
+        "abs_bit": 2
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 41,
+      "rules": {
+        "abs_bit": 13,
+        "abs": 10,
+        "legacy": 37
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 243,
+      "fpr": 0.0405,
+      "ci95": [
+        0.03565329778277662,
+        0.04579963870035738
+      ],
+      "spurious_payload": 142,
+      "rules": {
+        "local_bit": 79,
+        "scan_bit": 51,
+        "robust_words": 12,
+        "scan": 35,
+        "local": 66
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 27,
+      "fpr": 0.0045,
+      "ci95": [
+        0.002967559795724811,
+        0.006540559187227311
+      ],
+      "spurious_payload": 14,
+      "rules": {
+        "local_bit": 7,
+        "scan": 8,
+        "scan_bit": 7,
+        "local": 5
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 12,
+      "fpr": 0.002,
+      "ci95": [
+        0.0010338428332347148,
+        0.0034909885851809592
+      ],
+      "spurious_payload": 12,
+      "rules": {
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 36,
+      "fpr": 0.006,
+      "ci95": [
+        0.004205760471807321,
+        0.008296943119224996
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 36
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 8
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 51,
+      "fpr": 0.0085,
+      "ci95": [
+        0.0063351696988440155,
+        0.011160960020974432
+      ],
+      "spurious_payload": 51,
+      "rules": {
+        "scan_bit": 51
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 7,
+      "rules": {
+        "scan_bit": 7
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 68,
+      "fpr": 0.011333333333333334,
+      "ci95": [
+        0.008811226490678468,
+        0.01434586439642433
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 68
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 5
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 79,
+      "fpr": 0.013166666666666667,
+      "ci95": [
+        0.010437656850699225,
+        0.01638293139775512
+      ],
+      "spurious_payload": 79,
+      "rules": {
+        "local_bit": 79
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 7,
+      "rules": {
+        "local_bit": 7
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 37,
+      "fpr": 0.006166666666666667,
+      "ci95": [
+        0.00434550985236592,
+        0.008490014486624798
+      ],
+      "spurious_payload": 28,
+      "rules": {
+        "legacy": 37
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 56,
+      "fpr": 0.009333333333333334,
+      "ci95": [
+        0.007057783577410895,
+        0.012103199384633235
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 56
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 7
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 59,
+      "fpr": 0.009833333333333333,
+      "ci95": [
+        0.007493779067403778,
+        0.012666176751958266
+      ],
+      "spurious_payload": 59,
+      "rules": {
+        "abs_bit": 59
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 7,
+      "rules": {
+        "abs_bit": 7
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 29,
+      "rules": {
+        "robust_words": 13,
+        "local": 9,
+        "scan_bit": 8,
+        "local_bit": 8,
+        "scan": 1
+      },
+      "p": 0.998475713488305,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan_bit": 1,
+        "local": 1
+      },
+      "p": 0.9826859024054105,
+      "holm": 1.0
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 57,
+      "fpr": 0.0095,
+      "ci95": [
+        0.007202923839951235,
+        0.012291045437347417
+      ],
+      "spurious_payload": 42,
+      "rules": {
+        "legacy": 39,
+        "robust_words": 13,
+        "scan_bit": 2,
+        "local": 2,
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 32,
+      "rules": {
+        "robust_words": 13,
+        "local": 9,
+        "abs_bit": 11,
+        "local_bit": 8,
+        "abs": 4
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "abs_bit": 1,
+        "local": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 54,
+      "fpr": 0.009,
+      "ci95": [
+        0.006768103574460373,
+        0.011726921712841386
+      ],
+      "spurious_payload": 37,
+      "rules": {
+        "legacy": 39,
+        "abs_bit": 11,
+        "abs": 4
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 221,
+      "fpr": 0.036833333333333336,
+      "ci95": [
+        0.032210501778645234,
+        0.041913167612150616
+      ],
+      "spurious_payload": 125,
+      "rules": {
+        "local_bit": 65,
+        "local": 69,
+        "scan_bit": 47,
+        "robust_words": 13,
+        "scan": 27
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 17,
+      "fpr": 0.0028333333333333335,
+      "ci95": [
+        0.0016513605686946703,
+        0.0045325777453369
+      ],
+      "spurious_payload": 10,
+      "rules": {
+        "local": 6,
+        "scan_bit": 6,
+        "local_bit": 4,
+        "scan": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 13,
+      "fpr": 0.0021666666666666666,
+      "ci95": [
+        0.0011541473573281173,
+        0.0037022160789984015
+      ],
+      "spurious_payload": 13,
+      "rules": {
+        "robust_words": 13
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 27,
+      "fpr": 0.0045,
+      "ci95": [
+        0.002967559795724811,
+        0.006540559187227311
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 27
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 48,
+      "fpr": 0.008,
+      "ci95": [
+        0.005904290202961168,
+        0.010592999672480974
+      ],
+      "spurious_payload": 48,
+      "rules": {
+        "scan_bit": 48
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "scan_bit": 6
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 69,
+      "fpr": 0.0115,
+      "ci95": [
+        0.008958399809904061,
+        0.014531722986125397
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 69
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 6
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 65,
+      "fpr": 0.010833333333333334,
+      "ci95": [
+        0.008370611524907999,
+        0.013787402384650371
+      ],
+      "spurious_payload": 65,
+      "rules": {
+        "local_bit": 65
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "local_bit": 4
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 26,
+      "rules": {
+        "legacy": 39
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 36,
+      "fpr": 0.006,
+      "ci95": [
+        0.004205760471807321,
+        0.008296943119224996
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 36
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 1
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 58,
+      "fpr": 0.009666666666666667,
+      "ci95": [
+        0.007348257316442015,
+        0.012478702978770947
+      ],
+      "spurious_payload": 58,
+      "rules": {
+        "abs_bit": 58
+      }
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "abs_bit": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 19,
+      "rules": {
+        "scan": 8,
+        "local": 12,
+        "robust_words": 6,
+        "local_bit": 11,
+        "scan_bit": 2
+      },
+      "p": 0.998475713488305,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {},
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 49,
+      "fpr": 0.008166666666666666,
+      "ci95": [
+        0.0060476770302205045,
+        0.010782552755495162
+      ],
+      "spurious_payload": 34,
+      "rules": {
+        "legacy": 37,
+        "local": 1,
+        "robust_words": 6,
+        "local_bit": 3,
+        "scan": 2
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 23,
+      "rules": {
+        "abs": 15,
+        "local": 12,
+        "robust_words": 6,
+        "local_bit": 11,
+        "abs_bit": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 58,
+      "fpr": 0.009666666666666667,
+      "ci95": [
+        0.007348257316442015,
+        0.012478702978770947
+      ],
+      "spurious_payload": 31,
+      "rules": {
+        "legacy": 37,
+        "abs": 15,
+        "abs_bit": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 212,
+      "fpr": 0.035333333333333335,
+      "ci95": [
+        0.03080566034455897,
+        0.04031969476499388
+      ],
+      "spurious_payload": 111,
+      "rules": {
+        "local_bit": 68,
+        "scan": 44,
+        "scan_bit": 37,
+        "local": 57,
+        "robust_words": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 17,
+      "fpr": 0.0028333333333333335,
+      "ci95": [
+        0.0016513605686946703,
+        0.0045325777453369
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "scan": 7,
+        "local": 6,
+        "local_bit": 3,
+        "scan_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "robust_words": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 45
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 7
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 37,
+      "fpr": 0.006166666666666667,
+      "ci95": [
+        0.00434550985236592,
+        0.008490014486624798
+      ],
+      "spurious_payload": 37,
+      "rules": {
+        "scan_bit": 37
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 57,
+      "fpr": 0.0095,
+      "ci95": [
+        0.007202923839951235,
+        0.012291045437347417
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 57
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 68,
+      "fpr": 0.011333333333333334,
+      "ci95": [
+        0.008811226490678468,
+        0.01434586439642433
+      ],
+      "spurious_payload": 68,
+      "rules": {
+        "local_bit": 68
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 3,
+      "rules": {
+        "local_bit": 3
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 37,
+      "fpr": 0.006166666666666667,
+      "ci95": [
+        0.00434550985236592,
+        0.008490014486624798
+      ],
+      "spurious_payload": 25,
+      "rules": {
+        "legacy": 37
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 62,
+      "fpr": 0.010333333333333333,
+      "ci95": [
+        0.007931427623407233,
+        0.013227540002188728
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 62
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 8
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 50,
+      "rules": {
+        "abs_bit": 50
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 2,
+      "rules": {
+        "abs_bit": 2
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 43,
+      "fpr": 0.007166666666666667,
+      "ci95": [
+        0.005191266592421581,
+        0.009641439289433448
+      ],
+      "spurious_payload": 26,
+      "rules": {
+        "scan": 6,
+        "local_bit": 8,
+        "scan_bit": 8,
+        "robust_words": 10,
+        "local": 11
+      },
+      "p": 0.9911867660651971,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan": 2,
+        "local_bit": 1
+      },
+      "p": 0.9381204318899135,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 53,
+      "fpr": 0.008833333333333334,
+      "ci95": [
+        0.0066235748791887965,
+        0.011538479507837457
+      ],
+      "spurious_payload": 33,
+      "rules": {
+        "scan": 3,
+        "robust_words": 10,
+        "legacy": 33,
+        "local": 2,
+        "local_bit": 3,
+        "scan_bit": 2
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 32,
+      "rules": {
+        "local_bit": 8,
+        "abs_bit": 14,
+        "robust_words": 10,
+        "local": 11,
+        "abs": 7
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 2,
+      "rules": {
+        "local_bit": 1,
+        "abs_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 54,
+      "fpr": 0.009,
+      "ci95": [
+        0.006768103574460373,
+        0.011726921712841386
+      ],
+      "spurious_payload": 32,
+      "rules": {
+        "abs_bit": 14,
+        "legacy": 33,
+        "abs": 7
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 195,
+      "fpr": 0.0325,
+      "ci95": [
+        0.028158368939958146,
+        0.03730354589890402
+      ],
+      "spurious_payload": 111,
+      "rules": {
+        "local": 47,
+        "scan": 37,
+        "local_bit": 50,
+        "scan_bit": 51,
+        "robust_words": 10
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 19,
+      "fpr": 0.0031666666666666666,
+      "ci95": [
+        0.0019075837996560727,
+        0.0049407441950338
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "scan": 4,
+        "local_bit": 4,
+        "local": 7,
+        "scan_bit": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 10,
+      "fpr": 0.0016666666666666668,
+      "ci95": [
+        0.0007995116743028846,
+        0.0030629164387282574
+      ],
+      "spurious_payload": 10,
+      "rules": {
+        "robust_words": 10
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 37,
+      "fpr": 0.006166666666666667,
+      "ci95": [
+        0.00434550985236592,
+        0.008490014486624798
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 37
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 51,
+      "fpr": 0.0085,
+      "ci95": [
+        0.0063351696988440155,
+        0.011160960020974432
+      ],
+      "spurious_payload": 51,
+      "rules": {
+        "scan_bit": 51
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "scan_bit": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 47,
+      "fpr": 0.007833333333333333,
+      "ci95": [
+        0.005761153004198099,
+        0.010403204129593087
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 47
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 7
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 50,
+      "rules": {
+        "local_bit": 50
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "local_bit": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 33,
+      "fpr": 0.0055,
+      "ci95": [
+        0.003788881803293935,
+        0.007715450696108623
+      ],
+      "spurious_payload": 18,
+      "rules": {
+        "legacy": 33
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 44,
+      "fpr": 0.007333333333333333,
+      "ci95": [
+        0.005333321069390021,
+        0.009832284785978898
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 44
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 3
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 64,
+      "fpr": 0.010666666666666666,
+      "ci95": [
+        0.008224052986410444,
+        0.013600941910521597
+      ],
+      "spurious_payload": 64,
+      "rules": {
+        "abs_bit": 64
+      }
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 7,
+      "rules": {
+        "abs_bit": 7
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 58,
+      "fpr": 0.009666666666666667,
+      "ci95": [
+        0.007348257316442015,
+        0.012478702978770947
+      ],
+      "spurious_payload": 36,
+      "rules": {
+        "scan_bit": 14,
+        "local": 13,
+        "local_bit": 13,
+        "scan": 9,
+        "robust_words": 9
+      },
+      "p": 0.6199137428025996,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 2,
+      "rules": {
+        "local": 2,
+        "scan_bit": 2
+      },
+      "p": 0.8489300107514578,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 51,
+      "fpr": 0.0085,
+      "ci95": [
+        0.0063351696988440155,
+        0.011160960020974432
+      ],
+      "spurious_payload": 38,
+      "rules": {
+        "legacy": 34,
+        "local": 2,
+        "local_bit": 4,
+        "robust_words": 9,
+        "scan_bit": 2
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 39,
+      "rules": {
+        "abs_bit": 17,
+        "local": 13,
+        "local_bit": 13,
+        "abs": 8,
+        "robust_words": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local": 2,
+        "abs_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 40,
+      "rules": {
+        "legacy": 34,
+        "abs_bit": 17,
+        "abs": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 223,
+      "fpr": 0.03716666666666667,
+      "ci95": [
+        0.0325229827898508,
+        0.04226698054767352
+      ],
+      "spurious_payload": 133,
+      "rules": {
+        "scan_bit": 60,
+        "local_bit": 64,
+        "local": 49,
+        "scan": 41,
+        "robust_words": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 25,
+      "fpr": 0.004166666666666667,
+      "ci95": [
+        0.002698207132188241,
+        0.00614471788529329
+      ],
+      "spurious_payload": 17,
+      "rules": {
+        "scan_bit": 8,
+        "local": 4,
+        "local_bit": 9,
+        "scan": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 9,
+      "rules": {
+        "robust_words": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 42,
+      "fpr": 0.007,
+      "ci95": [
+        0.005049506299006623,
+        0.009450308993512648
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 42
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 60,
+      "rules": {
+        "scan_bit": 60
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "scan_bit": 8
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 50
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 66,
+      "fpr": 0.011,
+      "ci95": [
+        0.008517328977265357,
+        0.01397370735077403
+      ],
+      "spurious_payload": 66,
+      "rules": {
+        "local_bit": 66
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 9,
+      "rules": {
+        "local_bit": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 34,
+      "fpr": 0.005666666666666667,
+      "ci95": [
+        0.003927429313207324,
+        0.007909677274180769
+      ],
+      "spurious_payload": 23,
+      "rules": {
+        "legacy": 34
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 55,
+      "fpr": 0.009166666666666667,
+      "ci95": [
+        0.0069128416899177005,
+        0.011915159868359674
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 55
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 5
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 63,
+      "fpr": 0.0105,
+      "ci95": [
+        0.00807765706795136,
+        0.013414322354441963
+      ],
+      "spurious_payload": 63,
+      "rules": {
+        "abs_bit": 63
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "abs_bit": 8
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 59,
+      "fpr": 0.009833333333333333,
+      "ci95": [
+        0.007493779067403778,
+        0.012666176751958266
+      ],
+      "spurious_payload": 25,
+      "rules": {
+        "local_bit": 4,
+        "scan": 15,
+        "local": 18,
+        "robust_words": 12,
+        "scan_bit": 10
+      },
+      "p": 0.569110076754069,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "scan_bit": 1,
+        "scan": 2,
+        "local": 4
+      },
+      "p": 0.39369720418874943,
+      "holm": 1.0
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 52,
+      "fpr": 0.008666666666666666,
+      "ci95": [
+        0.006479261520099657,
+        0.01134982758812348
+      ],
+      "spurious_payload": 36,
+      "rules": {
+        "robust_words": 12,
+        "legacy": 28,
+        "scan_bit": 4,
+        "scan": 2,
+        "local": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 1,
+        "local": 2
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 21,
+      "rules": {
+        "local_bit": 4,
+        "abs": 10,
+        "local": 18,
+        "robust_words": 12,
+        "abs_bit": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 4
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 27,
+      "rules": {
+        "abs": 11,
+        "legacy": 28,
+        "abs_bit": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 222,
+      "fpr": 0.037,
+      "ci95": [
+        0.03236672921098731,
+        0.04209008707074693
+      ],
+      "spurious_payload": 96,
+      "rules": {
+        "scan": 54,
+        "scan_bit": 38,
+        "local_bit": 47,
+        "local": 71,
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 31,
+      "fpr": 0.005166666666666667,
+      "ci95": [
+        0.003513118598217386,
+        0.007325720856878407
+      ],
+      "spurious_payload": 9,
+      "rules": {
+        "local_bit": 1,
+        "local": 13,
+        "scan_bit": 8,
+        "scan": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 12,
+      "fpr": 0.002,
+      "ci95": [
+        0.0010338428332347148,
+        0.0034909885851809592
+      ],
+      "spurious_payload": 11,
+      "rules": {
+        "robust_words": 12
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 55,
+      "fpr": 0.009166666666666667,
+      "ci95": [
+        0.0069128416899177005,
+        0.011915159868359674
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 55
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 9
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 40,
+      "fpr": 0.006666666666666667,
+      "ci95": [
+        0.00476691101002973,
+        0.009067153525716746
+      ],
+      "spurious_payload": 40,
+      "rules": {
+        "scan_bit": 40
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "scan_bit": 8
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 72,
+      "fpr": 0.012,
+      "ci95": [
+        0.009400780076479685,
+        0.015088455684819167
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 72
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 13,
+      "fpr": 0.0021666666666666666,
+      "ci95": [
+        0.0011541473573281173,
+        0.0037022160789984015
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 13
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 48,
+      "fpr": 0.008,
+      "ci95": [
+        0.005904290202961168,
+        0.010592999672480974
+      ],
+      "spurious_payload": 48,
+      "rules": {
+        "local_bit": 48
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 28,
+      "fpr": 0.004666666666666667,
+      "ci95": [
+        0.003103138942224177,
+        0.006737622203870613
+      ],
+      "spurious_payload": 21,
+      "rules": {
+        "legacy": 28
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 59,
+      "fpr": 0.009833333333333333,
+      "ci95": [
+        0.007493779067403778,
+        0.012666176751958266
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 59
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 6
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 50,
+      "rules": {
+        "abs_bit": 50
+      }
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "abs_bit": 4
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 73,
+      "fpr": 0.012166666666666666,
+      "ci95": [
+        0.009548517039128453,
+        0.015273761800160324
+      ],
+      "spurious_payload": 42,
+      "rules": {
+        "local_bit": 15,
+        "local": 13,
+        "robust_words": 18,
+        "scan": 15,
+        "scan_bit": 12
+      },
+      "p": 0.05580281020779562,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 3,
+        "scan": 3
+      },
+      "p": 0.5544007148569448,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 74,
+      "fpr": 0.012333333333333333,
+      "ci95": [
+        0.009696387744378697,
+        0.015458936732325122
+      ],
+      "spurious_payload": 47,
+      "rules": {
+        "legacy": 39,
+        "local": 5,
+        "robust_words": 18,
+        "scan": 8,
+        "local_bit": 3,
+        "scan_bit": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 2,
+        "scan": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 72,
+      "fpr": 0.012,
+      "ci95": [
+        0.009400780076479685,
+        0.015088455684819167
+      ],
+      "spurious_payload": 44,
+      "rules": {
+        "local_bit": 15,
+        "local": 13,
+        "robust_words": 18,
+        "abs": 12,
+        "abs_bit": 14
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local": 3,
+        "abs": 4,
+        "abs_bit": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 66,
+      "fpr": 0.011,
+      "ci95": [
+        0.008517328977265357,
+        0.01397370735077403
+      ],
+      "spurious_payload": 42,
+      "rules": {
+        "legacy": 39,
+        "abs": 13,
+        "abs_bit": 14
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 241,
+      "fpr": 0.04016666666666667,
+      "ci95": [
+        0.03533983419854237,
+        0.04544680240406735
+      ],
+      "spurious_payload": 131,
+      "rules": {
+        "scan": 59,
+        "local_bit": 80,
+        "local": 48,
+        "robust_words": 18,
+        "scan_bit": 36
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 32,
+      "fpr": 0.005333333333333333,
+      "ci95": [
+        0.0036507713606314233,
+        0.007520804963072328
+      ],
+      "spurious_payload": 14,
+      "rules": {
+        "local_bit": 9,
+        "local": 7,
+        "scan": 11,
+        "scan_bit": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 18,
+      "fpr": 0.003,
+      "ci95": [
+        0.001778929391240501,
+        0.004737164881918365
+      ],
+      "spurious_payload": 15,
+      "rules": {
+        "robust_words": 18
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 60
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 11,
+      "fpr": 0.0018333333333333333,
+      "ci95": [
+        0.0009155375171417471,
+        0.0032779665562911813
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 11
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 37,
+      "fpr": 0.006166666666666667,
+      "ci95": [
+        0.00434550985236592,
+        0.008490014486624798
+      ],
+      "spurious_payload": 37,
+      "rules": {
+        "scan_bit": 37
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "scan_bit": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 49,
+      "fpr": 0.008166666666666666,
+      "ci95": [
+        0.0060476770302205045,
+        0.010782552755495162
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 49
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 7
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 81,
+      "fpr": 0.0135,
+      "ci95": [
+        0.010735013567461498,
+        0.016751695436693772
+      ],
+      "spurious_payload": 81,
+      "rules": {
+        "local_bit": 81
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 9,
+      "rules": {
+        "local_bit": 9
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 28,
+      "rules": {
+        "legacy": 39
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 70,
+      "fpr": 0.011666666666666667,
+      "ci95": [
+        0.009105718546151411,
+        0.014717439098662098
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 70
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 10,
+      "fpr": 0.0016666666666666668,
+      "ci95": [
+        0.0007995116743028846,
+        0.0030629164387282574
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 10
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 49,
+      "fpr": 0.008166666666666666,
+      "ci95": [
+        0.0060476770302205045,
+        0.010782552755495162
+      ],
+      "spurious_payload": 49,
+      "rules": {
+        "abs_bit": 49
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 10,
+      "fpr": 0.0016666666666666668,
+      "ci95": [
+        0.0007995116743028846,
+        0.0030629164387282574
+      ],
+      "spurious_payload": 10,
+      "rules": {
+        "abs_bit": 10
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 46,
+      "fpr": 0.007666666666666666,
+      "ci95": [
+        0.005618273402157688,
+        0.01021315853633189
+      ],
+      "spurious_payload": 33,
+      "rules": {
+        "scan": 9,
+        "local": 4,
+        "robust_words": 14,
+        "scan_bit": 7,
+        "local_bit": 12
+      },
+      "p": 0.9739873536199319,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "local": 1,
+        "scan_bit": 3,
+        "local_bit": 3,
+        "scan": 1
+      },
+      "p": 0.2559513379017265,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 64,
+      "fpr": 0.010666666666666666,
+      "ci95": [
+        0.008224052986410444,
+        0.013600941910521597
+      ],
+      "spurious_payload": 44,
+      "rules": {
+        "local": 1,
+        "legacy": 39,
+        "robust_words": 14,
+        "scan_bit": 4,
+        "local_bit": 3,
+        "scan": 3
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 54,
+      "fpr": 0.009,
+      "ci95": [
+        0.006768103574460373,
+        0.011726921712841386
+      ],
+      "spurious_payload": 34,
+      "rules": {
+        "abs": 16,
+        "local": 4,
+        "robust_words": 14,
+        "abs_bit": 8,
+        "local_bit": 12
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "local": 1,
+        "abs_bit": 2,
+        "local_bit": 3,
+        "abs": 3
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 63,
+      "fpr": 0.0105,
+      "ci95": [
+        0.00807765706795136,
+        0.013414322354441963
+      ],
+      "spurious_payload": 31,
+      "rules": {
+        "abs": 16,
+        "legacy": 39,
+        "abs_bit": 8
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 208,
+      "fpr": 0.034666666666666665,
+      "ci95": [
+        0.030182005019027146,
+        0.039610770682548514
+      ],
+      "spurious_payload": 120,
+      "rules": {
+        "scan_bit": 31,
+        "scan": 55,
+        "local": 33,
+        "local_bit": 75,
+        "robust_words": 14
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 16,
+      "fpr": 0.0026666666666666666,
+      "ci95": [
+        0.0015249748188802892,
+        0.004326896740939301
+      ],
+      "spurious_payload": 10,
+      "rules": {
+        "local": 1,
+        "scan_bit": 4,
+        "scan": 5,
+        "local_bit": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 14,
+      "fpr": 0.0023333333333333335,
+      "ci95": [
+        0.0012762238734284627,
+        0.003911840866873834
+      ],
+      "spurious_payload": 14,
+      "rules": {
+        "robust_words": 14
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 55,
+      "fpr": 0.009166666666666667,
+      "ci95": [
+        0.0069128416899177005,
+        0.011915159868359674
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 55
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 31,
+      "fpr": 0.005166666666666667,
+      "ci95": [
+        0.003513118598217386,
+        0.007325720856878407
+      ],
+      "spurious_payload": 31,
+      "rules": {
+        "scan_bit": 31
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "scan_bit": 4
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 34,
+      "fpr": 0.005666666666666667,
+      "ci95": [
+        0.003927429313207324,
+        0.007909677274180769
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 34
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 75,
+      "fpr": 0.0125,
+      "ci95": [
+        0.009844389518365707,
+        0.01564398307214584
+      ],
+      "spurious_payload": 75,
+      "rules": {
+        "local_bit": 75
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "local_bit": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 23,
+      "rules": {
+        "legacy": 39
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 79,
+      "fpr": 0.013166666666666667,
+      "ci95": [
+        0.010437656850699225,
+        0.01638293139775512
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 79
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 9
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 39,
+      "fpr": 0.0065,
+      "ci95": [
+        0.004626099063128384,
+        0.008875106565781244
+      ],
+      "spurious_payload": 39,
+      "rules": {
+        "abs_bit": 39
+      }
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 3,
+      "rules": {
+        "abs_bit": 3
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 23,
+      "rules": {
+        "robust_words": 6,
+        "local_bit": 7,
+        "scan_bit": 11,
+        "local": 12,
+        "scan": 9
+      },
+      "p": 0.981481839216493,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 1,
+        "local": 2
+      },
+      "p": 0.9381204318899135,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 63,
+      "fpr": 0.0105,
+      "ci95": [
+        0.00807765706795136,
+        0.013414322354441963
+      ],
+      "spurious_payload": 39,
+      "rules": {
+        "legacy": 47,
+        "robust_words": 6,
+        "local": 5,
+        "scan_bit": 3,
+        "scan": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 49,
+      "fpr": 0.008166666666666666,
+      "ci95": [
+        0.0060476770302205045,
+        0.010782552755495162
+      ],
+      "spurious_payload": 25,
+      "rules": {
+        "robust_words": 6,
+        "local_bit": 7,
+        "abs": 11,
+        "abs_bit": 13,
+        "local": 12
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 3,
+      "fpr": 0.0005,
+      "ci95": [
+        0.00010312389218538804,
+        0.0014605100581662296
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "abs_bit": 1,
+        "local": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 71,
+      "fpr": 0.011833333333333333,
+      "ci95": [
+        0.009253179624221154,
+        0.014903015708416218
+      ],
+      "spurious_payload": 44,
+      "rules": {
+        "legacy": 47,
+        "abs": 11,
+        "abs_bit": 13
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 213,
+      "fpr": 0.0355,
+      "ci95": [
+        0.03096164452581369,
+        0.04049685590363187
+      ],
+      "spurious_payload": 102,
+      "rules": {
+        "local_bit": 52,
+        "local": 66,
+        "scan_bit": 45,
+        "scan": 44,
+        "robust_words": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 25,
+      "fpr": 0.004166666666666667,
+      "ci95": [
+        0.002698207132188241,
+        0.00614471788529329
+      ],
+      "spurious_payload": 11,
+      "rules": {
+        "local_bit": 6,
+        "local": 9,
+        "scan_bit": 5,
+        "scan": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "robust_words": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 45
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 45,
+      "fpr": 0.0075,
+      "ci95": [
+        0.005475659799575141,
+        0.010022854899654253
+      ],
+      "spurious_payload": 45,
+      "rules": {
+        "scan_bit": 45
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "scan_bit": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 66,
+      "fpr": 0.011,
+      "ci95": [
+        0.008517328977265357,
+        0.01397370735077403
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 66
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 9,
+      "fpr": 0.0015,
+      "ci95": [
+        0.0006861176878330007,
+        0.0028455490088538714
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 9
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 52,
+      "fpr": 0.008666666666666666,
+      "ci95": [
+        0.006479261520099657,
+        0.01134982758812348
+      ],
+      "spurious_payload": 52,
+      "rules": {
+        "local_bit": 52
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 6,
+      "fpr": 0.001,
+      "ci95": [
+        0.0003670679822679869,
+        0.002175298757399135
+      ],
+      "spurious_payload": 6,
+      "rules": {
+        "local_bit": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 47,
+      "fpr": 0.007833333333333333,
+      "ci95": [
+        0.005761153004198099,
+        0.010403204129593087
+      ],
+      "spurious_payload": 31,
+      "rules": {
+        "legacy": 47
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 46,
+      "fpr": 0.007666666666666666,
+      "ci95": [
+        0.005618273402157688,
+        0.01021315853633189
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 46
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 4
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 60,
+      "fpr": 0.01,
+      "ci95": [
+        0.007639484360631456,
+        0.01285347130279267
+      ],
+      "spurious_payload": 60,
+      "rules": {
+        "abs_bit": 60
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 8,
+      "fpr": 0.0013333333333333333,
+      "ci95": [
+        0.0005758088975541597,
+        0.0026254987986153856
+      ],
+      "spurious_payload": 8,
+      "rules": {
+        "abs_bit": 8
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 40,
+      "fpr": 0.006666666666666667,
+      "ci95": [
+        0.00476691101002973,
+        0.009067153525716746
+      ],
+      "spurious_payload": 25,
+      "rules": {
+        "local_bit": 10,
+        "local": 8,
+        "scan_bit": 5,
+        "robust_words": 11,
+        "scan": 6
+      },
+      "p": 0.9975511042549203,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "primary",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local": 3,
+        "scan": 1,
+        "local_bit": 1
+      },
+      "p": 0.7150774192681448,
+      "holm": 1.0
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 50,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.006191305924078593,
+        0.010971870586014032
+      ],
+      "spurious_payload": 32,
+      "rules": {
+        "legacy": 28,
+        "local": 6,
+        "robust_words": 11,
+        "scan": 2,
+        "local_bit": 2,
+        "scan_bit": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "archive",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 1,
+      "fpr": 0.00016666666666666666,
+      "ci95": [
+        4.219625747090711e-06,
+        0.0009282535375925437
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 44,
+      "fpr": 0.007333333333333333,
+      "ci95": [
+        0.005333321069390021,
+        0.009832284785978898
+      ],
+      "spurious_payload": 29,
+      "rules": {
+        "local_bit": 10,
+        "local": 8,
+        "abs_bit": 9,
+        "robust_words": 11,
+        "abs": 6
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "no_scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 1,
+      "rules": {
+        "local": 3,
+        "abs": 1,
+        "local_bit": 1
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 44,
+      "fpr": 0.007333333333333333,
+      "ci95": [
+        0.005333321069390021,
+        0.009832284785978898
+      ],
+      "spurious_payload": 28,
+      "rules": {
+        "legacy": 28,
+        "abs_bit": 9,
+        "abs": 7
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "old",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 181,
+      "fpr": 0.030166666666666668,
+      "ci95": [
+        0.025985053848465063,
+        0.03481290024383449
+      ],
+      "spurious_payload": 94,
+      "rules": {
+        "local_bit": 44,
+        "local": 55,
+        "scan_bit": 40,
+        "scan": 31,
+        "robust_words": 11
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "uncorrected",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 16,
+      "fpr": 0.0026666666666666666,
+      "ci95": [
+        0.0015249748188802892,
+        0.004326896740939301
+      ],
+      "spurious_payload": 7,
+      "rules": {
+        "local_bit": 5,
+        "local": 7,
+        "scan_bit": 2,
+        "scan": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 11,
+      "fpr": 0.0018333333333333333,
+      "ci95": [
+        0.0009155375171417471,
+        0.0032779665562911813
+      ],
+      "spurious_payload": 10,
+      "rules": {
+        "robust_words": 11
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "editor",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 31,
+      "fpr": 0.005166666666666667,
+      "ci95": [
+        0.003513118598217386,
+        0.007325720856878407
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 31
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "scan",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "scan": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 41,
+      "fpr": 0.006833333333333334,
+      "ci95": [
+        0.004908050713615485,
+        0.009258883928682654
+      ],
+      "spurious_payload": 41,
+      "rules": {
+        "scan_bit": 41
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "scan_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 2,
+      "fpr": 0.0003333333333333333,
+      "ci95": [
+        4.037076269144734e-05,
+        0.0012035904650966134
+      ],
+      "spurious_payload": 2,
+      "rules": {
+        "scan_bit": 2
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 55,
+      "fpr": 0.009166666666666667,
+      "ci95": [
+        0.0069128416899177005,
+        0.011915159868359674
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 55
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "local",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 7,
+      "fpr": 0.0011666666666666668,
+      "ci95": [
+        0.00046918508967715345,
+        0.0024022925722271987
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "local": 7
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 44,
+      "fpr": 0.007333333333333333,
+      "ci95": [
+        0.005333321069390021,
+        0.009832284785978898
+      ],
+      "spurious_payload": 44,
+      "rules": {
+        "local_bit": 44
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "local_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 5,
+      "fpr": 0.0008333333333333334,
+      "ci95": [
+        0.0002706346702057915,
+        0.001943641539868159
+      ],
+      "spurious_payload": 5,
+      "rules": {
+        "local_bit": 5
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 28,
+      "fpr": 0.004666666666666667,
+      "ci95": [
+        0.003103138942224177,
+        0.006737622203870613
+      ],
+      "spurious_payload": 19,
+      "rules": {
+        "legacy": 28
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "legacy",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 0,
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0006146242834176346
+      ],
+      "spurious_payload": 0,
+      "rules": {}
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 32,
+      "fpr": 0.005333333333333333,
+      "ci95": [
+        0.0036507713606314233,
+        0.007520804963072328
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 32
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "abs",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 0,
+      "rules": {
+        "abs": 4
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.01,
+      "n": 6000,
+      "fp": 51,
+      "fpr": 0.0085,
+      "ci95": [
+        0.0063351696988440155,
+        0.011160960020974432
+      ],
+      "spurious_payload": 51,
+      "rules": {
+        "abs_bit": 51
+      }
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "method": "abs_bit",
+      "alpha": 0.001,
+      "n": 6000,
+      "fp": 4,
+      "fpr": 0.0006666666666666666,
+      "ci95": [
+        0.00018167315051139215,
+        0.0017060437912250228
+      ],
+      "spurious_payload": 4,
+      "rules": {
+        "abs_bit": 4
+      }
+    }
+  ],
+  "timing": [
+    {
+      "key": 3011,
+      "group": "en-human",
+      "ms": [
+        13.1781,
+        28.21105500000002
+      ],
+      "words": [
+        46.0,
+        109.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3011,
+      "group": "en-chat",
+      "ms": [
+        15.8522,
+        34.069655000000004
+      ],
+      "words": [
+        114.0,
+        160.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3011,
+      "group": "ru-human",
+      "ms": [
+        18.560850000000002,
+        42.83947500000004
+      ],
+      "words": [
+        40.0,
+        94.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3011,
+      "group": "ru-chat",
+      "ms": [
+        25.14595,
+        53.828285000000044
+      ],
+      "words": [
+        94.0,
+        154.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3037,
+      "group": "en-human",
+      "ms": [
+        13.3498,
+        29.884405000000005
+      ],
+      "words": [
+        46.0,
+        109.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3037,
+      "group": "en-chat",
+      "ms": [
+        15.939150000000001,
+        35.381155
+      ],
+      "words": [
+        114.0,
+        160.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3037,
+      "group": "ru-human",
+      "ms": [
+        18.88775,
+        45.09654500000001
+      ],
+      "words": [
+        40.0,
+        94.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3037,
+      "group": "ru-chat",
+      "ms": [
+        25.3664,
+        52.02084500000006
+      ],
+      "words": [
+        94.0,
+        154.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3061,
+      "group": "en-human",
+      "ms": [
+        13.1976,
+        30.004535
+      ],
+      "words": [
+        46.0,
+        109.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3061,
+      "group": "en-chat",
+      "ms": [
+        15.89285,
+        34.69899
+      ],
+      "words": [
+        114.0,
+        160.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3061,
+      "group": "ru-human",
+      "ms": [
+        18.38345,
+        43.266785000000006
+      ],
+      "words": [
+        40.0,
+        94.0,
+        160.0
+      ]
+    },
+    {
+      "key": 3061,
+      "group": "ru-chat",
+      "ms": [
+        25.250950000000003,
+        53.72708500000001
+      ],
+      "words": [
+        94.0,
+        154.0,
+        160.0
+      ]
+    }
+  ]
+}
