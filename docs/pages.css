@@ -76,3 +76,7 @@ html.public .online,html:not(.public) .offline,[hidden]{display:none!important}
 .toy-items span+span{border-color:#249582}
 #toy-one:checked~.toy-items{flex-direction:column-reverse}
 #order,#words{scroll-margin:20px}
+.connect{margin-top:19px}
+.connect input{display:block;width:100%;margin:7px 0 12px;border:1px solid #bdceca;padding:11px 12px;border-radius:10px;font:inherit;color:var(--ink)}
+.connect button{font:inherit;cursor:pointer;border:none}
+.connect+.muted{margin:12px 0 0}

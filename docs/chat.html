@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чат с моделями · Wassermark</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><meta name="color-scheme" content="light">
+<script src="page.js"></script><link rel="stylesheet" href="pages.css">
+</head><body><main>
+<header class="site"><div class="top">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="33" height="33">Wassermark</a>
+<nav aria-label="Разделы"><a href="/chat" class="active" aria-current="page">Чат</a><a href="/detector">Детектор</a><a href="how.html">Как это работает</a><a href="results.html">Результаты</a></nav>
+<span class="local"><i></i><span class="online">Локально</span><span class="offline">НПК</span></span></div></header>
+<article class="sheet">
+<h1>Чат с моделями</h1>
+<p class="lead">Модели и детектор работают в приватном HTTP Preview проекта на порту 3000.</p>
+<a class="cta" id="connected" hidden>Открыть в HTTP Preview</a>
+<section class="panel">
+<h2>Вернуться к проекту</h2>
+<p>В Codex откройте HTTP Preview → Port 3000. В верхнем меню выберите «Чат».</p>
+<form data-connect="/chat" class="connect" autocomplete="off">
+<label for="preview">Или вставьте ссылку на HTTP Preview</label>
+<input id="preview" type="url" required spellcheck="false" placeholder="https://…--3000--preview.chatgpt.site/">
+<button type="submit" class="cta">Открыть чат</button>
+<p id="connect-error" class="alert" role="alert" hidden></p>
+</form>
+<p class="muted">Адрес сохраняется только в этом браузере. Вход в Codex обязателен.</p>
+</section>
+<p><a href="demo.html">Попробовать метку на 12 вопросах без сервера</a></p>
+</article></main></body></html>
