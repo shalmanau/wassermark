@@ -1,0 +1,44 @@
+{
+  "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question.",
+  "python": "3.13.18",
+  "device": "cpu",
+  "torch": "2.11.0+cpu",
+  "threads": 2,
+  "transformers": "4.57.6",
+  "batch": 4,
+  "split": "tune",
+  "scale": "1.5B",
+  "temperature": 0,
+  "subblock": 8,
+  "block": 32,
+  "threshold": 0.9,
+  "max_new_tokens": 48,
+  "families": {
+    "ar": {
+      "n": 24,
+      "nonempty": 1.0,
+      "contains": 0.4166666666666667,
+      "repeat3": 0.0,
+      "limit": 0.0,
+      "mean_tokens": 14.541666666666666,
+      "seconds": 122.53340377400002,
+      "visible_tokens_per_second": 2.8482029328402056,
+      "dtype": "torch.float32",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "peak_rss_process_kib": 9566196
+    },
+    "fast": {
+      "n": 24,
+      "nonempty": 1.0,
+      "contains": 0.4166666666666667,
+      "repeat3": 0.0,
+      "limit": 0.125,
+      "mean_tokens": 23.666666666666668,
+      "seconds": 868.6232811900004,
+      "visible_tokens_per_second": 0.6539083309186104,
+      "dtype": "torch.float32",
+      "revision": "25093b6f63300adfd57f72145083c8a528fe4f16",
+      "peak_rss_process_kib": 9628772
+    }
+  }
+}

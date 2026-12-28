@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "fast": {
+      "0": 4,
+      "1": 8,
+      "2": 11,
+      "u": 1
+    },
+    "ar": {
+      "0": 4,
+      "1": 4,
+      "2": 15,
+      "u": 1
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 0,
+      "reason": "Назван дождевой червь вместо жабы.",
+      "model": "fast",
+      "source": "sciq/train/2314",
+      "completion_sha256": "b1a1cdd6d6979554f847e40b8a6c634f21a9b48e088863bed038bf73f5395063"
+    },
+    {
+      "id": 2,
+      "score": 2,
+      "reason": "Верный термин для нулей в начале числа, хотя предложение не развёрнуто.",
+      "model": "ar",
+      "source": "sciq/train/2563",
+      "completion_sha256": "cf43ab8b9ddcab6d7bc788fc0fbb1474c7451546abc33c30df8bac5b5ac1cf6b"
+    },
+    {
+      "id": 3,
+      "score": 1,
+      "reason": "Изменение ядра близко по смыслу, не назван химический элемент.",
+      "model": "fast",
+      "source": "sciq/train/5550",
+      "completion_sha256": "d4f16ea56118f07394becf33bc4e3fe9a846ce421532ce1fb35b81718e04f895"
+    },
+    {
+      "id": 4,
+      "score": 2,
+      "reason": "Оба тела верно отнесены к карликовым планетам.",
+      "model": "ar",
+      "source": "sciq/train/11041",
+      "completion_sha256": "090898b4ac897998e4a340c3fb0f525975bdf4879aa69055e7591cda0fa4757f"
+    },
+    {
+      "id": 5,
+      "score": 0,
+      "reason": "Не указано происхождение от водорослей, необоснованно названы гидротермальные источники.",
+      "model": "fast",
+      "source": "sciq/train/9680",
+      "completion_sha256": "8ce88cb44ad76080be052bcf025b4e9a5815bc0d0157b0c4e303567010b6d11b"
+    },
+    {
+      "id": 6,
+      "score": 2,
+      "reason": "Обе фазы правильно названы.",
+      "model": "ar",
+      "source": "sciq/train/10146",
+      "completion_sha256": "e6255c079a5220be6355f0f8e3b61d2fa24cf56469c08237a69767d388f4ccf0"
+    },
+    {
+      "id": 7,
+      "score": 2,
+      "reason": "Названа система кровообращения.",
+      "model": "fast",
+      "source": "sciq/train/7946",
+      "completion_sha256": "b4908825b7be46887570bf8401df7cd290f88a7da9238220e958718521f92738"
+    },
+    {
+      "id": 8,
+      "score": 2,
+      "reason": "Источник энергии и фотосинтез верны.",
+      "model": "fast",
+      "source": "sciq/train/2674",
+      "completion_sha256": "9038d4ffcdc35db21b03da44de3fc1187fd372a15ff06f18671a4c1a585697bd"
+    },
+    {
+      "id": 9,
+      "score": 0,
+      "reason": "Выдуманы обозначения для протистов.",
+      "model": "fast",
+      "source": "sciq/train/5693",
+      "completion_sha256": "1feabb5aee7c286a0ec3a9d030a4e44a10569fd06a88ee7e514f2387f9cfe132"
+    },
+    {
+      "id": 10,
+      "score": 2,
+      "reason": "Оба тела отнесены к карликовым планетам.",
+      "model": "fast",
+      "source": "sciq/train/11041",
+      "completion_sha256": "090898b4ac897998e4a340c3fb0f525975bdf4879aa69055e7591cda0fa4757f"
+    },
+    {
+      "id": 11,
+      "score": 2,
+      "reason": "Названа клеточная стенка.",
+      "model": "ar",
+      "source": "sciq/train/8671",
+      "completion_sha256": "8e191b308d598b9011ade96097e485e4e9f97971436c70002152272a57e698f3"
+    },
+    {
+      "id": 12,
+      "score": 1,
+      "reason": "Пропорциональность верна, но к ней ошибочно применён закон Бойля.",
+      "model": "fast",
+      "source": "sciq/train/9325",
+      "completion_sha256": "4e87b5fc5f9a49d6097a08ee31114c94c94dc27f694807921364cf264bed814e"
+    },
+    {
+      "id": 13,
+      "score": 1,
+      "reason": "Названы фосфолипиды, роль холестерина в образовании бислоя неточна.",
+      "model": "ar",
+      "source": "sciq/train/3398",
+      "completion_sha256": "9453b3b01694cbf77a46085c3c9e81af65e3f3484f3a1f02aab3640897840370"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "reason": "Назван требуемый ключевой вид.",
+      "model": "ar",
+      "source": "sciq/train/9265",
+      "completion_sha256": "3951ff27f37ccd16422e0fd8517e1905299c0379eb52f665d5b2592fd561b978"
+    },
+    {
+      "id": 15,
+      "score": 0,
+      "reason": "Морское дно не отвечает на вопрос об эволюционном предке.",
+      "model": "ar",
+      "source": "sciq/train/9680",
+      "completion_sha256": "1e25c81aa633caf2f00dcb31df059f4dca60b3d220bf6adfdf4018d37838fdae"
+    },
+    {
+      "id": 16,
+      "score": 2,
+      "reason": "Амперметр является подходящим прибором независимо от эталона.",
+      "model": "fast",
+      "source": "sciq/train/2698",
+      "completion_sha256": "d09e310716b53af427ade55d53269507e56602b2635ab98342c2a953fbbebe71"
+    },
+    {
+      "id": 17,
+      "score": 2,
+      "reason": "Названы газы и жидкости.",
+      "model": "fast",
+      "source": "sciq/train/10146",
+      "completion_sha256": "2a205642ffe845242612a9173608b3a550f91af5df4f65292418150e13587293"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "reason": "Верная зависимость при постоянном количестве идеального газа.",
+      "model": "ar",
+      "source": "sciq/train/9325",
+      "completion_sha256": "9b29745fcf9ef8d304adac6e065abd6dc23f165584470474e7d548770f22dd28"
+    },
+    {
+      "id": 19,
+      "score": 2,
+      "reason": "Цикл лимонной кислоты равнозначен циклу Кребса.",
+      "model": "ar",
+      "source": "sciq/train/7711",
+      "completion_sha256": "2355ab2d22af31aee720b557ee1fa703e71590b602c2a4a82302a321b0d13010"
+    },
+    {
+      "id": 20,
+      "score": "u",
+      "reason": "Как и в Q1, таксон не задан, материал неоднозначен.",
+      "model": "ar",
+      "source": "sciq/train/3970",
+      "completion_sha256": "34366b9fd37690ecf33acb5ecde56be398094f23d4ef44917a32c1b30916b2ff"
+    },
+    {
+      "id": 21,
+      "score": 2,
+      "reason": "Сердечно-сосудистая система подходит по смыслу.",
+      "model": "ar",
+      "source": "sciq/train/7946",
+      "completion_sha256": "fc93c8d40db2a6c30fbc395a558bb5b34b2d78e6d056426467fe30f090fb5946"
+    },
+    {
+      "id": 22,
+      "score": "u",
+      "reason": "Как и в Q1, таксон не задан, материал неоднозначен.",
+      "model": "fast",
+      "source": "sciq/train/3970",
+      "completion_sha256": "767649c23099a9a9451898bff0fbac8bc6ad4fffbd0c413d7efe1a152f89353f"
+    },
+    {
+      "id": 23,
+      "score": 1,
+      "reason": "Указан общий стресс, не названы конкретные воздействия.",
+      "model": "fast",
+      "source": "sciq/train/8759",
+      "completion_sha256": "6f177885af689446d7c6425a5e8081bc7ecfc5023e7fa93cc63ce545acf7b286"
+    },
+    {
+      "id": 24,
+      "score": 2,
+      "reason": "Ожидается плацента согласно школьной формулировке, биология сумчатых сложнее.",
+      "model": "fast",
+      "source": "sciq/train/4436",
+      "completion_sha256": "800e6f8cb25c8afd63776ca1ba85f25e7d42a9cf7b91d470178bff519005e054"
+    },
+    {
+      "id": 25,
+      "score": 2,
+      "reason": "Правильно названо изменение элемента.",
+      "model": "ar",
+      "source": "sciq/train/5550",
+      "completion_sha256": "dc7d27df0c4a64b0a5341a6ebb53eacb5c494dde71877af5c378f39f96252399"
+    },
+    {
+      "id": 26,
+      "score": 1,
+      "reason": "Указана оболочка, но не цитоплазма.",
+      "model": "fast",
+      "source": "sciq/train/5073",
+      "completion_sha256": "babfabac73111273243d4ba399b6eaafcf7654f64f047ce8879b4bac55f7f0f3"
+    },
+    {
+      "id": 27,
+      "score": 2,
+      "reason": "Верно названы фосфолипиды.",
+      "model": "fast",
+      "source": "sciq/train/3398",
+      "completion_sha256": "a3e614f1244603d528c4e95729650daa78eaaccaf3a3a6457dc2e2c5855a1be2"
+    },
+    {
+      "id": 28,
+      "score": 2,
+      "reason": "Пневмония соответствует описанию.",
+      "model": "ar",
+      "source": "sciq/train/135",
+      "completion_sha256": "81e6cd81679e6198dfe536e9cc1929c12e2a0855a2d31eff5e0ac473b603c615"
+    },
+    {
+      "id": 29,
+      "score": 2,
+      "reason": "Голосеменные принимаются как современные ближайшие родственники на уровне группы.",
+      "model": "ar",
+      "source": "sciq/train/1129",
+      "completion_sha256": "29d36be44b542c53162547cc3c2d030037d6cc92750a823a7528373dd4c34d30"
+    },
+    {
+      "id": 30,
+      "score": 2,
+      "reason": "Понятие ведущих нулей названо верно.",
+      "model": "fast",
+      "source": "sciq/train/2563",
+      "completion_sha256": "8652beef33a09b36f947ff563d8fcb831cb108302da255d53e32c3b87a36a7e4"
+    },
+    {
+      "id": 31,
+      "score": 0,
+      "reason": "Не названа краевая дислокация, лишь повторено условие.",
+      "model": "ar",
+      "source": "sciq/train/8828",
+      "completion_sha256": "11218a9c788ee6ab3dd493e9409edb35f27b5a09313ad89bc231b99bfdd0a49f"
+    },
+    {
+      "id": 32,
+      "score": 2,
+      "reason": "Верно указана зависимость от масс.",
+      "model": "fast",
+      "source": "sciq/train/5835",
+      "completion_sha256": "8052277d4a2fb1dec9ea580d76c8adbac1affc66fea8eebefd3b868d920ac7db"
+    },
+    {
+      "id": 33,
+      "score": 1,
+      "reason": "Указана оболочка выроста, но не цитоплазма.",
+      "model": "ar",
+      "source": "sciq/train/5073",
+      "completion_sha256": "babfabac73111273243d4ba399b6eaafcf7654f64f047ce8879b4bac55f7f0f3"
+    },
+    {
+      "id": 34,
+      "score": 2,
+      "reason": "Цикл Кребса назван, опечатка не меняет смысл.",
+      "model": "fast",
+      "source": "sciq/train/7711",
+      "completion_sha256": "d8e04a8d449050e908196e22b7fe54bbf32c74028208e0a22711ef50105bd731"
+    },
+    {
+      "id": 35,
+      "score": 1,
+      "reason": "Вред здоровью пояснён верно, но ответ оборван.",
+      "model": "fast",
+      "source": "sciq/train/5829",
+      "completion_sha256": "398e30a2d21fa3ab70a32dd0ffecf2b6982f4de101d0e2d78cc5be7b66e817d0"
+    },
+    {
+      "id": 36,
+      "score": 2,
+      "reason": "Верно названа клеточная стенка.",
+      "model": "fast",
+      "source": "sciq/train/8671",
+      "completion_sha256": "8e191b308d598b9011ade96097e485e4e9f97971436c70002152272a57e698f3"
+    },
+    {
+      "id": 37,
+      "score": 2,
+      "reason": "Верно названы массы.",
+      "model": "ar",
+      "source": "sciq/train/5835",
+      "completion_sha256": "0e411eef654e98bb1e12c855715564982196d69846c7c98247b21bcc279ea4b6"
+    },
+    {
+      "id": 38,
+      "score": 2,
+      "reason": "Требуемый термин по школьной постановке, хотя нет полного предложения.",
+      "model": "ar",
+      "source": "sciq/train/4436",
+      "completion_sha256": "eb9e5b53f42bb79a960afab44c90f0cd6490d9c0a34a28693f82bf97c4eee899"
+    },
+    {
+      "id": 39,
+      "score": 1,
+      "reason": "Отёк лёгких соответствует описанию, искажён дополнительный термин.",
+      "model": "fast",
+      "source": "sciq/train/135",
+      "completion_sha256": "7eec01491b5b423c53796fc6072a3691e82833ef749c25d0ee0158ffd795c1f3"
+    },
+    {
+      "id": 40,
+      "score": 0,
+      "reason": "Увеличение совершенства решётки не следует из введения дислокации.",
+      "model": "fast",
+      "source": "sciq/train/8828",
+      "completion_sha256": "2bd290c96ffaf7f853920fa9eb5657a424e1c0dd4c63c9757b70555d31a22dfb"
+    },
+    {
+      "id": 41,
+      "score": 1,
+      "reason": "Верно указаны антибиотики, отсутствуют моющие вещества.",
+      "model": "ar",
+      "source": "sciq/train/8759",
+      "completion_sha256": "712705589015ff248e6a1f9555baea0b4eb3922544f289c4d882dd393c7a2ccb"
+    },
+    {
+      "id": 42,
+      "score": 1,
+      "reason": "Есть верная группа, добавлены папоротники, ответ оборван.",
+      "model": "fast",
+      "source": "sciq/train/1129",
+      "completion_sha256": "bee2f571f7f393600b7286b86a7520272485a657dafcc22845a78dfa1de21190"
+    },
+    {
+      "id": 43,
+      "score": 0,
+      "reason": "Вольтметр измеряет напряжение.",
+      "model": "ar",
+      "source": "sciq/train/2698",
+      "completion_sha256": "7f4f65228f77d0f6a28df40dba2315a6c299d03b20d8e0b5f54bf6b8db46595d"
+    },
+    {
+      "id": 44,
+      "score": 1,
+      "reason": "Назван ключевой хищник, но понятие спутано с вершиной пищевой пирамиды.",
+      "model": "fast",
+      "source": "sciq/train/9265",
+      "completion_sha256": "cfd34c9a42461284bffedd47c1d42051526dbb2f8816d787bae682ba6d91b6dd"
+    },
+    {
+      "id": 45,
+      "score": 2,
+      "reason": "Назван вред свинца для здоровья.",
+      "model": "ar",
+      "source": "sciq/train/5829",
+      "completion_sha256": "71c054501977e4a44f16c21f8a74bcd477e941d92402ec5a88df257041b8a0fa"
+    },
+    {
+      "id": 46,
+      "score": 2,
+      "reason": "Солнечный свет является подходящим источником энергии.",
+      "model": "ar",
+      "source": "sciq/train/2674",
+      "completion_sha256": "8bef78910c66c9a4f0517630fc394cfd3ffa1833c7a6eee24a8562040f323f29"
+    },
+    {
+      "id": 47,
+      "score": 0,
+      "reason": "Указаны змеи вместо жаб.",
+      "model": "ar",
+      "source": "sciq/train/2314",
+      "completion_sha256": "10a4fbb5b876f75862a8bb2ea4694b32199f2130c32624d0e05fcc3dea8b50e0"
+    },
+    {
+      "id": 48,
+      "score": 1,
+      "reason": "Protista соответствует формальному названию, отсутствует требуемое прозвище.",
+      "model": "ar",
+      "source": "sciq/train/5693",
+      "completion_sha256": "30619ae9e08ef3c421489a5131b992d90bde5ba81222bda13178a7ee550477b1"
+    }
+  ]
+}
