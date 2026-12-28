@@ -12,7 +12,7 @@
 |---|---:|---:|---:|---:|
 | Unigram EN | 8,33% | 26,04% | +17,71 [14,58, 21,06] | 1,10% |
 | H2 EN | 25,23% | 23,26% | −1,97 [−4,63, 0,69] | 0,87% |
-| H2 DE после перевода | 11,11% | 14,70% | разведочно | см. JSON |
+| H2 DE после перевода | 11,11% | 14,70% | разведочно | 0,61% |
 
 Только Unigram прошла первичный критерий улучшения. При 8 токенах эта коррекция снизила чувствительность Unigram с 6,48% до 4,86%. В среднем абсолютное расхождение статистик по скрытым ID и по повторно кодированной строке у Unigram уменьшилось с 0,127 до 0,078, у H2 с 0,0245 до 0,0167. Специальное усреднение на начальной границе из P2a расхождение увеличило.
 
@@ -65,3 +65,46 @@
 [Дополнительные 2 928 пар OPUS](transport.json) по обеим сторонам после удаления пересечений. При сравнении баллов на исходных ID и после упрощения совпадение по случайному ключу у Unigram повысилось с 0,640 до 0,921 для EN и с 0,735 до 0,892 для RU, если предварительно преобразовать таблицу генератора. У H2 было уже 0,952 и 0,928, стало 0,966 и 0,933. Здесь это косинус в векторном пространстве до клиппинга. На буквенной версии детектора у 2 911 пар ненулевые векторы обеих сторон. Среднее межъязыковое сходство 0,509 с нулём при отсутствии вектора против −0,0017 с перестановкой переводов. Эффективные ранги EN/RU 60,37 и 60,75.
 
 Критерий перехода к [сравнению на состояниях](states.json) прошла только Unigram. На других 64 ключах после подбора d на исходных ключах KL на токен был 0,094 против 0,092 у AR, 0,136 против 0,135 у Fast. Выигрыш TPR модификации +0,46 и +0,91 п.п. при требовании не менее +1 п.п. у каждой. Улучшение косинуса не перешло в достаточное улучшение фактического чтения. Коррекцию в рабочий генератор не вносили.
+
+## Как повторить
+
+Используются зависимости проекта с наборами `research` и `live`. Переменная P задаёт рабочий каталог **вне** репозитория. В нём нужны локальные папки моделей, первый тренировочный файл parquet [OPUS-100 en-ru](https://huggingface.co/datasets/Helsinki-NLP/opus-100/tree/805090dc28bf78897da9641cdf08b61287580df9/en-ru), каталог `greedy` из [H2c-3](../diffusion/greedy.md), каталог `token-mdlm` из [H2b](../diffusion/mdlm.md). Имена GGUF заданы в [адаптере](../../src/wassermark/live_ar.py). Исходные данные и сгенерированные строки не надо добавлять в Git. Контрольные суммы входов проверяют программы.
+
+```bash
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+export PYTHONPATH=src
+Q="$P/qwen/Qwen3-0.6B/tokenizer.json"
+D="$P/opus-en-ru.parquet"
+B="$P/lookup.npz"
+python -m research.prose_token.fit --data "$D" --tokenizer "$Q" \
+  --table "$P/baseline.npz" --report "$P/fit.json"
+python -m research.prose_token.whiten --data "$D" --tokenizer "$Q" \
+  --table "$B" --report "$P/whiten.json"
+python -m research.prose_token.vocab --models "$P/qwen" --data "$D" --out "$P/vocab.json"
+python -m research.prose_token.sampler --tokenizer "$Q" --table "$B" --out "$P/sampler.json"
+python -m research.prose_token.power --types 16
+python -m research.prose_token.replay --run "$P/token-mdlm" \
+  --tokenizer "$P/models/distilgpt2/tokenizer.json" --out "$P/mdlm.json"
+python -m research.prose_token.words --run "$P/token-mdlm" \
+  --tokenizer "$P/models/distilgpt2/tokenizer.json" --out "$P/words_mdlm.json"
+python -m research.prose_token.transport --data "$D" --tokenizer "$Q" --table "$B" \
+  --out "$P/transport.json"
+python -m research.prose_token.states --trace "$P/greedy" --tokenizer "$Q" --table "$B" \
+  --out "$P/states.json"
+python -m pytest -q tests/test_prose_token.py tests/test_live_diffusion.py tests/test_lattice_mt.py
+```
+
+Ожидается отклонение первого базиса. Поэтому `fit` без whitening не создаёт пригодную для применения таблицу. Итоговый файл `lookup.npz` записывает `whiten`. Обе команды требуют новых путей результатов. На другой численной библиотеке возможны небольшие различия и иной хеш производного архива.
+
+Использование для одного заранее выбранного метода и ключа, без поиска по фрагментам.
+
+```python
+from wassermark.prose_token import ProseToken
+
+mark = ProseToken(tokenizer_path, method="h2", table_path=table_path,
+                  seed=seed_from_independent_key, words_only=True)
+result = mark.detect(answer_text)
+processor = mark.llama_processor(temperature=.65, strength=1.35)
+```
+
+Для Unigram выбирают `method="unigram"` без файла таблицы. Флаг `words_only=True` применяется в детекторе. Он не включает провалившую критерий коррекцию генератора из P2g. При использовании Fast аргументы `mark`, `temperature` и `strength` есть в [LiveDiffusion](../../src/wassermark/live_diffusion.py). При сравнении с чистой выборкой явно задавать одну температуру. Складывать баллы H2 и Unigram и объявлять наименьшее p без поправки нельзя.
