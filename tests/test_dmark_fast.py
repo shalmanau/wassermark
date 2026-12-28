@@ -106,3 +106,36 @@ def test_pilot_record_boundaries_and_full_warmup(module):
         warm = dict(trial, **evaluate(net, WARMUP | {'answer': 'heat'}, trial, detector, table))
         assert json.loads(json.dumps(warm, allow_nan=False))['source'] == 'warmup'
         assert len(warm['scores']) == 25
+
+
+def test_repeated_pair_exact_tail():
+    import itertools
+    from research.dmark_fast.report import weighted_sf
+    for weights in ([], [1], [1, 4], [4, 4, 2], [1, 1, 1, 3, 5]):
+        totals = [sum(w*b for w, b in zip(weights, bits))
+                  for bits in itertools.product((0, 1), repeat=len(weights))]
+        for k in range(-1, sum(weights)+2):
+            assert weighted_sf(weights, k) == sum(t >= k for t in totals)/len(totals)
+
+
+def test_controlled_scores_are_rechecked(module):
+    from research.dmark_fast.report import inspect_score
+    _, detector, table = objects(module)
+    for ids in ([], [0], [1, 0, 2], [1, 2, 1, 2], [1, 2, 126348, 3]):
+        for refuse in (True, False):
+            s = score(ids, refuse, detector, table)
+            out = inspect_score(s, ids, refuse)
+            assert out['p'] == s['p'] and out['unique_p'] == s['unique_p']
+            if refuse:
+                assert out['weighted_p'] == 1.
+            with pytest.raises(ValueError):
+                inspect_score(dict(s, n=s['n']+1), ids, refuse)
+
+
+def test_question_level_bootstrap():
+    from research.dmark_fast.report import difference
+    import numpy as np
+    pairs = np.arange(12, dtype=float)/12
+    assert difference(pairs, pairs) == {'delta':0., 'percentile95':[0., 0.]}
+    with pytest.raises(ValueError):
+        difference([1., 1.], [1., 1.])
