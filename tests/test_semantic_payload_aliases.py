@@ -101,3 +101,21 @@ def test_held_out_laboratory_ids():
     assert aggregate_fixed(sample, .01) == dict(n=3, correct=1, wrong=1, refuse=1,
                                                accepted_ber=.25)
     assert aggregate_fixed(sample, .001)['accepted_ber'] is None
+
+
+def test_cli_refusal_and_options():
+    from research.semantic_payload.cli import TeachingExample
+
+    with pytest.raises(ValueError):
+        TeachingExample(None, bits=16, seed=2027, alpha=.01)
+    with pytest.raises(ValueError):
+        TeachingExample(None, bits=8, seed=2027, alpha=.03)
+    class SyntheticEncoder:
+        def encode(self, text):
+            return np.ones(3)/np.sqrt(3)
+    channel = TeachingExample(SyntheticEncoder(), bits=8, seed=2027, alpha=.01)
+    assert not channel.read(' ... ').accepted
+    with pytest.raises(ValueError):
+        channel.write(256)
+    with pytest.raises(ValueError):
+        channel.write(-1)
