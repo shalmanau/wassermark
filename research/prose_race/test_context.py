@@ -105,3 +105,30 @@ def test_conditional_exponential_clock_formula():
                 assert (residual >= 0).all()
                 assert residual.mean() == pytest.approx(1., abs=.03)
                 assert abs(np.corrcoef(residual, t)[0, 1]) < .03
+
+
+def test_accelerated_addresses_and_conditional_reuse():
+    from research.prose_race.context_swap import ConditionalField, Swaps
+    book = small_book()
+    book.tok = None
+    ids = [2, 1, 2, 3, 5, 2, 2, 9]
+    points = Swaps(book).cells(ids, verify=True)['count1']
+    tag, winner = points[0]
+    choice = {tag: (0, winner, {winner: .3, 8: .7})}
+    field = ConditionalField(choice, [.5], np.random.default_rng(42))
+    observed = field.evidence(points, 8)
+    assert observed == field.evidence(points, 8)
+    assert observed[-1] == 1
+    assert field.cache[tag, winner][1] == .15
+    wrong = field.evidence([(tag, 8)]+points[1:], 8)
+    assert wrong[-1] == 0
+    assert field.cache[tag, 8][1] >= .35
+    assert observed == field.evidence(points, 8)
+
+
+def test_one_word_action_counts():
+    from research.prose_race.context_live_audit import variants
+    text = 'one two three four five'
+    assert len(list(variants(text, 'insert', None))) == 6
+    assert len(list(variants(text, 'delete', None))) == 5
+    assert list(variants(text, 'original', None)) == [text]
