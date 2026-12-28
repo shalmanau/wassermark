@@ -14,8 +14,7 @@ def sign_upper(a,b,n=256):
                for j in range(max(a+b-n,0),min(a,b)+1))
 
 
-def main():
-    report = json.loads((FOLDER/"pilot.json").read_text())
+def aggregate(report):
     for profile,materials in report.items():
         rows = [r for source in materials.values() for r in source.values()]
 
@@ -33,6 +32,9 @@ def main():
             changes = sum(r["primary"]["changes"] for r in rows)/stats("primary")["ok"]
             print(f"median CPU [µs] send {metric:.2f} read {read:.2f} mean edits {changes:.3f}")
 
+
+def main():
+    aggregate(json.loads((FOLDER/"pilot.json").read_text()))
     cap = json.loads((FOLDER/"capacity.json").read_text())["independent"]
     for name in NAMES:
         a,b = (cap[p][name]["8"]["all_values"] for p in ("A","A5"))

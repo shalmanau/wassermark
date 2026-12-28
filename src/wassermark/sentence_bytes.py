@@ -195,6 +195,14 @@ def _shapes(n):
 class SentenceBytes:
     """Preselect a profile and use the same one at both ends."""
 
+    tag_bits = 2
+    counts = COUNT
+    mix_widths = WIDTH
+
+    def _widths(self):
+        self.extra = self.s+17+int(self.sync)-(3 if self.alpha == .01 else 0)
+        return tuple(b+self.extra for b in WIDTH)
+
     def __init__(self, key: bytes, *, alpha=.001, sync=False, symbol_bits=8):
         if not isinstance(key,bytes) or len(key) != KEY_BYTES:
             raise ValueError(f"expected {KEY_BYTES} key bytes")
@@ -206,16 +214,21 @@ class SentenceBytes:
         self.q = 1 << self.s
         self.header = 2*self.s
         self.tag = (1 << self.header)-1
-        self.extra = self.s+17+int(sync)-(3 if alpha == .01 else 0)
-        self.widths = tuple(b+self.extra for b in WIDTH)
-        self.long = self.widths[-1]
+        self.widths = self._widths()
+        self.long = max(self.widths)
+        self.family_mask = (1 << self.tag_bits)-1
+        if self.widths[0] != min(self.widths) or len(self.widths) > self.family_mask+1:
+            raise ValueError("invalid width profile")
+        for w,count in zip(self.widths,self.counts,strict=True):
+            if w < self.header+self.tag_bits+(count-1).bit_length():
+                raise ValueError("family index would be truncated")
         self._offset = int.from_bytes(key[32:],"little") % (1 << self.long)
         self._key = key[:32]
         self.mul, self.div = _field(self.s)
         self.rows = tuple(self._row(i) for i in range(CAP))
         self._color = lru_cache(maxsize=16384)(self._word)
         self._rank = lru_cache(maxsize=CAP+2)(self._rank_uncached)
-        self._mass = sum(m/(1 << w) for m,w in zip(COUNT,self.widths))
+        self._mass = sum(m/(1 << w) for m,w in zip(self.counts,self.widths,strict=True))
         self.false_alarm = self.fee(CAP+1)
         if self.false_alarm > alpha or self.long > 96:
             raise ArithmeticError("profile exceeds its budget")
@@ -278,19 +291,24 @@ class SentenceBytes:
     def observation(self, seq):
         return reduce(xor,(self.column(j,z) for j,z in enumerate(seq)),0)
 
+    def _state(self, data, value):
+        return _pack(data)
+
     def center(self, value=None, bits=None):
-        state = _pack(_bytes(value,bits))
-        width = self.widths[state & 3]
+        state = self._state(_bytes(value,bits),value)
+        width = self.widths[state & self.family_mask]
         return ((state << self.header) ^ self._offset) % (1 << width),width
 
     def _label(self, corrected, rank):
         """Decode a shifted observation after successful syndrome repair."""
-        tag = (corrected >> self.header) & 3
+        tag = (corrected >> self.header) & self.family_mask
+        if tag >= len(self.widths):
+            return -1
         width = self.widths[tag]
         if width > rank:
             return -1
         state = (corrected & ((1 << width)-1)) >> self.header
-        return state if (state >> 2) < COUNT[tag] else -1
+        return state if (state >> self.tag_bits) < self.counts[tag] else -1
 
     def _correct(self, shifted, n, hole=-1, extra=False):
         if shifted & self.tag:
@@ -339,6 +357,9 @@ class SentenceBytes:
                     found = state
         if found < 0:
             return ByteRead(False,None,1.,"outside")
+        return self._hit(found,m)
+
+    def _hit(self, found, m):
         data = _unpack(found)
         return ByteRead(True,data,self.fee(m),"payload" if data else "presence")
 
@@ -392,7 +413,7 @@ class SentenceBytes:
         return self.prepare(parts).encode(value,bits=bits,limit=limit)
 
 
-def _mixed(basis, columns, width, group):
+def _mixed(basis, columns, width, message_bits):
     free = []
     for j,column in enumerate(columns):
         rest, selected = basis.reduce(column % (1 << width))
@@ -401,7 +422,7 @@ def _mixed(basis, columns, width, group):
         x = selected ^ (1 << j)
         if x:
             free.append(x)
-    rng = np.random.default_rng([541211, WIDTH[group], len(free)])
+    rng = np.random.default_rng([541211, message_bits, len(free)])
     return tuple(reduce(xor,(x for x,c in zip(free,row,strict=True) if c),0)
                  for row in rng.integers(2,size=(31,len(free)),dtype=np.uint8))
 
@@ -437,18 +458,21 @@ class BytePrepared(SentencePrepared):
     def available(self, size):
         """Count attainable payloads before length filtering and sync certification."""
         group,start = _address(size)
+        return self._available(group,start,1 << (8*size))
+
+    def _available(self, group, start, count):
         r = self.reader
         width = r.widths[group]
         if width > r.rank_limit(self.n):
             return 0
         basis = self.bases[width]
         total = 0
-        for low, free in _interval(start,1 << (8*size)):
-            rhs = self.start ^ r._offset ^ (((low << 2) | group) << r.header)
+        for low, free in _interval(start,count):
+            rhs = self.start ^ r._offset ^ (((low << r.tag_bits) | group) << r.header)
             extended = BinaryBasis()
             extended.pivots = dict(basis.pivots)
             for bit in range(free):
-                extended.add(1 << (r.header+2+bit),len(self.columns)+bit)
+                extended.add(1 << (r.header+r.tag_bits+bit),len(self.columns)+bit)
             rest,_ = extended.reduce(rhs % (1 << width))
             if not rest:
                 total += 1 << (free-(extended.rank-basis.rank))
@@ -465,9 +489,9 @@ class BytePrepared(SentencePrepared):
         if type(limit) is not int or not 1 <= limit <= 32:
             raise ValueError("expected a budget from 1 to 32")
         data = _bytes(value,bits)
-        state = _pack(data)
-        group = state & 3
         r = self.reader
+        state = r._state(data,value)
+        group = state & r.family_mask
         width = r.widths[group]
         mask = self.solve(value,bits=bits)
         if mask is None:
@@ -479,7 +503,7 @@ class BytePrepared(SentencePrepared):
         choices = [mask]
         if r.sync and limit > 1:
             if width not in self._moves:
-                self._moves[width] = _mixed(self.bases[width],self.columns,width,group)
+                self._moves[width] = _mixed(self.bases[width],self.columns,width,r.mix_widths[group])
             variants = [mask ^ x for x in self._moves[width]]
             choices.extend(sorted(variants,key=cost)[:limit-1])
         for attempt,x in enumerate(choices,1):
@@ -498,6 +522,6 @@ class BytePrepared(SentencePrepared):
             hit = r.read(seq)
             if not hit.detected or hit.data != data:
                 raise ArithmeticError("failed self-check")
-            return ByteWritten(text,self.rank(len(data)*8),width,tuple(_indices(x)),cost(x),
+            return ByteWritten(text,self.bases[width].rank,width,tuple(_indices(x)),cost(x),
                                attempt,r.sync)
         return None

@@ -17,13 +17,17 @@ from .common import SEEDS, key, reader
 PROFILES = [(m,a) for m in ("A","B") for a in (.001,.01)]
 
 
-def run(folder, out):
+def run(folder, out, *, rate=False):
     info = json.loads((Path(__file__).parents[1]/"sentence_payload/data.json").read_bytes())
     full = load(folder/"neg-full.jsonl", info["full_sha256"])
     groups, n = info["groups"], info["n"]
     assert len(full) == n
-    codecs = {(mode,a,s):reader(mode,key(s),a)
-              for s in SEEDS for mode,a in PROFILES}
+    profiles = [("Ar",.001),("Br",.001)] if rate else PROFILES
+    if rate:
+        from .rate_capacity import system
+        codecs = {(mode,a,s):system(mode,key(s)) for s in SEEDS for mode,a in profiles}
+    else:
+        codecs = {(mode,a,s):reader(mode,key(s),a) for s in SEEDS for mode,a in profiles}
     stats = {k:{name:Counter() for name in groups} for k in codecs}
     for i, original in enumerate(full):
         for name in groups:
@@ -32,9 +36,9 @@ def run(folder, out):
             m = len(blocks)
             enough = sum(map(len,blocks)) >= MIN_WORDS
             for seed in SEEDS:
-                model = codecs["A", .001, seed]
+                model = codecs[profiles[0][0], .001, seed]
                 seq = tuple(reduce(xor,map(model._color,b),0) for b in blocks)
-                for mode, a in PROFILES:
+                for mode, a in profiles:
                     k = mode, a, seed
                     r, c = codecs[k], stats[k][name]
                     if enough and r.rank_limit(m+int(r.sync)) >= r.widths[0]:
@@ -53,7 +57,7 @@ def run(folder, out):
             print("processed",i+1,flush=True)
     tests = len(codecs)*len(groups)
     result = dict(sha256=info["full_sha256"], n=n, tests=tests, groups=groups, profiles={})
-    for mode, a in PROFILES:
+    for mode, a in profiles:
         entry = dict(eligible=0, hits=0, n=n*len(groups)*len(SEEDS), seeds={})
         for seed in SEEDS:
             group = entry["seeds"][seed] = {}
@@ -82,4 +86,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--rate", action="store_true",help="instead evaluate the 24 S12r comparisons")
     run(**vars(p.parse_args()))

@@ -50,16 +50,19 @@ def check(out,rows,alt,name,truth,r,events):
             raise AssertionError((label,h,truth))
 
 
-def series(name,profile,alpha,seed):
+def series(name,profile,alpha,seed,*,codec=None,extra=()):
     rows,alt = source(name)
     n = len(rows)
-    r,init_us = cpu(reader,profile,key(seed),alpha)
+    if codec is None:
+        r,init_us = cpu(reader,profile,key(seed),alpha)
+    else:
+        r,init_us = cpu(codec,profile,key(seed))
     p,prepare_us = cpu(r.prepare,rows)
     validate(p)
     events = defaultdict(lambda:dict(counts=Counter(),cpu=[]))
     rows_by_task = {}
     for task,items in (
-        ("primary",cases()),
+        ("primary",(*cases(),*extra)),
         ("random_32",((f"v_{i}",x,32) for i,x in enumerate(random_cases(n,32,seed)))),
         ("random_64",((f"v_{i}",x,64) for i,x in enumerate(random_cases(n,64,seed)))),
     ):
@@ -86,6 +89,9 @@ def series(name,profile,alpha,seed):
                 assert r.sync == out.certified
                 h = r.decode(out.text)
                 assert h.detected and h.data == data and h.bits == 8*len(data)
+                if hasattr(h,"family"):
+                    assert h.family == r._state(data,value) & r.family_mask
+                    detail.update(family=h.family,index_bits=h.index_bits)
                 if isinstance(value,str):
                     assert h.utf8 == value
                 if task == "primary":

@@ -16,6 +16,7 @@ import numpy as np
 
 from research.sentence_payload.cli import _parts
 from wassermark.sentence_bytes import KEY_BYTES, SentenceBytes
+from wassermark.sentence_rate import RateRead, RateSentenceBytes
 
 
 def _reader(a):
@@ -25,16 +26,25 @@ def _reader(a):
         if a.key_file.stat().st_mode & 0o077:
             raise PermissionError("use a 0600 research key file")
         key = a.key_file.read_bytes()
+    if a.rate:
+        if a.alpha != .001:
+            raise ValueError("the rate profile has one predeclared level, 0.001")
+        return RateSentenceBytes(key,sync=a.sync)
     return SentenceBytes(key,sync=a.sync,alpha=a.alpha)
 
 
 def _reply(hit):
     has_data = bool(hit.data)
-    return dict(detected=hit.detected,reason=hit.reason,p=hit.p,bits=hit.bits,
-                value=str(hit.value) if has_data else None,
-                hex=hit.data.hex() if has_data else None,
-                binary=format(hit.value,f"0{hit.bits}b") if has_data else None,
-                utf8=hit.utf8)
+    info = dict(detected=hit.detected,reason=hit.reason,p=hit.p,
+                value=str(hit.value) if hit.value is not None else None,
+                hex=hit.data.hex() if has_data else None,utf8=hit.utf8)
+    if isinstance(hit,RateRead):
+        info.update(representation=hit.representation,data_bytes=len(hit.data),
+                    states=hit.states,index_bits=hit.index_bits,
+                    max_information_bits=round(hit.max_information_bits,6))
+    if not isinstance(hit,RateRead) or hit.family <= 8:
+        info.update(bits=hit.bits,binary=format(hit.value,f"0{hit.bits}b") if has_data else None)
+    return info
 
 
 def main(args=None):
@@ -49,6 +59,8 @@ def main(args=None):
         g.add_argument("--demo-seed",type=int,default=2039,help="public seed, default 2039")
         parser.add_argument("--alpha",type=float,choices=(.001,.01),default=.001)
         parser.add_argument("--sync",action="store_true",help="certify one insertion, deletion or substitution")
+        parser.add_argument("--rate",action="store_true",
+                            help="S12r. Use per-length rates and reversible lowercase word indices")
         if action == "encode":
             parser.add_argument("--input",type=Path,help="editable JSON sentence rows, default sky.json")
             data = parser.add_mutually_exclusive_group()
@@ -84,9 +96,15 @@ def main(args=None):
             cmd.error("no candidate met the minimum length and correction conditions")
         if a.report:
             h = r.decode(out.text)
+            profile = ("B" if a.sync else "A") + ("r" if a.rate else "")
             meta = dict(sentences=p.n,rank=out.rank,width=out.required,
                         changed_fragments=len(out.changed),attempts=out.attempts,
-                        profile="B" if a.sync else "A",bits=h.bits,p=h.p)
+                        profile=profile,p=h.p)
+            if isinstance(h,RateRead):
+                meta.update(data_bytes=len(h.data),index_bits=h.index_bits,
+                            representation=h.representation)
+            else:
+                meta.update(bits=h.bits)
             print(json.dumps(meta,ensure_ascii=False),file=sys.stderr)
         print(out.text)
     except (OSError,ValueError,TypeError) as exc:
