@@ -43,10 +43,11 @@ def no_progress(fraction, text):
 
 class Decision:
     """Track only the rows already sampled in this answer, never across users."""
-    def __init__(self, reader, mode, bit, seed):
+    def __init__(self, reader, mode, bit, seed, *, max_temperature=.9):
         if mode not in ('marked', 'plain', 'raw') or bit not in (0, 1):
             raise ValueError("Invalid trial settings")
         self.reader, self.mode, self.bit = reader, mode, bit
+        self.max_temperature = max_temperature
         self.rng = np.random.default_rng(seed)
         self.races = {}
         self.log = {}
@@ -59,7 +60,8 @@ class Decision:
             return None, []
         encoded = self.reader.ids(text)
         n = len(encoded)
-        if n in self.races:
+        row = self.reader.address(encoded)
+        if row in self.races:
             return None, []
         def continuation(ix):
             if ix >= fast.PAD:
@@ -74,11 +76,11 @@ class Decision:
         value = continuation(ids[picked])
         if value is None:
             return None, []
-        return n, [value if j == picked else continuation(i) for j, i in enumerate(ids)]
+        return row, [value if j == picked else continuation(i) for j, i in enumerate(ids)]
 
     def select(self, position, prefix_ids, values, ids, confidence):
         ready = all(i < fast.PAD for i in prefix_ids)
-        temp = temperature(confidence, ready)
+        temp = min(self.max_temperature, temperature(confidence, ready))
         p = softmax(np.asarray(values, dtype=np.float64)/temp)
         picked = choose(self.rng, p)
         self.log[position] = (ready, temp, float(confidence))
@@ -114,14 +116,15 @@ class FastRace:
 
     @torch.inference_mode()
     def sample(self, messages, *, mode, seed, bit, limit=LIMIT,
-               progress=no_progress, cancelled=no_cancel, trace_path=None):
+               progress=no_progress, cancelled=no_cancel, trace_path=None,
+               left_only=False, max_temperature=.9):
         _cancel(cancelled)
         prompt, _ = _prompt(self.net.tokenizer, messages, False, prose=True)
         ids, past, pads, ends = fast.padding_plan([prompt], limit, self.net.device)
         offset = int(ends[0])
         coords = torch.arange(ids.size(1), device=ids.device)
         output = ids[0, offset:offset+limit]
-        mark = Decision(self.reader, mode, bit, seed)
+        mark = Decision(self.reader, mode, bit, seed, max_temperature=max_temperature)
         trace = {}
         cache = None
         calls = 0
@@ -152,8 +155,12 @@ class FastRace:
             allowed[:, fast.START] = -torch.inf
             confidence = allowed.softmax(-1).amax(-1)
             confidence.masked_fill_(~pending, -torch.inf)
-            chosen = confidence > THRESHOLD
-            chosen[confidence.argmax()] = True
+            if left_only:
+                chosen = torch.zeros_like(pending)
+                chosen[torch.where(pending)[0][0]] = True
+            else:
+                chosen = confidence > THRESHOLD
+                chosen[confidence.argmax()] = True
             rows = torch.where(chosen & pending)[0]
             vals, choices = allowed[rows].topk(TOP)
             for rid, v, indices in zip(rows.tolist(), vals.numpy(), choices.numpy(), strict=True):
@@ -223,7 +230,7 @@ class FastRace:
                     matched=bool(result['p'] <= .01 and result['guess'] == bit),
                     matched_strict=bool(result['p'] <= .001 and result['guess'] == bit),
                     active=sum(x[0] for x in visible), races=len(used),
-                    retained=sum(i < len(coded) and coded[i] == r['winner'] for i, r in used),
+                    retained=self.reader.matches(coded, {i: r['winner'] for i, r in used}),
                     classes=sum(r['classes'] for _, r in used),
                     sum_temperature=sum(x[1] for x in visible),
                     sum_confidence=sum(x[2] for x in visible), broken='\ufffd' in text)
@@ -240,23 +247,29 @@ def snapshot(path, value):
 
 
 def run(net, out, *, load_seconds=None, modes=('marked', 'plain'), seed_base=10500,
-        key_number=2027, trace_directory=None):
+        key_number=2027, trace_directory=None, local=False):
     file = ROOT/'prompts.json'
     if hashlib.sha256(file.read_bytes()).hexdigest() != PROMPTS:
         raise ValueError("Unexpected prompts")
     prompts = json.loads(file.read_text())
     out.mkdir(exist_ok=True, parents=True)
     key = np.random.default_rng([8, key_number]).bytes(32)
-    adapter = FastRace(net, ProjectedRace(net.tokenizer, key))
+    if local and 'raw' in modes:
+        raise ValueError("Raw control indexes absolute positions only")
+    from wassermark.local_race import LocalRace
+    reader = LocalRace if local else ProjectedRace
+    adapter = FastRace(net, reader(net.tokenizer, key))
     rows = []
     for i in range(1, len(prompts), 2):
         j = i//2
         for mode in modes[::1 if j % 2 == 0 else -1]:
             name = out/f'{i:02}-{mode}.json'
             fixed = dict(index=i, bit=1-j%2, mode=mode, seed=seed_base+i, public_key_number=key_number)
+            if local:
+                fixed['local_version'] = LocalRace.version
             if name.exists():
                 row = json.loads(name.read_text())
-                if any(row[k] != v for k, v in fixed.items()):
+                if row.get('local_version') != fixed.get('local_version') or any(row[k] != v for k, v in fixed.items()):
                     raise ValueError("Existing row has different settings")
             else:
                 start, c = time.monotonic(), time.process_time()
@@ -288,6 +301,7 @@ if __name__ == '__main__':
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--trace-directory', type=Path)
     p.add_argument('--raw-only', action='store_true')
+    p.add_argument('--local', action='store_true')
     p.add_argument('--seed-base', type=int, default=10500)
     p.add_argument('--key-number', type=int, default=2027)
     args = p.parse_args()
@@ -296,4 +310,4 @@ if __name__ == '__main__':
     net = _load(args.models/'Fast_dLLM_v2_1.5B')
     run(net, args.out, load_seconds=time.monotonic()-start, trace_directory=args.trace_directory,
         modes=('raw',) if args.raw_only else ('marked', 'plain'),
-        seed_base=args.seed_base, key_number=args.key_number)
+        seed_base=args.seed_base, key_number=args.key_number, local=args.local)
