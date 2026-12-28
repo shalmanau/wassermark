@@ -1,0 +1,38 @@
+{
+  "entry": "research/dmark_fast/run.py",
+  "files": [
+    "src/wassermark/__init__.py",
+    "src/wassermark/diffusion.py",
+    "src/wassermark/qwen3.py",
+    "src/wassermark/qwen25.py",
+    "src/wassermark/qwen25.json",
+    "research/qwen/check.py",
+    "research/qwen/prepare.py",
+    "research/qwen/sources.json",
+    "research/qwen/q2.py",
+    "src/wassermark/projected_race.py",
+    "src/wassermark/wordcode.py",
+    "src/wassermark/live_mark.py",
+    "src/wassermark/fractional.py",
+    "src/wassermark/edges.py",
+    "src/wassermark/local_race.py",
+    "src/wassermark/projector.py",
+    "src/wassermark/prose_token.py",
+    "research/paired_prose/run.py",
+    "research/paired_prose/evaluate.py",
+    "research/edit_alignment/edits.py",
+    "src/wassermark/exp_scan.py",
+    "research/dmark_fast/table.py",
+    "research/dmark_fast/upstream.py"
+  ],
+  "deps": [
+    "transformers==4.57.6",
+    "scipy>=1.12",
+    "pydantic>=2,<3"
+  ],
+  "args": [
+    "/kaggle/temp/wassermark/questions.jsonl",
+    "/kaggle/temp/models",
+    "/kaggle/working/dmark"
+  ]
+}
