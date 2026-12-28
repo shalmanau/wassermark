@@ -53,3 +53,19 @@ def test_conditional_tail_exhaustive(k):
 def test_decomposition():
     values=[partitions(k)['fraction'] for k in range(6)]
     assert values[0]==0 and values[-1]==pytest.approx(1) and values==sorted(values)
+
+
+def test_mixed_conditional_law():
+    from research.layered.sparse import counts,conditional,evaluate as sparse
+    z=np.array([3,14,29],dtype=np.uint16)
+    g=np.array([0,1,1],dtype=np.uint8)
+    mask=np.array([False,True,True])
+    tables=(FIXED,theory())
+    count=counts(z,g,mask)
+    assert count==(1,0,0,0,1,1)
+    shift,sf=conditional(tables,count)
+    values=np.array([sum(v) for v in product(FIXED,tables[1][:16],tables[1][16:])])
+    for s in range(int(values.min()),int(values.max())+1):
+        assert sf[s-shift]==pytest.approx((values>=s).mean(),abs=1.1e-9)
+    m=np.zeros((len(z),5),dtype=np.uint32)
+    assert sparse(z,m,g,mask,tables).presence_p==pytest.approx(1)
