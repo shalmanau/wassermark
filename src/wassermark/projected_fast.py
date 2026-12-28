@@ -28,7 +28,7 @@ class PrefixChoice:
             temp = .5+.4*np.clip((.90-conf)/.35,0.,1.) if ready else .5
             v, t = values.topk(64)
             prob = softmax(v.cpu().numpy().astype(float)/temp)
-            if ready:
+            if ready and not getattr(self.race, "plain", False):
                 idx, codes = next_codes(self.race,prefix,t.tolist())
                 j, _ = compete(prob,codes,idx,self.number,self.race,self.used,self.rng)
             else:
@@ -51,20 +51,24 @@ class PrefixChoice:
                 val, idx = scores[0].topk(32)
                 p = softmax(val.cpu().numpy().astype(float)/.68)
                 candidates = idx.tolist()
-                head = input_ids[0].tolist()
-                def read(ids):
-                    s = tokenizer.decode(ids, skip_special_tokens=True)
-                    return state.race.ids(s)
-                base = read(head)
-                n = len(base)
-                codes = []
-                for i,tok in enumerate(candidates):
-                    if tok in special or p[i]<1.e-10:
-                        codes.append(None)
-                        continue
-                    v = read(head+[tok])
-                    codes.append(v[n] if len(v)>n and v[:n]==base else None)
-                j,_ = compete(p,codes,state.race.address(base),state.number,state.race,state.used,state.rng)
+                if getattr(state.race, "plain", False):
+                    # Same support and temperature, no watermark-dependent decision.
+                    j = weighted_choice(p, state.rng)
+                else:
+                    head = input_ids[0].tolist()
+                    def read(ids):
+                        s = tokenizer.decode(ids, skip_special_tokens=True)
+                        return state.race.ids(s)
+                    base = read(head)
+                    n = len(base)
+                    codes = []
+                    for i,tok in enumerate(candidates):
+                        if tok in special or p[i]<1.e-10:
+                            codes.append(None)
+                            continue
+                        v = read(head+[tok])
+                        codes.append(v[n] if len(v)>n and v[:n]==base else None)
+                    j,_ = compete(p,codes,state.race.address(base),state.number,state.race,state.used,state.rng)
                 out = torch.full_like(scores,-torch.inf)
                 out[0,candidates[j]]=0
                 return out
