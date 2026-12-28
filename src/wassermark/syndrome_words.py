@@ -78,6 +78,9 @@ class SyndromeWords(WordPayload):
         if support is None:
             return Read(False, None, 0, 1., None, "outside")
         corrected = reduce(xor, (self.colors[j] for j in _indices(support)), shifted)
+        return self._finish(corrected, support.bit_count())
+
+    def _finish(self, corrected, distance):
         label = corrected >> self.header
         long = label & 1
         if not long:
@@ -85,7 +88,6 @@ class SyndromeWords(WordPayload):
         index = label >> 1
         if index > (65535 if long else 256):
             return Read(False, None, 0, 1., None, "outside")
-        distance = support.bit_count()
         p = self._mass[distance]
         if long:
             return Read(True, index, 16, p, distance, "payload")

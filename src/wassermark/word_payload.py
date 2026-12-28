@@ -295,6 +295,10 @@ class Prepared:
         self.reader = reader
         self.start = reduce(xor, (reader.vector(p.first) for p in self.parts), 0)
         self.columns = tuple(reader.vector(p.first) ^ reader.vector(p.other) for p in self.parts)
+        self._build_bases()
+
+    def _build_bases(self):
+        reader = self.reader
         self.bases = {}
         for width in (reader.short, reader.long):
             active = (1 << width)-1
