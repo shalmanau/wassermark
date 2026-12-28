@@ -31,7 +31,12 @@ def fetch(root, name='Zarya-0.6B'):
     source = SOURCES[name]
     folder = Path(root) / name
     folder.mkdir(parents=True, exist_ok=True)
-    for filename, digest in source['files'].items():
+    # Validate small data before downloading an entire checkpoint.
+    order = sorted(source['files'], key=lambda n: (n.endswith('.safetensors'), n))
+    for filename in order:
+        if filename.endswith('.safetensors'):
+            backbone_config(json.loads((folder/'config.json').read_text()))
+        digest = source['files'][filename]
         target = folder / filename
         if target.is_file() and _digest(target) == digest:
             continue
@@ -55,6 +60,27 @@ def fetch(root, name='Zarya-0.6B'):
                     raise RuntimeError(f'Download failed for {name}/{filename}') from None
                 time.sleep(2**attempt)
     return folder
+
+
+def backbone_config(data):
+    """Use Qwen3's own default for layer_types if absent, as in Zarya-4B."""
+    from transformers import Qwen3Config
+
+    data = dict(data)
+    if (data['model_type'] != 'zarya' or data['mask_token_id'] != MASK
+            or data['alpha_0'] != .75 or data['noise_eps'] != .001
+            or not data['tie_word_embeddings'] or data['time_conditioning']
+            or data['use_sliding_window'] or data['sliding_window'] is not None
+            or any(not data[f'{k}_shuffle'] or data[f'{k}_attn_mode'] != 'causal'
+                   for k in ('diffusion', 'sequential'))):
+        raise ValueError('Unsupported Zarya configuration')
+    for field in ('model_type', 'auto_map', 'architectures', 'dtype', 'torch_dtype'):
+        data.pop(field, None)
+    cfg = Qwen3Config(**data)
+    if cfg.layer_types != ['full_attention'] * cfg.num_hidden_layers:
+        raise ValueError('Zarya requires unwindowed attention in every layer')
+    cfg._attn_implementation = 'sdpa'
+    return cfg
 
 
 def chat_text(messages, no_thinking=True):
@@ -152,7 +178,7 @@ class Zarya:
         """One Qwen3 backbone for all modes. Refuse unverified assets."""
         from safetensors import safe_open
         from tokenizers import Tokenizer
-        from transformers import Qwen3Config, Qwen3ForCausalLM
+        from transformers import Qwen3ForCausalLM
         from transformers.models.qwen3.modeling_qwen3 import Qwen3RotaryEmbedding
 
         folder = Path(path)
@@ -160,17 +186,7 @@ class Zarya:
         if source is None or any(_digest(folder/k) != v for k, v in source['files'].items()):
             raise ValueError('Unexpected Zarya checkpoint or tokenizer')
         data = json.loads((folder/'config.json').read_text())
-        if (data['model_type'] != 'zarya' or data['mask_token_id'] != MASK
-                or data['alpha_0'] != .75 or data['noise_eps'] != .001
-                or not data['tie_word_embeddings'] or data['time_conditioning']
-                or set(data['layer_types']) != {'full_attention'}
-                or any(not data[f'{k}_shuffle'] or data[f'{k}_attn_mode'] != 'causal'
-                       for k in ('diffusion', 'sequential'))):
-            raise ValueError('Unsupported Zarya configuration')
-        for field in ('model_type', 'auto_map', 'architectures', 'dtype', 'torch_dtype'):
-            data.pop(field, None)
-        config = Qwen3Config(**data)
-        config._attn_implementation = 'sdpa'
+        config = backbone_config(data)
         with torch.device('meta'):
             model = Qwen3ForCausalLM(config)
         if dtype is None:

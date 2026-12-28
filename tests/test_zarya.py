@@ -178,3 +178,19 @@ def test_nonprefix_cache_and_order(tiny):
         rows.append(torch.stack(seen))
     assert results[0] == results[1] == list(range(1, 9))
     torch.testing.assert_close(*rows, atol=.00001, rtol=.00001)
+
+
+def test_zarya_4b_omitted_layers_follow_native_config():
+    from wassermark.zarya import backbone_config
+    params = dict(model_type='zarya', mask_token_id=MASK, alpha_0=.75,
+                  noise_eps=.001, tie_word_embeddings=True, time_conditioning=False,
+                  diffusion_attn_mode='causal', sequential_attn_mode='causal',
+                  diffusion_shuffle=True, sequential_shuffle=True,
+                  use_sliding_window=False, sliding_window=None, num_hidden_layers=36)
+    assert backbone_config(params).layer_types == ['full_attention']*36
+    explicit = dict(params, layer_types=['full_attention']*36)
+    assert backbone_config(explicit).layer_types == ['full_attention']*36
+    with pytest.raises(ValueError):
+        backbone_config(dict(params, use_sliding_window=True))
+    with pytest.raises(ValueError):
+        backbone_config(dict(params, layer_types=['sliding_attention']*36))

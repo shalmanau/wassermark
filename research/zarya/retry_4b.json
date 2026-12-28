@@ -1,0 +1,16 @@
+{
+  "entry": "research/zarya/pilot.py",
+  "files": [
+    "src/wassermark/__init__.py",
+    "src/wassermark/zarya.py",
+    "src/wassermark/zarya.json",
+    "research/zarya/slots.py",
+    "research/prose_race/prompts.json"
+  ],
+  "deps": ["transformers==4.57.6"],
+  "args": [
+    "--models", "/kaggle/temp/models",
+    "--out", "/kaggle/working/zarya",
+    "--sizes", "4B"
+  ]
+}
