@@ -324,9 +324,11 @@ def test_greedy_observer_tracks_fast_boundary_and_hidden_tokens(monkeypatch, tmp
 
 
 def test_greedy_observer_tracks_ar_stopping_and_removes_hook():
+    import numpy as np
     from types import SimpleNamespace
     pytest.importorskip("transformers")
-    from research.diffusion.greedy_trace import TraceQwen
+    from research.diffusion.greedy_trace import TraceQwen, FIELDS
+    from research.diffusion.greedy_eval import events, opportunities
     from wassermark.qwen25 import END, PAD
 
     class LM(torch.nn.Module):
@@ -346,3 +348,43 @@ def test_greedy_observer_tracks_ar_stopping_and_removes_hook():
     out, calls = net.sample_ar([[18], [3, 5]])
     assert out == [[42], [43, 41]] and calls == 3 and len(net.events) == 5
     assert not net.model._forward_hooks
+    data = {k: np.asarray(v) for k, v in zip(FIELDS, zip(*net.events, strict=True), strict=True)}
+    outputs = [dict(ids=seq) for seq in out]
+    weights, classes = np.ones(256), np.zeros(256)
+    rows = events(data, "ar", outputs, calls, weights, classes)
+    assert opportunities(rows)["switch"] == 0
+    assert all(r[-1]["status"] == "stop" for r in rows)
+    outputs[0]["ids"][0] = 123
+    with pytest.raises(ValueError, match="does not replay"):
+        events(data, "ar", outputs, calls, weights, classes)
+
+
+def test_greedy_segmentation_certifies_only_unique_bpe_paths():
+    pytest.importorskip("tokenizers")
+    from research.diffusion.greedy_eval import segmentations
+
+    vocab = {"a", "ab", "b", "bc", "c", "Ġa"}
+    assert segmentations("abc", 2, vocab, 2) == 2  # ab+c or a+bc
+    assert segmentations("abc", 3, vocab, 2) == 1
+    assert segmentations(" abc", 2, vocab, 2) == 1
+    assert segmentations("abc", 1, vocab, 2) == 0
+    assert segmentations("\ufffd", 1, vocab, 2) is None
+
+
+def test_companion_worker_matches_complete_batches_and_schedule(tmp_path):
+    import numpy as np
+    pytest.importorskip("transformers")
+    from research.diffusion.worker import OFFSETS, schedule, equal_draw
+
+    pairs = list(schedule())
+    assert len(set(pairs)) == len(pairs) == 13
+    assert sorted(OFFSETS) == [144, 192, 240]
+    a, b = tmp_path/"a.npz", tmp_path/"b.npz"
+    x = dict(_signature="fixed", ids=np.arange(4), kl=np.zeros(4), base_nll=np.ones(4))
+    np.savez(a, **x, duration=100.)
+    np.savez(b, **x, duration=200.)
+    assert equal_draw(a, b) == 4
+    x["kl"][0] = np.nextafter(0., 1.)
+    np.savez(b, **x, duration=200.)
+    with pytest.raises(ValueError, match="Different draw"):
+        equal_draw(a, b)

@@ -79,4 +79,9 @@ python scripts/pack_kernel.py "$H2_DIR/private-greedy" "$KAGGLE_USER" wassermark
   research/diffusion/greedy_trace.json --cpu --data tune.jsonl "$H2_DIR/sciq/tune.jsonl"
 ```
 
-Последняя команда только упаковывает приватный профиль. Публиковать следует сводки без исходных текстов, фактических ID и массивов логитов.
+Последняя команда только упаковывает приватный профиль. [Сверка полученных траекторий](greedy_eval.py) выполняется локально. Публиковать следует сводки без исходных текстов, фактических ID и массивов логитов.
+
+```bash
+python -m research.diffusion.greedy_eval --trace "$H2_DIR/greedy" --models "$H2_DIR/qwen" \
+  --tables "$H2_DIR/tables.npz" --q2 "$H2_DIR/q2" --out "$H2_DIR/greedy-eval.json"
+```
