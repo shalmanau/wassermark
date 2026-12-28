@@ -60,3 +60,22 @@ def test_all_arms_through_warmup_and_serialization(family):
         row=json.loads(json.dumps(item,allow_nan=False))
         assert row['source']=='warmup' and row['arm']==arm
         assert row['tokens']==len(row['ids'])<=8
+
+
+def test_measure_shape_and_view_independence():
+    from research.clock_race.measure import Measure, summarize
+    tok=Alphabet()
+    s=Measure(tok)
+    text='On this planet liquid water can flow in streams and rivers.'
+    ref=dict(answer='water',support=text)
+    data=[]
+    for arm in ARMS:
+        r=dict(model='ar',source='one',arm=arm,key=KEY,seed=1,text=text,ids=tok.encode(text).ids,
+               seconds=.5,sampler=.05,tokens=50,forwards=50,decisions=50,raced=20,aligned=12,
+               unavailable=0,off_prefix=0,entropy=.8,capped=False,incomplete_utf8=False)
+        row=s.row(r,ref)
+        assert row['scores']['clean']==row['scores']['typed']
+        data.append(row)
+    result=summarize(data,'ar')
+    assert result['metrics']['0.01']['hist']['forced']['n']==5
+    assert result['quality']['hist']['aligned']==12
