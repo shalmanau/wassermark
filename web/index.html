@@ -50,6 +50,11 @@
 <button class="chip" id="open-settings"><span class="icon" data-icon="sliders"></span><span id="current-model">Модель</span><span id="current-mode">С меткой</span></button>
 <button class="action" id="reset"><span class="icon" data-icon="plus"></span>Новый чат</button>
 </div>
+<div class="mobile-modes" role="group" aria-label="Режим ответа">
+<button type="button" data-mode="words">Текст</button>
+<button type="button" data-mode="semantic">Список</button>
+<button type="button" data-mode="plain">Без метки</button>
+</div>
 <div id="feed" class="feed">
 <section id="welcome" class="welcome">
 <svg id="print" viewBox="0 0 154 94" width="154" height="94" fill="none" aria-hidden="true"></svg>
@@ -67,7 +72,7 @@
 <div id="chat-alert" role="alert" hidden></div>
 <form id="send-form" class="composer">
 <textarea id="question" rows="2" maxlength="1500" placeholder="Напишите сообщение…" aria-label="Сообщение для модели"></textarea>
-<div class="composer-foot"><span id="summary"></span><button class="send" id="send" type="submit" title="Отправить" aria-label="Отправить"><span data-icon="send"></span></button></div>
+<div class="composer-foot"><button id="summary" type="button" aria-label="Открыть настройки метки"></button><button class="send" id="send" type="submit" title="Отправить" aria-label="Отправить"><span data-icon="send"></span></button></div>
 </form>
 <p class="fine" id="chat-tip">Модели могут ошибаться. Не вводите личные данные.</p>
 </div>
@@ -108,6 +113,14 @@
 <textarea id="source" placeholder="Введите текст…" rows="9" maxlength="14000" aria-label="Свои данные для маркировки"></textarea>
 <div class="panel-top"><button class="link" type="button" id="fill-example">Заполнить примером</button><button class="primary" type="submit">Поставить метку</button></div>
 <p id="manual-alert" role="alert" hidden></p>
+</form></dialog>
+<dialog id="recode"><form id="recode-form">
+<div class="panel-top"><h2>Сменить число</h2><button class="action" type="button" id="quit-recode" aria-label="Закрыть"><span data-icon="x"></span></button></div>
+<p class="small">Те же пункты займут новые места. Внутри пунктов все слова сохранятся. Первый вариант останется в чате.</p>
+<label class="label" for="recode-number">Новый код</label>
+<select id="recode-number"></select>
+<p role="alert" hidden id="recode-error"></p>
+<div class="panel-top"><button class="primary" type="submit">Переставить пункты</button></div>
 </form></dialog>
 <div id="notice" role="status" hidden></div>
 </body></html>

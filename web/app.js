@@ -98,14 +98,15 @@ async function statusPage(page,seq){
       for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary')?.textContent);
     }
     $('info').replaceChildren(sheet);
+    if(page==='how'&&location.hash)$(location.hash.slice(1))?.scrollIntoView();
   }catch{
     if(viewSequence===seq&&page===document.documentElement.dataset.view)$('info').replaceChildren(el('p','sheet','Не удалось загрузить страницу. Повторите попытку.'));
   }
 }
-function switchView(page,push=true){
+function switchView(page,push=true,hash=''){
   const seq=++viewSequence;
   const path='/'+page+(['how','results'].includes(page)?'.html':'');
-  if(push&&location.pathname!==path)history.pushState(null,'',path+(study?'?study=order':''));
+  if(push&&(location.pathname!==path||location.hash!==hash))history.pushState(null,'',path+hash);
   $('chat').hidden=page!=='chat';$('detector').hidden=page!=='detector';
   $('info').hidden=page==='chat'||page==='detector';
   document.documentElement.dataset.view=page;
@@ -122,10 +123,13 @@ function switchView(page,push=true){
 }
 document.addEventListener('click',e=>{
   const link=e.target.closest('a');
-  if(!link||link.hash||e.ctrlKey||e.shiftKey||e.metaKey||e.button||link.target||link.origin!==location.origin||link.search)return;
+  if(!link||e.ctrlKey||e.shiftKey||e.metaKey||e.button||link.target||link.origin!==location.origin)return;
   const page=link.dataset.page||({'/chat':'chat','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
   if(!page)return;
-  e.preventDefault();switchView(page);
+  e.preventDefault();
+  if(page==='chat'&&link.search==='?study=order')setMode('semantic');
+  switchView(page,true,link.hash);
+  if(page==='detector'&&link.search==='?example=list')loadExample(true);
 });
 setInterval(()=>{if(!document.hidden)statusPage('results',viewSequence);},45000);
 function drawer(show){$('controls').classList.toggle('open',show);$('shade').hidden=!show;
@@ -145,6 +149,7 @@ function settings(){
 }
 function update(){
   const type=mode();
+  for(const node of all('[data-mode]'))node.setAttribute('aria-pressed',String(node.dataset.mode===type));
   $('word-fields').hidden=type!=='words';
   $('code-fields').hidden=type!=='semantic';
   $('manual').disabled=type==='plain'||!!running;
@@ -166,6 +171,12 @@ function update(){
 }
 $('modes').onchange=$('code').onchange=$('bit').onchange=update;
 function setMode(m){document.querySelector('input[name=channel][value="'+m+'"]').checked=true;update();}
+all('[data-mode]').forEach(node=>node.onclick=()=>setMode(node.dataset.mode));
+$('summary').onclick=()=>{
+  if(matchMedia('(max-width:850px)').matches)drawer(true);
+  if(mode()==='plain')document.querySelector('input[name=channel]:checked').focus();
+  else $(mode()==='words'?'bit':'code').focus();
+};
 function renderModels(){
   const root=$('models'); root.replaceChildren();
   if(!selected||!models.some(m=>m.id===selected))selected=models.find(m=>!m.failed)?.id||'';
@@ -233,8 +244,38 @@ function finishRow(msg,out){
   if(metrics.length)msg.row.append(el('p','stats',metrics.join(' · ')));
   const acts=el('div','msg-actions');
   acts.append(button('Проверить','scan','chip',()=>inspect(out.text)),button('Копировать','copy','copy',()=>copyText(out.text)));
+  if(out.channel==='semantic'){
+    acts.append(button('Сменить число','refresh','copy',()=>changeCode(out)));
+    const link=el('a','copy','Как это работает');link.href='/how.html#order';
+    acts.append(link);
+  }
   msg.row.append(acts);scrollFeed();
 }
+let recodeSource='';
+function changeCode(out){
+  const number=$('recode-number');
+  recodeSource=out.text;
+  number.replaceChildren();
+  for(let n=0;n<16;n++)if(out.number!==n)number.add(new Option(n+' · '+binary(n), String(n)));
+  if(out.number!==null)number.add(new Option('Только метка',''));
+  number.value=String(out.number===null?10:(out.number+1)%16);
+  message('recode-error');
+  $('recode').showModal();
+}
+$('quit-recode').onclick=()=>$('recode').close();
+$('recode').onclose=()=>{recodeSource='';};
+$('recode-form').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=e.submitter,src=recodeSource,value=$('recode-number').value;
+  if(btn)btn.disabled=true;
+  try{
+    const out=await request('mark',{text:src,channel:'semantic',number:value===''?null:Number(value)});
+    if(!$('recode').open||src!==recodeSource)return;
+    $('recode').close();
+    finishRow(addRow('assistant','Те же пункты в новом порядке'),out);
+  }catch(err){message('recode-error',human(err));}
+  finally{if(btn)btn.disabled=false;}
+};
 function busy(value){
   $('send').replaceChildren(icon(value?'stop':'send',20));
   $('send').title=value?'Остановить':'Отправить';
@@ -474,3 +515,4 @@ all('[data-edit]').forEach(b=>b.onclick=()=>{
   setInspection(v);verify(false);
 });
 empty();updateInspector();
+if(location.pathname==='/detector'&&location.search==='?example=list')loadExample(true);

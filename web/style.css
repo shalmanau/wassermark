@@ -209,3 +209,18 @@ dialog textarea{margin:15px 0;max-height:48vh}
 .test-mode{margin-top:12px;width:min(100%,290px)}
 .input-meta .acts{gap:14px;flex-wrap:wrap}
 #word-fields select{height:44px}
+.mobile-modes{display:none}
+#summary{border:0;background:transparent;padding:6px 0}
+#summary:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#recode .label{margin-top:20px}
+#recode-error{color:#a63634;font-size:14px}
+#recode button.primary{margin-top:18px}
+.msg-actions a.copy{text-decoration:none}
+@media (max-width:850px){
+  .mobile-modes{display:flex;flex-shrink:0;margin:11px 16px 0;padding:3px;background:#e8eeec;gap:1px;border-radius:10px}
+  .mobile-modes button{flex:1;background:transparent;color:#516562;font-size:13px;border-radius:8px;white-space:nowrap;padding:7px 2px}
+  .mobile-modes [aria-pressed=true]{background:white;color:var(--green2);font-weight:600;box-shadow:0 1px 3px #29453f22}
+  #current-mode{display:none}
+}
+@media (max-width:680px){.mobile-modes{margin:8px 12px 0}}
+@media (max-height:680px) and (max-width:850px){.welcome #print{display:none}.welcome h1{font-size:22px}}
