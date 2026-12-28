@@ -83,3 +83,23 @@ def test_permanent_private_material(tmp_path):
     with pytest.raises(MarkError):
         a.reader(2)
     assert not a.detect('one two three four five six seven')['detected']
+
+
+def test_family_aware_writer_is_read_by_the_same_key_ring():
+    j=construct()
+    for model in ['ar','ar4','fast']:
+        fast=model=='fast'
+        for bit in (None,0,1):
+            r=j.reader(bit,family=model)
+            assert type(r) is (ProjectedRace if fast else LocalRace)
+            text=[]
+            for _ in range(32):
+                a=r.address([ord(v) for v in text])
+                pick=min if bit==0 else max
+                text.append(pick('abcdefghijklmnopqrstuvwxyz',key=lambda v:r.uniform(a,ord(v))))
+            for trial in [text,text[:7]+text[8:],text[:4]+['zebra']+text[4:]]:
+                d=j.detect(' '.join(trial))
+                assert d['detected'] and d['number']==bit
+                assert d['rule_p']<=d['alpha']
+    with pytest.raises(ValueError):
+        j.reader(None,family='unknown')

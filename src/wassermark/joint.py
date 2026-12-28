@@ -74,9 +74,15 @@ class JointReader:
                    LocalRace(tokenizer,read('local-presence-v1')),
                    LocalRace(tokenizer,read('local-binary-v1')))
 
-    def reader(self,number):
+    def reader(self,number,*,family="ar"):
         if number is not None and (type(number) is not int or number not in (0,1)):
             raise MarkError('Для обычного ответа доступен один бит или метка без данных.')
+        # Fast P8d-L has not passed the shared threshold for local generation.
+        # Old positional keys are still read for either family.
+        if family=='fast':
+            return self.absolute if number is None else self.binary
+        if family not in ('ar','ar4'):
+            raise ValueError('unsupported family')
         return self.local if number is None else self.local_binary
 
     def assess(self,text,*,controls=False):
@@ -101,9 +107,14 @@ class JointReader:
     def detect(self,text):
         items,n,units=self.assess(text)
         winner=combine(items)
+        # p tests global presence. A validated editor message has priority
+        # at the operating point, even when another test has a smaller tail.
+        message_p=(normalize(items['editor'],EDITOR).p if winner.rule=='robust_words'
+                   else winner.p)
         return dict(channel='words' if winner.rule=='robust_words' else 'tokens',
                     count=n,units=units,number=winner.number if winner.p<=.01 else None,
-                    rule=winner.rule,detected=winner.p<=.01,p=winner.p,alpha=.01)
+                    rule=winner.rule,detected=winner.p<=.01,p=winner.p,alpha=.01,
+                    rule_p=message_p)
 
     def embed(self,text,number):
         output,_=self.editor.mark(text,alternatives(text),number)

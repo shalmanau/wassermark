@@ -25,7 +25,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .live_ar import LiveAR, SOURCES
 from .live_mark import ListChannel, MarkError, display_lines, load_book, parse_lines
-from .wordcode import Prose, example
+from .wordcode import example
+from .joint import JointReader
+from .prose_token import ProseToken
 from .minilm import MiniLM
 
 LOG = logging.getLogger('wassermark.server')
@@ -89,7 +91,8 @@ class Demo:
         self.encoder_path = Path(encoder)
         self.channel = None
         self.key = load_book(private)
-        self.prose = Prose(models,private)
+        tok = ProseToken(self.models/'Qwen3-0.6B',method='unigram',seed=0).tok
+        self.prose = JointReader.load(tok,private)
         self.lock = threading.Lock()
         self.encoder_lock = threading.Lock()
         self.generation = threading.Lock()
@@ -217,7 +220,7 @@ class Demo:
                 as_list = data.as_list or data.channel == 'semantic'
                 seed = secrets.randbelow(2**30)
                 if data.channel == 'words':
-                    race = self.prose.reader(data.number)
+                    race = self.prose.reader(data.number,family=data.model)
                     if data.model=='fast':
                         text = model.generate(messages,as_list=False,seed=seed,progress=show,
                             cancelled=stop.is_set,prose=True,temperature=.5,length='detailed',
@@ -226,7 +229,7 @@ class Demo:
                         from .projected_race import generate_ar
                         text,_ = generate_ar(model,race,messages,seed=seed,mode='marked',
                             bit=data.number,limit=482,progress=show,cancelled=stop.is_set,
-                            length='detailed')
+                            length='detailed',incremental=True)
                 else:
                     kwargs = {'length':'original' if as_list else 'detailed'}
                     if data.model=='fast' and not as_list:

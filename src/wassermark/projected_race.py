@@ -110,7 +110,7 @@ def distribution(logits, recent, temperature=.90, k=64, penalty=1.07):
 
 
 def generate_ar(model, race, messages, *, seed, mode, bit, limit=218, temperature=.9, k=64,
-                progress=lambda f,t:None, cancelled=lambda:False, length='original'):
+                progress=lambda f,t:None, cancelled=lambda:False, length='original', incremental=False):
     """Non-streaming llama.cpp scores, one evaluation per actual output token."""
     import time
     import numpy as np
@@ -129,6 +129,10 @@ def generate_ar(model, race, messages, *, seed, mode, bit, limit=218, temperatur
         if len(turns)<=2:
             raise MarkError('Запрос слишком длинный. Сократите его.')
         turns = turns[2:]
+    project = None
+    if incremental and mode=='marked':
+        from .projector import QwenProjector
+        project = QwenProjector(race)
     rng = np.random.default_rng(seed)
     used = set()
     seen = {}
@@ -152,7 +156,8 @@ def generate_ar(model, race, messages, *, seed, mode, bit, limit=218, temperatur
             j = weighted_choice(p,rng)
         else:
             if mode=='marked':
-                index,codes = next_codes(race,output,tokens)
+                index,codes = (project(output,tokens) if project is not None
+                               else next_codes(race,output,tokens))
                 present = [v for v in codes if v is not None]
                 collisions += len(present)-len(set(present))
             else:
