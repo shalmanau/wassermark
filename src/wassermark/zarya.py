@@ -138,6 +138,10 @@ def _draw(row, temperature, top_k, rng):
 
 
 class Zarya:
+    # Strategies may change which masked logits are read, never the positions
+    # or scores that the network produced in the current forward pass.
+    confirm_block = staticmethod(_confirmed)
+
     def __init__(self, model, tokenizer):
         self.model = model.eval()
         self.tokenizer = tokenizer
@@ -240,7 +244,10 @@ class Zarya:
                     raise RuntimeError('Cache contains masked slots')
             selected = range(k)
             if mode == 'block':
-                selected = _confirmed(result.logits[0], threshold)
+                selected = self.confirm_block(result.logits[0], threshold)
+                if (not selected or min(selected) < 0 or max(selected) >= k
+                        or selected != sorted(set(selected))):
+                    raise ValueError('Block strategy must return increasing, valid positions')
                 remaining = order[seen:seen+k]
                 packed = selected + [j for j in range(k) if j not in selected]
                 order[seen:seen+k] = [remaining[j] for j in packed]

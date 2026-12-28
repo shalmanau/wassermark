@@ -1,0 +1,49 @@
+{
+  "name": "Zarya-0.6B",
+  "revision": "4e21a0d7aa349baa1ca041d40341b1a5b0f513c2",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "gamma": 0.7,
+  "load_s": 15.856874498000252,
+  "checks": {
+    "tokens": 8,
+    "max_error": 2.193450927734375e-05,
+    "calls": 8
+  },
+  "rows": [
+    {
+      "index": 0,
+      "seed": 63001,
+      "mode": "entropy",
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 42,
+      "seconds": 29.61062797699924,
+      "repeat3": 3,
+      "ready": 57,
+      "simultaneous": 40,
+      "additional": 22,
+      "text_sha256": "629bb318193b70b278b75f0f086e3600529ad3618045272bbe5ea5f350ee41f2"
+    },
+    {
+      "index": 1,
+      "seed": 63002,
+      "mode": "entropy",
+      "eos": true,
+      "length": 41,
+      "computed": 42,
+      "calls": 33,
+      "seconds": 23.898973927000043,
+      "repeat3": 0,
+      "ready": 35,
+      "simultaneous": 17,
+      "additional": 9,
+      "text_sha256": "a3f070f3bb0d6db68622016db5472346a9d59c2676ac55d4111d83643d0edd78"
+    }
+  ],
+  "peak_kib": 3905172,
+  "shuffle_prompt": false,
+  "no_thinking": false
+}

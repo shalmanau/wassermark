@@ -144,3 +144,37 @@ def test_slots(tiny, threshold, expected):
         assert result['calls'] == expected
         outputs.append(result['ids'])
     assert outputs[0] == outputs[1]
+
+
+def test_entropy_uses_lowest_entropy_without_first():
+    from research.zarya.entropy import EntropyZarya
+    s = torch.zeros(4, MASK+1)
+    s[3, 5] = 50
+    s[2, 4] = 11
+    s[1, 3] = 7
+    s[0, MASK] = 100
+    assert EntropyZarya.confirm_block(s, .9) == [2, 3]
+    assert EntropyZarya.confirm_block(s[:1], .9) == [0]
+
+
+def test_nonprefix_cache_and_order(tiny):
+    class ReverseZarya(Zarya):
+        @staticmethod
+        def confirm_block(logits, threshold):
+            return [logits.shape[0]-1]
+    net = ReverseZarya(tiny.model, tiny.tokenizer)
+    results, rows = [], []
+    for cached in (True, False):
+        seen = []
+
+        def choose(row, position, prefix):
+            seen.append(row)
+            return position+1
+        data = net.generate(MSG, mode='block', max_new_tokens=8, block_size=4,
+                            pick=choose, use_cache=cached)
+        assert [e['position'] for e in data['events']] == [3, 2, 1, 0, 7, 6, 5, 4]
+        assert [e['ready'] for e in data['events']] == [False]*3+[True]+[False]*3+[True]
+        results.append(data['ids'])
+        rows.append(torch.stack(seen))
+    assert results[0] == results[1] == list(range(1, 9))
+    torch.testing.assert_close(*rows, atol=.00001, rtol=.00001)
