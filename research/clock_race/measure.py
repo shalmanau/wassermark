@@ -19,7 +19,7 @@ from wassermark.clock_race import Classes, ClockRace
 from wassermark.prose_token import ProseToken
 from wassermark.wordcode import words, MIN_WORDS, lexical_text
 
-CHANNELS=dict(hist='hist',first='hist',direction='clockmark',energy='clockmark',pairs='kgw',z='kgw')
+CHANNELS=dict(hist='hist',first='hist',cluster='hist',direction='clockmark',energy='clockmark',pairs='kgw',z='kgw')
 VIEWS=('clean','typed','forced','sub','ins','del','reverse')
 
 
@@ -39,6 +39,15 @@ class Measure:
             for name,clocks in [('hist',cost),('first',first)]:
                 f=-np.log(-np.expm1(-np.asarray(clocks))).sum()
                 scores[name]=float(gammaincc(len(clocks),f)) if clocks else 1.
+            if counts:
+                sizes=np.asarray([counts[c] for c in sorted(counts)])
+                evidence=-np.log(-np.expm1(-np.asarray(cost)))
+                total=np.add.reduceat(evidence,np.r_[0,sizes.cumsum()[:-1]])
+                tails=gammaincc(sizes,total)
+                with np.errstate(divide='ignore'):
+                    scores['cluster']=float(gammaincc(len(sizes),-np.log(tails).sum()))
+            else:
+                scores['cluster']=1.
         if arm in ('plain','clockmark'):
             d=self.adjacent.detect(ids)
             scores.update(direction=d['direction'],energy=d['energy'])

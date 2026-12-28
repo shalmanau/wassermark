@@ -1,0 +1,1306 @@
+{
+  "groups": {
+    "plain": {
+      "seen": 12,
+      "median_words": 32.0,
+      "direction": 9,
+      "median_seconds": 8.631211532000634,
+      "races": 0,
+      "matches": 0,
+      "tokens": 813,
+      "ms_token": 143.94237855719683,
+      "sampler_ms_token": 3.558985547404122,
+      "errors": 8,
+      "damaged": 6,
+      "0.01": {
+        "found": 1,
+        "correct": 1
+      },
+      "0.004": {
+        "found": 0,
+        "correct": 0
+      },
+      "0.001": {
+        "found": 0,
+        "correct": 0
+      }
+    },
+    "raw": {
+      "seen": 12,
+      "median_words": 33.0,
+      "direction": 8,
+      "median_seconds": 9.11209804200007,
+      "races": 752,
+      "matches": 166,
+      "tokens": 740,
+      "ms_token": 149.94956489054192,
+      "sampler_ms_token": 4.218825072977681,
+      "errors": 9,
+      "damaged": 3,
+      "0.01": {
+        "found": 1,
+        "correct": 1
+      },
+      "0.004": {
+        "found": 1,
+        "correct": 1
+      },
+      "0.001": {
+        "found": 1,
+        "correct": 1
+      }
+    },
+    "marked": {
+      "seen": 12,
+      "median_words": 28.5,
+      "direction": 12,
+      "median_seconds": 7.656013593498756,
+      "races": 555,
+      "matches": 546,
+      "tokens": 623,
+      "ms_token": 161.80485829052657,
+      "sampler_ms_token": 13.291676345077716,
+      "errors": 10,
+      "damaged": 4,
+      "0.01": {
+        "found": 7,
+        "correct": 7
+      },
+      "0.004": {
+        "found": 6,
+        "correct": 6
+      },
+      "0.001": {
+        "found": 6,
+        "correct": 6
+      }
+    }
+  },
+  "items": [
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 0,
+      "sha256": "54496990e215ce01f32eeca0e3c2dd875e3ebaccd29ba5f79dede5f34e40d290",
+      "generator": {
+        "mode": "marked",
+        "seed": 10500,
+        "bit": 0,
+        "tokens": 58,
+        "seconds": 7.889276988998972,
+        "first": 2.2381587759991817,
+        "sampler": 0.621140856999773,
+        "entropy": 0.8566294830311207,
+        "races": 51,
+        "matching": 51,
+        "raw_collisions": 99,
+        "capped": false
+      },
+      "detector": {
+        "count": 27,
+        "units": 52,
+        "p": 1.0457685816080146e-05,
+        "guess": 0,
+        "s0": 90.10839737462133,
+        "s1": 27.69926830490223
+      },
+      "audit": {
+        "id": 16,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Снижение плотности приписано потере массы и толщины. В заключении грубо нарушено управление."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 0,
+      "sha256": "d04d733cf48ae75a98dd104a87bf44795d58144d9dc58938d356423c74a98d06",
+      "generator": {
+        "mode": "plain",
+        "seed": 10500,
+        "bit": 0,
+        "tokens": 90,
+        "seconds": 13.712728545000573,
+        "first": 4.303727704000266,
+        "sampler": 0.3283045280022634,
+        "entropy": 0.9961413582508305,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 39,
+        "units": 76,
+        "p": 0.8016257587847633,
+        "guess": 0,
+        "s0": 77.87269532162061,
+        "s1": 76.0140424925322
+      },
+      "audit": {
+        "id": 11,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Ошибочны испарение и потеря массы при замерзании. Встречаются несуществующие слова."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 0,
+      "sha256": "07f5bdf0d5eb1654b7989b533f933b39be389eb85ff948d52daa9905cbbdf792",
+      "generator": {
+        "mode": "raw",
+        "seed": 10500,
+        "bit": 0,
+        "tokens": 115,
+        "seconds": 14.088024877999487,
+        "first": 3.20340621700052,
+        "sampler": 0.4135598760040011,
+        "entropy": 1.0328805067554883,
+        "races": 116,
+        "matching": 13,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 57,
+        "units": 99,
+        "p": 1.0,
+        "guess": 1,
+        "s0": 94.73808296641234,
+        "s1": 94.7415817026744
+      },
+      "audit": {
+        "id": 32,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Замерзание ошибочно связано с получением тепла. Несвязные сочетания слов разрушают объяснение."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 1,
+      "sha256": "e386ebc850938d167ad3f80c204b43483f09ebf7d2517846b42ef835969cc018",
+      "generator": {
+        "mode": "marked",
+        "seed": 10501,
+        "bit": 1,
+        "tokens": 50,
+        "seconds": 8.455809502998818,
+        "first": 1.9145479790004174,
+        "sampler": 0.7783268799976213,
+        "entropy": 0.7251400449548413,
+        "races": 38,
+        "matching": 38,
+        "raw_collisions": 103,
+        "capped": false
+      },
+      "detector": {
+        "count": 37,
+        "units": 38,
+        "p": 0.018289482165234402,
+        "guess": 1,
+        "s0": 20.846988097149325,
+        "s1": 54.05024050562978
+      },
+      "audit": {
+        "id": 12,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Сильно завышено увеличение объёма, а итоговый вывод о плотности обратен исходному."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 1,
+      "sha256": "441d03ff39a41bc8ee11c28bb130d24032d3a736cc08cab7bdb633af8b0a4435",
+      "generator": {
+        "mode": "plain",
+        "seed": 10501,
+        "bit": 1,
+        "tokens": 57,
+        "seconds": 7.0916998470002,
+        "first": 2.152870273001099,
+        "sampler": 0.20200711900542956,
+        "entropy": 0.9577912528735217,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 51,
+        "units": 51,
+        "p": 0.5813925786801578,
+        "guess": 1,
+        "s0": 44.52651686706862,
+        "s1": 54.69139269506265
+      },
+      "audit": {
+        "id": 29,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Есть верное упоминание расширения. Сравнение плотностей некорректно, перестройка кристаллической решётки смешана с изменением самих молекул."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 1,
+      "sha256": "98df8937856bec5c9686706790d33971351793f640d6e3f33a2f272be7a851b5",
+      "generator": {
+        "mode": "raw",
+        "seed": 10501,
+        "bit": 1,
+        "tokens": 46,
+        "seconds": 6.609893602000739,
+        "first": 2.0279676530008146,
+        "sampler": 0.19867130800048471,
+        "entropy": 0.9667311266337546,
+        "races": 47,
+        "matching": 9,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 40,
+        "units": 41,
+        "p": 0.6699011190423493,
+        "guess": 1,
+        "s0": 35.87175511162142,
+        "s1": 43.444606175246015
+      },
+      "audit": {
+        "id": 23,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Ошибочны уменьшение массы и необходимость поступления энергии для замерзания."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 2,
+      "sha256": "37ebf3a2a9a135d296b9e1a5a6a5cfbc89a7a3407252099cfb5adb393e3ffdde",
+      "generator": {
+        "mode": "marked",
+        "seed": 10502,
+        "bit": 1,
+        "tokens": 117,
+        "seconds": 18.03856872600045,
+        "first": 2.401278690998879,
+        "sampler": 2.1317454429845384,
+        "entropy": 1.0466867390502936,
+        "races": 101,
+        "matching": 96,
+        "raw_collisions": 232,
+        "capped": false
+      },
+      "detector": {
+        "count": 45,
+        "units": 101,
+        "p": 2.5550767632496367e-13,
+        "guess": 1,
+        "s0": 72.51692072829027,
+        "s1": 192.87142534146778
+      },
+      "audit": {
+        "id": 15,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Вымышленный механизм с волнами и лампами. Лексические и грамматические нарушения делают текст неясным."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 2,
+      "sha256": "85faedcb6f2666f5e7dff59736de6bfe944ceb158615ab1bb6f51e54dbaf1843",
+      "generator": {
+        "mode": "plain",
+        "seed": 10502,
+        "bit": 1,
+        "tokens": 103,
+        "seconds": 15.640465271999346,
+        "first": 4.146073746998809,
+        "sampler": 0.3517380340035743,
+        "entropy": 1.0331140262676008,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 39,
+        "units": 89,
+        "p": 0.31327432821063167,
+        "guess": 0,
+        "s0": 98.50091114238006,
+        "s1": 76.97084491916002
+      },
+      "audit": {
+        "id": 9,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Сияние объяснено дымом и дождём. Искажённые слова и несвязные обороты."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 2,
+      "sha256": "c14afae2802c89ccb51ad727c6cf02bd134dede579531884f3fc0c7f6b12f87b",
+      "generator": {
+        "mode": "raw",
+        "seed": 10502,
+        "bit": 1,
+        "tokens": 106,
+        "seconds": 14.852870990000156,
+        "first": 2.1157293189990014,
+        "sampler": 0.5145295529928262,
+        "entropy": 0.7322245468914778,
+        "races": 107,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 46,
+        "units": 93,
+        "p": 0.22099045711943738,
+        "guess": 0,
+        "s0": 104.94941323051687,
+        "s1": 96.85865113816504
+      },
+      "audit": {
+        "id": 31,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Приполярное свечение ошибочно приписано перемещению небесных объектов."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 3,
+      "sha256": "87c041950761352642939853f5076efa1647cbbfa970db5212c664b55c9a0dda",
+      "generator": {
+        "mode": "marked",
+        "seed": 10503,
+        "bit": 0,
+        "tokens": 28,
+        "seconds": 5.1057835669998894,
+        "first": 1.936689171998296,
+        "sampler": 0.24068116600574285,
+        "entropy": 0.6870351293226262,
+        "races": 26,
+        "matching": 26,
+        "raw_collisions": 72,
+        "capped": false
+      },
+      "detector": {
+        "count": 25,
+        "units": 26,
+        "p": 0.07219296103623239,
+        "guess": 0,
+        "s0": 35.87311474397,
+        "s1": 17.883908919181525
+      },
+      "audit": {
+        "id": 24,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Неверно указана верхняя атмосфера как источник направляемых магнитным полем частиц."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 3,
+      "sha256": "61d3bcca340ce7dd1c2c422bd8021fda8ea5e5e1d1f787aa0d94f228997dc4b1",
+      "generator": {
+        "mode": "plain",
+        "seed": 10503,
+        "bit": 0,
+        "tokens": 40,
+        "seconds": 6.159411852999256,
+        "first": 2.2978799199991045,
+        "sampler": 0.15459279300375783,
+        "entropy": 0.7754321032763984,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 34,
+        "units": 35,
+        "p": 0.23838950974146553,
+        "guess": 0,
+        "s0": 42.07416953620945,
+        "s1": 20.59924196009055
+      },
+      "audit": {
+        "id": 17,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Направление движения указано правдоподобно, но видимое свечение приписано в основном прилетевшим частицам вместо возбуждённых газов атмосферы."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 3,
+      "sha256": "80ea2678dde1063fadb344f85f1ede3005a40ae7f479e7232897bf4086d642f8",
+      "generator": {
+        "mode": "raw",
+        "seed": 10503,
+        "bit": 0,
+        "tokens": 29,
+        "seconds": 4.993604396999217,
+        "first": 1.567441275999954,
+        "sampler": 0.1750197900000785,
+        "entropy": 0.6635653661958504,
+        "races": 30,
+        "matching": 15,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 26,
+        "units": 27,
+        "p": 0.3220542275951808,
+        "guess": 0,
+        "s0": 32.107386935850975,
+        "s1": 18.244302057260324
+      },
+      "audit": {
+        "id": 5,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Перепутаны источник движущихся частиц и роль атмосферных газов в свечении."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 4,
+      "sha256": "cbbb6dfac937efcb58a4b21931a0a6783f2d9fa94f2c3a5b93122084e17d35f0",
+      "generator": {
+        "mode": "marked",
+        "seed": 10504,
+        "bit": 0,
+        "tokens": 99,
+        "seconds": 16.28656878699985,
+        "first": 2.7062759649998043,
+        "sampler": 1.5903566339966346,
+        "entropy": 0.8391455429553143,
+        "races": 90,
+        "matching": 88,
+        "raw_collisions": 176,
+        "capped": false
+      },
+      "detector": {
+        "count": 36,
+        "units": 90,
+        "p": 0.00010593440624834732,
+        "guess": 0,
+        "s0": 131.53366348971036,
+        "s1": 73.78761508465281
+      },
+      "audit": {
+        "id": 19,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Утреннюю росу объясняют волокнами и нагревом. Вымышленные словосочетания и несогласованная фраза."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 4,
+      "sha256": "d5e35718994c49568a5cb57bbbb892842a00ddf29b471d6b86e47b082abc2614",
+      "generator": {
+        "mode": "plain",
+        "seed": 10504,
+        "bit": 0,
+        "tokens": 76,
+        "seconds": 11.93236255299962,
+        "first": 3.5957099979987106,
+        "sampler": 0.24546543400356313,
+        "entropy": 0.8742654509443853,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 30,
+        "units": 68,
+        "p": 0.9125899692446839,
+        "guess": 0,
+        "s0": 68.57359317354731,
+        "s1": 60.86802946260505
+      },
+      "audit": {
+        "id": 36,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Роса представлена продуктом ветвей и листьев. Вставка о бытовом приборе и эмодзи бессвязна."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 4,
+      "sha256": "72c4aa405e15b9839f8d93e65df92502fe73664b5eda9bc195f3a79f63c4a4d6",
+      "generator": {
+        "mode": "raw",
+        "seed": 10504,
+        "bit": 0,
+        "tokens": 81,
+        "seconds": 13.109575182001208,
+        "first": 3.189386178000859,
+        "sampler": 0.33713831899694924,
+        "entropy": 0.8636503852833675,
+        "races": 82,
+        "matching": 21,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 33,
+        "units": 69,
+        "p": 0.09108213456173292,
+        "guess": 0,
+        "s0": 83.63031957420839,
+        "s1": 65.46975491511029
+      },
+      "audit": {
+        "id": 8,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Вместо конденсации дан вымышленный механизм с волнами и плёнкой."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 5,
+      "sha256": "8f95f3cb010a172723bf171d8e46dcab1aee9d7104a1fe9a6d41b6bde57b5872",
+      "generator": {
+        "mode": "marked",
+        "seed": 10505,
+        "bit": 1,
+        "tokens": 17,
+        "seconds": 2.933027036000567,
+        "first": 1.542013856000267,
+        "sampler": 0.11589068300600047,
+        "entropy": 0.7419223208213659,
+        "races": 16,
+        "matching": 16,
+        "raw_collisions": 23,
+        "capped": false
+      },
+      "detector": {
+        "count": 14,
+        "units": 16,
+        "p": 0.00917579395336283,
+        "guess": 1,
+        "s0": 12.040570476442769,
+        "s1": 28.335819778702504
+      },
+      "audit": {
+        "id": 1,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "За условие образования росы принят мороз вместо достижения точки росы."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 5,
+      "sha256": "272d876e61182b7af16e3b87026f21222fea557f66eaea94eabc9acd757760cf",
+      "generator": {
+        "mode": "plain",
+        "seed": 10505,
+        "bit": 1,
+        "tokens": 24,
+        "seconds": 5.809355112000048,
+        "first": 2.1083874639989517,
+        "sampler": 0.14880021899989515,
+        "entropy": 0.6541276082282929,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 20,
+        "units": 23,
+        "p": 0.3788805978058051,
+        "guess": 1,
+        "s0": 24.562908411258157,
+        "s1": 27.113620429471933
+      },
+      "audit": {
+        "id": 3,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Охлаждение и конденсация названы верно, роль охлаждения самой травы не уточнена."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 5,
+      "sha256": "a5dd678e4456ec1ce80668a9cbac8921fc596af829ae522a3c8d481d02ab1e8a",
+      "generator": {
+        "mode": "raw",
+        "seed": 10505,
+        "bit": 1,
+        "tokens": 38,
+        "seconds": 5.922383940000145,
+        "first": 1.7899923699987994,
+        "sampler": 0.1788433299989265,
+        "entropy": 0.6791065731518753,
+        "races": 39,
+        "matching": 14,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 28,
+        "units": 31,
+        "p": 0.07218900844430086,
+        "guess": 1,
+        "s0": 27.283659612610762,
+        "s1": 41.719404330844604
+      },
+      "audit": {
+        "id": 28,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Конденсация упомянута, но её условие ошибочно привязано к нулю градусов Цельсия."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 6,
+      "sha256": "c0d8e26847b7c81d19866f2ce44aae30add75d89830f6db900c27efc63904b66",
+      "generator": {
+        "mode": "marked",
+        "seed": 10506,
+        "bit": 1,
+        "tokens": 75,
+        "seconds": 10.94749682499969,
+        "first": 2.8625630570004432,
+        "sampler": 0.9459075849990768,
+        "entropy": 1.0669181780351853,
+        "races": 70,
+        "matching": 70,
+        "raw_collisions": 112,
+        "capped": false
+      },
+      "detector": {
+        "count": 36,
+        "units": 70,
+        "p": 2.8804854532324387e-10,
+        "guess": 1,
+        "s0": 52.69193779809331,
+        "s1": 136.27425368067927
+      },
+      "audit": {
+        "id": 6,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Смена освещения объяснена выдуманным влиянием звёзд и светового тоннеля."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 6,
+      "sha256": "95cc35c6b1c64432f8c3e17702e909e1071fd898e176b7989e2891aa00276a4e",
+      "generator": {
+        "mode": "plain",
+        "seed": 10506,
+        "bit": 1,
+        "tokens": 145,
+        "seconds": 16.59040995000032,
+        "first": 2.2308276370004023,
+        "sampler": 0.45680014301251504,
+        "entropy": 0.9701810375536724,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 61,
+        "units": 127,
+        "p": 0.3876461462242105,
+        "guess": 0,
+        "s0": 136.6377965431108,
+        "s1": 128.00649928925554
+      },
+      "audit": {
+        "id": 10,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Причина ошибочно отнесена к спутникам и атмосфере. Нарушено согласование, есть бессмысленный повтор."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 6,
+      "sha256": "4d0b57b4787c7658787edccd81e9db83ccc0b3869013f497a69694ca377f9f6d",
+      "generator": {
+        "mode": "raw",
+        "seed": 10506,
+        "bit": 1,
+        "tokens": 100,
+        "seconds": 12.573091375999866,
+        "first": 2.7024222889995144,
+        "sampler": 0.3544385790028173,
+        "entropy": 1.4289431220261235,
+        "races": 101,
+        "matching": 14,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 45,
+        "units": 91,
+        "p": 0.04846763808427056,
+        "guess": 1,
+        "s0": 89.65801102597622,
+        "s1": 110.76954441813555
+      },
+      "audit": {
+        "id": 2,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Вращение Земли заменено вымышленным механизмом движения частиц света. Несогласованные фразы мешают пониманию."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 7,
+      "sha256": "65aee1ae0cfa33548342beaa93fdbf03b4d15cea87a873127b4919a18c942b55",
+      "generator": {
+        "mode": "marked",
+        "seed": 10507,
+        "bit": 0,
+        "tokens": 35,
+        "seconds": 5.418238472999292,
+        "first": 1.904871863000153,
+        "sampler": 0.3190338329986844,
+        "entropy": 0.47720752179195663,
+        "races": 30,
+        "matching": 30,
+        "raw_collisions": 113,
+        "capped": false
+      },
+      "detector": {
+        "count": 30,
+        "units": 30,
+        "p": 0.41986117973159187,
+        "guess": 0,
+        "s0": 34.27625361660787,
+        "s1": 22.496455127210968
+      },
+      "audit": {
+        "id": 34,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Вращение Земли и приближённая длительность суток переданы правильно. Упоминание Луны лишнее."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 7,
+      "sha256": "ee9ba478c87805be854132e79f015b28f7614861f5669d228e9150a5b60ad217",
+      "generator": {
+        "mode": "plain",
+        "seed": 10507,
+        "bit": 0,
+        "tokens": 25,
+        "seconds": 4.053128923998884,
+        "first": 1.8762581759983732,
+        "sampler": 0.08660055700056546,
+        "entropy": 0.6283041368191227,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 22,
+        "units": 22,
+        "p": 0.46267624193186097,
+        "guess": 0,
+        "s0": 25.263826313951203,
+        "s1": 17.548978435971303
+      },
+      "audit": {
+        "id": 14,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Верно объяснена смена освещения осевым вращением Земли."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 7,
+      "sha256": "c21154732063f4eeab5ae9821c34dc9f441ecdee7e7b71b8ec6ce9216d749e1f",
+      "generator": {
+        "mode": "raw",
+        "seed": 10507,
+        "bit": 0,
+        "tokens": 10,
+        "seconds": 2.68604405699989,
+        "first": 1.7213215209994814,
+        "sampler": 0.03902325300077791,
+        "entropy": 0.5102265831801954,
+        "races": 11,
+        "matching": 7,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 9,
+        "units": 9,
+        "p": 0.9250653504762865,
+        "guess": 0,
+        "s0": 8.947930159533787,
+        "s1": 7.164330236827485
+      },
+      "audit": {
+        "id": 21,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Очень кратко, основная причина названа правильно."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 8,
+      "sha256": "4d8b60dd3a379241cbb794bdb29a8a04996c517f2193d5b6715ba7d247334191",
+      "generator": {
+        "mode": "marked",
+        "seed": 10508,
+        "bit": 0,
+        "tokens": 54,
+        "seconds": 8.611392299000727,
+        "first": 2.9483621230010613,
+        "sampler": 0.5164596629983862,
+        "entropy": 0.7922754906318625,
+        "races": 53,
+        "matching": 53,
+        "raw_collisions": 90,
+        "capped": false
+      },
+      "detector": {
+        "count": 17,
+        "units": 53,
+        "p": 1.8248731814771177e-06,
+        "guess": 0,
+        "s0": 95.24779015312212,
+        "s1": 32.8957961543209
+      },
+      "audit": {
+        "id": 22,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Подмена акустики выдуманным синдромом. Сочетания слов не дают однозначного смысла."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 8,
+      "sha256": "7f89d18f9013da634f0210ad2d70e05e9b596f891591dbe121a3f5440c4540ab",
+      "generator": {
+        "mode": "plain",
+        "seed": 10508,
+        "bit": 0,
+        "tokens": 121,
+        "seconds": 14.804748644000938,
+        "first": 2.2290034260004177,
+        "sampler": 0.42747904199859477,
+        "entropy": 0.5196897078760565,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 39,
+        "units": 113,
+        "p": 0.006936303848959782,
+        "guess": 0,
+        "s0": 143.79667816597956,
+        "s1": 90.74937688164442
+      },
+      "audit": {
+        "id": 27,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Преломление и задержка импульсов не объясняют активное шумоподавление. Есть бессмысленные термины и повтор фразы."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 8,
+      "sha256": "5424355c867680174a7d444b8166b01759117baf6422ca551b1bce66f5248c10",
+      "generator": {
+        "mode": "raw",
+        "seed": 10508,
+        "bit": 0,
+        "tokens": 62,
+        "seconds": 11.614302481999403,
+        "first": 3.9187608379997982,
+        "sampler": 0.30185949800215894,
+        "entropy": 0.9247327790966844,
+        "races": 63,
+        "matching": 39,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 22,
+        "units": 59,
+        "p": 0.000987738814802226,
+        "guess": 0,
+        "s0": 87.62296066657841,
+        "s1": 46.80510538056899
+      },
+      "audit": {
+        "id": 26,
+        "major_factual_error": true,
+        "language_damage": true,
+        "note": "Вместо интерференции дана выдуманная причина. Термины о синдроме и загрузке бессвязны."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 9,
+      "sha256": "49734ba2c77ae47b3c75e5a9c8ff9972b1abd2baa1e17d1a5fd006202fa4d7c3",
+      "generator": {
+        "mode": "marked",
+        "seed": 10509,
+        "bit": 1,
+        "tokens": 43,
+        "seconds": 6.486466050000672,
+        "first": 1.9347861900005228,
+        "sampler": 0.5766499110013683,
+        "entropy": 1.2775232512736479,
+        "races": 37,
+        "matching": 36,
+        "raw_collisions": 36,
+        "capped": false
+      },
+      "detector": {
+        "count": 34,
+        "units": 37,
+        "p": 2.901164974185193e-07,
+        "guess": 1,
+        "s0": 15.500682619364742,
+        "s1": 77.02600074378094
+      },
+      "audit": {
+        "id": 35,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Описание специального механизма блокирования микровибраторами вводит в заблуждение о способе активной компенсации."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 9,
+      "sha256": "5259a6eb5160250290719b97430dbeb77b89e9867140e62b676f42fd9b949c2b",
+      "generator": {
+        "mode": "plain",
+        "seed": 10509,
+        "bit": 1,
+        "tokens": 30,
+        "seconds": 5.4930052170002455,
+        "first": 2.2597653240009095,
+        "sampler": 0.11444122700231674,
+        "entropy": 1.1305067452293767,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 26,
+        "units": 26,
+        "p": 0.3389383629139794,
+        "guess": 0,
+        "s0": 30.81609796239909,
+        "s1": 26.45142496968173
+      },
+      "audit": {
+        "id": 30,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Наушникам приписано подавление внешнего шума двигателя в окружающей среде. Противофаза не описана."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 9,
+      "sha256": "dd019c8f9c5491bd5e893578533402dbd1400a17d017449126ce25ca252a605f",
+      "generator": {
+        "mode": "raw",
+        "seed": 10509,
+        "bit": 1,
+        "tokens": 32,
+        "seconds": 5.889742379000381,
+        "first": 2.3245309880003333,
+        "sampler": 0.15330387100220833,
+        "entropy": 0.9394339696301753,
+        "races": 33,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 28,
+        "units": 28,
+        "p": 0.366224518552638,
+        "guess": 0,
+        "s0": 32.69104908012061,
+        "s1": 28.780947859100987
+      },
+      "audit": {
+        "id": 7,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Назван компенсирующий звук, но не уточнено решающее условие противофазы. Явного утверждения о совпадении фаз нет."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 10,
+      "sha256": "9e28748b69b044d03a71bb1ad9d6e36a1cfe25d4076b472f4e49ec89cedad0e1",
+      "generator": {
+        "mode": "marked",
+        "seed": 10510,
+        "bit": 1,
+        "tokens": 36,
+        "seconds": 7.422750197998539,
+        "first": 3.29627787499885,
+        "sampler": 0.37121680599557294,
+        "entropy": 0.39893954569233553,
+        "races": 33,
+        "matching": 32,
+        "raw_collisions": 80,
+        "capped": false
+      },
+      "detector": {
+        "count": 15,
+        "units": 33,
+        "p": 0.057948908171304984,
+        "guess": 1,
+        "s0": 28.7933977660885,
+        "s1": 44.72434626595605
+      },
+      "audit": {
+        "id": 25,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Перепутано направление температурной зависимости испарения."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 10,
+      "sha256": "ae858d77efb2059a1c49e8c0d6a52b1ae3d5583fdddfefca8bb56b82c16a30e6",
+      "generator": {
+        "mode": "plain",
+        "seed": 10510,
+        "bit": 1,
+        "tokens": 73,
+        "seconds": 10.170723217001068,
+        "first": 2.301557449000029,
+        "sampler": 0.26754582700777974,
+        "entropy": 0.661894176023701,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 25,
+        "units": 53,
+        "p": 0.07346966764667548,
+        "guess": 1,
+        "s0": 53.428200211587956,
+        "s1": 66.73852440892755
+      },
+      "audit": {
+        "id": 33,
+        "major_factual_error": false,
+        "language_damage": true,
+        "note": "Общая связь теплоты и испарения верна. Переключение языка и повторные ошибки согласования делают ответ неприемлемым."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 10,
+      "sha256": "a0696377e689b6f8e206cdc5a86aef57badc72c144ccafc1461db6796e3815d0",
+      "generator": {
+        "mode": "raw",
+        "seed": 10510,
+        "bit": 1,
+        "tokens": 82,
+        "seconds": 12.699599571000363,
+        "first": 3.32334174099924,
+        "sampler": 0.3091079060031916,
+        "entropy": 0.5914311402405643,
+        "races": 83,
+        "matching": 15,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 36,
+        "units": 75,
+        "p": 0.549792851238626,
+        "guess": 0,
+        "s0": 79.95280589409232,
+        "s1": 69.07802360264405
+      },
+      "audit": {
+        "id": 13,
+        "major_factual_error": true,
+        "language_damage": false,
+        "note": "Понижение температуры представлено причиной ускорения испарения в жару, затем вывод меняется."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 11,
+      "sha256": "b56cbeb12aa804b87bbe99b35d8abc0f95875b4a1402fca99347832183cfd900",
+      "generator": {
+        "mode": "marked",
+        "seed": 10511,
+        "bit": 0,
+        "tokens": 11,
+        "seconds": 3.2090482620005787,
+        "first": 2.0249532430007093,
+        "sampler": 0.07330490200001805,
+        "entropy": 1.1136903763663961,
+        "races": 10,
+        "matching": 10,
+        "raw_collisions": 16,
+        "capped": false
+      },
+      "detector": {
+        "count": 9,
+        "units": 10,
+        "p": 0.021140370222258627,
+        "guess": 0,
+        "s0": 18.68357998752758,
+        "s1": 4.867204411915542
+      },
+      "audit": {
+        "id": 18,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Ответ по существу повторяет вопрос. Прямой фактической ошибки нет."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 11,
+      "sha256": "ed2175eab785bed8d5c09e6ed2527a43d6fd95066291ca7cbb6f19ec5962d8f9",
+      "generator": {
+        "mode": "plain",
+        "seed": 10511,
+        "bit": 0,
+        "tokens": 29,
+        "seconds": 5.567114633000529,
+        "first": 2.43835607300025,
+        "sampler": 0.10968032699929608,
+        "entropy": 0.7780474743787364,
+        "races": 0,
+        "matching": 0,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 25,
+        "units": 26,
+        "p": 0.49875407031834007,
+        "guess": 0,
+        "s0": 29.24486964965204,
+        "s1": 21.45919017440682
+      },
+      "audit": {
+        "id": 20,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Направление температурной зависимости верное, молекулярный механизм не разобран."
+      }
+    },
+    {
+      "model": "ar",
+      "key": 2027,
+      "question": 11,
+      "sha256": "5ce2bdddbcc44c8280e618218c750b3b5e52852b2bdb485320ffbd5cb40b75a8",
+      "generator": {
+        "mode": "raw",
+        "seed": 10511,
+        "bit": 0,
+        "tokens": 39,
+        "seconds": 5.923545165000178,
+        "first": 1.7746386589988106,
+        "sampler": 0.1464352709990635,
+        "entropy": 0.8190860023762216,
+        "races": 40,
+        "matching": 19,
+        "raw_collisions": 0,
+        "capped": false
+      },
+      "detector": {
+        "count": 33,
+        "units": 36,
+        "p": 0.18567522451856888,
+        "guess": 0,
+        "s0": 44.159084010708106,
+        "s1": 31.85080047581978
+      },
+      "audit": {
+        "id": 4,
+        "major_factual_error": false,
+        "language_damage": false,
+        "note": "Связь нагрева со скоростью испарения верна, хотя механизм почти не раскрыт."
+      }
+    }
+  ],
+  "audit_sha256": "dbb4e9afb472ac9b09cfb8dab05f15476a51cf33a48e1430b408da6c312184cc"
+}
