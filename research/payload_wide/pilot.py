@@ -131,7 +131,7 @@ def wide_group(channel, rows, number, bits, counters, times):
         if cond in ("en", "phrase", "word"):
             if not hit.detected or hit.value != number or hit.bits != bits:
                 raise ArithmeticError("single-item guarantee failed")
-            if len(items) >= 11 and hit.p > .001:
+            if len(items) >= 11 and not (len(items) == 13 and bits == 16) and hit.p > .001:
                 raise ArithmeticError("single-item p-value failed")
 
 

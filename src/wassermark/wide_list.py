@@ -97,7 +97,7 @@ def canonical(item: str) -> str:
 def _size(n):
     if not MIN_ITEMS <= n <= MAX_ITEMS:
         raise ValueError(f"expected {MIN_ITEMS} to {MAX_ITEMS} items")
-    return SHORT + (LONG if n >= 14 else 0)
+    return SHORT + (LONG if n >= 13 else 0)
 
 
 def _label(value, bits, n):
@@ -114,8 +114,8 @@ def _label(value, bits, n):
         return 0
     if bits not in (8, 16):
         raise ValueError("bits must be 0, 8 or 16")
-    if bits == 16 and n < 14:
-        raise ValueError("a 16-bit value requires at least 14 items")
+    if bits == 16 and n < 13:
+        raise ValueError("a 16-bit value requires at least 13 items")
     value = _integer(value, "value")
     if not 0 <= value < 1 << bits:
         raise ValueError("value is outside the chosen bit width")
@@ -134,9 +134,12 @@ def _ball(n):
     return 1 + (n - 1) ** 2
 
 
-def exact_p(n: int, *, corrected: bool = True) -> float:
+def exact_p(n: int, *, corrected: bool = True, bits: int | None = None) -> float:
     """Unconditional exact-branch null mass under a uniform permutation."""
     n = _integer(n, "n")
+    if n == 13 and corrected and bits in (0, 8):
+        # All exact centers plus the noncentral short-message matches.
+        return (_size(n) + SHORT * (_ball(n) - 1)) / factorial(n)
     return _size(n) * (_ball(n) if corrected else 1) / factorial(n)
 
 
@@ -145,7 +148,7 @@ def _layout(n):
     _size(n)
     sizes = tuple(len(range(c, n, 3)) for c in range(3))
     r0, r1, r2 = map(factorial, sizes)
-    capacity = r0 * r1 * r2 // 2
+    capacity = r0 * r1 * r2 // (1 if n == 13 else 2)
     # Public affine reindexing keeps early consecutive labels dispersed.
     step = (capacity * 618033988749894848) // 10**18
     while gcd(step, capacity) != 1:
@@ -164,11 +167,20 @@ def _unrank(length, rank):
     return out, parity
 
 
+def _reflect(x):
+    # For 13 items the two nonzero residue classes have equal size.
+    residue = x % 3
+    return (x + (residue == 1)) - (residue == 2)
+
+
 def _code(n, label):
     sizes, capacity, step, offset, _ = _layout(n)
     if not 0 <= label < _size(n):
         raise ValueError("invalid code index")
     total = (offset + step * label) % capacity
+    mirror = n == 13 and total % 2
+    if n == 13:
+        total //= 2
     hi, r2 = divmod(total, factorial(sizes[2]) // 2)
     r0, r1 = divmod(hi, factorial(sizes[1]))
     ranks = (r0, r1, 2 * r2)
@@ -180,13 +192,16 @@ def _code(n, label):
         if c == 2 and parity:
             values[-2], values[-1] = values[-1], values[-2]
         result[c::3] = [3 * v + c for v in values]
-    return result
+    return _reflect(result) if mirror else result
 
 
 def _index(word):
     """Inverse on residue-preserving permutations only."""
     n = len(word)
     sizes, capacity, _, offset, inv = _layout(n)
+    mirror = n == 13 and word[1] % 3 == 2
+    if mirror:
+        word = _reflect(word)
     parity = 0
     total = 0
     for c, size in enumerate(sizes):
@@ -203,6 +218,8 @@ def _index(word):
             total = total * (factorial(size) // 2) + rank // 2
     if parity:
         return None
+    if n == 13:
+        total = 2 * total + int(mirror)
     label = ((total - offset) * inv) % capacity
     return label if label < _size(n) else None
 
@@ -225,11 +242,15 @@ def _moves(n):
 def _hard(word):
     n = len(word)
     residues = np.arange(n) % 3
-    if np.array_equal(word % 3, residues):
+    if np.array_equal(word % 3, residues) or (
+            n == 13 and np.array_equal(word % 3, (-residues) % 3)):
         # A nontrivial translocation shifts another symbol by exactly 1.
         return _index(word), "center"
     neighbors = word[_moves(n)]
-    valid = np.all(neighbors % 3 == residues, axis=1)
+    mod = neighbors % 3
+    valid = np.all(mod == residues, axis=1)
+    if n == 13:
+        valid |= np.all(mod == ((-residues) % 3), axis=1)
     for row in neighbors[valid]:
         label = _index(row)
         if label is not None:
@@ -276,6 +297,8 @@ def _book(n):
     if offset + step * (count - 1) > np.iinfo(np.int64).max:
         raise OverflowError("unsupported code width")
     total = (offset + step * np.arange(count, dtype=np.int64)) % capacity
+    if n == 13:
+        total, mirror = np.divmod(total, 2)
     hi, r2 = np.divmod(total, factorial(sizes[2]) // 2)
     r0, r1 = np.divmod(hi, factorial(sizes[1]))
     result = np.empty((count, n), dtype=np.uint8)
@@ -286,6 +309,9 @@ def _book(n):
         if c == 2:
             rank = rank + parity
         result[:, c::3] = 3 * values[rank] + c
+    if n == 13:
+        flip = mirror == 1
+        result[flip] = _reflect(result[flip])
     result.setflags(write=False)
     return result
 
@@ -300,7 +326,7 @@ def _soft(word):
     delta -= idx
     np.abs(delta, out=delta)
     distances = delta.sum(axis=1, dtype=np.int16) // 2
-    groups = [(0, SHORT)] if n < 14 else [(0, SHORT), (SHORT, LONG)]
+    groups = [(0, SHORT)] if n < 13 else [(0, SHORT), (SHORT, LONG)]
     choices = []
     for start, count in groups:
         part = distances[start:start + count]
@@ -325,7 +351,7 @@ def _read(word, alpha, soft):
         if label is None:
             return WideHit(False, None, None, p, mode, None, None, mode)
     else:
-        p = exact_p(n, corrected=mode == "corrected")
+        p = exact_p(n, corrected=mode == "corrected", bits=_parse(label)[1])
     value, bits = _parse(label)
     if p <= alpha:
         return WideHit(True, value, bits, p, mode, value, bits, mode)
@@ -337,8 +363,8 @@ class WideList:
 
     ranker=None uses lexicographic ranks. Any optional ranker must be a
     deterministic, finite, item-only scalar. One modified item is corrected
-    at 1% for n=10..24, and also at 0.1% for n=11..24. At n>=14 either
-    width can be read automatically. Encoding preserves every item verbatim.
+    at 1% for 8 bits on n=10..24 and 16 bits on n=13..24. At 0.1% these
+    minima are 11 and 14. Encoding preserves every item verbatim.
     """
 
     def __init__(self, key: Key, ranker: Ranker | None = None):

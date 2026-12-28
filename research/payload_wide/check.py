@@ -34,6 +34,6 @@ def check():
 
 if __name__ == "__main__":
     result = check()
-    Path(__file__).with_name("check.json").write_text(json.dumps(result, indent=2) + "\n")
+    Path(__file__).with_name("check_current.json").write_text(json.dumps(result, indent=2) + "\n")
     print(sum(x["rank_checks"] for x in result.values()), "indices and",
           sum(x["move_checks"] for x in result.values()), "moves checked.")

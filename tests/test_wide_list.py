@@ -15,7 +15,7 @@ def test_public_api(n, key):
     for ranker in (None, lambda x: float(len(x))):
         writer = w.WideList(key, ranker)
         reader = w.WideList(key, ranker)
-        for label in [0, 1, 127, 256] + ([257, 65536, 65792] if n >= 14 else []):
+        for label in [0, 1, 127, 256] + ([257, 65536, 65792] if n >= 13 else []):
             value, bits = w._parse(label)
             out = writer.encode(items, value=value, bits=bits)
             assert Counter(out) == Counter(items)
@@ -29,7 +29,7 @@ def test_public_api(n, key):
                 hit = reader.decode(y, soft=False, alpha=.01)
                 assert hit.detected and hit.value == value and hit.bits == bits
                 assert hit.p <= w.exact_p(n)
-                assert n == 10 or hit.p <= .001
+                assert n == 10 or (n == 13 and bits == 16) or hit.p <= .001
 
 
 def test_rejections():
@@ -98,7 +98,7 @@ def test_no_soft_false_certainty():
 
 def test_soft_against_scalar_bruteforce():
     rng = np.random.default_rng(11668)
-    for n in (10, 12, 14, 24):
+    for n in (10, 12, 13, 14, 24):
         book = w._book(n)
         y = rng.permutation(n)
         while w._hard(y)[0] is not None:
@@ -113,4 +113,4 @@ def test_soft_against_scalar_bruteforce():
         expected = costs.index(cost) if costs.count(cost) == 1 else None
         index, p, _ = w._soft(y)
         assert index == expected
-        assert p == min(1., (k*w._ball(n)+(2 if n >= 14 else 1)*cost)/factorial(n))
+        assert p == min(1., (k*w._ball(n)+(2 if n >= 13 else 1)*cost)/factorial(n))
