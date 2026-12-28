@@ -28,7 +28,7 @@ wassermark = "wassermark.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-wassermark = ["qwen25.json"]
+wassermark = ["qwen25.json", "zarya.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
