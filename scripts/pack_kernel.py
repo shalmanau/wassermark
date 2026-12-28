@@ -12,7 +12,9 @@ import re
 import zlib
 
 
-def build(dest, account, slug, entry, files, args, data=None, deps=(), sources=(), cpu=False):
+def build(dest, account, slug, entry, files, args, data=None, deps=(), sources=(), cpu=False, tpu=False):
+    if cpu and tpu:
+        raise ValueError("CPU and TPU are mutually exclusive")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,59}", slug):
         raise ValueError("use a lowercase Kaggle slug of 5–60 characters")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", account):
@@ -67,8 +69,10 @@ print('Checked', len(files), 'files')
         "cells": cells}
     metadata = dict(id=account + "/" + slug, title=slug.replace("-", " ").title(),
                     code_file="run.ipynb", language="python", kernel_type="notebook",
-                    is_private=True, enable_gpu=not cpu, enable_internet=True,
+                    is_private=True, enable_gpu=not (cpu or tpu), enable_internet=True,
                     dataset_sources=[], competition_sources=[], kernel_sources=list(sources))
+    if tpu:
+        metadata["enable_tpu"] = True
     (dest / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2))
     (dest / "run.ipynb").write_text(json.dumps(notebook))
     print("Private notebook", slug, len(package), "sources,", (dest/"run.ipynb").stat().st_size, "bytes")
@@ -81,6 +85,8 @@ if __name__ == "__main__":
     p.add_argument("slug")
     p.add_argument("config", type=Path)
     p.add_argument("--data", nargs=2, action="append", default=[], metavar=("NAME", "LOCAL"))
-    p.add_argument("--cpu", action="store_true", help="Run without an accelerator")
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--tpu", action="store_true", help="Request a TPU rather than a GPU")
+    target.add_argument("--cpu", action="store_true", help="Run without an accelerator")
     a = p.parse_args()
-    build(a.dest, a.user, a.slug, data=dict(a.data), cpu=a.cpu, **json.loads(a.config.read_text()))
+    build(a.dest, a.user, a.slug, data=dict(a.data), cpu=a.cpu, tpu=a.tpu, **json.loads(a.config.read_text()))
