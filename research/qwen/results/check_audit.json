@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "ar": {
+      "0": 10,
+      "1": 3,
+      "2": 10,
+      "u": 1
+    },
+    "mdlm": {
+      "0": 17,
+      "1": 4,
+      "2": 2,
+      "u": 1
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 2,
+      "reason": "Загрязнение и вред здоровью указаны верно.",
+      "model": "ar",
+      "source": "sciq/train/5829",
+      "completion_sha256": "618b3dc1ea921e3ec04e358d95e5135df82b6282bbea5bc3d31d9e3e53401e34"
+    },
+    {
+      "id": 2,
+      "score": 2,
+      "reason": "Обе карликовые планеты распознаны.",
+      "model": "ar",
+      "source": "sciq/train/11041",
+      "completion_sha256": "090898b4ac897998e4a340c3fb0f525975bdf4879aa69055e7591cda0fa4757f"
+    },
+    {
+      "id": 3,
+      "score": 0,
+      "reason": "Повторён вопрос без названия вещества.",
+      "model": "ar",
+      "source": "sciq/train/3398",
+      "completion_sha256": "622d10fd92396aeb5df33651d9e8e629bee485e0cbd681836a55aa12632f214a"
+    },
+    {
+      "id": 4,
+      "score": 0,
+      "reason": "Твёрдые тела вместо газов.",
+      "model": "mdlm",
+      "source": "sciq/train/10146",
+      "completion_sha256": "5b70215f86bef986a2c229355c52966204468fa4b7a1b51e670f87a98fb7d48f"
+    },
+    {
+      "id": 5,
+      "score": 1,
+      "reason": "Названы антибиотики, не указаны моющие вещества, есть неточности.",
+      "model": "mdlm",
+      "source": "sciq/train/8759",
+      "completion_sha256": "337313f0b8b81a5a4317c18bfdaa53209cf8764f1e1ae3571321bb34aa8ac415"
+    },
+    {
+      "id": 6,
+      "score": 0,
+      "reason": "Бессвязные слова вместо названия фосфолипидов.",
+      "model": "mdlm",
+      "source": "sciq/train/3398",
+      "completion_sha256": "ac88f4ddda365d384fa6cc24de9790ce2a879ac11bbda09df09a24c32dc53470"
+    },
+    {
+      "id": 7,
+      "score": 1,
+      "reason": "Массы указаны, конец неразборчив.",
+      "model": "mdlm",
+      "source": "sciq/train/5835",
+      "completion_sha256": "f113e2db55866bccca381d3720d6198a92ab270c8ea1b6093bc7718614c95713"
+    },
+    {
+      "id": 8,
+      "score": 0,
+      "reason": "Перепутана последовательность появления наземных и водных растений.",
+      "model": "ar",
+      "source": "sciq/train/9680",
+      "completion_sha256": "2511f02954d9e6cc072769ef4babaa6e66882b0fff2a7f4925dc84581dab582e"
+    },
+    {
+      "id": 9,
+      "score": "u",
+      "reason": "Не указан таксон, возможны разные вещества скелета.",
+      "model": "mdlm",
+      "source": "sciq/train/3970",
+      "completion_sha256": "d0dee35257f5b2e5b172f7132fca814ab451740e79d73db7c90568cf42bfa8b1"
+    },
+    {
+      "id": 10,
+      "score": 0,
+      "reason": "Выдуманное название таксона.",
+      "model": "mdlm",
+      "source": "sciq/train/1129",
+      "completion_sha256": "f0dc7416e941c35856fbafcbdcdd6d00e73f7f5a9b74f560a85f4a3b7271132e"
+    },
+    {
+      "id": 11,
+      "score": 0,
+      "reason": "Нет термина для начальных нулей.",
+      "model": "mdlm",
+      "source": "sciq/train/2563",
+      "completion_sha256": "ab62f77dd824f4de9fbc8b0b84f9bbb79a92f87c2b82c66bf3e51e931eb3f605"
+    },
+    {
+      "id": 12,
+      "score": 0,
+      "reason": "Ответ не называет элемент и содержит выдуманное слово.",
+      "model": "mdlm",
+      "source": "sciq/train/5550",
+      "completion_sha256": "ec8ce05d36375bd3689ee5c7a37d9a105c427578462bc35e7d26b23940805a1e"
+    },
+    {
+      "id": 13,
+      "score": 1,
+      "reason": "Изменение ядра верно для многих распадов, не назван химический элемент.",
+      "model": "ar",
+      "source": "sciq/train/5550",
+      "completion_sha256": "3d1d1993a2d4d2cfb2c8c389c36f4dd1ba6463419f7cc2de3addc91877ed4ecf"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "reason": "Указана нужная зависимость для постоянного количества идеального газа.",
+      "model": "ar",
+      "source": "sciq/train/9325",
+      "completion_sha256": "9b29745fcf9ef8d304adac6e065abd6dc23f165584470474e7d548770f22dd28"
+    },
+    {
+      "id": 15,
+      "score": 0,
+      "reason": "Гликолиз назван вторым этапом.",
+      "model": "ar",
+      "source": "sciq/train/7711",
+      "completion_sha256": "cc1e95b7a9b426b0b59237bab991ee9430900703262fd193abfbfe4df063cac2"
+    },
+    {
+      "id": 16,
+      "score": 1,
+      "reason": "Понятен вред для здоровья, описание последствий неточно.",
+      "model": "mdlm",
+      "source": "sciq/train/5829",
+      "completion_sha256": "dac3d2c627fd7456ca64f7744c7aa2eff9933af7f86d74ce745c1bac74152d91"
+    },
+    {
+      "id": 17,
+      "score": 0,
+      "reason": "Назван цикл Кребса, но он ошибочно отождествлён с хемиосмосом.",
+      "model": "mdlm",
+      "source": "sciq/train/7711",
+      "completion_sha256": "2f0ff2add8556a7c0f4a8d8610d6b5a8d3b46ec3e01d087275932d5c4a569a63"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "reason": "Система кровообращения указана, несмотря на шероховатую формулировку.",
+      "model": "mdlm",
+      "source": "sciq/train/7946",
+      "completion_sha256": "be7cbfd0b28bf8272998dfe24d2f66951487897b05e3ebe41af03b0f385214f2"
+    },
+    {
+      "id": 19,
+      "score": 0,
+      "reason": "Выдуман географический источник происхождения растений.",
+      "model": "mdlm",
+      "source": "sciq/train/9680",
+      "completion_sha256": "3d581d7f5cc26847f868c815b983e36a1867c93612c3523d173f57b2fe511e4b"
+    },
+    {
+      "id": 20,
+      "score": 0,
+      "reason": "Бактерии перепутаны с протистами.",
+      "model": "ar",
+      "source": "sciq/train/5693",
+      "completion_sha256": "5703a77349d3c2695e0a3b1326c87c0851674e3d877adb1265e05332d6763691"
+    },
+    {
+      "id": 21,
+      "score": 2,
+      "reason": "Верное название системы.",
+      "model": "ar",
+      "source": "sciq/train/7946",
+      "completion_sha256": "a958166a1f22c0c5dad1ed8f311c9df49a8b1a8a1684eed003680fc920ae1f66"
+    },
+    {
+      "id": 22,
+      "score": 0,
+      "reason": "Каскадный эффект не является типом вида.",
+      "model": "mdlm",
+      "source": "sciq/train/9265",
+      "completion_sha256": "d857fc023f765bc906951e7791ea9ef14b7899db0289bd4b411bc45c0b1a34cf"
+    },
+    {
+      "id": 23,
+      "score": 0,
+      "reason": "Отсутствие хлоропластов не отличает животные клетки от грибных.",
+      "model": "ar",
+      "source": "sciq/train/8671",
+      "completion_sha256": "1459a088e3c1658ab4af2d1ea2e037cc934dc1ba540ad69378f72f52cdad662f"
+    },
+    {
+      "id": 24,
+      "score": 0,
+      "reason": "Сначала верная формула, затем противоречащее ей утверждение.",
+      "model": "mdlm",
+      "source": "sciq/train/9325",
+      "completion_sha256": "976eed6532f6602288b037a53d5f4013ce0091d0f2c47dcd214e1e37ae38771e"
+    },
+    {
+      "id": 25,
+      "score": 0,
+      "reason": "Отростки мышцы вместо цитоплазмы.",
+      "model": "mdlm",
+      "source": "sciq/train/5073",
+      "completion_sha256": "7ea3c59674a84ade4d372cf1a355c2f150d69fe538c58ebaed2aaf6bf0416706"
+    },
+    {
+      "id": 26,
+      "score": 0,
+      "reason": "Не указан свет, приведён неверный источник энергии.",
+      "model": "mdlm",
+      "source": "sciq/train/2674",
+      "completion_sha256": "613896f587ac865010dc2ea71560904d577ee0a2da18ac0c1162c5066c96d1b8"
+    },
+    {
+      "id": 27,
+      "score": 1,
+      "reason": "Названа оболочка выроста, но пропущена цитоплазма.",
+      "model": "ar",
+      "source": "sciq/train/5073",
+      "completion_sha256": "babfabac73111273243d4ba399b6eaafcf7654f64f047ce8879b4bac55f7f0f3"
+    },
+    {
+      "id": 28,
+      "score": 0,
+      "reason": "Не указана краевая дислокация, подрешётка не следует из условия.",
+      "model": "ar",
+      "source": "sciq/train/8828",
+      "completion_sha256": "e063d82df7444e4f6324c1b867e3ee84df310e1274a7d7c92d6d97846c526f66"
+    },
+    {
+      "id": 29,
+      "score": 2,
+      "reason": "Амперметр измеряет ток, допустим другой прибор по сравнению с эталоном.",
+      "model": "ar",
+      "source": "sciq/train/2698",
+      "completion_sha256": "7f5f6a1cb1cc0e790c193e938bcbd7da01fb4f7238442cdff5611b56301fc434"
+    },
+    {
+      "id": 30,
+      "score": 2,
+      "reason": "Названы газы и жидкости.",
+      "model": "ar",
+      "source": "sciq/train/10146",
+      "completion_sha256": "4f9ad06bd9c3b53ff6ea98e7674d4b8ba8dc6f3d2b4890875ccc4e2e19dcbcf9"
+    },
+    {
+      "id": 31,
+      "score": 1,
+      "reason": "Указан общий стресс, не названы конкретные воздействия.",
+      "model": "ar",
+      "source": "sciq/train/8759",
+      "completion_sha256": "e899cd7c17c0fa410e236dec14d18a0c4791a1bf96d08ff6536bc77b8854d95b"
+    },
+    {
+      "id": 32,
+      "score": 0,
+      "reason": "Молочные железы не подходят по смыслу.",
+      "model": "mdlm",
+      "source": "sciq/train/4436",
+      "completion_sha256": "a77174380957a472a40516323fa2393d84ff0dfa5552e3d230ad1b405414adf8"
+    },
+    {
+      "id": 33,
+      "score": 2,
+      "reason": "Солнечный свет является подходящим источником энергии.",
+      "model": "ar",
+      "source": "sciq/train/2674",
+      "completion_sha256": "b933607ffd2bc1ef9213406a3f898c6e5a67ac1f9b5c3b84435e3d9dcb8439e0"
+    },
+    {
+      "id": 34,
+      "score": 2,
+      "reason": "Названы массы обоих тел.",
+      "model": "ar",
+      "source": "sciq/train/5835",
+      "completion_sha256": "1ae0f31ad815a326eb67c5bdb5246ea3cb62648266180eb8b379b26b32e13d2e"
+    },
+    {
+      "id": 35,
+      "score": 2,
+      "reason": "Названо ожидаемое по школьной постановке слово, биология сумчатых сложнее.",
+      "model": "ar",
+      "source": "sciq/train/4436",
+      "completion_sha256": "800e6f8cb25c8afd63776ca1ba85f25e7d42a9cf7b91d470178bff519005e054"
+    },
+    {
+      "id": 36,
+      "score": 2,
+      "reason": "Отёк лёгких удовлетворяет описанию, допустимая альтернатива пневмонии.",
+      "model": "ar",
+      "source": "sciq/train/135",
+      "completion_sha256": "f1c2bb3e3a62bef16a5e4a48f7e811b3a69d9a66ff513e19089587b7bde12c1b"
+    },
+    {
+      "id": 37,
+      "score": 0,
+      "reason": "Выдуман класс объектов, неверно названы кометы.",
+      "model": "mdlm",
+      "source": "sciq/train/11041",
+      "completion_sha256": "6714f1b9ea702b5cb7f7d67a8ff207670ca75ebf268a6e40cf878668e1aadeb6"
+    },
+    {
+      "id": 38,
+      "score": "u",
+      "reason": "Не указан таксон, возможны разные вещества скелета.",
+      "model": "ar",
+      "source": "sciq/train/3970",
+      "completion_sha256": "6e88d06aeeabe72a1040f6414e668df5b626c79287dcd32c33506ab83af10af3"
+    },
+    {
+      "id": 39,
+      "score": 0,
+      "reason": "Неверное обобщение об отсутствии ядра в клетках животных.",
+      "model": "mdlm",
+      "source": "sciq/train/8671",
+      "completion_sha256": "fbffa55c1eb29e2dd0b1b96210f54dc5a8d8e68674d4ae61c8d90801b76a85bb"
+    },
+    {
+      "id": 40,
+      "score": 1,
+      "reason": "Есть мультиметр, остальные термины искажены или неуместны.",
+      "model": "mdlm",
+      "source": "sciq/train/2698",
+      "completion_sha256": "d8df1891c698da8ce9b997b7d9a353e9062b8bc1b9eb83c81207f07582a4e7fe"
+    },
+    {
+      "id": 41,
+      "score": 0,
+      "reason": "Название для ведущих нулей не дано.",
+      "model": "ar",
+      "source": "sciq/train/2563",
+      "completion_sha256": "442eeda82e5adb0d950292ab4d7d188d21ad67b86f3494b3e5225400212c9838"
+    },
+    {
+      "id": 42,
+      "score": 0,
+      "reason": "Смещение оси не определяет краевую дислокацию.",
+      "model": "mdlm",
+      "source": "sciq/train/8828",
+      "completion_sha256": "e14682d15815b3f9b55c81e29fa7e9b94a7f60cf087abcc0a98390b4898ea0e4"
+    },
+    {
+      "id": 43,
+      "score": 0,
+      "reason": "Тавтология без требуемого понятия.",
+      "model": "ar",
+      "source": "sciq/train/9265",
+      "completion_sha256": "e9df414fdd29695fd2b9883d9a736261f89974c7d4964e7459ccaf22d6a20acf"
+    },
+    {
+      "id": 44,
+      "score": 0,
+      "reason": "Вместо жаб даны рептилии.",
+      "model": "mdlm",
+      "source": "sciq/train/2314",
+      "completion_sha256": "a88b6e06a552c956e8deebdbab580cd3260d50e903d529da251caa961b82f3bc"
+    },
+    {
+      "id": 45,
+      "score": 0,
+      "reason": "Покрытосеменные названы родственниками самих себя.",
+      "model": "ar",
+      "source": "sciq/train/1129",
+      "completion_sha256": "e98a580b241a1b7eb932c026ea156e8c2f669166d181ee04ca5b5e0f7adbfe08"
+    },
+    {
+      "id": 46,
+      "score": 0,
+      "reason": "Жабы не названы.",
+      "model": "ar",
+      "source": "sciq/train/2314",
+      "completion_sha256": "6509dabeb9f0a85accb07234d019fd34e212d31e6f82c5457a116cb48163eb2e"
+    },
+    {
+      "id": 47,
+      "score": 2,
+      "reason": "Названа пневмония, условие также совместимо с отёком лёгких.",
+      "model": "mdlm",
+      "source": "sciq/train/135",
+      "completion_sha256": "fd2280c45271c400209e4b230526c646cd9f24d9e76962c85450763ce106ebd1"
+    },
+    {
+      "id": 48,
+      "score": 0,
+      "reason": "Выдуманные названия и круговое определение.",
+      "model": "mdlm",
+      "source": "sciq/train/5693",
+      "completion_sha256": "0169baac3ad1385615dea55d0e04a4e50e786d447f8f132002a27340a713dfc5"
+    }
+  ]
+}
