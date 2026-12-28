@@ -117,6 +117,15 @@ def schedule(mode, prompt_length, new_tokens, steps, seed, *, shuffle_prompt=Tru
     return order, widths + [1]*left
 
 
+def _confirmed(logits, threshold):
+    """Confirm the first unknown and other high-confidence slots *before* sampling."""
+    scores = logits[:, :END+1].float().clone()
+    scores[:, START] = -torch.inf
+    high = scores.softmax(-1).amax(-1) >= threshold
+    high[0] = True
+    return high.nonzero(as_tuple=True)[0].tolist()
+
+
 def _draw(row, temperature, top_k, rng):
     scores = row[:END+1].float().clone()
     scores[START] = -torch.inf
@@ -178,13 +187,16 @@ class Zarya:
     @torch.inference_mode()
     def generate(self, messages, *, mode='mdm', max_new_tokens=64, steps=16,
                  seed=63001, temperature=.7, top_k=64, pick=None, use_cache=True,
-                 shuffle_prompt=True, no_thinking=True, progress=None, cancelled=None):
+                 shuffle_prompt=True, no_thinking=True, progress=None, cancelled=None,
+                 block_size=8, threshold=.90):
         """Return visible text and the complete trajectory of model calls.
 
         pick(scores, position, prefix) receives unmodified 1-D logits and the
         original output position. Prefix contains MASK at still unknown slots.
         With a callback, temperature and top_k are the callback's responsibility.
         Stop as soon as the first EOS has no earlier unresolved positions.
+        The extra 'block' mode always keeps the natural prompt order. It reads
+        only masked slots, prioritizing those confident before sampling.
         """
         start = time.perf_counter()
         if temperature < 0 or not 1 <= top_k <= PAD:
@@ -193,7 +205,13 @@ class Zarya:
         n = len(prompt)
         if MASK in prompt or n + max_new_tokens > 2048:
             raise ValueError('Masked prompt or context longer than validated 2048')
-        order, widths = schedule(mode, n, max_new_tokens, steps, seed, shuffle_prompt=shuffle_prompt)
+        if mode == 'block':
+            if not 0 <= threshold <= 1 or min(block_size, max_new_tokens) < 1:
+                raise ValueError('Invalid masked block settings')
+            order = list(range(n + max_new_tokens))
+            widths = [None]*max_new_tokens
+        else:
+            order, widths = schedule(mode, n, max_new_tokens, steps, seed, shuffle_prompt=shuffle_prompt)
         rng = torch.Generator(device=self.device).manual_seed(seed ^ 0x5D3A21)
         output = [MASK] * max_new_tokens
         events = []
@@ -203,6 +221,8 @@ class Zarya:
         for step, k in enumerate(widths, 1):
             if cancelled is not None and cancelled():
                 raise RuntimeError('Generation cancelled')
+            if mode == 'block':
+                k = min(block_size - (seen-n) % block_size, max_new_tokens - (seen-n))
             cached = cache.get_seq_length() if cache is not None else 0
             limit = seen if mode == 'ar' else seen + k
             positions = order[cached:limit]
@@ -218,7 +238,13 @@ class Zarya:
                     cache.crop(seen)
                 if cache.get_seq_length() != seen:
                     raise RuntimeError('Cache contains masked slots')
-            for j, slot in enumerate(order[seen:seen+k]):
+            selected = range(k)
+            if mode == 'block':
+                selected = _confirmed(result.logits[0], threshold)
+                remaining = order[seen:seen+k]
+                packed = selected + [j for j in range(k) if j not in selected]
+                order[seen:seen+k] = [remaining[j] for j in packed]
+            for j, slot in zip(selected, order[seen:seen+len(selected)], strict=True):
                 index = slot - n
                 row = result.logits[0, j]
                 prefix = output[:index]
@@ -230,7 +256,7 @@ class Zarya:
                 output[index] = token
                 if token in (PAD, END):
                     stop = min(stop, index)
-            seen += k
+            seen += len(selected)
             prefix_length = output.index(MASK) if MASK in output else max_new_tokens
             done = prefix_length >= stop
             if progress is not None:

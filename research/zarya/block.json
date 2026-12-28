@@ -1,0 +1,63 @@
+{
+  "name": "Zarya-0.6B",
+  "revision": "4e21a0d7aa349baa1ca041d40341b1a5b0f513c2",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "load_s": 17.80410442899847,
+  "checks": {
+    "tokens": 8,
+    "max_error": 2.09808349609375e-05,
+    "calls": 8
+  },
+  "rows": [
+    {
+      "index": 0,
+      "seed": 63001,
+      "mode": "block",
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 58,
+      "seconds": 40.40038771299987,
+      "repeat3": 1,
+      "ready": 64,
+      "simultaneous": 12,
+      "additional": 6,
+      "text_sha256": "c27b61f9f946d96d87d2de344fd4e6163b547e0e531c8f2fec2d4b0a75a9a614"
+    },
+    {
+      "index": 1,
+      "seed": 63002,
+      "mode": "block",
+      "eos": true,
+      "length": 48,
+      "computed": 49,
+      "calls": 47,
+      "seconds": 33.40613058599956,
+      "repeat3": 0,
+      "ready": 48,
+      "simultaneous": 4,
+      "additional": 2,
+      "text_sha256": "343b0d7c9f97bf1b4d7cd263db5881530ef47cce95a78249e156fddf63795bc8"
+    },
+    {
+      "index": 2,
+      "seed": 63003,
+      "mode": "block",
+      "eos": true,
+      "length": 9,
+      "computed": 10,
+      "calls": 8,
+      "seconds": 6.039138662999903,
+      "repeat3": 0,
+      "ready": 9,
+      "simultaneous": 4,
+      "additional": 2,
+      "text_sha256": "cd153d3c18e782c4f4b3ceec574adccc8e68bc557110b0bc263b01e09bfcc8ef"
+    }
+  ],
+  "peak_kib": 3904348,
+  "shuffle_prompt": false,
+  "no_thinking": false
+}

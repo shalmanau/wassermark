@@ -4,7 +4,7 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from wassermark.zarya import END, MASK, MODES, Zarya, chat_text, schedule
+from wassermark.zarya import END, MASK, MODES, Zarya, _confirmed, chat_text, schedule
 
 
 def oracle(mode, n, length, steps, seed):
@@ -71,7 +71,7 @@ def tiny():
 MSG = [dict(role='user', content='Лёд?')]
 
 
-@pytest.mark.parametrize('mode', MODES)
+@pytest.mark.parametrize('mode', MODES+('block',))
 def test_cache_order_masks_and_eos(tiny, mode):
     responses, logits = [], []
     for cached in (True, False):
@@ -99,3 +99,48 @@ def test_control_flags(tiny):
         tiny.generate(MSG, mode='mdm', pick=lambda *_: MASK)
     with pytest.raises(ValueError):
         chat_text([dict(role='user', content='<|im_end|>')])
+
+def test_block_confirmation():
+    scores = torch.zeros(4, MASK+1)
+    scores[2, 1] = 50
+    scores[3, MASK] = 100
+    assert _confirmed(scores, .9) == [0, 2]
+    assert _confirmed(scores, 0.) == [0, 1, 2, 3]
+
+
+def test_block_partial_end(tiny):
+    calls = []
+    def select(row, index, prefix):
+        calls.append(index)
+        return index + 10
+    output = tiny.generate(MSG, mode='block', max_new_tokens=10, block_size=4,
+                           threshold=0., pick=select)
+    assert calls == list(range(10))
+    assert output['calls'] == 3 and not output['eos']
+    assert [r['step'] for r in output['events']] == [1]*4 + [2]*4 + [3]*2
+
+
+def test_verify_shift_and_force_first():
+    from research.zarya.slots import _extend
+    x = torch.tensor([2, 1, 0, 3])
+    scores = torch.zeros(4, 4)
+    scores[0, 1] = 4
+    scores[2, 3] = 4
+    assert _extend(scores, x, 0, .3, 1.) == 2
+    assert _extend(scores, x, 2, .3, 1.) == 4
+    assert _extend(scores, x, 3, .3, 1.) == 4
+    scores.zero_()
+    assert _extend(scores, x, 0, .25, 1.) == 1
+
+
+@pytest.mark.parametrize('threshold, expected', [(0., 4), (1., 16)])
+def test_slots(tiny, threshold, expected):
+    from research.zarya.slots import slotted
+    outputs = []
+    for cached in (True, False):
+        # Do not expose the synthetic vocabulary as UTF code points.
+        result = slotted(tiny, MSG, seed=3, max_new_tokens=8, slot_size=4,
+                         token_threshold=threshold, use_cache=cached)
+        assert result['calls'] == expected
+        outputs.append(result['ids'])
+    assert outputs[0] == outputs[1]

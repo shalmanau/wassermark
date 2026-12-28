@@ -1,0 +1,206 @@
+{
+  "name": "Zarya-0.6B",
+  "revision": "4e21a0d7aa349baa1ca041d40341b1a5b0f513c2",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.6",
+  "python": "3.12.14",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "tokenizer": {
+    "vocab": 151643,
+    "merges": 151387,
+    "examples": 24,
+    "same_pre_tokenizer": true,
+    "same_normalizer": true
+  },
+  "checks": {
+    "ar": {
+      "tokens": 8,
+      "forwards": 8,
+      "max_error": 2.1457672119140625e-05,
+      "order": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "mdm": {
+      "tokens": 8,
+      "forwards": 4,
+      "max_error": 4.57763671875e-05,
+      "order": [
+        17,
+        23,
+        18,
+        22,
+        20,
+        19,
+        16,
+        21
+      ]
+    },
+    "sequential": {
+      "tokens": 8,
+      "forwards": 8,
+      "max_error": 3.528594970703125e-05,
+      "order": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "diffusion": {
+      "tokens": 8,
+      "forwards": 3,
+      "max_error": 4.57763671875e-05,
+      "order": [
+        17,
+        23,
+        18,
+        22,
+        20,
+        19,
+        16,
+        21
+      ]
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "mode": "ar",
+      "seed": 63001,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 64,
+      "seconds": 22.54519693000111,
+      "repeat3": 0,
+      "ready": 64,
+      "additional": 0,
+      "simultaneous": 0,
+      "text_sha256": "72d3c162f8ca6860847476d9798cd90f11f287e7183aa9c25e591a0889cac729"
+    },
+    {
+      "index": 0,
+      "mode": "mdm",
+      "seed": 63001,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 27,
+      "seconds": 20.230400431999442,
+      "repeat3": 0,
+      "ready": 14,
+      "additional": 37,
+      "simultaneous": 50,
+      "text_sha256": "60418a5a2d150faf6df61d47ad79a64ad513d7e3b4e28e13ff38d475766ae178"
+    },
+    {
+      "index": 0,
+      "mode": "sequential",
+      "seed": 63001,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 64,
+      "seconds": 35.53546299200025,
+      "repeat3": 15,
+      "ready": 64,
+      "additional": 0,
+      "simultaneous": 0,
+      "text_sha256": "b7a51a4df8c010add20b4027388589718c19bfb5fe922a21b978c2000bf8add0"
+    },
+    {
+      "index": 0,
+      "mode": "diffusion",
+      "seed": 63001,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 16,
+      "seconds": 15.429297390001011,
+      "repeat3": 0,
+      "ready": 5,
+      "additional": 48,
+      "simultaneous": 62,
+      "text_sha256": "c2bca5a155bd7c3d583b116f5507a6c7d511360c309b7d6b297e499f6d624a6a"
+    },
+    {
+      "index": 1,
+      "mode": "ar",
+      "seed": 63002,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 64,
+      "seconds": 27.87503958200068,
+      "repeat3": 0,
+      "ready": 64,
+      "additional": 0,
+      "simultaneous": 0,
+      "text_sha256": "a8d94fc695f2da97fb95e9f47abf74fc41a76058424f9dc354d8a9295e6f216a"
+    },
+    {
+      "index": 1,
+      "mode": "mdm",
+      "seed": 63002,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 33,
+      "seconds": 29.146713341000577,
+      "repeat3": 0,
+      "ready": 18,
+      "additional": 31,
+      "simultaneous": 44,
+      "text_sha256": "c2d75a3842e118aaefaf9f5b7a28f96ff46d814b71c796cce1ae17b14f886e99"
+    },
+    {
+      "index": 1,
+      "mode": "sequential",
+      "seed": 63002,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 64,
+      "seconds": 34.78596258200014,
+      "repeat3": 0,
+      "ready": 64,
+      "additional": 0,
+      "simultaneous": 0,
+      "text_sha256": "6078bcb13049eb11751da278209601d8aebbce7895b6cb893f02c6c20c8f1a0a"
+    },
+    {
+      "index": 1,
+      "mode": "diffusion",
+      "seed": 63002,
+      "eos": false,
+      "length": 64,
+      "computed": 64,
+      "calls": 17,
+      "seconds": 11.44501351100007,
+      "repeat3": 0,
+      "ready": 5,
+      "additional": 47,
+      "simultaneous": 61,
+      "text_sha256": "5be0f6e5c167a07e8de5bf10c8853e8527ec503bf2ff2aba181e9d5ee882e4f9"
+    }
+  ],
+  "load_s": 17.191107247999753,
+  "parameters": 596049920,
+  "peak_kib": 3917412,
+  "shuffle_prompt": true,
+  "no_thinking": true
+}
