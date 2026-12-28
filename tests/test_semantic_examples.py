@@ -133,3 +133,22 @@ def test_blind_packets(tmp_path):
         (work / "ru.json").write_text(json.dumps([{"id":r["id"],"text":"текст"} for r in safe]))
     readings = collect(tmp_path)
     assert len(readings) == 24 and sum(s["good"] for s in readings.values()) == 22
+
+
+def test_joint_requires_semantic_fidelity(matcher):
+    from research.semantic_examples.assessment import MODES, compare, summarize
+    from research.semantic_examples.gpu_data import make
+
+    rows = []
+    for model in ("ar", "fast"):
+        for truth in make()[1]:
+            domain = int(truth["source"].split("-")[1])
+            text = paragraph(domain, truth["index"])
+            recognition = compare(matcher, dict.fromkeys(MODES, text), truth)
+            rows.append(dict(model=model, arm=truth["arm"], quality=domain != 0, repetitive=False,
+                             manual="110" if domain == 1 else "111", recognition=recognition))
+    report = summarize(rows)
+    for model in ("ar", "fast"):
+        clean = report[model + "/marked"]["modes"]["Clean"]
+        assert clean["triple"] == 6 and clean["0.1%"]["Any2"] == 6
+        assert clean["0.1%"]["joint"] == 4
