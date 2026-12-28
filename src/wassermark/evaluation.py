@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import math
 from collections.abc import Iterable
-from fractions import Fraction
 from numbers import Integral
 
 import numpy as np
@@ -74,8 +73,15 @@ def empirical_threshold(calibration, alpha: float) -> float:
     Raise if even a score above every calibration value cannot be detected.
     """
     null = _scores(calibration)
-    # Avoid e.g. floor(0.29 * 100) == 28 under binary floating point.
-    rank = math.floor(Fraction(str(_probability(alpha))) * (null.size + 1))
+    # Match the actual floating-point comparison p <= alpha. A raw floor can
+    # be off by one (0.29 * 100), and decimal arithmetic fails for alpha=1/3.
+    alpha = _probability(alpha)
+    m = null.size + 1
+    rank = math.floor(alpha * m)
+    if (rank + 1) / m <= alpha:
+        rank += 1
+    elif rank / m > alpha:
+        rank -= 1
     if rank == 0:
         raise ValueError("insufficient calibration rows to resolve this alpha")
     return float(np.partition(null, -rank)[-rank])

@@ -119,9 +119,12 @@ def _sample_topk(
     positions: Tensor,
     bias: Bias,
     generator: torch.Generator,
+    observe: Callable | None = None,
 ) -> Sample:
     """Categorical sample with common random numbers across compared arms."""
     raw = logits.float()
+    if observe is not None:
+        observe(completion, positions, candidates, raw)
     if bias is None:
         shift = 0.0
     elif isinstance(bias, Tensor):
@@ -161,6 +164,7 @@ def sample_mdlm(
     bias: Bias = None,
     schedule: str = "confidence",
     boundaries: bool = False,
+    observe: Callable | None = None,
 ) -> Sample:
     """Generate fixed-length continuations using parallel irreversibly filled masks.
 
@@ -169,6 +173,8 @@ def sample_mdlm(
     EOS and MASK are excluded in both modes. All methods share the scheduler
     and the base top-k set at each visited state. With boundaries=True,
     condition on fixed end-of-text markers before and after the document.
+    observe, when provided, sees the mutable unmarked state and top-k logits
+    before drawing. Copy in the callback if retaining for calibration.
     """
     _check_sampling(prompt_ids, n_tokens, top_k, temperature)
     if not 1 <= steps <= n_tokens or schedule not in {"random", "confidence"}:
@@ -205,7 +211,7 @@ def sample_mdlm(
             candidates, values = candidates.gather(1, ix), values.gather(1, ix)
         else:
             order = order[:, count:]
-        draw = _sample_topk(values, candidates, completion, positions, bias, rng)
+        draw = _sample_topk(values, candidates, completion, positions, bias, rng, observe)
         completion.scatter_(1, positions, draw.ids)
         kl.scatter_(1, positions, draw.kl)
         nll.scatter_(1, positions, draw.base_nll)
@@ -224,6 +230,7 @@ def sample_ar(
     temperature: float = 0.8,
     bias: Bias = None,
     vocab_size: int = 50256,
+    observe: Callable | None = None,
 ) -> Sample:
     """HF causal model with a KV cache and the same top-k hook as sample_mdlm.
 
@@ -248,7 +255,7 @@ def sample_ar(
             raise ValueError("vocab_size exceeds model output size")
         values, candidates = logits.topk(top_k, dim=-1)
         pos = prompt_ids.new_full((batch, 1), i)
-        draw = _sample_topk(values.float() / temperature, candidates, ids, pos, bias, rng)
+        draw = _sample_topk(values.float() / temperature, candidates, ids, pos, bias, rng, observe)
         inputs = draw.ids
         ids[:, i : i + 1] = inputs
         kl[:, i : i + 1], nll[:, i : i + 1] = draw.kl, draw.base_nll

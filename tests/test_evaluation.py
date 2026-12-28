@@ -28,6 +28,18 @@ def test_ties_and_smallest_possible_p():
     assert empirical_threshold(np.arange(99), 0.29) == 70
 
 
+def test_threshold_at_floating_point_rank_boundaries():
+    for m in (3, 7, 100, 1001):
+        x = np.arange(m - 1)
+        p = empirical_pvalues(x, np.arange(m))
+        for i in (1, 2, m - 1):
+            alpha = i / m
+            assert empirical_threshold(x, alpha) == m - 1 - i
+            if i > 1:
+                below = np.nextafter(alpha, 0)
+                assert np.array_equal(np.arange(m) > empirical_threshold(x, below), p <= below)
+
+
 def test_threshold_matches_rank_exhaustively():
     scores = np.arange(-1, 3.5, 0.5)
     for null in product((0, 1, 2), repeat=4):
