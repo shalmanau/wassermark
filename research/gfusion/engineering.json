@@ -1,0 +1,35 @@
+{
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.6",
+  "shapes": {
+    "tensors": 5113,
+    "parameters": 10672534016,
+    "buffers": 1600,
+    "weight_bytes": [
+      10330337792,
+      11014733440
+    ],
+    "weight_download_bytes": 21345700848,
+    "kv_bytes_per_device": 357826560,
+    "budget_tokens": 1120,
+    "ordinary": 128000,
+    "vocab": 128256,
+    "prompt_lengths": [
+      1008,
+      1006,
+      1004
+    ],
+    "rope_interleave": true,
+    "prompt_sha256": "4793eb1f7ab7ac8c2a5d216e33fe23e826fd95b28444b0067f050f2c22445075"
+  },
+  "cache": {
+    "positions": 48,
+    "disagreements": 0,
+    "maximum_logit_error": 8.940696716308594e-08,
+    "future_token_effect": 0.134356290102005
+  },
+  "schedule": {
+    "tests": 80,
+    "simultaneous": 48
+  }
+}

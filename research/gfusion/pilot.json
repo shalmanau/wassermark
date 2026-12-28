@@ -1,0 +1,13 @@
+{
+  "entry": "research/gfusion/pilot.py",
+  "files": [
+    "research/gfusion/core.py",
+    "research/gfusion/sources.json",
+    "research/prose_race/prompts.json"
+  ],
+  "deps": ["transformers==4.57.6"],
+  "args": [
+    "--temp", "/kaggle/temp",
+    "--out", "/kaggle/working/gfusion"
+  ]
+}
