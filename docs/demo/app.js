@@ -15,7 +15,7 @@
 
   function initial() {
     return {
-      items: [...orders.h5], variants: data.cards.map(() => 0), random: data.seed
+      items: [...orders.h8], variants: data.cards.map(() => 0), random: data.seed
     };
   }
 
@@ -164,13 +164,63 @@
     panel.classList.toggle("hit", hit);
     panel.querySelector(".status").textContent = hit ? "Есть сигнал" : "Нет сигнала";
     const p = panel.querySelector(".p");
-    if (lo === hi && hi < 1e-4 && hi > 0 && name === "h1") {
+    if (lo === hi && hi < 1e-4 && hi > 0 && name !== "h5") {
       const [fraction, power] = hi.toExponential(2).split("e");
       p.replaceChildren("p ≈ " + fraction.replace(".", ",") + " × 10", element("sup", power));
     } else {
       p.textContent = lo !== hi ? "p от " + value(lo) + " до " + value(hi)
-        : ((name === "h1" && Math.round(hi * 1e5) / 1e5 !== hi) ? "p ≈ " : "p = ") + value(hi);
+        : ((name !== "h5" && Math.round(hi * 1e5) / 1e5 !== hi) ? "p ≈ " : "p = ") + value(hi);
     }
+  }
+
+  function updateHeatmap(votes, z) {
+    const n = votes.length, heat = get("heat");
+    heat.style.setProperty("--n", n);
+    get("z8").textContent = "z = " + z.toFixed(3).replace(".", ",");
+    const cells = [];
+    function focus(row, col, jump = false) {
+      const current = cells[row*n + col];
+      const id = state.items[row];
+      const text = data.cards[id][state.variants[id]];
+      const value = votes[row][col];
+      const sign = value > 0 ? "+" : "";
+      get("contribution").textContent = "Вопрос " + (row+1) + " · место " + (col+1) +
+        " · " + sign + value.toFixed(3).replace(".", ",");
+      get("snippet").textContent = text;
+      for (const cell of cells) {
+        cell.tabIndex = cell === current ? 0 : -1;
+        cell.classList.toggle("picked", cell === current);
+      }
+      if (jump) current.focus();
+    }
+    const group = document.createDocumentFragment();
+    group.append(element("span", ""));
+    for (let j=0; j<n; j++) group.append(element("span", String(j+1)));
+    for (let i=0; i<n; i++) {
+      group.append(element("span", String(i+1)));
+      for (let j=0; j<n; j++) {
+        const val = votes[i][j];
+        const description = "Вопрос " + (i+1) + ", место " + (j+1) +
+          ", вклад " + val.toFixed(3).replace(".", ",") + (i===j ? ", учитывается" : "");
+        const cell = element("button", null, description);
+        cell.style.backgroundColor = "rgba(" + (val>=0 ? "16,98,174," : "205,93,20,") +
+          Math.min(.95,.05+1.25*Math.abs(val)) + ")";
+        cell.classList.toggle("diag", i === j);
+        cell.onfocus = cell.onclick = () => focus(i,j);
+        cell.onkeydown = e => {
+          const moves = {ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};
+          const shift = moves[e.key];
+          if (!shift) return;
+          e.preventDefault();
+          const clip = x => Math.max(0, Math.min(n-1,x));
+          focus(clip(i+shift[0]),clip(j+shift[1]),true);
+        };
+        cells.push(cell);
+        group.append(cell);
+      }
+    }
+    heat.replaceChildren(group);
+    focus(0,0);
   }
 
   function evaluate() {
@@ -180,17 +230,21 @@
     const ids = state.items.map(i => data.variants.length * i + state.variants[i]);
     try {
       const result = WM.detect(data, ids);
+      setScore("h8", result.p8, result.p8);
+      updateHeatmap(result.votes, result.z8);
       setScore("h5", ...result.p5);
       setScore("h1", result.p1, result.p1);
       const nPairs = m * (m - 1) / 2;
       get("pairs").textContent = result.inversions + " из " + nPairs;
       get("evidence").textContent = "log E = " + result.logE.toFixed(3).replace(".", ",");
     } catch (e) {
-      for (const name of ["h1", "h5"]) {
+      for (const name of ["h1", "h5", "h8"]) {
         get(name).classList.remove("hit");
         get(name).querySelector(".status").textContent = "Ошибка расчёта";
         get(name).querySelector(".p").textContent = "";
       }
+      get("heat").replaceChildren();
+      for (const id of ["contribution","snippet","z8","pairs","evidence"]) get(id).textContent = "";
       error(e.message);
     }
   }

@@ -7,8 +7,8 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 
-def smoke(chromium, screenshots):
-    html = Path(__file__).resolve().parents[2] / "docs/demo.html"
+def smoke(chromium, screenshots, root=None):
+    html = (root or Path(__file__).resolve().parents[2] / "docs") / "demo.html"
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chromium)
         page = browser.new_page(viewport={"width": 1140, "height": 940}, offline=True)
@@ -32,9 +32,13 @@ def smoke(chromium, screenshots):
         page.goto(origin + html.name)
         page.wait_for_selector("#items li", timeout=8_000)
         assert page.locator("#items li").count() == 12
-        assert page.locator("#h5.hit").count() == 1
+        assert page.locator("#h8.hit").count() == 1
         assert page.locator("#h1.hit").count() == 0
-        assert page.locator("#h5 .p").inner_text() == "p = 0,0001"
+        assert page.locator("#h5.hit").count() == 0
+        assert page.locator("#heat button").count() == 144
+        assert page.locator("#heat button.diag").count() == 12
+        assert page.locator("#h8 .p").inner_text().startswith("p ≈ 4,7")
+        page.locator("#signalmap summary").click()
         for width in (1140, 390, 320):
             page.set_viewport_size({"width": width, "height": 940})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -51,6 +55,24 @@ def smoke(chromium, screenshots):
             return page.locator("#items li span").all_text_contents()
 
         original = sentences()
+        page.locator("#heat button").first.press("ArrowRight")
+        assert "место 2" in page.locator("#contribution").inner_text()
+        assert page.locator("#snippet").inner_text() == original[0]
+        page.locator("#heat button").nth(1).press("ArrowDown")
+        assert page.locator("#snippet").inner_text() == original[1]
+        click("#signalmap summary")
+        click('[data-variant="ru"]')
+        click("#drop")
+        assert page.locator("#heat button").count() == 81
+        assert page.locator("#h8.hit").count() == 1
+        assert "0,00025" in page.locator("#h8 .p").inner_text()
+        click('[data-variant="para"]')
+        assert page.locator("#h8.hit").count() == 1
+        page.select_option("#alpha", "0.001")
+        assert page.locator("#h8.hit").count() == 0
+        click("#reset")
+        click("[data-mark=h5]")
+        assert page.locator("#h5 .p").inner_text() == "p = 0,0001"
         page.select_option("#alpha", "0.001")
         for code in ("ru", "be", "para"):
             click(f'[data-variant="{code}"]')
@@ -95,5 +117,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chromium", default=shutil.which("chromium"))
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--root", type=Path)
     args = parser.parse_args()
-    smoke(args.chromium, args.screenshots)
+    smoke(args.chromium, args.screenshots, args.root)

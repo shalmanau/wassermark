@@ -1,7 +1,7 @@
 """Generate and independently validate the static astronomy demo.
 
 The browser receives only inner products and a compressed rank table.
-It recomputes both marks, the whitened scores, and the two tests locally.
+It recomputes all three marks, normalized scores, and the three tests locally.
 Requires Node.js for the cross-check. No Node packages are needed.
 """
 
@@ -14,7 +14,9 @@ import subprocess
 
 import numpy as np
 
-from prepare import MiniLM
+from wassermark.minilm import MiniLM
+from wassermark import fractional
+from wassermark.assignment import slot_key
 from wassermark.assignment import Plan, assign_items, calibrated_pvalue, slot_scores
 from wassermark.semantic import detect_order, order_key, watermark_order
 from wassermark.smooth import smooth_key, smooth_log, smooth_reference
@@ -47,6 +49,7 @@ def payload(model):
     cutoffs = {m: ref[-np.array(ranks)].tolist() for m, ref in references.items()}
     plan = Plan()
     data = {
+        "relative": (x @ slot_key(seed,6,d).T).tolist(),
         **source, "gram": (x @ x.T).tolist(), "projection": projection.tolist(),
         "draws": DRAWS, "ranks": ranks, "cutoffs": cutoffs,
         "tau": plan.tau, "skips": plan.extra_skips, "ratio": plan.skip_ratio,
@@ -58,10 +61,12 @@ def validate(data, x, g, key, references, script):
     """Compare the JS implementation with Python's SVD, Hungarian and DP."""
     n, variants = len(data["cards"]), len(data["variants"])
     base = x[::variants]
+    u6 = slot_key(data["seed"],6,x.shape[1])
     orders = {
         "original": np.arange(n).tolist(),
         "h1": watermark_order(base, g).tolist(),
         "h5": assign_items(base, key).tolist(),
+        "h8": fractional.mark(base,u6).tolist(),
     }
     rng = np.random.default_rng(20261228)
     cases = []
@@ -89,7 +94,7 @@ def validate(data, x, g, key, references, script):
     )
     check = json.loads(output.stdout)
     assert orders == check["orders"], "Different marked orders"
-    max_error = 0.0
+    max_error = max_z8 = max_p8 = max_matrix = 0.0
     exact_h5 = 0
 
     def bounds(m, score, interval):
@@ -107,6 +112,17 @@ def validate(data, x, g, key, references, script):
         truth = detect_order(observed, g)
         assert truth.valid and truth.inversions == result["inversions"]
         assert truth.pvalue == result["p1"]
+        h8 = fractional.detect(observed,u6)
+        vote = np.asarray(result.pop("votes"))
+        c = fractional.position_map(len(ids),len(u6))
+        c -= c.mean(axis=0)
+        expected = fractional.represent(observed) @ u6.T @ c.T / np.linalg.norm(c)
+        max_matrix = max(max_matrix,float(np.max(np.abs(vote-expected))))
+        max_z8 = max(max_z8,abs(result["z8"]-h8.z))
+        max_p8 = max(max_p8,abs(result["p8"]-h8.pvalue))
+        assert max_matrix < 1.e-10 and max_z8 < 1.e-10 and max_p8 < 1.e-12
+        for alpha in (0.01,0.001):
+            assert (h8.pvalue <= alpha)==(result["p8"] <= alpha)
         score = float(smooth_log(slot_scores(observed, key), PROFILE))
         error = abs(result["logE"] - score)
         assert error < 1e-8, (ids, score, result)
@@ -117,6 +133,9 @@ def validate(data, x, g, key, references, script):
     return {
         "cases": len(cases), "exact_h5_ranks": exact_h5, "boundary_ties": len(ties),
         "max_absolute_log_e_error": max_error, "orders_match": True,
+        "max_h8_z_error": max_z8, "max_h8_p_error": max_p8, "max_h8_vote_error": max_matrix,
+        "clean_h8": check["results"][24], "ru_h8": check["results"][26],
+        "be_h8": check["results"][28], "paraphrase_h8": check["results"][30],
         "clean_h5": check["results"][16], "ru_h5": check["results"][18],
         "be_h5": check["results"][20], "paraphrase_h5": check["results"][22],
     }
