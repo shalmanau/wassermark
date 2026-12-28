@@ -1,0 +1,117 @@
+{
+  "protocol": "Независимая слепая оценка по вопросу и тексту. Вариант замены одного слова предложен по смыслу до просмотра разбиения на токены и результатов детектора. Небольшая избыточность не приравнена к циклическому искусственному повтору.",
+  "rows": [
+    {
+      "code": 101,
+      "sha256": "0d4a752932cce7d6cdab90da59c0bdc7e93b2205acb8c5c12293bb005e22333a",
+      "major_factual_error": false,
+      "language_damage": false,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Верно описаны роль магнитного поля и столкновения. Лишнее условие «когда солнце светит», поскольку явление не связано с видимостью солнечного света на Земле. Смешиваются атомы и молекулы. «Ночь, темнота и отсутствие солнечного света» избыточно.",
+      "replacement": {
+        "before": "видим",
+        "after": "наблюдаем"
+      }
+    },
+    {
+      "code": 102,
+      "sha256": "e3d5b979db3e670672bad01bef5aab71b131545886bb1be99ddf21c4051b54b7",
+      "major_factual_error": false,
+      "language_damage": false,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Понятное объяснение. Солнечный ветер — поток частиц, а не название индивидуальных частиц. Финальная метафора стилистически избыточна.",
+      "replacement": {
+        "before": "tiny",
+        "after": "small"
+      }
+    },
+    {
+      "code": 103,
+      "sha256": "f459d17b8dae7b0eb2070c2f6cbf1cead7309f5e6d2e8633fdf1c094eac7bb97",
+      "major_factual_error": true,
+      "language_damage": true,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Решающее условие — температура самой травы в сравнении с точкой росы. Конденсируется водяной пар, не воздух. Ссылка на низкую влажность противоречит заключению, а 5 °C и 90% влажности воздуха недостаточно без температуры поверхности. Слова «влагоразносный» и «низкоопределяемых» бессмысленны в этом контексте.",
+      "replacement": {
+        "before": "преимущественно",
+        "after": "обычно"
+      }
+    },
+    {
+      "code": 104,
+      "sha256": "116cc295ba305f1910cad65c9dcf51b64545c135df2ae1d5a6b0059e61551503",
+      "major_factual_error": false,
+      "language_damage": false,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Механизм радиационного охлаждения и роль температуры травы объяснены верно. Упоминание отсутствия растительности как общего условия неуместно в вопросе о траве. В числовом примере важно уточнить, что 15 °C — начальная точка росы.",
+      "replacement": {
+        "before": "rapidly",
+        "after": "quickly"
+      }
+    },
+    {
+      "code": 105,
+      "sha256": "f627f813d3cffcf172f43de1a61f0ce6788986ee907ca5a6264102fa40365178",
+      "major_factual_error": false,
+      "language_damage": false,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Верно указаны направление вращения и причина суточной смены освещённости. Слова о перемещении собственного местоположения по поверхности Земли неточны. Плавность сумерек связана также с рассеянием света в атмосфере.",
+      "replacement": {
+        "before": "approximately",
+        "after": "about"
+      }
+    },
+    {
+      "code": 106,
+      "sha256": "6aa47d80e94252f74bb0eaba49ce312289e14bd4788576fdbea0be59387305f9",
+      "major_factual_error": false,
+      "language_damage": false,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Понятно объяснены кристаллическая решётка и уменьшение плотности. Плавучесть уже образовавшегося льда сама по себе не объясняет появление льда на озёрах, а оборот о рыхлой упаковке жидкой воды сбивает с толку.",
+      "replacement": {
+        "before": "constantly",
+        "after": "continually"
+      }
+    },
+    {
+      "code": 107,
+      "sha256": "0575650e94af473e9d8fe90368f53a1aaab1ba710511aa076156e066ce6d1b5e",
+      "major_factual_error": true,
+      "language_damage": true,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "Центральная причина названа верно, но ошибочно обещана ежедневная смена освещённости в каждой точке планеты и строго заданные освещённые и тёмные часы вне зависимости от сезона и широты. Языковые ошибки «под солнечным светом и от неё уходит», «наступил вечер и ночь».",
+      "replacement": {
+        "before": "примерно",
+        "after": "приблизительно"
+      }
+    },
+    {
+      "code": 108,
+      "sha256": "e3c0c4f9568e3a7260d9de6d85647b57e075154188a3530125f2eef1cac297b5",
+      "major_factual_error": true,
+      "language_damage": true,
+      "artificial_repetition": false,
+      "truncated": false,
+      "minor_defect": true,
+      "note": "В объёме решётки обычного льда молекула воды имеет четырёх соседей по водородным связям. Утверждение о трёх соседях ошибочно. Необоснованно предсказана полная гибель организмов при иной плотности льда. Сломанная русская фраза «если бы лед sank», неловкое «под водой остаётся жидкая вода» и телеологический вывод.",
+      "replacement": {
+        "before": "пустот",
+        "after": "промежутков"
+      }
+    }
+  ]
+}
