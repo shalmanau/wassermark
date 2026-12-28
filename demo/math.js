@@ -11,7 +11,7 @@
 
   // Cyclic Jacobi iteration for a symmetric real matrix. Return its
   // eigenvectors as columns and omit the structural zero after centering.
-  function modes(a) {
+  function modes(a, centered = true) {
     const m = a.length;
     const q = matrix(m, m, (i, j) => Number(i === j));
     for (let sweep = 0; sweep < 64; sweep++) {
@@ -41,9 +41,10 @@
       }
       if (!rotated) {
         const ids = fill(m, i => i).sort((i, j) => a[j][j] - a[i][i]);
-        if (a[ids[m - 2]][ids[m - 2]] <= a[ids[0]][ids[0]] * 1e-12)
+        const width = centered ? m - 1 : m;
+        if (a[ids[width - 1]][ids[width - 1]] <= a[ids[0]][ids[0]] * 1e-12)
           throw new Error("Недостаточно независимых карточек");
-        return ids.slice(0, -1).map(i => ({v: q.map(row => row[i]), sigma: Math.sqrt(a[i][i])}));
+        return ids.slice(0, width).map(i => ({v: q.map(row => row[i]), sigma: Math.sqrt(a[i][i])}));
       }
     }
     throw new Error("Не удалось разложить матрицу сходств");
@@ -72,6 +73,54 @@
       vector: output.map(row => row[0]),
       slots: output.map(row => row.slice(1).map(x => x / scale))
     };
+  }
+
+  // H8 uses the uncentered polar factor. Positions depend solely on the
+  // received length. Six fixed key projections suffice for all lengths.
+  function relative(data, ids) {
+    const m = ids.length, k = 6;
+    const gram = ids.map(i => ids.map(j => data.gram[i][j]));
+    const projection = fill(k, a => ids.map(i => data.relative[i][a]));
+    const polar = matrix(m, k, () => 0);
+    for (const {v, sigma} of modes(gram, false)) {
+      const weights = projection.map(p => dot(v, p) / sigma);
+      for (let i = 0; i < m; i++)
+        for (let a = 0; a < k; a++) polar[i][a] += v[i] * weights[a];
+    }
+    const grid = fill(m, i => {
+      const w = fill(k, () => 0);
+      const q = (2 * i + 1) * (k - 1), left = Math.floor(q / (2 * m));
+      w[left + 1] = q % (2 * m);
+      w[left] = 2 * m - w[left + 1];
+      const length = Math.hypot(...w);
+      return w.map(x => x / length);
+    });
+    const center = fill(k, a => mean(grid.map(row => row[a])));
+    const l = grid.map(row => row.map((x, a) => x - center[a]));
+    const scale = Math.sqrt(sum(l.map(row => dot(row, row))));
+    const votes = matrix(m, m, (i, j) => dot(polar[i], l[j]) / scale);
+    const z8 = sum(votes.map((row, i) => row[i]));
+    return {z8, p8: normalTail(z8), votes};
+  }
+
+  // Taylor series near zero, Laplace continued fraction for the Mills
+  // ratio in the tails. Validated independently against SciPy.
+  function normalTail(z) {
+    const x = Math.abs(z), density = Math.exp(-x*x/2) / Math.sqrt(2*Math.PI);
+    let p;
+    if (x < 3) {
+      let term = x, s = x;
+      for (let j = 1; j <= 52; j++) {
+        term *= x*x / (2*j + 1);
+        s += term;
+      }
+      p = 0.5 - density*s;
+    } else {
+      let v = 0;
+      for (let j = 100; j > 0; j--) v = j / (x + v);
+      p = density / (x + v);
+    }
+    return z >= 0 ? p : 1 - p;
   }
 
   // Exact maximum-weight assignment on a fixed 12 × 12 matrix via subset DP.
@@ -103,7 +152,7 @@
     const ids = original.map(i => data.variants.length * i);
     const {vector, slots} = features(data, ids);
     const h1 = original.slice().sort((i, j) => vector[i] - vector[j]);
-    return {original, h1, h5: assignment(slots)};
+    return {original, h1, h5: assignment(slots), h8: assignment(relative(data, ids).votes)};
   }
 
   function kendall(vector) {
@@ -173,10 +222,10 @@
   function detect(data, ids) {
     const {vector, slots} = features(data, ids);
     const logE = logEvidence(data, slots);
-    return {...kendall(vector), logE, p5: interval(data, ids.length, logE)};
+    return {...kendall(vector), ...relative(data, ids), logE, p5: interval(data, ids.length, logE)};
   }
 
-  const api = {orders, detect, interval};
+  const api = {orders, detect, interval, normalTail};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else globalThis.WM = api;
 })();
