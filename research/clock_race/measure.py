@@ -24,12 +24,12 @@ VIEWS=('clean','typed','forced','sub','ins','del','reverse')
 
 
 class Measure:
-    def __init__(self,tok):
+    def __init__(self,tok,key=KEY):
         self.tok=tok
-        self.race=ClockRace(Classes(tok),secret(KEY))
-        self.adjacent=AdjacentRace(secret(KEY),np.random.default_rng(42))
-        self.kgw=KGW(KEY)
-        self.position=reader(tok,'absolute',KEY)
+        self.race=ClockRace(Classes(tok),secret(key))
+        self.adjacent=AdjacentRace(secret(key),np.random.default_rng(42))
+        self.kgw=KGW(key)
+        self.position=reader(tok,'absolute',key)
 
     def evaluate(self,ids,arm):
         scores={}
