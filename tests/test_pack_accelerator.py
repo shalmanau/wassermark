@@ -13,3 +13,18 @@ def test_private_single_accelerator(tmp_path,device):
 def test_conflicting_targets_fail(tmp_path):
     with pytest.raises(ValueError):
         build(tmp_path,'trial','sample-test','research/tpu/probe.py',[],[],cpu=True,tpu=True)
+
+
+def test_post_stage_requires_allowlisted_source(tmp_path):
+    import ast
+    main='research/tpu/probe.py'
+    reader='research/paired_prose/dmark_followup.py'
+    post=dict(entry=reader,args=['input.json','output.json'])
+    with pytest.raises(ValueError):
+        build(tmp_path,'trial','sample-test',main,[],[],post=post)
+    build(tmp_path,'trial','sample-test',main,[reader],[],post=post)
+    book=json.loads((tmp_path/'run.ipynb').read_bytes())
+    assert len(book['cells'])==3
+    for cell in book['cells']:
+        ast.parse(''.join(cell['source']))
+    assert reader in ''.join(book['cells'][-1]['source'])

@@ -12,7 +12,7 @@ import re
 import zlib
 
 
-def build(dest, account, slug, entry, files, args, data=None, deps=(), sources=(), cpu=False, tpu=False):
+def build(dest, account, slug, entry, files, args, data=None, deps=(), sources=(), cpu=False, tpu=False, post=None):
     if cpu and tpu:
         raise ValueError("CPU and TPU are mutually exclusive")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,59}", slug):
@@ -61,9 +61,15 @@ print('Checked', len(files), 'files')
     if deps:
         setup += f"subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', *{list(deps)!r}], check=True)\n"
     exec_code = f"subprocess.run([sys.executable, '-u', str(root / {entry!r}), *{args!r}], cwd='/kaggle/working', check=True)\n"
+    stages = [setup, exec_code]
+    if post is not None:
+        extra = post["entry"]
+        if extra not in files or not extra.endswith(".py") or not isinstance(post["args"], list):
+            raise ValueError("post-check must be an allowlisted Python source with explicit arguments")
+        stages.append(f"subprocess.run([sys.executable, '-u', str(root / {extra!r}), *{post['args']!r}], cwd='/kaggle/working', check=True)\n")
     cells = [{"cell_type": "code", "execution_count": None, "metadata": {},
               "outputs": [], "source": code.splitlines(keepends=True)}
-             for code in (setup, exec_code)]
+             for code in stages]
     notebook = {"nbformat": 4, "nbformat_minor": 4, "metadata": {
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
         "cells": cells}
