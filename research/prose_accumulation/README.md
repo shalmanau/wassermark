@@ -66,3 +66,5 @@ python -m research.prose_accumulation.report "$D/pilot.json" research/prose_accu
 ~~~
 
 В слепой оценке рецензент получает только review.json и RUBRIC.md. Результаты grades.json из каталога аудита объединяются с labels.json командой `python -m research.prose_accumulation.audit "$D/audit" --summary "$D/grades.json"`. Сохранённые в репозитории оценки уже сопоставлены с группами. Для воспроизведения сводки без исходных текстов достаточно подать в report сохранённые pilot.json и grades.json. Предыдущее решение о провале не меняем при проверке других гипотез.
+
+Продолжение — [C3b, общий смысловой признак и быстрый выбор по Уолшу](WALSH_RESULTS.md). Использованы те же вопросы.
