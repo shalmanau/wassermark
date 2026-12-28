@@ -1,0 +1,1471 @@
+{
+  "metadata": {
+    "data": "d061fcfe8f850fe71e7f466d8b7f619ef7405fee0d97a3b9a3204c9366c5132d",
+    "model": "Fast_dLLM_v2_1.5B",
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "system": "Write one natural English paragraph of 90 to 120 words for a science student. State the supplied answer in a complete first sentence. Explain it with two relevant facts from the passage. Use only information explicitly supported by the passage. Keep its conditions and qualifications. Use your own words. Give no heading or list. Do not repeat yourself or mention the passage. End with a complete sentence.",
+    "keys": [
+      3313,
+      3323,
+      3343
+    ],
+    "arms": [
+      "plain",
+      "local",
+      "draft",
+      "local8"
+    ],
+    "temp": 0.5,
+    "threshold": 0.9,
+    "top": 64,
+    "subblock": 8,
+    "limit": 240,
+    "n": 24,
+    "loaded_s": 40.29176970599997,
+    "prompt_lengths": [
+      479,
+      526,
+      419,
+      433,
+      433,
+      556
+    ],
+    "ready_s": 42.76274893300001,
+    "peak": 3150696960,
+    "elapsed_s": 166.14131925799984
+  },
+  "groups": {
+    "plain": {
+      "shape": {
+        "words": 966,
+        "answer": 6,
+        "complete": 6,
+        "nonempty": 6,
+        "copied": 6,
+        "repeated": 6,
+        "short": 0,
+        "in_range": 0,
+        "n": 6,
+        "strict": 0,
+        "detailed": 0,
+        "facts": 0,
+        "language": 2
+      },
+      "usage": {
+        "seconds": 30.58152888700033,
+        "sampler": 0.4361768139997366,
+        "tokens": 1144,
+        "decisions": 1116,
+        "forwards": 871,
+        "units": 1020,
+        "raced": 0,
+        "aligned": 0,
+        "fixed_boundary": 36,
+        "grouped": 443,
+        "unavailable": 357,
+        "capped": 0,
+        "filled": 0,
+        "tentative": 0,
+        "busy": 0,
+        "draft_matches": 0,
+        "raw_entropy": 174.9393072430862,
+        "hidden_entropy": 47.04206088724679,
+        "ms_per_bpe": 26.732105670454835,
+        "hidden_nats": 0.13177047867576133,
+        "mean_nats": 0.15675565165151092,
+        "median_reader_ms": 6.1075605
+      },
+      "scores": {
+        "joint": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        },
+        "only0": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        },
+        "only8": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "complete": true,
+          "answer": true,
+          "detailed": false,
+          "strict": false
+        },
+        "overhead": 0.0,
+        "needs_profile": false
+      }
+    },
+    "local": {
+      "shape": {
+        "words": 982,
+        "answer": 6,
+        "complete": 4,
+        "nonempty": 6,
+        "copied": 6,
+        "repeated": 5,
+        "short": 0,
+        "in_range": 0,
+        "n": 6,
+        "strict": 0,
+        "detailed": 0,
+        "facts": 1,
+        "language": 1
+      },
+      "usage": {
+        "seconds": 29.108730915999786,
+        "sampler": 1.8447523210020336,
+        "tokens": 1189,
+        "decisions": 1163,
+        "forwards": 789,
+        "units": 1049,
+        "raced": 799,
+        "aligned": 784,
+        "fixed_boundary": 36,
+        "grouped": 595,
+        "unavailable": 249,
+        "capped": 2,
+        "filled": 0,
+        "tentative": 0,
+        "busy": 0,
+        "draft_matches": 0,
+        "raw_entropy": 151.45952081668327,
+        "hidden_entropy": 31.553059404723616,
+        "ms_per_bpe": 24.48169126661042,
+        "hidden_nats": 0.12671911407519523,
+        "mean_nats": 0.13023174618803376,
+        "median_reader_ms": 4.922333500000001
+      },
+      "scores": {
+        "joint": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1,
+              "strict_correct": 0,
+              "facts_correct": 1,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1,
+              "strict_correct": 0,
+              "facts_correct": 1,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 4,
+              "correct": 4,
+              "wrong": 0,
+              "refused": 26,
+              "started": 5,
+              "retained": 4
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 29,
+              "started": 5,
+              "retained": 1
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 29,
+              "started": 5,
+              "retained": 1
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 29,
+              "started": 5,
+              "retained": 1
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 29,
+              "started": 5,
+              "retained": 1
+            }
+          }
+        },
+        "declared": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1,
+              "strict_correct": 0,
+              "facts_correct": 1,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1,
+              "strict_correct": 0,
+              "facts_correct": 1,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1
+            },
+            "0.001": {
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "refused": 5,
+              "started": 1,
+              "retained": 1
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 4,
+              "correct": 4,
+              "wrong": 0,
+              "refused": 26,
+              "started": 5,
+              "retained": 4
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 4,
+              "correct": 4,
+              "wrong": 0,
+              "refused": 26,
+              "started": 5,
+              "retained": 4
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "refused": 25,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 3,
+              "correct": 3,
+              "wrong": 0,
+              "refused": 27,
+              "started": 5,
+              "retained": 3
+            }
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "complete": false,
+          "answer": true,
+          "detailed": false,
+          "strict": false,
+          "clean": false,
+          "forced": false,
+          "strict_correct": false,
+          "no_errors": true,
+          "few_errors": true
+        },
+        "overhead": -0.08418395586142113,
+        "needs_profile": false
+      }
+    },
+    "draft": {
+      "shape": {
+        "words": 1033,
+        "answer": 6,
+        "complete": 4,
+        "nonempty": 6,
+        "copied": 5,
+        "repeated": 5,
+        "short": 0,
+        "in_range": 0,
+        "n": 6,
+        "strict": 0,
+        "detailed": 0,
+        "facts": 0,
+        "language": 1
+      },
+      "usage": {
+        "seconds": 32.92420889600021,
+        "sampler": 2.348696582997036,
+        "tokens": 1242,
+        "decisions": 1215,
+        "forwards": 878,
+        "units": 1096,
+        "raced": 1030,
+        "aligned": 950,
+        "fixed_boundary": 38,
+        "grouped": 553,
+        "unavailable": 288,
+        "capped": 2,
+        "filled": 285,
+        "tentative": 247,
+        "busy": 36,
+        "draft_matches": 179,
+        "raw_entropy": 194.1755849561333,
+        "hidden_entropy": 53.802736298401086,
+        "ms_per_bpe": 26.50902487600661,
+        "hidden_nats": 0.18681505659167044,
+        "mean_nats": 0.159815296260192,
+        "median_reader_ms": 5.0208639999999995
+      },
+      "scores": {
+        "joint": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        },
+        "declared": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "complete": false,
+          "answer": true,
+          "detailed": false,
+          "strict": false,
+          "clean": false,
+          "forced": false,
+          "strict_correct": false,
+          "no_errors": true,
+          "few_errors": true,
+          "more": true,
+          "observed": true,
+          "clean_gain": false,
+          "shift_gain": false
+        },
+        "overhead": -0.008345051347555477,
+        "needs_profile": false
+      }
+    },
+    "local8": {
+      "shape": {
+        "words": 924,
+        "answer": 6,
+        "complete": 5,
+        "nonempty": 6,
+        "copied": 5,
+        "repeated": 6,
+        "short": 0,
+        "in_range": 0,
+        "n": 6,
+        "strict": 0,
+        "detailed": 0,
+        "facts": 0,
+        "language": 0
+      },
+      "usage": {
+        "seconds": 30.639592898000274,
+        "sampler": 1.8913878550040408,
+        "tokens": 1093,
+        "decisions": 1066,
+        "forwards": 817,
+        "units": 980,
+        "raced": 679,
+        "aligned": 672,
+        "fixed_boundary": 34,
+        "grouped": 427,
+        "unavailable": 298,
+        "capped": 1,
+        "filled": 0,
+        "tentative": 0,
+        "busy": 0,
+        "draft_matches": 0,
+        "raw_entropy": 168.96688982637863,
+        "hidden_entropy": 48.513909362237676,
+        "ms_per_bpe": 28.032564408051485,
+        "hidden_nats": 0.16279835356455596,
+        "mean_nats": 0.15850552516545838,
+        "median_reader_ms": 5.045881
+      },
+      "scores": {
+        "joint": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        },
+        "declared": {
+          "clean": {
+            "n": 6,
+            "ties": 0,
+            "raw_exact": 0,
+            "bits": 48,
+            "correct_bits": 25,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0,
+              "strict_correct": 0,
+              "facts_correct": 0,
+              "language_correct": 0,
+              "detailed_correct": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "ties": 0,
+            "raw_exact": 0,
+            "bits": 48,
+            "correct_bits": 25,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "ties": 0,
+            "raw_exact": 0,
+            "bits": 240,
+            "correct_bits": 126,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "ties": 1,
+            "raw_exact": 0,
+            "bits": 240,
+            "correct_bits": 126,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "ties": 0,
+            "raw_exact": 0,
+            "bits": 240,
+            "correct_bits": 133,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "ties": 0,
+            "raw_exact": 0,
+            "bits": 240,
+            "correct_bits": 130,
+            "0.01": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "checks": {
+          "complete": true,
+          "answer": true,
+          "detailed": false,
+          "strict": false,
+          "clean": false,
+          "forced": false,
+          "strict_correct": false,
+          "no_errors": true,
+          "few_errors": true,
+          "raw": false
+        },
+        "overhead": 0.048647822720301326,
+        "needs_profile": false
+      }
+    }
+  },
+  "sha256": {
+    "ratings": "7c1758f78b8b6fef51520d66f15a986a6b2b4ea4264add0e5b1a383199b7d43a",
+    "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "generated": "acc8a6807640666502350228105f29dbbd45ce4b8412d7f85d8d9823764a8771",
+    "metadata": "4b8ae84d839161fae31904137ffaed2814d666af8782cc35598e0e7dd12eac98"
+  }
+}
