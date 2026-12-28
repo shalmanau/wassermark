@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "lang": "ru",
+    "documents": 50,
+    "sentences": 1050,
+    "distinct": 189,
+    "library": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "sentencepiece": "0.2.3"
+    },
+    "para": {
+      "processed": 189,
+      "elapsed": 341.97201157699965,
+      "empty": 0
+    },
+    "forward": {
+      "processed": 189,
+      "elapsed": 66.86933872599911,
+      "empty": 0
+    },
+    "roundtrip": {
+      "processed": 167,
+      "elapsed": 55.36324712500209,
+      "empty": 0
+    }
+  },
+  "sha256": "d6c93d089809213a201043bb648f942f7d23aacc6125ef0ce4464cb08c400512",
+  "transformations": {
+    "middle": {
+      "n": 50,
+      "changed": 50,
+      "mean_distance": 0.019022148343854132,
+      "mean_cosine": 0.9977309155464172,
+      "median_worst_sentence": 0.9517720937728882,
+      "numbers": 50
+    },
+    "para": {
+      "n": 50,
+      "changed": 50,
+      "mean_distance": 0.46526971031746206,
+      "mean_cosine": 0.967595419883728,
+      "median_worst_sentence": 0.9133270978927612,
+      "numbers": 50
+    },
+    "forward": {
+      "n": 50,
+      "changed": 50,
+      "mean_distance": 1.187816432448045,
+      "mean_cosine": 0.9051381123065948,
+      "median_worst_sentence": 0.49696534872055054,
+      "numbers": 50
+    },
+    "roundtrip": {
+      "n": 50,
+      "changed": 50,
+      "mean_distance": 0.42447712611666266,
+      "mean_cosine": 0.9583842611312866,
+      "median_worst_sentence": 0.8545560836791992,
+      "numbers": 50
+    }
+  },
+  "detection": {
+    "0.01": {
+      "clean": {
+        "right": 27
+      },
+      "middle": {
+        "silent": 27
+      },
+      "para": {
+        "silent": 26,
+        "wrong": 1
+      },
+      "forward": {
+        "silent": 26,
+        "wrong": 1
+      },
+      "roundtrip": {
+        "silent": 26,
+        "wrong": 1
+      }
+    },
+    "0.001": {
+      "clean": {
+        "right": 23
+      },
+      "middle": {
+        "silent": 23
+      },
+      "para": {
+        "silent": 23
+      },
+      "forward": {
+        "silent": 23
+      },
+      "roundtrip": {
+        "silent": 23
+      }
+    }
+  }
+}
