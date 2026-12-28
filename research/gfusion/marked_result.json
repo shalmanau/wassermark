@@ -1,0 +1,951 @@
+{
+  "metadata": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "revision": "dc4fe9eac8c6cb86f383e8ced76afccf4f23df06",
+    "dtype": "float16",
+    "block": 32,
+    "gamma": 0.7,
+    "temperature": 0.75,
+    "top": 64,
+    "limit": 288,
+    "questions": "f18cd0aed9299fab10e9b61ac6529b78f2b049ec4cd2ea8f06ebf55dc6b3f1f0",
+    "initial": [
+      {
+        "name": "Tesla T4",
+        "free": 15526068224,
+        "peak_allocated": 0,
+        "peak_reserved": 0
+      },
+      {
+        "name": "Tesla T4",
+        "free": 15526068224,
+        "peak_allocated": 0,
+        "peak_reserved": 0
+      }
+    ],
+    "vocab": "GFusion",
+    "arms": [
+      "plain",
+      "local",
+      "local8"
+    ],
+    "inspect_s": 4.993454262,
+    "shapes": {
+      "tensors": 5113,
+      "parameters": 10672534016,
+      "buffers": 1600,
+      "weight_bytes": [
+        10330337792,
+        11014733440
+      ],
+      "weight_download_bytes": 21345700848,
+      "kv_bytes_per_device": 357826560,
+      "budget_tokens": 1120,
+      "ordinary": 128000,
+      "vocab": 128256,
+      "prompt_lengths": [
+        1008,
+        1006,
+        1004
+      ],
+      "rope_interleave": true,
+      "prompt_sha256": "4793eb1f7ab7ac8c2a5d216e33fe23e826fd95b28444b0067f050f2c22445075"
+    },
+    "shards": [
+      {
+        "name": "model-00001-of-00014.safetensors",
+        "fetch_s": 142.967153592,
+        "load_s": 1.6063127560000225,
+        "tensors": 13,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 14125170688,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1384120320
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00002-of-00014.safetensors",
+        "fetch_s": 231.445738177,
+        "load_s": 1.5649217640000188,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 13235978240,
+            "peak_allocated": 2210486272,
+            "peak_reserved": 2273312768
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00003-of-00014.safetensors",
+        "fetch_s": 219.63260398599994,
+        "load_s": 1.484423062000019,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 11489050624,
+            "peak_allocated": 3845100544,
+            "peak_reserved": 4020240384
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00004-of-00014.safetensors",
+        "fetch_s": 207.03349071299988,
+        "load_s": 1.5334721880001325,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 9740025856,
+            "peak_allocated": 5479714816,
+            "peak_reserved": 5769265152
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00005-of-00014.safetensors",
+        "fetch_s": 212.27497266299997,
+        "load_s": 1.6006185450000885,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 8003584000,
+            "peak_allocated": 7114329088,
+            "peak_reserved": 7505707008
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00006-of-00014.safetensors",
+        "fetch_s": 198.2021111900001,
+        "load_s": 1.634905708999895,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 6256656384,
+            "peak_allocated": 8748943360,
+            "peak_reserved": 9252634624
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00007-of-00014.safetensors",
+        "fetch_s": 254.119726421,
+        "load_s": 1.515564255000072,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 14127267840,
+            "peak_allocated": 1379926016,
+            "peak_reserved": 1382023168
+          }
+        ]
+      },
+      {
+        "name": "model-00008-of-00014.safetensors",
+        "fetch_s": 276.759651308,
+        "load_s": 1.4748426609999115,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 13372293120,
+            "peak_allocated": 2078427136,
+            "peak_reserved": 2136997888
+          }
+        ]
+      },
+      {
+        "name": "model-00009-of-00014.safetensors",
+        "fetch_s": 244.0174259009998,
+        "load_s": 1.6297469930000261,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 11635851264,
+            "peak_allocated": 3713041408,
+            "peak_reserved": 3873439744
+          }
+        ]
+      },
+      {
+        "name": "model-00010-of-00014.safetensors",
+        "fetch_s": 213.8357492959999,
+        "load_s": 1.5476410039996154,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 9886826496,
+            "peak_allocated": 5347655680,
+            "peak_reserved": 5622464512
+          }
+        ]
+      },
+      {
+        "name": "model-00011-of-00014.safetensors",
+        "fetch_s": 218.11347128600028,
+        "load_s": 1.5647083860003477,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 8139898880,
+            "peak_allocated": 6982269952,
+            "peak_reserved": 7369392128
+          }
+        ]
+      },
+      {
+        "name": "model-00012-of-00014.safetensors",
+        "fetch_s": 204.13030897999988,
+        "load_s": 1.5933859540000412,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 6403457024,
+            "peak_allocated": 8616884224,
+            "peak_reserved": 9105833984
+          }
+        ]
+      },
+      {
+        "name": "model-00013-of-00014.safetensors",
+        "fetch_s": 184.8571094230001,
+        "load_s": 1.6018828200003554,
+        "tensors": 408,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 4656529408,
+            "peak_allocated": 10251498496,
+            "peak_reserved": 10852761600
+          }
+        ]
+      },
+      {
+        "name": "model-00014-of-00014.safetensors",
+        "fetch_s": 108.03928902300004,
+        "load_s": 0.8188317880003524,
+        "tensors": 204,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 4509728768,
+            "peak_allocated": 10383557632,
+            "peak_reserved": 10999562240
+          },
+          {
+            "name": "Tesla T4",
+            "free": 3788308480,
+            "peak_allocated": 11068805632,
+            "peak_reserved": 11720982528
+          }
+        ]
+      }
+    ],
+    "ready_s": 2942.965287205,
+    "loaded": [
+      {
+        "name": "Tesla T4",
+        "free": 4509728768,
+        "peak_allocated": 10383557632,
+        "peak_reserved": 10999562240
+      },
+      {
+        "name": "Tesla T4",
+        "free": 3788308480,
+        "peak_allocated": 11068805632,
+        "peak_reserved": 11720982528
+      }
+    ],
+    "widths": [
+      1376,
+      1376,
+      1376,
+      1376,
+      1376,
+      1376
+    ],
+    "peak_kib": 2797568,
+    "elapsed_s": 3731.565725973
+  },
+  "groups": {
+    "plain": {
+      "metrics": {
+        "local": {
+          "clean": {
+            "n": 6,
+            "0.01": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "0.01": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        },
+        "local8": {
+          "clean": {
+            "n": 6,
+            "0.01": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "0.01": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 6,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "0.01": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "0.01": {
+              "accepted": 1,
+              "refused": 29,
+              "started": 0,
+              "retained": 0
+            },
+            "0.001": {
+              "accepted": 0,
+              "refused": 30,
+              "started": 0,
+              "retained": 0
+            }
+          }
+        }
+      },
+      "quality": {
+        "natural": 3,
+        "correct": 1,
+        "complete": 5,
+        "prose": 6,
+        "strict": 1,
+        "words": 362,
+        "in_range": 0
+      },
+      "budget": {
+        "length": 530,
+        "computed": 536,
+        "calls": 322,
+        "prefill": 198,
+        "commits": 12,
+        "eos": 6,
+        "incomplete_utf8": 0,
+        "simultaneous": 347,
+        "ready_before": 267,
+        "ready": 428,
+        "off_prefix": 108,
+        "units": 442,
+        "raced": 0,
+        "aligned": 0,
+        "seconds": 217.17160811800022,
+        "sampled_s": 0.26578964399732286,
+        "hidden_or_eos": 6,
+        "all_calls": 532,
+        "tokens_per_call_all": 0.9962406015037594,
+        "entropy_per_decision": 0.6232991564701701,
+        "tokens_per_call": 1.6459627329192548,
+        "ms_per_bpe": 409.75775116603813,
+        "peak_bytes": [
+          10750150656,
+          11500033024
+        ],
+        "median_ms": {
+          "presence": 0.6724125,
+          "payload": 0.989096
+        }
+      },
+      "gate": {
+        "checks": {
+          "language": false,
+          "unready": true,
+          "grouped": true
+        },
+        "passed": false
+      }
+    },
+    "local": {
+      "metrics": {
+        "local": {
+          "clean": {
+            "n": 6,
+            "0.01": {
+              "accepted": 5,
+              "refused": 1,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4
+            }
+          },
+          "typed": {
+            "n": 6,
+            "0.01": {
+              "accepted": 5,
+              "refused": 1,
+              "started": 5,
+              "retained": 5
+            },
+            "0.001": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4
+            }
+          },
+          "sub": {
+            "n": 30,
+            "0.01": {
+              "accepted": 21,
+              "refused": 9,
+              "started": 25,
+              "retained": 21
+            },
+            "0.001": {
+              "accepted": 17,
+              "refused": 13,
+              "started": 20,
+              "retained": 17
+            }
+          },
+          "forced": {
+            "n": 30,
+            "0.01": {
+              "accepted": 23,
+              "refused": 7,
+              "started": 25,
+              "retained": 23
+            },
+            "0.001": {
+              "accepted": 18,
+              "refused": 12,
+              "started": 20,
+              "retained": 18
+            }
+          },
+          "ins": {
+            "n": 30,
+            "0.01": {
+              "accepted": 24,
+              "refused": 6,
+              "started": 25,
+              "retained": 24
+            },
+            "0.001": {
+              "accepted": 18,
+              "refused": 12,
+              "started": 20,
+              "retained": 18
+            }
+          },
+          "del": {
+            "n": 30,
+            "0.01": {
+              "accepted": 22,
+              "refused": 8,
+              "started": 25,
+              "retained": 22
+            },
+            "0.001": {
+              "accepted": 17,
+              "refused": 13,
+              "started": 20,
+              "retained": 17
+            }
+          }
+        }
+      },
+      "quality": {
+        "natural": 3,
+        "correct": 3,
+        "complete": 6,
+        "prose": 6,
+        "strict": 2,
+        "words": 418,
+        "in_range": 0,
+        "strict_and_readable": {
+          "0.01": 2,
+          "0.001": 1
+        }
+      },
+      "budget": {
+        "length": 626,
+        "computed": 632,
+        "calls": 401,
+        "prefill": 198,
+        "commits": 15,
+        "eos": 6,
+        "incomplete_utf8": 0,
+        "simultaneous": 387,
+        "ready_before": 341,
+        "ready": 530,
+        "off_prefix": 101,
+        "units": 517,
+        "raced": 448,
+        "aligned": 442,
+        "seconds": 255.01303563000056,
+        "sampled_s": 6.890687873007664,
+        "hidden_or_eos": 6,
+        "all_calls": 614,
+        "tokens_per_call_all": 1.019543973941368,
+        "entropy_per_decision": 0.6213373101200166,
+        "tokens_per_call": 1.5610972568578554,
+        "ms_per_bpe": 407.3690665015983,
+        "peak_bytes": [
+          10741237760,
+          11493217280
+        ],
+        "median_ms": {
+          "presence": 0.7907175,
+          "payload": 0.9015015
+        }
+      },
+      "gate": {
+        "checks": {
+          "language": false,
+          "unready": true,
+          "grouped": true,
+          "clean": true,
+          "forced": true
+        },
+        "passed": false
+      }
+    },
+    "local8": {
+      "metrics": {
+        "local8": {
+          "clean": {
+            "n": 6,
+            "exact": 5,
+            "correct_bits": 45,
+            "ties": 0,
+            "0.01": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4,
+              "exact": 4,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4,
+              "exact": 4,
+              "wrong": 0
+            }
+          },
+          "typed": {
+            "n": 6,
+            "exact": 5,
+            "correct_bits": 45,
+            "ties": 0,
+            "0.01": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4,
+              "exact": 4,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 4,
+              "refused": 2,
+              "started": 4,
+              "retained": 4,
+              "exact": 4,
+              "wrong": 0
+            }
+          },
+          "sub": {
+            "n": 30,
+            "exact": 24,
+            "correct_bits": 216,
+            "ties": 0,
+            "0.01": {
+              "accepted": 21,
+              "refused": 9,
+              "started": 20,
+              "retained": 20,
+              "exact": 21,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 18,
+              "refused": 12,
+              "started": 20,
+              "retained": 18,
+              "exact": 18,
+              "wrong": 0
+            }
+          },
+          "forced": {
+            "n": 30,
+            "exact": 25,
+            "correct_bits": 219,
+            "ties": 0,
+            "0.01": {
+              "accepted": 20,
+              "refused": 10,
+              "started": 20,
+              "retained": 20,
+              "exact": 20,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 15,
+              "refused": 15,
+              "started": 20,
+              "retained": 15,
+              "exact": 15,
+              "wrong": 0
+            }
+          },
+          "ins": {
+            "n": 30,
+            "exact": 25,
+            "correct_bits": 225,
+            "ties": 0,
+            "0.01": {
+              "accepted": 21,
+              "refused": 9,
+              "started": 20,
+              "retained": 20,
+              "exact": 21,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 19,
+              "refused": 11,
+              "started": 20,
+              "retained": 19,
+              "exact": 19,
+              "wrong": 0
+            }
+          },
+          "del": {
+            "n": 30,
+            "exact": 25,
+            "correct_bits": 219,
+            "ties": 0,
+            "0.01": {
+              "accepted": 20,
+              "refused": 10,
+              "started": 20,
+              "retained": 20,
+              "exact": 20,
+              "wrong": 0
+            },
+            "0.001": {
+              "accepted": 18,
+              "refused": 12,
+              "started": 20,
+              "retained": 18,
+              "exact": 18,
+              "wrong": 0
+            }
+          }
+        }
+      },
+      "quality": {
+        "natural": 2,
+        "correct": 2,
+        "complete": 6,
+        "prose": 6,
+        "strict": 1,
+        "words": 581,
+        "in_range": 2,
+        "strict_and_readable": {
+          "0.01": 1,
+          "0.001": 1
+        }
+      },
+      "budget": {
+        "length": 850,
+        "computed": 856,
+        "calls": 537,
+        "prefill": 198,
+        "commits": 22,
+        "eos": 6,
+        "incomplete_utf8": 0,
+        "simultaneous": 536,
+        "ready_before": 461,
+        "ready": 710,
+        "off_prefix": 146,
+        "units": 713,
+        "raced": 612,
+        "aligned": 603,
+        "seconds": 316.3318654430004,
+        "sampled_s": 13.06993327601549,
+        "hidden_or_eos": 6,
+        "all_calls": 757,
+        "tokens_per_call_all": 1.1228533685601056,
+        "entropy_per_decision": 0.6588778058680705,
+        "tokens_per_call": 1.5828677839851024,
+        "ms_per_bpe": 372.15513581529467,
+        "peak_bytes": [
+          10760767488,
+          11510256640
+        ],
+        "median_ms": {
+          "presence": 1.3172685,
+          "payload": 1.3377585
+        }
+      },
+      "gate": {
+        "checks": {
+          "language": false,
+          "unready": true,
+          "grouped": true,
+          "full": true,
+          "clean": true,
+          "forced": true,
+          "false_clean": true,
+          "false_edited": true
+        },
+        "passed": false
+      }
+    }
+  },
+  "ratings_sha256": "6c6fe55d5d45e551e59343f1dd2e6176e2fa2628b2b17922f1c1cf1b7bf91175",
+  "run_sha256": "2dd9f523e8a53dba7b3221bd677f3fce991a3c913ad97ca30a52584ace0bab96"
+}
