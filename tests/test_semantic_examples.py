@@ -108,3 +108,28 @@ def test_paired_prompts(matcher):
         assert list(describe(matches.triples)) == [(label["domain"], label["index"])]
         if row["arm"] == "marked":
             assert matches.pvalue(book_mask(book(label["key_seed"]))) == Fraction(1, 1024)
+
+
+def test_blind_packets(tmp_path):
+    import json
+    from research.semantic_examples.blind import assignment, collect, prepare
+    from research.semantic_examples.gpu_data import make
+    outputs = []
+    for model in ("ar", "fast"):
+        path = tmp_path / (model + ".jsonl")
+        path.write_text("".join(json.dumps(dict(**r, text=model))+"\n" for r in make()[0]))
+        outputs.append(path)
+    prepare(*outputs, tmp_path)
+    for reader, keys in assignment().items():
+        work = tmp_path / reader
+        safe = json.loads((work / "input.json").read_text())
+        assert len(keys) == len(safe) == 12
+        assert sum("marked" in k for k in keys) == 6 and sum("fast" in k for k in keys) == 6
+        assert all(set(r) == {"id", "question", "text"} for r in safe)
+        assert all(sum(f"s13-{d:02d}" in k for k in keys) == 2 for d in range(6))
+        grades = [dict(id=i, answers=True, calculation=True, natural=True,
+                       complete=bool(i), repetitive=False) for i in range(len(keys))]
+        (work / "grades.json").write_text(json.dumps(grades))
+        (work / "ru.json").write_text(json.dumps([{"id":r["id"],"text":"текст"} for r in safe]))
+    readings = collect(tmp_path)
+    assert len(readings) == 24 and sum(s["good"] for s in readings.values()) == 22
