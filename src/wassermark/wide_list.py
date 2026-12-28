@@ -11,7 +11,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 import itertools
-from math import factorial, gcd, isfinite
+from math import comb, factorial, gcd, isfinite
 import operator
 import unicodedata
 
@@ -374,11 +374,12 @@ class WideList:
         }
         self.ranker = ranker
 
-    def _order(self, items, *, writing):
+    def _order(self, items, *, writing, allow_drop=False):
         if isinstance(items, (str, bytes)):
             raise ValueError("pass a sequence of individual text items")
         n = len(items)
-        _size(n)
+        if not (allow_drop and n == MIN_ITEMS - 1):
+            _size(n)
         plain = [canonical(x) for x in items]
         if writing and len(set(plain)) != n:
             raise ValueError("encoding needs distinct normalized items")
@@ -407,3 +408,201 @@ class WideList:
             raise ValueError("alpha must be in (0, 1]")
         ranks = self._order(items, writing=False)
         return _read(self._positions[len(items)][ranks], float(alpha), soft)
+
+    def decode_edits(self, items: Sequence[str], alpha: float = .01, *,
+                     soft: bool = True) -> WideHit:
+        """S4d: use instead of decode when entire items may be missing.
+
+        With no other edits, the original message is always in the candidate
+        set after at most one deletion/replacement (two for 20-24 inputs).
+        Ambiguity or a strict threshold can result in abstention. For larger
+        changes the optional approximate rule can make mistakes.
+        """
+        if not 0 < alpha <= 1:
+            raise ValueError("alpha must be in (0, 1]")
+        ranks = self._order(items, writing=False, allow_drop=True)
+        return _read_edits(self._positions, ranks, float(alpha), soft)
+
+
+@lru_cache(maxsize=MAX_ITEMS)
+def _channels(m):
+    """Each tuple is (original length, deleted count, remaining edits)."""
+    if not MIN_ITEMS - 1 <= m <= MAX_ITEMS:
+        raise ValueError("invalid observed length")
+    return tuple((n, n - m, (2 if n >= 20 else 1) - (n - m))
+                 for n in range(max(MIN_ITEMS, m), min(MAX_ITEMS, m + 2) + 1)
+                 if n - m <= (2 if n >= 20 else 1))
+
+
+def _ulam_ball(m, errors):
+    if errors == 0:
+        return 1
+    if errors == 1:
+        return _ball(m)
+    if errors == 2 and m >= 4:
+        return _ball(m) + (comb(m, 2) - m) ** 2 + comb(m - 1, 2) ** 2
+    raise ValueError("only radii zero through two are supported")
+
+
+@lru_cache(maxsize=MAX_ITEMS)
+def _masses(m):
+    """Nested bounds on the number of accepted orders under the uniform null."""
+    center = 0 if m < MIN_ITEMS else _size(m)
+    short = full = center
+    for n, d, e in _channels(m):
+        ways = comb(n, d) * _ulam_ball(m, e) - int(d == 0)
+        short += SHORT * ways
+        full += _size(n) * ways
+    return center, short, full
+
+
+@lru_cache(maxsize=64)
+def _masks(n, d):
+    removed = np.asarray(list(itertools.combinations(range(n), d)), dtype=np.int16)
+    keep = np.ones((len(removed), n), dtype=bool)
+    keep[np.arange(len(removed))[:, None], removed] = False
+    retained = np.nonzero(keep)[1].reshape(len(removed), n - d).astype(np.int16)
+    removed.setflags(write=False)
+    retained.setflags(write=False)
+    return removed, retained
+
+
+def _complete(subsequences, n):
+    """All active words containing a given subsequence with <=2 lost values."""
+    subsequences = np.asarray(subsequences, dtype=np.int16)
+    losses = n - subsequences.shape[1]
+    result = set()
+    for mirror in ((False, True) if n == 13 else (False,)):
+        y = _reflect(subsequences) if mirror else subsequences
+        gaps = np.empty_like(y)
+        gaps[:, 0] = y[:, 0] % 3
+        gaps[:, 1:] = (y[:, 1:] - y[:, :-1] - 1) % 3
+        for row in np.flatnonzero(gaps.sum(axis=1) <= losses):
+            # No run of missing symbols is long enough to wrap modulo 3.
+            address = np.arange(y.shape[1]) + np.cumsum(gaps[row])
+            filled = np.full(n, -1, dtype=np.int16)
+            filled[address] = y[row]
+            holes = np.flatnonzero(filled < 0)
+            absent = set(range(n)).difference(y[row])
+            for assignment in itertools.permutations(absent):
+                if any((v - i) % 3 for v, i in zip(assignment, holes)):
+                    continue
+                filled[holes] = assignment
+                label = _index(_reflect(filled) if mirror else filled)
+                if label is not None:
+                    result.add(label)
+    return result
+
+
+def _candidate_labels(positions, ranks):
+    m = len(ranks)
+    result = set()
+    for n, d, e in _channels(m):
+        if d == 0 and e == 1:
+            label, _ = _hard(positions[n][ranks])
+            if label is not None:
+                result.add(label)
+            continue
+        _, original = _masks(n, d)
+        _, survivors = _masks(m, e)
+        z = positions[n][original[:, ranks]]
+        partial = z[:, survivors].reshape(-1, m - e)
+        result.update(_complete(partial, n))
+    return result
+
+
+@lru_cache(maxsize=MAX_ITEMS)
+def _short_inverse(n):
+    codes = np.stack([_code(n, i) for i in range(SHORT)])
+    result = np.argsort(codes, axis=1).astype(np.int16)
+    result.setflags(write=False)
+    return result
+
+
+def _drop_distances(tau, ranks):
+    """Minimum half-footrule over all deletion masks, for 257 short labels."""
+    n, m = len(tau), len(ranks)
+    removed, original = _masks(n, n - m)
+    given = _short_inverse(n)[:, tau]
+    actual = given[:, original[:, ranks]]
+    compact = actual.copy()
+    for k in range(n - m):
+        compact -= (actual > given[:, removed[:, k], None])
+    compact -= np.arange(m, dtype=np.int16)
+    np.abs(compact, out=compact)
+    return compact.sum(axis=2, dtype=np.int16).min(axis=1) // 2
+
+
+def _approximate_edits(positions, ranks):
+    m = len(ranks)
+    prefix = _footrule(m)
+    options = []
+    for n, d, e in _channels(m):
+        if d:
+            distances = _drop_distances(positions[n], ranks)
+        else:
+            idx = np.arange(m, dtype=np.int16)
+            rank = np.empty(m, dtype=np.int16)
+            rank[positions[m][ranks]] = idx
+            delta = rank[_book(m)]
+            delta -= idx
+            np.abs(delta, out=delta)
+            distances = delta.sum(axis=1, dtype=np.int16) // 2
+        for start, part in ((0, distances[:SHORT]), (SHORT, distances[SHORT:])):
+            if not len(part):
+                continue
+            h = int(part.min())
+            hits = set(map(int, start + np.flatnonzero(part == h)))
+            extra = prefix[h] - (_intersection(m, h) if e else 1)
+            options.append((len(part) * comb(n, d) * extra, hits))
+    best = min(cost for cost, _ in options)
+    labels = set().union(*(hits for cost, hits in options if cost == best))
+    mass = _masses(m)[2] + len(options) * best
+    return labels, min(1., mass / factorial(m))
+
+
+def _pure_drop_mass(m):
+    return _masses(m)[1] + LONG * sum(comb(n, d) for n, d, _ in _channels(m)
+                                      if n >= 13 and d > 0)
+
+
+def _pure_drop(positions, ranks, label):
+    m = len(ranks)
+    for n, d, _ in _channels(m):
+        if not d or n < 13:
+            continue
+        _, original = _masks(n, d)
+        inverse = np.argsort(_code(n, label))
+        surviving = inverse[positions[n][original[:, ranks]]]
+        if np.any(np.all(np.diff(surviving, axis=1) > 0, axis=1)):
+            return True
+    return False
+
+
+def _read_edits(positions, ranks, alpha, soft):
+    m = len(ranks)
+    labels = _candidate_labels(positions, ranks)
+    center, short, full = _masses(m)
+    if len(labels) > 1:
+        return WideHit(False, None, None, 1., "ambiguous", None, None, "ambiguous")
+    if len(labels) == 1:
+        label = next(iter(labels))
+        if (m >= MIN_ITEMS and label < _size(m) and
+                np.array_equal(_code(m, label), positions[m][ranks])):
+            p, mode = center / factorial(m), "center"
+        elif label >= SHORT and _pure_drop(positions, ranks, label):
+            p, mode = _pure_drop_mass(m) / factorial(m), "corrected"
+        else:
+            p, mode = (short if label < SHORT else full) / factorial(m), "corrected"
+    elif soft:
+        labels, p = _approximate_edits(positions, ranks)
+        if len(labels) > 1:
+            return WideHit(False, None, None, p, "ambiguous", None, None, "ambiguous")
+        label = next(iter(labels))
+        mode = "approximate"
+    else:
+        return WideHit(False, None, None, 1., "outside", None, None, "outside")
+    value, bits = _parse(label)
+    if p <= alpha:
+        return WideHit(True, value, bits, p, mode, value, bits, mode)
+    return WideHit(False, None, None, p, "threshold", value, bits, mode)

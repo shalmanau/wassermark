@@ -114,3 +114,108 @@ def test_soft_against_scalar_bruteforce():
         index, p, _ = w._soft(y)
         assert index == expected
         assert p == min(1., (k*w._ball(n)+(2 if n >= 13 else 1)*cost)/factorial(n))
+
+
+def _lis(x):
+    from bisect import bisect_left
+    ends = []
+    for v in x:
+        k = bisect_left(ends, v)
+        if k == len(ends):
+            ends.append(v)
+        else:
+            ends[k] = v
+    return len(ends)
+
+
+@pytest.mark.parametrize("m", range(4, 9))
+def test_ulam_balls(m):
+    histogram = Counter(m - _lis(pi) for pi in itertools.permutations(range(m)))
+    for e in range(3):
+        assert w._ulam_ball(m, e) == sum(histogram[i] for i in range(e+1))
+
+
+@pytest.mark.parametrize("m", [9, 10, 11])
+def test_drop_reader_against_every_template(m):
+    rng = np.random.default_rng([541120, m])
+    ch = w.WideList(2027)
+    for it in range(4):
+        ranks = rng.permutation(m)
+        if it:
+            n = max(m, 10)
+            code = w._code(n, [0, 256, 91][it-1])
+            r = np.argsort(code)[ch._positions[n]]
+            ranks = np.argsort(r[:m])
+        labels = set()
+        for n in range(max(m, 10), m+2):
+            for label, code in enumerate(w._book(n)):
+                relative = np.argsort(code)[ch._positions[n]]
+                for keep in itertools.combinations(range(n), m):
+                    if _lis(relative[np.array(keep)][ranks]) >= n-1:
+                        labels.add(label)
+        assert labels == w._candidate_labels(ch._positions, ranks)
+
+
+@pytest.mark.parametrize("n,d", [(12, 1), (13, 1), (20, 2), (24, 2)])
+def test_compressed_distances(n, d):
+    ranks = np.random.default_rng(632).permutation(n-d)
+    tau = w.WideList(2039)._positions[n]
+    y = w._drop_distances(tau, ranks)
+    for label in [0, 44, 131, 256]:
+        pi = np.argsort(w._code(n, label))[tau]
+        scores = []
+        for keep in itertools.combinations(range(n), n-d):
+            values = pi[np.array(keep)][ranks]
+            relative = np.argsort(np.argsort(values))
+            scores.append(np.abs(relative - np.arange(n-d)).sum()//2)
+        assert y[label] == min(scores)
+
+
+@pytest.mark.parametrize("n", [10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24])
+def test_edits_never_substitute_message(n):
+    rng = np.random.default_rng([541122, n])
+    channel = w.WideList(2053)
+    budget = 1 if n < 20 else 2
+    inputs = [f"Label {i:03d}" for i in range(n)]
+    for label in [0, 1, 256] + ([257, 65792] if n >= 13 else []):
+        value, bits = w._parse(label)
+        written = channel.encode(inputs, value, bits)
+        chosen = rng.choice(n, budget, replace=False)
+        for d in range(budget+1):
+            rows = written.copy()
+            for i in chosen[d:]:
+                rows[i] = rows[0] if i % 2 else "Arbitrary new words"
+            rows = [item for i, item in enumerate(rows) if i not in chosen[:d]]
+            ranks = channel._order(rows, writing=False, allow_drop=True)
+            assert label in w._candidate_labels(channel._positions, ranks)
+            result = channel.decode_edits(rows)
+            assert result.reason == "ambiguous" or (
+                result.detected and (result.value, result.bits) == (value, bits)
+            )
+
+
+def test_search_masses():
+    assert w._masses(12) == (257, 257*(122+13), 257*122+65793*13)
+    assert w._masses(13) == (65793, 65793+257*(144+14), 65793*(145+14))
+    assert max(w._masses(m)[2]/factorial(m) for m in range(9, 25)) < .01
+
+
+def test_pure_drop_tier_uses_whole_family():
+    assert w._pure_drop_mass(13) == 65793 + 257*158 + 65536*14
+    assert w._pure_drop_mass(13) / factorial(13) < .001 < w._masses(13)[2] / factorial(13)
+    for m in range(9, 25):
+        a, b, d = w._masses(m)
+        assert 0 <= a <= b <= w._pure_drop_mass(m) <= d
+    for n in (13, 14, 20, 24):
+        c = w.WideList(541128)
+        label = 1200
+        source = [f"Position {i:02d}" for i in range(n)]
+        rows = c.encode(source, *w._parse(label))
+        for d in range(1, (2 if n >= 20 else 1)+1):
+            read = rows[:-d]
+            ranks = c._order(read, writing=False)
+            assert w._pure_drop(c._positions, ranks, label)
+            hit = c.decode_edits(read, alpha=.001)
+            if hit.mode == "corrected":
+                assert hit.p == w._pure_drop_mass(n-d)/factorial(n-d)
+                assert hit.detected == (n > 13)
