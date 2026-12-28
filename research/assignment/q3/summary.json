@@ -1,0 +1,911 @@
+{
+  "experiment": "q3",
+  "timing": {
+    "ar-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4282705,
+          0.4970926
+        ],
+        "read_cpu_ms": [
+          0.6001544999999999,
+          0.67137455
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4185155,
+          0.4969939499999998
+        ],
+        "read_cpu_ms": [
+          0.6483909999999999,
+          0.7473162499999998
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.364541,
+          0.4660628499999999
+        ],
+        "read_cpu_ms": [
+          0.30967900000000004,
+          0.39328615
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.10306299999999999,
+          0.16372754999999997
+        ],
+        "read_cpu_ms": [
+          0.065342,
+          0.10843239999999991
+        ]
+      }
+    },
+    "ar-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.387775,
+          1.2134690499999996
+        ],
+        "read_cpu_ms": [
+          0.527032,
+          1.6006833999999999
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.39867600000000003,
+          1.0650533499999995
+        ],
+        "read_cpu_ms": [
+          0.6064944999999999,
+          1.0911798999999998
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.261428,
+          0.5883875
+        ],
+        "read_cpu_ms": [
+          0.22200399999999998,
+          0.48995259999999996
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.102337,
+          0.20128449999999976
+        ],
+        "read_cpu_ms": [
+          0.0635745,
+          0.09995964999999997
+        ]
+      }
+    },
+    "mdlm-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.6344555000000001,
+          3.9804594999999847
+        ],
+        "read_cpu_ms": [
+          0.619128,
+          4.244383299999997
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.3934985,
+          0.8069713499999998
+        ],
+        "read_cpu_ms": [
+          0.6300239999999999,
+          1.1598987999999997
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.2858985,
+          0.6139662499999998
+        ],
+        "read_cpu_ms": [
+          0.216696,
+          0.4400644499999999
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.079263,
+          0.3765112499999996
+        ],
+        "read_cpu_ms": [
+          0.047671,
+          0.20852459999999987
+        ]
+      }
+    },
+    "mdlm-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.353539,
+          1.2286303499999947
+        ],
+        "read_cpu_ms": [
+          0.4587605,
+          2.5527533499999993
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.5629245,
+          4.50908554999999
+        ],
+        "read_cpu_ms": [
+          0.7679435,
+          6.0224404999999885
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.277126,
+          0.5435150999999998
+        ],
+        "read_cpu_ms": [
+          0.237417,
+          0.42759289999999933
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.083559,
+          0.40514474999999833
+        ],
+        "read_cpu_ms": [
+          0.049187499999999995,
+          0.2725510999999987
+        ]
+      }
+    }
+  },
+  "counts": {
+    "ar": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            32,
+            0,
+            0
+          ],
+          "en_swap": [
+            25,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            1,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            21,
+            0,
+            0
+          ],
+          "de_swap": [
+            16,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            19,
+            0,
+            0
+          ],
+          "ru_swap": [
+            10,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            30,
+            0,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            26,
+            0,
+            0
+          ],
+          "de_swap": [
+            27,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            23,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            31,
+            0,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            20,
+            0,
+            0
+          ],
+          "de_swap": [
+            27,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            17,
+            0,
+            0
+          ],
+          "ru_swap": [
+            27,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            28,
+            0,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            18,
+            0,
+            0
+          ],
+          "de_swap": [
+            30,
+            0,
+            0
+          ],
+          "ru": [
+            30,
+            0,
+            0
+          ],
+          "ru_delete": [
+            19,
+            0,
+            0
+          ],
+          "ru_swap": [
+            27,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": false,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            16,
+            0,
+            0
+          ],
+          "en_swap": [
+            24,
+            1,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            31,
+            0,
+            0
+          ],
+          "de_delete": [
+            9,
+            0,
+            0
+          ],
+          "de_swap": [
+            23,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            9,
+            0,
+            0
+          ],
+          "ru_swap": [
+            21,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "mdlm": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            28,
+            0,
+            0
+          ],
+          "en_swap": [
+            24,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            31,
+            1,
+            0
+          ],
+          "de_delete": [
+            20,
+            0,
+            0
+          ],
+          "de_swap": [
+            17,
+            1,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            17,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            31,
+            0,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            25,
+            0,
+            0
+          ],
+          "de_swap": [
+            27,
+            1,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            23,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            27,
+            1,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            22,
+            0,
+            0
+          ],
+          "de_swap": [
+            29,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            20,
+            0,
+            0
+          ],
+          "ru_swap": [
+            29,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            27,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            24,
+            0,
+            0
+          ],
+          "de_swap": [
+            30,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            23,
+            0,
+            0
+          ],
+          "ru_swap": [
+            30,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            17,
+            0,
+            0
+          ],
+          "en_swap": [
+            27,
+            1,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            14,
+            0,
+            0
+          ],
+          "de_swap": [
+            22,
+            1,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            11,
+            0,
+            0
+          ],
+          "ru_swap": [
+            23,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "inputs": {
+    "ar-completion.npz": "40b47b1b805b13f768ad1a1aae55f7e9f7dab53da910fbbb004dcb09660b55d8",
+    "ar-text.npz": "9e02a9135b44d55296611f822bb6aa5abd8c1c349142467d4127852944321e9e",
+    "mdlm-completion.npz": "bc7e6049338177c78cea4717e6b19e1f89e36835fa304be9629b5c70fb2de3f4",
+    "mdlm-text.npz": "57a00b88f00a359fc92b760b750c2fc65307fdd847b53b1dd96d449c4d8335b4"
+  },
+  "paired_order_checks": 0,
+  "runtime": {
+    "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+    "inputs": {
+      "ar.jsonl": "bfa0f835c0df398f606e08458e40cf0844076a5a2387cd8a88f73cd09bf78eaa",
+      "mdlm.jsonl": "965c58c94aa9263be8698a82192dd1ce017c52aa2de0a2e59d825c5c358ffecb"
+    },
+    "generation": {
+      "system": "Turn the science question and its supplied correct answer into one complete English statement of at most 18 words. Preserve the fact. Output only the statement.",
+      "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+      "start_offset": 48,
+      "batch": 8,
+      "seed_base": 41017,
+      "options": {
+        "max_new_tokens": 32,
+        "top_k": 64,
+        "temperature": 0.3,
+        "stop_at_eos": true
+      },
+      "diffusion": {
+        "block_size": 16,
+        "steps": 32
+      },
+      "device": "cpu",
+      "threads": 2,
+      "python": "3.13.18",
+      "torch": "2.11.0+cpu",
+      "transformers": "4.57.6",
+      "families": {
+        "ar": {
+          "n": 384,
+          "nonempty": 384,
+          "ended": 380,
+          "mean_repeat3_bpe": 0.0010482247786935284,
+          "any_repeat3_bpe": 5,
+          "answer_present": 341,
+          "bare_answer": 3,
+          "copied_question": 23,
+          "over_18_words": 18,
+          "mean_new_word_fraction": 0.06415018636925081,
+          "visible_tokens": 5507,
+          "computed_tokens": 8776,
+          "seconds": 659.6453467140004,
+          "visible_tokens_per_second": 8.348425449270463,
+          "computed_tokens_per_second": 13.304118711239802,
+          "formal_gate": true,
+          "dtype": "torch.float32",
+          "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+          "fetch_and_load_seconds": 31.98554311600003,
+          "sample_sha256": "bfa0f835c0df398f606e08458e40cf0844076a5a2387cd8a88f73cd09bf78eaa",
+          "warmup_seconds": 10.912942832999988,
+          "peak_rss_process_kib": 4926376
+        },
+        "mdlm": {
+          "n": 384,
+          "nonempty": 384,
+          "ended": 384,
+          "mean_repeat3_bpe": 0.0018563885379505542,
+          "any_repeat3_bpe": 10,
+          "answer_present": 351,
+          "bare_answer": 0,
+          "copied_question": 8,
+          "over_18_words": 42,
+          "mean_new_word_fraction": 0.10947384536750587,
+          "visible_tokens": 6587,
+          "computed_tokens": 12288,
+          "seconds": 10097.282995387006,
+          "visible_tokens_per_second": 0.6523537077260589,
+          "computed_tokens_per_second": 1.2169610384906349,
+          "formal_gate": true,
+          "dtype": "torch.float32",
+          "revision": "c8d24a3f4adaeef46881b450e1bf7d1005203bd7",
+          "fetch_and_load_seconds": 23.11350715900005,
+          "sample_sha256": "965c58c94aa9263be8698a82192dd1ce017c52aa2de0a2e59d825c5c358ffecb",
+          "warmup_seconds": 195.728037351,
+          "peak_rss_process_kib": 5184160
+        }
+      }
+    },
+    "experiment": "q3",
+    "environment": {
+      "experiment": "q3",
+      "batch": 24,
+      "packages": {
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sentencepiece": "0.2.3",
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2",
+        "sacremoses": "0.1.1"
+      },
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "input": {
+        "ar.jsonl": "bfa0f835c0df398f606e08458e40cf0844076a5a2387cd8a88f73cd09bf78eaa",
+        "mdlm.jsonl": "965c58c94aa9263be8698a82192dd1ce017c52aa2de0a2e59d825c5c358ffecb"
+      },
+      "source": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4"
+    },
+    "mt": {
+      "de": {
+        "seconds": 438.0810042129997,
+        "unique": 1344,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-de",
+          "6183067f769a302e3861815543b9f312c71b0ca4"
+        ]
+      },
+      "ru": {
+        "seconds": 512.8267350839997,
+        "unique": 1344,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-ru",
+          "bb09c99d180016eac6819df3dae68edb1690fdee"
+        ]
+      }
+    },
+    "outputs": {
+      "questions.npy": "ebd225dc4dc96f845735f660169862049dbc90c6bbb5974088e9d646d9772309",
+      "ar-completion.npz": "40b47b1b805b13f768ad1a1aae55f7e9f7dab53da910fbbb004dcb09660b55d8",
+      "ar-text.npz": "9e02a9135b44d55296611f822bb6aa5abd8c1c349142467d4127852944321e9e",
+      "mdlm-completion.npz": "bc7e6049338177c78cea4717e6b19e1f89e36835fa304be9629b5c70fb2de3f4",
+      "mdlm-text.npz": "57a00b88f00a359fc92b760b750c2fc65307fdd847b53b1dd96d449c4d8335b4"
+    },
+    "embedding": {
+      "seconds": 100.38800083398746,
+      "unique": 4231,
+      "rows": 4992
+    }
+  }
+}
