@@ -1,0 +1,236 @@
+{
+  "metadata_single": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "device": "cpu",
+    "gpu": null,
+    "batch": 24,
+    "variants": 1,
+    "examples": 120,
+    "sources": {
+      "distilgpt2": [
+        "distilbert/distilgpt2",
+        "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      ],
+      "mdlm": [
+        "kuleshov-group/mdlm-no_flashattn-fp32-owt",
+        "60054720485e8aa080d5d2f3eaebafe1b829afb9"
+      ],
+      "minilm": [
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+      ],
+      "en-de": [
+        "Helsinki-NLP/opus-mt-en-de",
+        "6183067f769a302e3861815543b9f312c71b0ca4"
+      ],
+      "en-ru": [
+        "Helsinki-NLP/opus-mt-en-ru",
+        "bb09c99d180016eac6819df3dae68edb1690fdee"
+      ]
+    }
+  },
+  "method": "Warm generation and EN feature wall time. Excludes model load, translation, and I/O.",
+  "models": {
+    "distilgpt2": {
+      "k1": {
+        "generation_s": 102.89439603899973,
+        "examples": 120,
+        "variants": 1,
+        "embedding_en_s": 6.312716692999857,
+        "generated_tokens": 3840,
+        "tokens_per_second": 37.31981670356991,
+        "peak_allocated_mib": null,
+        "batch_seconds": [
+          19.802233882999644,
+          19.020090009999876,
+          25.004727223999907,
+          21.719970817000103,
+          17.347051908999674
+        ],
+        "batch_median_s": 19.802233882999644,
+        "batch_q95_s": 24.347775942599945
+      },
+      "k4": {
+        "generation_s": 190.61903922800002,
+        "examples": 120,
+        "variants": 4,
+        "embedding_en_s": 31.703890804000366,
+        "generated_tokens": 15360,
+        "tokens_per_second": 80.5795688731169,
+        "peak_allocated_mib": null,
+        "batch_seconds": [
+          9.237872912000057,
+          10.528313327999967,
+          8.525285093999855,
+          8.2242125759999,
+          9.945528173999946,
+          8.558754303000114,
+          6.607575629999928,
+          6.890058784000075,
+          8.19967583399989,
+          9.221734890999869,
+          12.603904332999946,
+          10.298219726999832,
+          13.275520150000148,
+          7.8380525049999505,
+          11.678978801999847,
+          9.088712636000082,
+          9.915685143000019,
+          7.736989381000058,
+          9.249810391999972,
+          12.994069800000034
+        ],
+        "batch_median_s": 9.229803901499963,
+        "batch_q95_s": 13.00814231750004
+      },
+      "observed_generation_ratio_k4_over_k1": 1.8525696885936362,
+      "batch_median_ratio_k4_over_k1": 0.46609912578720797,
+      "estimated_total_from_components": {
+        "h1": {
+          "variants": 1,
+          "selection_median_ms_per_list": 0.402153,
+          "estimated_sender_s": 109.21113426199959,
+          "estimated_sender_over_k1_generation": 1.0613904980851012,
+          "detection_median_ms_per_list_after_embedding": 0.4054925
+        },
+        "gaps": {
+          "variants": 4,
+          "selection_median_ms_per_list": 102.7225685,
+          "estimated_sender_s": 223.35015571700038,
+          "estimated_sender_over_k1_generation": 2.1706736646021487,
+          "detection_median_ms_per_list_after_embedding": 0.42757100000000003
+        },
+        "inversions": {
+          "variants": 4,
+          "selection_median_ms_per_list": 69.131189,
+          "estimated_sender_s": 223.0142419220004,
+          "estimated_sender_over_k1_generation": 2.1674090184413157,
+          "detection_median_ms_per_list_after_embedding": 0.542818
+        },
+        "trend": {
+          "variants": 4,
+          "selection_median_ms_per_list": 42.083293,
+          "estimated_sender_s": 222.74376296200037,
+          "estimated_sender_over_k1_generation": 2.164780313959708,
+          "detection_median_ms_per_list_after_embedding": 0.3083055
+        },
+        "dispersion": {
+          "variants": 4,
+          "selection_median_ms_per_list": 0.11166799999999999,
+          "estimated_sender_s": 222.32404671200038,
+          "estimated_sender_over_k1_generation": 2.160701216689523,
+          "detection_median_ms_per_list_after_embedding": 0.3028075
+        },
+        "h5": {
+          "variants": 4,
+          "selection_median_ms_per_list": 41.3205685,
+          "estimated_sender_s": 222.7361357170004,
+          "estimated_sender_over_k1_generation": 2.164706187036439,
+          "detection_median_ms_per_list_after_embedding": 1.2213445
+        }
+      }
+    },
+    "mdlm": {
+      "k1": {
+        "generation_s": 303.3950257440001,
+        "examples": 120,
+        "variants": 1,
+        "embedding_en_s": 7.43486316399958,
+        "generated_tokens": 3840,
+        "tokens_per_second": 12.656766506251591,
+        "peak_allocated_mib": null,
+        "batch_seconds": [
+          63.13649815900044,
+          59.86526899199998,
+          65.92764214300041,
+          59.47796923900023,
+          54.986650331999954
+        ],
+        "batch_median_s": 59.86526899199998,
+        "batch_q95_s": 65.36941334620042
+      },
+      "k4": {
+        "generation_s": 1903.8381643520001,
+        "examples": 120,
+        "variants": 4,
+        "embedding_en_s": 41.408350393000546,
+        "generated_tokens": 15360,
+        "tokens_per_second": 8.067912644890175,
+        "peak_allocated_mib": null,
+        "batch_seconds": [
+          73.568407105,
+          60.97961120299988,
+          65.65881262800008,
+          76.46940350400018,
+          65.93077469799982,
+          73.86267285699978,
+          75.27875505700013,
+          97.06290870700013,
+          104.02708094299987,
+          117.84158091900008,
+          100.48949726000001,
+          100.43749012100034,
+          102.91370847799999,
+          122.39221166200014,
+          111.51811904299984,
+          118.43774986900007,
+          127.93762798300031,
+          116.50003256100035,
+          90.56358897900009,
+          101.96787401199981
+        ],
+        "batch_median_s": 100.46349369050017,
+        "batch_q95_s": 122.66948247805014
+      },
+      "observed_generation_ratio_k4_over_k1": 6.275113310389038,
+      "batch_median_ratio_k4_over_k1": 1.6781598977518246,
+      "estimated_total_from_components": {
+        "h1": {
+          "variants": 1,
+          "selection_median_ms_per_list": 0.40313350000000003,
+          "estimated_sender_s": 310.8339202429997,
+          "estimated_sender_over_k1_generation": 1.024518841338145,
+          "detection_median_ms_per_list_after_embedding": 0.3508065
+        },
+        "gaps": {
+          "variants": 4,
+          "selection_median_ms_per_list": 50.733072,
+          "estimated_sender_s": 1945.7538454650007,
+          "estimated_sender_over_k1_generation": 6.413268776221785,
+          "detection_median_ms_per_list_after_embedding": 0.37308949999999996
+        },
+        "inversions": {
+          "variants": 4,
+          "selection_median_ms_per_list": 40.004341,
+          "estimated_sender_s": 1945.6465581550008,
+          "estimated_sender_over_k1_generation": 6.4129151537135165,
+          "detection_median_ms_per_list_after_embedding": 0.44159550000000003
+        },
+        "trend": {
+          "variants": 4,
+          "selection_median_ms_per_list": 42.156656,
+          "estimated_sender_s": 1945.6680813050007,
+          "estimated_sender_over_k1_generation": 6.412986094724982,
+          "detection_median_ms_per_list_after_embedding": 0.3060905
+        },
+        "dispersion": {
+          "variants": 4,
+          "selection_median_ms_per_list": 0.106832,
+          "estimated_sender_s": 1945.2475830650008,
+          "estimated_sender_over_k1_generation": 6.411600118672907,
+          "detection_median_ms_per_list_after_embedding": 0.2763565
+        },
+        "h5": {
+          "variants": 4,
+          "selection_median_ms_per_list": 50.802749000000006,
+          "estimated_sender_s": 1945.7545422350006,
+          "estimated_sender_over_k1_generation": 6.4132710727986595,
+          "detection_median_ms_per_list_after_embedding": 1.3934475000000002
+        }
+      }
+    }
+  }
+}
