@@ -448,3 +448,91 @@ def test_random_key_fpr_variance_accepts_equal_opposite_and_zero_directions():
         # Two rejections on g1>z, one on g1<-z, none on the remaining keys.
         exact = 5*alpha/16-(3*alpha/4)**2
         assert sample["fixed_rows_fpr_key_sd"]**2 == pytest.approx(exact, abs=1e-12)
+
+
+def test_sensitivity_paired_resampling_order_and_ties():
+    import numpy as np
+    pytest.importorskip("transformers")
+    from research.diffusion.sensitivity import paired_bootstrap
+
+    z = np.random.default_rng(42)
+    d = z.normal(size=(4, 3, 10))
+    c = z.normal(size=(4, 3, 21))
+    d[:3], c[:3] = d[0], c[0]
+    p, q = np.arange(10), np.arange(21)+100
+    a = paired_bootstrap(d, c, p, q, draws=72)
+    b = paired_bootstrap(d[..., ::-1], c[..., ::-1], p[::-1], q[::-1], draws=72)
+    assert a == b
+    assert a["intervals_usable"] and a["skipped"] == 0
+    assert all(v == pytest.approx(1/3) for v in a["strongest_control_frequency"].values())
+    assert a["h2_minus_best"] == pytest.approx(a["d"]["h2"] - a["d"]["unigram"])
+    with pytest.raises(ValueError, match="Duplicated"):
+        paired_bootstrap(d, c, p*0, q)
+    with pytest.raises(ValueError, match="Constant calibration"):
+        paired_bootstrap(d, 0*c, p, q)
+
+
+def test_sensitivity_blank_detection_preserves_denominators():
+    import numpy as np
+    pytest.importorskip("transformers")
+    from research.diffusion.sensitivity import audit_point, score_groups
+
+    class Detector:
+        @staticmethod
+        def score(texts, language):
+            return np.array([len(t.strip()) for t in texts]), 0
+
+    def row(en, de):
+        return dict(en=en, de=de, cut=en)
+    pools = dict(calibration=[row("ab", "abc"), row("cd", "xy")],
+                 negative=[row(" ", "abc"), row("z", "")],
+                 marked=[row("abc", "def"), row(" ", "abc"), row("z", "")])
+    scores, blanks = score_groups(Detector(), pools)
+    item = dict(view="de", threshold_from="en", nominal_fpr=0.4,
+                threshold_strict_gt=2, tpr=dict(k=2, n=3), fpr=dict(k=1, n=2))
+    changes = audit_point(item, scores, blanks)
+    assert changes == dict(tpr=dict(previous=2, abstaining=1, n=3),
+                           fpr=dict(previous=1, abstaining=0, n=2))
+    with pytest.raises(ValueError, match="threshold"):
+        audit_point(dict(item, threshold_strict_gt=3), scores, blanks)
+    with pytest.raises(ValueError, match="numerator"):
+        audit_point(dict(item, tpr=dict(k=2, n=2)), scores, blanks)
+
+
+def test_sensitivity_web_sequences_short_and_unordered(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+    pytest.importorskip("transformers")
+    from research.diffusion.sensitivity import web_fragments, DATA, digest
+
+    class Tok:
+        def encode(self, text):
+            return SimpleNamespace(ids=list(text))
+
+        def decode(self, ids):
+            return "".join(ids)
+
+    path = tmp_path / "c4.json"
+    path.write_text("".join(json.dumps(dict(natural_text=s))+"\n" for s in ("a"*36, "", "xyz")))
+    with pytest.raises(ValueError, match="C4 version"):
+        web_fragments(path, [2, 0, 1], Tok())
+    monkeypatch.setitem(DATA, "processed_c4.json", ("", digest(path)))
+    texts, counts = web_fragments(path, [2, 0, 1], Tok())
+    assert texts == ["xyz", "a"*32, ""]
+    assert counts == dict(n=3, blank=1, short=2, replacement_char=0)
+    with pytest.raises(ValueError, match="Missing"):
+        web_fragments(path, [1, 1], Tok())
+
+
+def test_presentation_filters_keep_every_original_observation():
+    pytest.importorskip("transformers")
+    from research.diffusion.quality_sensitive import flags
+
+    items = [dict(en="ABC", de="XYZ", repeat3=n/30, retokenized_changed=False)
+             for n in (0, 6, 7, 0, 0, 0, 0)]
+    items[3]["en"] = "\ufffd"
+    items[4]["en"] = " "
+    items[5]["de"] = "\ufffd"
+    items[6]["retokenized_changed"] = True
+    assert flags(items, 'en').sum(-1).tolist() == [7, 5, 4, 3, 2]
+    assert flags(items, 'de').sum(-1).tolist() == [7, 4, 3, 2, 1]
