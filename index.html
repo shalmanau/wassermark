@@ -9,15 +9,14 @@ body{max-width:780px;margin:1.75rem auto;padding:0 1.1rem}a{color:#1059a1}h1{fon
 summary{cursor:pointer;color:#154e7f;font-weight:550;padding:.6rem 0}details{border-top:1px solid #d5dfe6}details p{margin-top:0}td:not(:first-child),th:not(:first-child){text-align:right}td:nth-child(2){font-weight:650}th{vertical-align:bottom}td,th{overflow-wrap:normal}@media(max-width:500px){table{font-size:13px}td,th{padding:.32rem .24rem}th:nth-child(2){max-width:79px}td:first-child{overflow-wrap:anywhere}table{hyphens:auto}td:not(:first-child){white-space:nowrap}}
 </style>
 <main>
-<small>НПК · Исследовательский журнал · 28.12.2026 · 21:29 Минск</small>
+<small>НПК · Исследовательский журнал · 28.12.2026 · 21:42 Минск</small>
 <h1>Wassermark</h1>
 <p>Можно ли распознать метку языковой модели после перевода или пересказа, не заставляя модель заново писать ответ?</p>
 <!-- blockers -->
-<p class="alert" role="alert">Задержка вычислений. Два запуска на GPU остаются в очереди Kaggle. Оба эксперимента идут на местном CPU. Действий от вас не требуется.</p>
 <section class="state" aria-label="Статус">
 <strong>Идёт исследование</strong>
-<p>В демо можно проверить три метода и увидеть вклад каждой фразы. Идут испытания Qwen 0.6B, 1.5B и 7B, а также кодирование 266 400 пар для независимой проверки.</p>
-<small>Тестов пройдено — 274 · Новые результаты появятся здесь автоматически.</small>
+<p>Запущен токенный эксперимент на GPU. Проверяем три пары Qwen и готовим независимый тест на 266 400 парах. Начали отдельную проверку передачи сообщений в тексте.</p>
+<small>Тестов пройдено — 337 · Новые результаты появятся здесь автоматически.</small>
 </section>
 <h2><a href="demo.html">Попробовать метку на 12 вопросах →</a></h2>
 <p>Выберите русский перевод и нажмите «Убрать 3». Откройте карту, чтобы увидеть вклад каждого вопроса. В этом примере при английском пересказе и потере трёх вопросов H8 сохраняет сигнал на уровне 1%, а H5b его теряет. Проверка выполняется в браузере.</p>
@@ -56,6 +55,9 @@ summary{cursor:pointer;color:#154e7f;font-weight:550;padding:.6rem 0}details{bor
 <details><summary>Как влияет выбор порога · 5 000 повторов</summary>
 <p>Заново выбирали списки для настройки порога и для проверки. При переводе с удалением выигрыш над простым назначением составил 59,1 процентного пункта в среднем по трём ключам. Центральные 95% повторов дали от 49,3 до 63,2 пункта. Для сортировки интервал от −8,9 до +11,9 пункта включает ноль. Убедительного преимущества над ней здесь нет. <a href="https://github.com/shalmanau/wassermark/blob/main/research/assignment/uncertainty.json">Расчёты</a></p></details>
 </details>
+<details><summary>Первые генерации на Tesla T4 · 10 списков на модель</summary>
+<p>Один детектор H8 после перевода на немецкий нашёл 10/10 меток у DistilGPT2 и 9/10 у диффузионной MDLM. Если дополнительно удалить три пункта — 7/10 и 8/10. В трёх списках DistilGPT2 встречаются пустые ответы. Если отклонять такие списки, у этой модели остаётся 7/10 после перевода и 5/10 после обеих правок. У MDLM пустых ответов нет.</p>
+<p>У обеих моделей 0 ложных тревог из 10 после перевода. Для проверки уровня 1% такой выборки мало. <a href="https://github.com/shalmanau/wassermark/blob/main/research/assignment/C1_RESULTS.md">Скорость, качество и сравнение</a></p></details>
 <h2>Проверка моделей Qwen</h2>
 <p>Сколько из 24 ответов SciQ полностью верны по оценке ассистента со скрытыми названиями моделей. Метку на этом этапе не встраивали.</p>
 <div class="scroll"><table><thead><tr><th>Модель и задание</th><th>Обычная</th><th>Диф&shy;фузион&shy;ная</th></tr></thead><tbody>
@@ -71,13 +73,14 @@ summary{cursor:pointer;color:#154e7f;font-weight:550;padding:.6rem 0}details{bor
 <details><summary>Новизна · какие идеи уже известны</summary><p>Порядок смысловых единиц используют и другие исследователи. Проверяем вклад назначения карточек по смыслу, связи соседних позиций и суммирования по возможным пропускам. <a href="https://github.com/shalmanau/wassermark/blob/main/research/smooth/PRIOR.md">Ближайшие работы</a></p></details>
 <details><summary>Пересказ · 193 пары списков на PAWS-X</summary><p>На 193 списках из 12 переформулированных фраз сортировка H1 обнаружила все метки. При одновременной потере трёх фраз — 190 при одной ложной тревоге. Простое назначение по позициям нашло 24. Высокое лексическое сходство в PAWS-X облегчает задачу. <a href="https://github.com/shalmanau/wassermark/blob/main/research/semantic/RESULTS.md">Сравнение</a></p></details>
 <details><summary>Семантический выбор · 97,81% в дайджестах, 5,83% в упрощениях</summary>
-<p>При выборе одной из четырёх разных новостей и удалении двух пунктов из двенадцати найдено 97,81% меток при 0,81% ложных тревог. У SemField — 93,13% при 1,56%. На четырёх вариантах упрощения одной фразы ASSET после перевода осталось 5,83% обнаружений при номинальном 1%. Содержание и условия заметно отличаются. <a href="https://github.com/shalmanau/wassermark/tree/main/research/dispersion">Опыты</a></p></details>
+<p>При выборе одной из четырёх разных новостей и удалении двух пунктов из двенадцати найдено 97,81% меток при 0,81% ложных тревог. У SemField — 93,13% при 1,56%. На четырёх вариантах упрощения одной фразы ASSET после перевода осталось 5,83% обнаружений при номинальном 1%. При замене заголовков описаниями тех же событий доля обнаружений упала до 3,54%. <a href="https://github.com/shalmanau/wassermark/tree/main/research/dispersion">Опыты</a></p></details>
 <details><summary>Токены · корреляция между языками 0,706</summary>
 <p>На 2 056 парах WMT16 корреляция оценок английского и немецкого текста составила 0,706 для двустороннего обучения, 0,445 для одностороннего и 0,121 для Unigram. После исключения общих фрагментов слов в ASSET корреляция упала до 0,037. Пока это свойство словаря. Долю обнаружений проверяем отдельно. <a href="https://github.com/shalmanau/wassermark/blob/main/research/diffusion/wmt16.json">Данные</a></p></details>
 <details><summary>Ложные тревоги · 16 190 заголовков, 1 024 ключа</summary>
 <p>Для спортивных новостей AG News при целевом 1% 95-й процентиль ошибок по ключам снизился с 3,19% до 1,36% после настройки порога на той же теме. При настройке на бизнесе он вырос до 3,90%. <a href="https://github.com/shalmanau/wassermark/blob/main/research/methods/news.json">Данные</a></p></details>
 <details><summary>Модели · три пары Qwen</summary>
 <p>Запустили обе версии Qwen3 0.6B и Qwen2.5 1.5B. У Fast-dLLM v2 совпали 42 токена ответа при сверке с кодом авторов. На четырёх масках совпали все оценки токенов нашего адаптера и кода авторов диффузионной модели. У трёх пар совпадают все 151 643 обычных токена и 151 387 правил объединения словаря. Сопоставляем Qwen3 0.6B с <a href="https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1">MDLM</a>, Qwen2.5 1.5B и 7B с <a href="https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_7B">Fast-dLLM v2</a>. Диффузионные модели дополнительно обучены, поэтому способ декодирования не единственное отличие.</p></details>
+<details><summary>Стеганография · можно ли прочитать сообщение</summary><p>Проверяем передачу нескольких бит как порядком пунктов, так и выбором формулировки. Будем считать долю верно восстановленных сообщений, ошибки отдельных битов и заметность изменения порядка. Равномерно перемешанный список и осмысленная авторская последовательность требуют разных проверок.</p></details>
 <footer><a href="https://github.com/shalmanau/wassermark">Код</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/LOG.md">Журнал</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/PROTOCOL.md">Протокол</a> · <a href="https://github.com/shalmanau/wassermark/blob/main/research/SOURCES.md">Источники</a>
 <p>Результат детектора сам по себе не доказывает авторство текста.</p></footer>
 </main><script src="refresh.js"></script></html>
