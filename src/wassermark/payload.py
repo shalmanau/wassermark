@@ -7,10 +7,16 @@ templates, but needs neither the original items nor their initial count.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+from itertools import permutations
+from math import factorial
 from operator import index
 
 import numpy as np
-from scipy.special import log_ndtr, ndtr, ndtri
+from scipy.special import log_ndtr, ndtr, ndtri, stdtr
+
+from .conditional import _exact_linear
 
 from .fractional import place_rows, position_map, represent
 
@@ -225,3 +231,193 @@ def conditional_rates(z, bits, alpha, code="paired", *, noise=None):
         return dict(fer=1-success, ber=ber, detect=detect, joint=success * detect)
     detect = 1 - (test < threshold) * (1 - alpha) ** ((q - 1) / q)
     return dict(fer=1-success, ber=ber, detect=detect, joint=success * (z >= threshold))
+
+
+# S1r. Exact group ranks for paired words. See research/payload/RANK_THEORY.md.
+
+@lru_cache(maxsize=32)
+def rank_size(count, variant="auto"):
+    m = index(count)
+    if not 3 <= m <= 12:
+        raise ValueError("the rank pilot supports 3 to 12 items")
+    if variant == "full" or (variant == "auto" and (m <= 9 or m % 2)):
+        return factorial(m)
+    if variant in ("auto", "alternating", "halves") and m % 2 == 0:
+        return 2 * factorial(m//2)**2
+    raise ValueError("a two-block permutation group requires an even length")
+
+
+@lru_cache(maxsize=6)
+def _small_orders(k):
+    if not 2 <= k <= 6:
+        raise ValueError("invalid block size")
+    arr = np.asarray(list(permutations(range(k))), dtype=np.int16)
+    arr.setflags(write=False)
+    return arr
+
+
+def _group_counts(cost, target, eps, variant):
+    """Count both tails, including near ties, over two blocks and their swap."""
+    m = len(cost)
+    ids = np.arange(m)
+    a, b = np.split(ids, 2) if variant == "halves" else (ids[::2], ids[1::2])
+    table = _small_orders(m//2)
+    high = low = 0
+    for first, last in ((a, b), (b, a)):
+        left = cost[a, first[table]].sum(axis=1)
+        right = np.sort(cost[b, last[table]].sum(axis=1))
+        high += int((len(right) - np.searchsorted(right, target - eps - left)).sum())
+        low += int(np.searchsorted(right, target + eps - left, side="right").sum())
+    return high, low
+
+
+def order_rank(cost, variant="auto"):
+    """Descending rank of the diagonal under position permutations, or None.
+
+    Compute both tails to detect exact or numerical ties. The target order
+    must belong to both. If another order hits both, abstain conservatively.
+    """
+    a = np.asarray(cost, dtype=float)
+    if a.ndim != 2 or a.shape[0] != a.shape[1] or not np.isfinite(a).all():
+        raise ValueError("need a finite square assignment matrix")
+    m = len(a)
+    size = rank_size(m, variant)
+    target = float(a.trace())
+    tol = 128 * m * np.finfo(float).eps * max(1., abs(target), float(np.max(np.abs(a))))
+    if size == factorial(m):
+        hi = _exact_linear(a, 1., target - tol)
+        lo = _exact_linear(-a, 1., -target - tol)
+    else:
+        hi, lo = _group_counts(a, target, tol, variant)
+    if not 1 <= hi <= size or not 1 <= lo <= size or hi + lo <= size:
+        raise ArithmeticError("the observed assignment must belong to both tails")
+    return hi if hi + lo == size + 1 else None
+
+
+def _rank_shape(size, bits):
+    if index(size) <= 0 or size % 2:
+        raise ValueError("need a positive even group order")
+    return size // 2, template_count(bits, "paired")
+
+
+def rank_pvalue(r, size, bits, *, both_nulls=False):
+    """Dictionary p-value given the *smaller* of all signed ranks."""
+    b, q = _rank_shape(size, bits)
+    if not 0 <= index(r) <= b:
+        raise ValueError("the minimum signed rank is out of range")
+    if both_nulls:
+        return min(1., q * r / b)
+    if r == b:
+        return 1.
+    return float(-np.expm1(q * np.log1p(-r/b)))
+
+
+@lru_cache(maxsize=256)
+def rank_cutoff(alpha, size, bits, *, both_nulls=False):
+    """Largest acceptable signed rank. Use exact integer comparisons."""
+    b, q = _rank_shape(size, bits)
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be strictly between zero and one")
+    target = Fraction(str(alpha))
+    if both_nulls:
+        return int(target * b / q)
+    high, low = b, 0
+    bound = (target.denominator - target.numerator) * b**q
+    while high - low > 1:
+        mid = (low + high) // 2
+        if (b-mid)**q * target.denominator >= bound:
+            low = mid
+        else:
+            high = mid
+    return low
+
+
+def conditional_rank_rates(ranks, size, bits, alpha, *, both_nulls=False):
+    """Conditional rates, averaging independent rivals and random priorities."""
+    b, q = _rank_shape(size, bits)
+    a = np.asarray(ranks)
+    if a.dtype.kind not in "iu" or not a.size or np.any(a < 1) or np.any(a > size):
+        raise ValueError("expected integer target ranks from one to the group order")
+    a = a.astype(np.int64)
+    h = rank_cutoff(alpha, size, bits, both_nulls=both_nulls)
+    r = np.minimum(a, size + 1 - a)
+    if q == 1:
+        selected = np.ones_like(r, dtype=float)
+    else:
+        remaining = b - r + 1
+        with np.errstate(divide="ignore"):
+            gap = -np.expm1(q * np.log1p(-1./remaining))
+        selected = np.clip((b / q) * (remaining / b)**q * gap, 0., 1.)
+    correct = selected * (a <= b)
+    opposite = selected * (a > b)
+    detection = 1 - (r > h) * (1 - h/b)**(q-1)
+    return dict(fer=1-correct, ber=(1-correct+opposite)/2, detect=detection,
+                joint=correct * (r <= h))
+
+
+@dataclass(frozen=True)
+class RankReading:
+    word: int | None
+    rank: int | None
+    group_order: int
+    pvalue: float
+    tied_pairs: int
+
+
+def decode_ranked(x, templates, bits, priority, *, variant="auto", both_nulls=False):
+    """Read paired words by group rank and a precommitted tie priority.
+
+    A smaller priority number wins. Use a fresh independent random permutation
+    of 0..q-1. Set both_nulls=True for the additional fixed-key guarantee under
+    a uniform, key-independent observed order.
+    """
+    g = _matrices(templates, bits, "paired", "smooth")
+    priority = np.asarray(priority)
+    if priority.shape != (len(g),) or not np.array_equal(np.sort(priority), np.arange(len(g))):
+        raise ValueError("need one unique priority from 0 to q-1 per template")
+    u = vectors(x)
+    size = rank_size(len(x), variant)
+    refused = RankReading(None, None, size, 1., 0)
+    if u is None:
+        return refused
+    if u.shape[1] != g.shape[2]:
+        raise ValueError("template dimension must match embeddings")
+    c = basis(len(u))
+    fields = u @ g.transpose(0, 2, 1)
+    ranks = [order_rank(c @ y.T, variant) for y in fields]
+    if None in ranks:
+        return refused
+    ranks = np.asarray(ranks)
+    r = np.minimum(ranks, size + 1 - ranks)
+    lo = int(r.min())
+    tied = np.flatnonzero(r == lo)
+    k = int(tied[priority[tied].argmin()])
+    word = k if ranks[k] <= size // 2 else _size(bits) - 1 - k
+    pv = rank_pvalue(lo, size, bits, both_nulls=both_nulls)
+    return RankReading(word, lo, size, pv, len(tied))
+
+
+@lru_cache(maxsize=32)
+def _spherical_axes(count):
+    c = basis(count)
+    _, s, vh = np.linalg.svd(c, full_matrices=False)
+    rank = int(np.sum(s > np.finfo(float).eps * max(c.shape) * s[0]))
+    v = vh[:rank].T
+    return v, c @ v, (count-1)*rank
+
+
+def spherical_scores(fields):
+    """Turn directional cosines into marginal N(0,1) scores at a fresh key."""
+    t = np.asarray(fields, dtype=float)
+    if t.ndim < 2 or t.shape[-2] < 3 or t.shape[-1] != 6 or not np.isfinite(t).all():
+        raise ValueError("expected a batch of finite U6 tables of length 3 or more")
+    v, c, d = _spherical_axes(t.shape[-2])
+    w = (t - t.mean(axis=-2, keepdims=True)) @ v
+    scale = np.linalg.norm(w, axis=(-2, -1)) * np.linalg.norm(c)
+    if np.any(scale <= 1e-12):
+        raise ValueError("undefined zero-radius score")
+    cosine = (w * c).sum(axis=(-2, -1)) / scale
+    cosine = np.clip(cosine, -1 + np.finfo(float).eps, 1 - np.finfo(float).eps)
+    student = cosine * np.sqrt((d-1) / (1 - cosine*cosine))
+    tail = np.maximum(stdtr(d-1, -np.abs(student)), np.finfo(float).tiny)
+    return -np.sign(cosine) * ndtri(tail)

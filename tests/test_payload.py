@@ -117,3 +117,85 @@ def test_one_bit_and_antipodes():
         np.testing.assert_allclose(result["ber"] + result["ber"][::-1], 1.)
         assert np.all(result["joint"] <= result["detect"])
         assert np.all(result["joint"] <= 1 - result["fer"] + 1e-14)
+
+
+def _group(n, variant):
+    if variant == "full":
+        return np.asarray(list(permutations(range(n))))
+    labels = np.arange(n) % 2 if variant == "alternating" else np.arange(n) // (n//2)
+    return np.asarray([a for a in permutations(range(n))
+                       if np.all(labels[list(a)] == labels) or np.all(labels[list(a)] != labels)])
+
+
+@pytest.mark.parametrize("variant", ["full", "alternating", "halves"])
+def test_subgroup_exhaustive_and_complement(variant):
+    rng = np.random.default_rng(5521)
+    for n in (4, 6):
+        group = _group(n, variant)
+        size = len(group)
+        assert p.rank_size(n, variant) == size
+        for _ in range(10):
+            cost = rng.normal(size=(n, n))
+            scores = cost[np.arange(n), group].sum(axis=1)
+            truth = np.count_nonzero(scores >= cost.trace())
+            assert p.order_rank(cost, variant) == truth
+            assert p.order_rank(-cost, variant) == size + 1 - truth
+        assert p.order_rank(np.zeros((n, n)), variant) is None
+        # The full set of group ranks is uniform on every generic orbit.
+        rank = [p.order_rank(cost[:, ix], variant) for ix in group]
+        np.testing.assert_array_equal(np.sort(rank), np.arange(1, size+1))
+
+
+@pytest.mark.parametrize("both", [True, False])
+def test_rank_cutoffs_numerical(both):
+    for bits in (1, 4, 8):
+        for size in (6, 720, 362880, 1036800, 479001600):
+            for alpha in (.001, .01, .5):
+                h = p.rank_cutoff(alpha, size, bits, both_nulls=both)
+                assert p.rank_pvalue(h, size, bits, both_nulls=both) <= alpha + 1e-14
+                assert p.rank_pvalue(h+1, size, bits, both_nulls=both) > alpha - 1e-14
+    assert p.rank_cutoff(.01, 720, 4, both_nulls=both) == 0
+
+
+def test_rank_decoding_priority_and_ties():
+    rng = np.random.default_rng(5519)
+    x = rng.normal(size=(12, 14))
+    g = p.draw_templates(rng, 4, 14)
+    for a in range(16):
+        ix = p.encode(x, g, a, 4)
+        result = p.decode_ranked(x[ix], g, 4, rng.permutation(8))
+        assert result.word == a and result.rank == 1
+        assert result.group_order == 2 * 720**2
+    g = np.repeat(g[:1], 2, axis=0)
+    ix = p.encode(x, g, 0, 2)
+    assert p.decode_ranked(x[ix], g, 2, [0, 1]).word == 0
+    assert p.decode_ranked(x[ix], g, 2, [1, 0]).word == 1
+    assert p.decode_ranked(x[ix], g, 2, [1, 0]).tied_pairs == 2
+    with pytest.raises(ValueError):
+        p.decode_ranked(x, g, 2, [1, 1])
+    assert p.decode_ranked(x, np.zeros_like(g), 2, [1, 0]).word is None
+
+
+def test_discrete_ties_integrate_to_one():
+    # A true template with an unmarked rank is symmetric with its rivals.
+    for size in (6, 8, 24, 720):
+        for bits in (1, 2, 4, 8):
+            for both in (True, False):
+                rates = p.conditional_rank_rates(np.arange(1, size+1), size, bits, .8,
+                                                 both_nulls=both)
+                prob = 1 / (1 << bits)
+                assert abs(rates["fer"].mean() - (1 - prob)) < 1e-10
+                assert abs(rates["ber"].mean() - .5) < 1e-10
+                assert abs(rates["joint"].mean() - prob * rates["detect"].mean()) < 1e-10
+                assert rates["detect"].mean() <= .8 + 1e-12
+
+
+def test_spherical_symmetry():
+    rng = np.random.default_rng(5517)
+    for m in (3, 6, 9, 12):
+        y = rng.normal(size=(100, m, 6))
+        z = p.spherical_scores(y)
+        np.testing.assert_allclose(z, -p.spherical_scores(-y), atol=1e-12)
+        np.testing.assert_allclose(z, p.spherical_scores(5*y + 21), atol=1e-12)
+    with pytest.raises(ValueError):
+        p.spherical_scores(np.zeros((3, 6)))
