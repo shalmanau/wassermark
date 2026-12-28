@@ -1,31 +1,9 @@
 """Finite spaces of worked examples. All experiment seeds are public."""
 from __future__ import annotations
 
-from dataclasses import dataclass
-from operator import mul
+from wassermark.quantities import Domain
 
 import numpy as np
-
-
-@dataclass(frozen=True)
-class Domain:
-    name: str
-    x: range
-    y: range
-    tags: tuple[str, str, str]
-    display: tuple[str, str, str]
-    factors: tuple[int, int, int] = (1, 1, 1)
-
-    def values(self, index: int) -> tuple[int, int, int]:
-        if not 0 <= index < len(self.x) * len(self.y):
-            raise IndexError(index)
-        u, v = divmod(int(index), len(self.y))
-        a, b = self.x[u], self.y[v]
-        return a, b, a * b
-
-    def quantities(self, index: int) -> tuple[tuple[str, int], ...]:
-        """Tags denote common physical units across all domains."""
-        return tuple(zip(self.tags, map(mul, self.values(index), self.factors)))
 
 
 DOMAINS = (

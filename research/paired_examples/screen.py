@@ -7,7 +7,6 @@ import json
 import platform
 import time
 import numpy as np
-from num2words import num2words
 
 from .code import DOMAINS, MODES, key, read, select
 
@@ -17,6 +16,8 @@ def fmt(x, factor, divisor):
 
 
 def numbers(d, steps, form):
+    if form == "words":
+        from num2words import num2words
     blocks = []
     for r in steps:
         x, y, z = DOMAINS[d].values(r)
