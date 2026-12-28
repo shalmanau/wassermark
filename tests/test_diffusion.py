@@ -175,3 +175,63 @@ def test_report_thresholds_and_bootstrap_on_synthetic_scores():
     assert result["check"]["difference"]["n_sources"] == 4
     assert result["views"]["de"]["h2"]["points"][1]["fpr"] == 0.
     assert result["views"]["de"]["h2"]["points"][1]["tpr"] == 1.
+
+
+def test_clean_path_derivative_matches_exact_finite_difference_when_order_reverses():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.response import path_scores
+
+    # Generate text position 1 first. The next distribution and its two weights
+    # depend on that choice. D is an arbitrary nonlinear downstream statistic.
+    completion = torch.tensor([[0, 0], [1, 0], [0, 1], [1, 1]])
+    x1, x0 = completion[:, 1], completion[:, 0]
+    first = torch.tensor([.2, -.4], dtype=torch.float64)
+    second = torch.tensor([[-.9, .7], [.5, .1]], dtype=torch.float64)
+    a = torch.tensor([-.2, .5], dtype=torch.float64)
+    b = torch.tensor([[1., -1.], [-.3, .7]], dtype=torch.float64)
+    candidates = torch.arange(2).expand(4, 1, 2)
+    masked = torch.full_like(completion, 2)
+    partial = torch.stack([x0*0+2, x1], dim=1)
+    steps = [
+        (masked, torch.ones((4, 1), dtype=torch.long), candidates, first.expand(4, 1, 2)),
+        (partial, torch.zeros((4, 1), dtype=torch.long), candidates, second[x1, None, :]),
+    ]
+
+    def bias(state, pos, choices):
+        if pos[0, 0]:
+            return a.expand(4, 1, 2)
+        return b[state[:, 1], None, :]
+
+    def probabilities(delta):
+        p = (first+delta*a).softmax(-1)[x1]
+        q = (second+delta*b).softmax(-1)[x1, x0]
+        return (p*q).numpy()
+
+    d = np.array([.2, .6, -.5, 1.3])
+    s, _, info = path_scores(completion, steps, bias)
+    p0 = probabilities(0.)
+    h = 1e-5
+    finite = (probabilities(h)-probabilities(-h)) @ d / (2*h)
+    assert p0 @ s == pytest.approx(0., abs=1e-12)
+    assert p0 @ s**2 == pytest.approx(p0 @ info, abs=1e-12)
+    assert p0 @ (d*s) == pytest.approx(finite, abs=1e-9)
+
+
+def test_bootstrap_and_forecast_ranking_share_key_and_source_axes():
+    import numpy as np
+    pytest.importorskip("tokenizers")
+    from research.diffusion.response import forecast, METHODS
+    from research.diffusion.response_compare import compare
+
+    rng = np.random.default_rng(411)
+    x = rng.normal(size=(4, 3, 48))
+    y = .1*rng.normal(size=x.shape) + x*np.array([-1., -.3, .1, 1.])[:, None, None]
+    indices = rng.integers(0, 48, size=(100, 48))
+    pred = forecast(x, y, indices)
+    assert pred["order"] == list(METHODS[::-1])
+    assert pred["stable"] and pred["skipped"] == 0
+    actual = {m: {"d": i} for i, m in enumerate(METHODS)}
+    result = compare(pred, actual)
+    assert result["leader_matches"] and result["spearman"] == pytest.approx(1.)
+    assert not forecast(x, np.ones_like(y), indices)["defined"]
