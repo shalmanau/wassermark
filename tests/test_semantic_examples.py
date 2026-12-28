@@ -91,3 +91,20 @@ def test_transfers(matcher):
             for variant in ("units", "russian"):
                 obs = matcher.match(paragraph(d, j, variant))["Any2"]
                 assert list(describe(obs.triples)) == [(DOMAINS[d].name, j)]
+
+
+def test_paired_prompts(matcher):
+    from research.semantic_examples.gpu_data import make
+    rows, truth = make()
+    assert len(rows) == len(truth) == 12
+    for d in range(6):
+        x, y = rows[2*d:2*d + 2]
+        assert x["source"] == y["source"] and x["seed"] == y["seed"]
+        assert x["system"] == y["system"] and x["arm"] == "plain" and y["arm"] == "marked"
+    for row, label in zip(rows, truth):
+        assert set(row) == {"source", "prompt", "seed", "arm", "system"}
+        assert row["source"] == label["source"] and row["arm"] == label["arm"]
+        matches = matcher.match(row["prompt"])["Any2"]
+        assert list(describe(matches.triples)) == [(label["domain"], label["index"])]
+        if row["arm"] == "marked":
+            assert matches.pvalue(book_mask(book(label["key_seed"]))) == Fraction(1, 1024)
