@@ -1,0 +1,95 @@
+{
+  "noise": {
+    "expected": 7.927537807880216,
+    "simulated": 7.92796,
+    "absolute_error": 0.00042219211978355986,
+    "max_accepted_inversions_at_1pct": 15,
+    "probability_missed": 0.00898,
+    "markov_upper_bound": 0.4954711129925135
+  },
+  "de_drop_tpr": 0.8916666666666666,
+  "passed": true,
+  "by_seed": [
+    {
+      "seed": 42,
+      "n": 40,
+      "abstentions": 0,
+      "conditions": {
+        "en": {
+          "tp": 40,
+          "fp": 1
+        },
+        "de": {
+          "tp": 38,
+          "fp": 0
+        },
+        "en_drop": {
+          "tp": 40,
+          "fp": 2
+        },
+        "de_drop": {
+          "tp": 36,
+          "fp": 1
+        },
+        "shuffle": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    {
+      "seed": 1729,
+      "n": 40,
+      "abstentions": 0,
+      "conditions": {
+        "en": {
+          "tp": 40,
+          "fp": 1
+        },
+        "de": {
+          "tp": 40,
+          "fp": 1
+        },
+        "en_drop": {
+          "tp": 40,
+          "fp": 0
+        },
+        "de_drop": {
+          "tp": 35,
+          "fp": 0
+        },
+        "shuffle": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "n": 40,
+      "abstentions": 0,
+      "conditions": {
+        "en": {
+          "tp": 40,
+          "fp": 0
+        },
+        "de": {
+          "tp": 40,
+          "fp": 0
+        },
+        "en_drop": {
+          "tp": 40,
+          "fp": 0
+        },
+        "de_drop": {
+          "tp": 36,
+          "fp": 0
+        },
+        "shuffle": {
+          "tp": 0,
+          "fp": 1
+        }
+      }
+    }
+  ]
+}
