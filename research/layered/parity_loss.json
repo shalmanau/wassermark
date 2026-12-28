@@ -1,0 +1,357 @@
+{
+  "digests": {
+    "limit": 512,
+    "sha256": {
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "questions": "65af68ca95393e3e99ffbffad60ee746e1cc12f7ec8b3ede5ecda5a812a4e6bc",
+      "run": "e6ecfcf722f1d2860aea3e7548a5f474ea8677e8f503ae66b21f51a2e3559991",
+      "ar": "dc393ae5781ea4c80feb476203a8df092d810ed664d8d6032e768869505aaeaa",
+      "fast": "3ef9018434d50f3d4b5321d2b573abd43fe51f0c5c64d82df86f289af6d7130e"
+    },
+    "metadata": {
+      "data": "65af68ca95393e3e99ffbffad60ee746e1cc12f7ec8b3ede5ecda5a812a4e6bc",
+      "system": "Write a detailed science explanation in natural English for a curious student. Start with the direct answer, then explain the underlying mechanism step by step in connected prose. Use the relevant evidence and examples in the reference, in your own words. Use about 220 words in three paragraphs. Give no title or list. Do not repeat yourself or mention the reference. End with a complete sentence.",
+      "arms": [
+        "plain",
+        "local",
+        "local8",
+        "local16",
+        "clockmark"
+      ],
+      "keys": [
+        3211,
+        3253,
+        3299
+      ],
+      "device": "cuda",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "numpy": "2.1.3",
+      "temp": 0.85,
+      "top": 64,
+      "limit": 512,
+      "threshold": 0.9,
+      "subblock": 8,
+      "dtype": "float16",
+      "initial": [
+        {
+          "name": "Tesla T4",
+          "free": 15526068224,
+          "allocated": 0,
+          "peak": 0,
+          "reserved": 0
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15526068224,
+          "allocated": 0,
+          "peak": 0,
+          "reserved": 0
+        }
+      ],
+      "models": {
+        "ar": {
+          "family": "ar",
+          "name": "Qwen2.5-7B-Instruct",
+          "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 80.17505213799998,
+          "load_s": 66.40248916400003,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7659651072,
+              "allocated": 7793307136,
+              "peak": 7793317888,
+              "reserved": 7849639936
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7944863744,
+              "allocated": 7483015168,
+              "peak": 7483018752,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 33
+          },
+          "widths": [
+            1056,
+            960,
+            928,
+            1216,
+            1056,
+            960
+          ],
+          "warm_s": 2.8936735139999996,
+          "warm_devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7617708032,
+              "allocated": 7802875392,
+              "peak": 7820457472,
+              "reserved": 7879000064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7902920704,
+              "allocated": 7492583424,
+              "peak": 7510273024,
+              "reserved": 7593787392
+            }
+          ],
+          "n": 30,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7355564032,
+              "allocated": 7802875392,
+              "peak": 8008017920,
+              "reserved": 8141144064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7634485248,
+              "allocated": 7492583424,
+              "peak": 7698434560,
+              "reserved": 7862222848
+            }
+          ],
+          "forwards": 7100,
+          "peak_kib": 5058268,
+          "cleared": [
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 8008017920,
+              "reserved": 8141144064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 7698434560,
+              "reserved": 7862222848
+            }
+          ]
+        },
+        "fast": {
+          "family": "fast",
+          "name": "Fast_dLLM_v2_7B",
+          "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 60.36266591200001,
+          "load_s": 70.43582458000003,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7626096640,
+              "allocated": 7802875392,
+              "peak": 7802893312,
+              "reserved": 7870611456
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7932280832,
+              "allocated": 7492583424,
+              "peak": 7492587008,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 32
+          },
+          "widths": [
+            1056,
+            960,
+            928,
+            1216,
+            1056,
+            960
+          ],
+          "warm_s": 3.8999554820001094,
+          "warm_devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7615610880,
+              "allocated": 7802875392,
+              "peak": 7823206400,
+              "reserved": 7879000064
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7902920704,
+              "allocated": 7492583424,
+              "peak": 7508765696,
+              "reserved": 7593787392
+            }
+          ],
+          "n": 30,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7420575744,
+              "allocated": 7802875392,
+              "peak": 7915867648,
+              "reserved": 8074035200
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7722565632,
+              "allocated": 7492583424,
+              "peak": 7606243328,
+              "reserved": 7774142464
+            }
+          ],
+          "forwards": 6984,
+          "peak_kib": 6727820,
+          "cleared": [
+            {
+              "name": "Tesla T4",
+              "free": 15471542272,
+              "allocated": 9568256,
+              "peak": 7915867648,
+              "reserved": 8074035200
+            },
+            {
+              "name": "Tesla T4",
+              "free": 15473639424,
+              "allocated": 9568256,
+              "peak": 7606243328,
+              "reserved": 7774142464
+            }
+          ]
+        }
+      },
+      "elapsed_s": 1412.4014793249999
+    }
+  },
+  "total": {
+    "texts": 24,
+    "events": 6065,
+    "by_mask": {
+      "0": {
+        "full_bits": 0.05400035593389229,
+        "coarse_bits": 0.0,
+        "conditional_bits": 0.05400035593389229,
+        "pass_beta": 12,
+        "detectable": 14,
+        "both": 12,
+        "median_log10": 3.2192118062997555
+      },
+      "8": {
+        "full_bits": 0.05400035593389229,
+        "coarse_bits": 0.008605644248570432,
+        "conditional_bits": 0.04539471168532186,
+        "pass_beta": 5,
+        "detectable": 14,
+        "both": 5,
+        "median_log10": 2.097270194295114
+      },
+      "16": {
+        "full_bits": 0.05400035593389229,
+        "coarse_bits": 0.015021711140288859,
+        "conditional_bits": 0.03897864479360343,
+        "pass_beta": 8,
+        "detectable": 18,
+        "both": 8,
+        "median_log10": 0.39996739012036053
+      }
+    }
+  },
+  "by_bits": {
+    "8": {
+      "texts": 12,
+      "events": 3156,
+      "by_mask": {
+        "0": {
+          "full_bits": 0.046727560973551734,
+          "coarse_bits": 0.0,
+          "conditional_bits": 0.046727560973551734,
+          "pass_beta": 8,
+          "detectable": 9,
+          "both": 8,
+          "median_log10": 3.6077363334211565
+        },
+        "8": {
+          "full_bits": 0.046727560973551734,
+          "coarse_bits": 0.008154445064124967,
+          "conditional_bits": 0.03857311590942677,
+          "pass_beta": 4,
+          "detectable": 9,
+          "both": 4,
+          "median_log10": 2.201942907820767
+        },
+        "16": {
+          "full_bits": 0.046727560973551734,
+          "coarse_bits": 0.004968918447880758,
+          "conditional_bits": 0.04175864252567098,
+          "pass_beta": 6,
+          "detectable": 10,
+          "both": 6,
+          "median_log10": 2.5759687584768822
+        }
+      }
+    },
+    "16": {
+      "texts": 12,
+      "events": 2909,
+      "by_mask": {
+        "0": {
+          "full_bits": 0.061890675938991904,
+          "coarse_bits": 0.0,
+          "conditional_bits": 0.061890675938991904,
+          "pass_beta": 4,
+          "detectable": 5,
+          "both": 4,
+          "median_log10": 1.3893701438057717
+        },
+        "8": {
+          "full_bits": 0.061890675938991904,
+          "coarse_bits": 0.009095154260983592,
+          "conditional_bits": 0.05279552167800831,
+          "pass_beta": 1,
+          "detectable": 5,
+          "both": 1,
+          "median_log10": 0.7301808893947962
+        },
+        "16": {
+          "full_bits": 0.061890675938991904,
+          "coarse_bits": 0.025928075436349347,
+          "conditional_bits": 0.03596260050264256,
+          "pass_beta": 2,
+          "detectable": 8,
+          "both": 2,
+          "median_log10": 0.0
+        }
+      }
+    }
+  }
+}
