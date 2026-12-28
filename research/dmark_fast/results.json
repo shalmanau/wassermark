@@ -1,0 +1,1912 @@
+{
+  "quality": {
+    "plain": {
+      "nonempty": 12,
+      "complete": 11,
+      "answer": 11,
+      "repeated": 10,
+      "copied": 0,
+      "tokens": 1471,
+      "seconds": 41.50743919899992,
+      "sampler": 0.5270067359994641,
+      "forwards": 1259,
+      "decisions": 1482,
+      "capped": 1,
+      "incomplete_utf8": 0,
+      "retokenized": 0,
+      "evaluation_seconds": 22.769128326000043,
+      "mean_words": 102.0,
+      "mean_fraction_shared": 0.11216514675422623,
+      "ms_per_token": 28.21715785112163,
+      "canonical_counts": {
+        "n": 1289,
+        "unique_n": 1112,
+        "hits": 638,
+        "unique_hits": 544,
+        "repeated": 177,
+        "fixed": 0,
+        "stopped": 0
+      },
+      "mean_variance_ratio": 1.3631325611629395,
+      "all_stopped": 0
+    },
+    "native": {
+      "nonempty": 12,
+      "complete": 11,
+      "answer": 11,
+      "repeated": 6,
+      "copied": 0,
+      "tokens": 1318,
+      "seconds": 36.9192425720002,
+      "sampler": 1.2648283540007697,
+      "forwards": 1103,
+      "decisions": 1329,
+      "capped": 1,
+      "incomplete_utf8": 0,
+      "retokenized": 0,
+      "evaluation_seconds": 20.456522636999978,
+      "mean_words": 92.75,
+      "mean_fraction_shared": 0.13096412301548777,
+      "ms_per_token": 28.011564925645068,
+      "canonical_counts": {
+        "n": 1150,
+        "unique_n": 1046,
+        "hits": 537,
+        "unique_hits": 489,
+        "repeated": 104,
+        "fixed": 0,
+        "stopped": 0
+      },
+      "mean_variance_ratio": 1.210151098397546,
+      "all_stopped": 0,
+      "changed": 0,
+      "both": 26,
+      "left": 1104,
+      "right": 31,
+      "no_context": 220,
+      "same_step_left": 194,
+      "changed_fraction": 0.0
+    },
+    "logit": {
+      "nonempty": 12,
+      "complete": 11,
+      "answer": 11,
+      "repeated": 9,
+      "copied": 1,
+      "tokens": 1526,
+      "seconds": 44.62101938999996,
+      "sampler": 1.5040158140001267,
+      "forwards": 1341,
+      "decisions": 1537,
+      "capped": 1,
+      "incomplete_utf8": 0,
+      "retokenized": 0,
+      "evaluation_seconds": 23.88077699300004,
+      "mean_words": 108.33333333333333,
+      "mean_fraction_shared": 0.11322347929872617,
+      "ms_per_token": 29.240510740498006,
+      "canonical_counts": {
+        "n": 1359,
+        "unique_n": 1208,
+        "hits": 828,
+        "unique_hits": 730,
+        "repeated": 151,
+        "fixed": 0,
+        "stopped": 0
+      },
+      "mean_variance_ratio": 1.2664844571591756,
+      "all_stopped": 0,
+      "changed": 223,
+      "both": 22,
+      "left": 1336,
+      "right": 23,
+      "no_context": 200,
+      "same_step_left": 178,
+      "changed_fraction": 0.14508783344176968
+    }
+  },
+  "metrics": {
+    "0.01": {
+      "p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "typed": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "sub": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "forced": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "ins": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "del": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "text": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "typed": {
+            "n": 12,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "sub": {
+            "n": 60,
+            "detected": 27,
+            "started": 25,
+            "retained": 25
+          },
+          "forced": {
+            "n": 60,
+            "detected": 24,
+            "started": 25,
+            "retained": 24
+          },
+          "ins": {
+            "n": 60,
+            "detected": 25,
+            "started": 25,
+            "retained": 25
+          },
+          "del": {
+            "n": 60,
+            "detected": 26,
+            "started": 25,
+            "retained": 25
+          },
+          "text": {
+            "n": 12,
+            "detected": 6,
+            "started": 5,
+            "retained": 5
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 6,
+            "started": 5,
+            "retained": 5
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 6,
+            "started": 5,
+            "retained": 5
+          }
+        }
+      },
+      "unique_p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "typed": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "sub": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "forced": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "ins": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "del": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 4,
+            "started": 4,
+            "retained": 4
+          },
+          "typed": {
+            "n": 12,
+            "detected": 4,
+            "started": 4,
+            "retained": 4
+          },
+          "sub": {
+            "n": 60,
+            "detected": 21,
+            "started": 20,
+            "retained": 18
+          },
+          "forced": {
+            "n": 60,
+            "detected": 17,
+            "started": 20,
+            "retained": 16
+          },
+          "ins": {
+            "n": 60,
+            "detected": 20,
+            "started": 20,
+            "retained": 17
+          },
+          "del": {
+            "n": 60,
+            "detected": 19,
+            "started": 20,
+            "retained": 18
+          },
+          "text": {
+            "n": 12,
+            "detected": 5,
+            "started": 4,
+            "retained": 3
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 5,
+            "started": 4,
+            "retained": 3
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 5,
+            "started": 4,
+            "retained": 3
+          }
+        }
+      },
+      "weighted_p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "typed": {
+            "n": 12,
+            "detected": 1,
+            "started": 1,
+            "retained": 1
+          },
+          "sub": {
+            "n": 60,
+            "detected": 5,
+            "started": 5,
+            "retained": 5
+          },
+          "forced": {
+            "n": 60,
+            "detected": 2,
+            "started": 5,
+            "retained": 2
+          },
+          "ins": {
+            "n": 60,
+            "detected": 4,
+            "started": 5,
+            "retained": 4
+          },
+          "del": {
+            "n": 60,
+            "detected": 4,
+            "started": 5,
+            "retained": 4
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 1,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 4,
+            "started": 4,
+            "retained": 4
+          },
+          "typed": {
+            "n": 12,
+            "detected": 4,
+            "started": 4,
+            "retained": 4
+          },
+          "sub": {
+            "n": 60,
+            "detected": 17,
+            "started": 20,
+            "retained": 16
+          },
+          "forced": {
+            "n": 60,
+            "detected": 18,
+            "started": 20,
+            "retained": 17
+          },
+          "ins": {
+            "n": 60,
+            "detected": 20,
+            "started": 20,
+            "retained": 18
+          },
+          "del": {
+            "n": 60,
+            "detected": 17,
+            "started": 20,
+            "retained": 16
+          },
+          "text": {
+            "n": 12,
+            "detected": 6,
+            "started": 4,
+            "retained": 4
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 6,
+            "started": 4,
+            "retained": 4
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 6,
+            "started": 4,
+            "retained": 4
+          }
+        }
+      }
+    },
+    "0.001": {
+      "p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 3,
+            "started": 3,
+            "retained": 3
+          },
+          "typed": {
+            "n": 12,
+            "detected": 3,
+            "started": 3,
+            "retained": 3
+          },
+          "sub": {
+            "n": 60,
+            "detected": 15,
+            "started": 15,
+            "retained": 15
+          },
+          "forced": {
+            "n": 60,
+            "detected": 15,
+            "started": 15,
+            "retained": 15
+          },
+          "ins": {
+            "n": 60,
+            "detected": 15,
+            "started": 15,
+            "retained": 15
+          },
+          "del": {
+            "n": 60,
+            "detected": 15,
+            "started": 15,
+            "retained": 15
+          },
+          "text": {
+            "n": 12,
+            "detected": 5,
+            "started": 3,
+            "retained": 3
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 5,
+            "started": 3,
+            "retained": 3
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 5,
+            "started": 3,
+            "retained": 3
+          }
+        }
+      },
+      "unique_p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 2,
+            "started": 2,
+            "retained": 2
+          },
+          "typed": {
+            "n": 12,
+            "detected": 2,
+            "started": 2,
+            "retained": 2
+          },
+          "sub": {
+            "n": 60,
+            "detected": 9,
+            "started": 10,
+            "retained": 9
+          },
+          "forced": {
+            "n": 60,
+            "detected": 7,
+            "started": 10,
+            "retained": 7
+          },
+          "ins": {
+            "n": 60,
+            "detected": 10,
+            "started": 10,
+            "retained": 8
+          },
+          "del": {
+            "n": 60,
+            "detected": 9,
+            "started": 10,
+            "retained": 9
+          },
+          "text": {
+            "n": 12,
+            "detected": 4,
+            "started": 2,
+            "retained": 2
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 4,
+            "started": 2,
+            "retained": 2
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 4,
+            "started": 2,
+            "retained": 2
+          }
+        }
+      },
+      "weighted_p": {
+        "plain": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "native": {
+          "clean": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "typed": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "sub": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "forced": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "ins": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "del": {
+            "n": 60,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "text": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 0,
+            "started": 0,
+            "retained": 0
+          }
+        },
+        "logit": {
+          "clean": {
+            "n": 12,
+            "detected": 3,
+            "started": 3,
+            "retained": 3
+          },
+          "typed": {
+            "n": 12,
+            "detected": 3,
+            "started": 3,
+            "retained": 3
+          },
+          "sub": {
+            "n": 60,
+            "detected": 10,
+            "started": 15,
+            "retained": 10
+          },
+          "forced": {
+            "n": 60,
+            "detected": 9,
+            "started": 15,
+            "retained": 9
+          },
+          "ins": {
+            "n": 60,
+            "detected": 13,
+            "started": 15,
+            "retained": 13
+          },
+          "del": {
+            "n": 60,
+            "detected": 10,
+            "started": 15,
+            "retained": 10
+          },
+          "text": {
+            "n": 12,
+            "detected": 4,
+            "started": 3,
+            "retained": 3
+          },
+          "actual_ids": {
+            "n": 12,
+            "detected": 4,
+            "started": 3,
+            "retained": 3
+          },
+          "with_prompt": {
+            "n": 12,
+            "detected": 4,
+            "started": 3,
+            "retained": 3
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "data": "cd5b0c7acefe3995ed3184957db98b5b5024de43a066713903b8d6f940ba1c19",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "numpy": "2.1.3",
+    "temp": 0.85,
+    "limit": 192,
+    "top": 64,
+    "threshold": 0.9,
+    "subblock": 8,
+    "system": "Answer the question in five to seven clear English sentences in one paragraph. Base your explanation only on the supplied reference. Give the direct answer first. Avoid repetition, lists, and unnecessary detail. Do not copy entire sentences.",
+    "gpu": "Tesla T4",
+    "key": 3011,
+    "ratio": 0.5,
+    "delta": 2.0,
+    "vocab": 151936,
+    "strategy": "bidirectional",
+    "upstream": "celve/dmark",
+    "revision": "616bf0e5f0584219c848c6734d42541cacfdb975",
+    "sha256": {
+      "dmark/gen/llada.py": "bb3ae7f999e35256751cb9d03d8ac49107d37cb19f9400e5a4b8e366c2411d59",
+      "dmark/watermark/config.py": "739fe04900daaee637b65214ff94b81bf24275282eaea783ceb968f24d751ec0",
+      "dmark/watermark/detect.py": "073848c3167a86c950e66d20932decf78fe761a30be398971fa8a21d316ca6e6",
+      "dmark/watermark/persistent_bitmap.py": "0dbbec9aeda4ea9a8a4b5a7fbf156a6111f3f3bb8b3a9143bd8c9673c169cb54",
+      "dmark/watermark/watermark.py": "0b0a3ddba7f304d756ae0a86f56830b56fdc87d12214a4ff386a0793bf0273cf"
+    },
+    "download_and_load_s": 55.781818832,
+    "pack_seconds": 91.275248998,
+    "table_bytes": 2885568512,
+    "setup_peak_bytes": 6032373248,
+    "n": 36,
+    "peak_bytes": 6011003392,
+    "peak_reserved": 6239027200
+  },
+  "input_sha256": "0063ebf0657848e7cbbc39dfdf0744d1d49e1c95644e667bb1fbd211dee41d4b",
+  "b5": {
+    "plain_matches": 12,
+    "gpu": "Tesla T4",
+    "controls": {
+      "quality": {
+        "plain": {
+          "n": 12,
+          "nonempty": 12,
+          "complete": 11,
+          "answer": 11,
+          "repeated": 10,
+          "copied": 0,
+          "mean_words": 102.0,
+          "mean_fraction_shared": 0.11216514675422623,
+          "tokens": 1471,
+          "seconds": 43.45105030099984,
+          "sampler": 0.6160959410015039,
+          "decisions": 1482,
+          "forwards": 1259,
+          "unavailable": 0,
+          "capped": 1,
+          "incomplete_utf8": 0,
+          "tokenization_changed": 0,
+          "ms_per_token": 29.538443440516545
+        },
+        "raw": {
+          "n": 12,
+          "nonempty": 12,
+          "complete": 12,
+          "answer": 12,
+          "repeated": 10,
+          "copied": 1,
+          "mean_words": 105.91666666666667,
+          "mean_fraction_shared": 0.13212101832599385,
+          "tokens": 1497,
+          "seconds": 43.23035815500009,
+          "sampler": 1.0469887540018021,
+          "decisions": 1509,
+          "forwards": 1238,
+          "unavailable": 0,
+          "capped": 0,
+          "incomplete_utf8": 0,
+          "tokenization_changed": 0,
+          "ms_per_token": 28.877994759519098
+        },
+        "unigram": {
+          "n": 12,
+          "nonempty": 12,
+          "complete": 8,
+          "answer": 10,
+          "repeated": 10,
+          "copied": 0,
+          "mean_words": 127.0,
+          "mean_fraction_shared": 0.09286249692186566,
+          "tokens": 1775,
+          "seconds": 53.41945646300002,
+          "sampler": 0.7957374500001038,
+          "decisions": 1783,
+          "forwards": 1536,
+          "unavailable": 0,
+          "capped": 4,
+          "incomplete_utf8": 0,
+          "tokenization_changed": 0,
+          "ms_per_token": 30.095468429859164
+        },
+        "absolute": {
+          "n": 12,
+          "nonempty": 12,
+          "complete": 12,
+          "answer": 12,
+          "repeated": 9,
+          "copied": 0,
+          "mean_words": 101.83333333333333,
+          "mean_fraction_shared": 0.1128467146963477,
+          "tokens": 1415,
+          "seconds": 44.474082482000256,
+          "sampler": 2.742673785002296,
+          "decisions": 1427,
+          "forwards": 1225,
+          "unavailable": 24,
+          "capped": 0,
+          "incomplete_utf8": 0,
+          "tokenization_changed": 0,
+          "ms_per_token": 31.43044698374576
+        },
+        "local": {
+          "n": 12,
+          "nonempty": 12,
+          "complete": 12,
+          "answer": 11,
+          "repeated": 9,
+          "copied": 1,
+          "mean_words": 97.58333333333333,
+          "mean_fraction_shared": 0.13186490821470234,
+          "tokens": 1380,
+          "seconds": 42.76058902700004,
+          "sampler": 2.7330153689990198,
+          "decisions": 1392,
+          "forwards": 1176,
+          "unavailable": 33,
+          "capped": 0,
+          "incomplete_utf8": 0,
+          "tokenization_changed": 0,
+          "ms_per_token": 30.98593407753626
+        }
+      },
+      "metrics": {
+        "0.01": {
+          "local": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 53,
+              "started": 55,
+              "retained": 53,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 52,
+              "started": 55,
+              "retained": 52,
+              "fp": 0
+            },
+            "ins": {
+              "n": 60,
+              "tp": 54,
+              "started": 55,
+              "retained": 54,
+              "fp": 0
+            },
+            "del": {
+              "n": 60,
+              "tp": 52,
+              "started": 55,
+              "retained": 52,
+              "fp": 0
+            }
+          },
+          "scan": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 55,
+              "started": 55,
+              "retained": 55,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 50,
+              "started": 55,
+              "retained": 50,
+              "fp": 3
+            },
+            "ins": {
+              "n": 60,
+              "tp": 50,
+              "started": 55,
+              "retained": 50,
+              "fp": 2
+            },
+            "del": {
+              "n": 60,
+              "tp": 49,
+              "started": 55,
+              "retained": 49,
+              "fp": 1
+            }
+          },
+          "absolute": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 56,
+              "started": 55,
+              "retained": 55,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 25,
+              "started": 55,
+              "retained": 25,
+              "fp": 3
+            },
+            "ins": {
+              "n": 60,
+              "tp": 24,
+              "started": 55,
+              "retained": 24,
+              "fp": 2
+            },
+            "del": {
+              "n": 60,
+              "tp": 31,
+              "started": 55,
+              "retained": 30,
+              "fp": 0
+            }
+          },
+          "raw": {
+            "clean": {
+              "n": 12,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 5,
+              "started": 0,
+              "retained": 0,
+              "fp": 3
+            },
+            "ins": {
+              "n": 60,
+              "tp": 4,
+              "started": 0,
+              "retained": 0,
+              "fp": 2
+            },
+            "del": {
+              "n": 60,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            }
+          },
+          "unigram": {
+            "clean": {
+              "n": 12,
+              "tp": 8,
+              "started": 8,
+              "retained": 8,
+              "fp": 1
+            },
+            "typed": {
+              "n": 12,
+              "tp": 8,
+              "started": 8,
+              "retained": 8,
+              "fp": 1
+            },
+            "sub": {
+              "n": 60,
+              "tp": 38,
+              "started": 40,
+              "retained": 38,
+              "fp": 5
+            },
+            "forced": {
+              "n": 60,
+              "tp": 34,
+              "started": 40,
+              "retained": 34,
+              "fp": 5
+            },
+            "ins": {
+              "n": 60,
+              "tp": 40,
+              "started": 40,
+              "retained": 40,
+              "fp": 5
+            },
+            "del": {
+              "n": 60,
+              "tp": 40,
+              "started": 40,
+              "retained": 40,
+              "fp": 5
+            }
+          },
+          "unigram_z": {
+            "clean": {
+              "n": 12,
+              "tp": 9,
+              "started": 9,
+              "retained": 9,
+              "fp": 2
+            },
+            "typed": {
+              "n": 12,
+              "tp": 9,
+              "started": 9,
+              "retained": 9,
+              "fp": 2
+            },
+            "sub": {
+              "n": 60,
+              "tp": 42,
+              "started": 45,
+              "retained": 42,
+              "fp": 10
+            },
+            "forced": {
+              "n": 60,
+              "tp": 40,
+              "started": 45,
+              "retained": 40,
+              "fp": 6
+            },
+            "ins": {
+              "n": 60,
+              "tp": 40,
+              "started": 45,
+              "retained": 40,
+              "fp": 10
+            },
+            "del": {
+              "n": 60,
+              "tp": 44,
+              "started": 45,
+              "retained": 42,
+              "fp": 10
+            }
+          },
+          "raw_text": {
+            "clean": {
+              "n": 12,
+              "tp": 12,
+              "fp": 0
+            }
+          },
+          "raw_actual_ids": {
+            "clean": {
+              "n": 12,
+              "tp": 12,
+              "fp": 0
+            }
+          },
+          "unigram_text": {
+            "clean": {
+              "n": 12,
+              "tp": 6,
+              "fp": 1
+            }
+          }
+        },
+        "0.001": {
+          "local": {
+            "clean": {
+              "n": 12,
+              "tp": 7,
+              "started": 7,
+              "retained": 7,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 7,
+              "started": 7,
+              "retained": 7,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 36,
+              "started": 35,
+              "retained": 35,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 36,
+              "started": 35,
+              "retained": 35,
+              "fp": 0
+            },
+            "ins": {
+              "n": 60,
+              "tp": 35,
+              "started": 35,
+              "retained": 35,
+              "fp": 0
+            },
+            "del": {
+              "n": 60,
+              "tp": 36,
+              "started": 35,
+              "retained": 35,
+              "fp": 0
+            }
+          },
+          "scan": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 51,
+              "started": 55,
+              "retained": 51,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 32,
+              "started": 55,
+              "retained": 32,
+              "fp": 1
+            },
+            "ins": {
+              "n": 60,
+              "tp": 33,
+              "started": 55,
+              "retained": 33,
+              "fp": 1
+            },
+            "del": {
+              "n": 60,
+              "tp": 32,
+              "started": 55,
+              "retained": 32,
+              "fp": 0
+            }
+          },
+          "absolute": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 11,
+              "started": 11,
+              "retained": 11,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 55,
+              "started": 55,
+              "retained": 55,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 16,
+              "started": 55,
+              "retained": 16,
+              "fp": 2
+            },
+            "ins": {
+              "n": 60,
+              "tp": 16,
+              "started": 55,
+              "retained": 16,
+              "fp": 2
+            },
+            "del": {
+              "n": 60,
+              "tp": 20,
+              "started": 55,
+              "retained": 20,
+              "fp": 0
+            }
+          },
+          "raw": {
+            "clean": {
+              "n": 12,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 1,
+              "started": 0,
+              "retained": 0,
+              "fp": 2
+            },
+            "ins": {
+              "n": 60,
+              "tp": 1,
+              "started": 0,
+              "retained": 0,
+              "fp": 2
+            },
+            "del": {
+              "n": 60,
+              "tp": 0,
+              "started": 0,
+              "retained": 0,
+              "fp": 0
+            }
+          },
+          "unigram": {
+            "clean": {
+              "n": 12,
+              "tp": 5,
+              "started": 5,
+              "retained": 5,
+              "fp": 0
+            },
+            "typed": {
+              "n": 12,
+              "tp": 5,
+              "started": 5,
+              "retained": 5,
+              "fp": 0
+            },
+            "sub": {
+              "n": 60,
+              "tp": 25,
+              "started": 25,
+              "retained": 25,
+              "fp": 0
+            },
+            "forced": {
+              "n": 60,
+              "tp": 25,
+              "started": 25,
+              "retained": 25,
+              "fp": 0
+            },
+            "ins": {
+              "n": 60,
+              "tp": 25,
+              "started": 25,
+              "retained": 25,
+              "fp": 0
+            },
+            "del": {
+              "n": 60,
+              "tp": 25,
+              "started": 25,
+              "retained": 25,
+              "fp": 0
+            }
+          },
+          "unigram_z": {
+            "clean": {
+              "n": 12,
+              "tp": 7,
+              "started": 7,
+              "retained": 7,
+              "fp": 1
+            },
+            "typed": {
+              "n": 12,
+              "tp": 7,
+              "started": 7,
+              "retained": 7,
+              "fp": 1
+            },
+            "sub": {
+              "n": 60,
+              "tp": 35,
+              "started": 35,
+              "retained": 35,
+              "fp": 5
+            },
+            "forced": {
+              "n": 60,
+              "tp": 35,
+              "started": 35,
+              "retained": 35,
+              "fp": 3
+            },
+            "ins": {
+              "n": 60,
+              "tp": 35,
+              "started": 35,
+              "retained": 35,
+              "fp": 5
+            },
+            "del": {
+              "n": 60,
+              "tp": 39,
+              "started": 35,
+              "retained": 35,
+              "fp": 5
+            }
+          },
+          "raw_text": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "fp": 0
+            }
+          },
+          "raw_actual_ids": {
+            "clean": {
+              "n": 12,
+              "tp": 11,
+              "fp": 0
+            }
+          },
+          "unigram_text": {
+            "clean": {
+              "n": 12,
+              "tp": 5,
+              "fp": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "local": {
+          "nominal": true,
+          "change": true,
+          "gain": true,
+          "fluency": true,
+          "completion": true,
+          "answer": true,
+          "passed": true
+        },
+        "scan": {
+          "nominal": true,
+          "change": true,
+          "gain": true,
+          "fluency": true,
+          "completion": true,
+          "answer": true,
+          "passed": true
+        }
+      }
+    },
+    "comparison": {
+      "native": {
+        "gates": {
+          "nominal": false,
+          "change": false,
+          "gain": false,
+          "fluency": true,
+          "completion": true,
+          "answer": true
+        },
+        "passed": false,
+        "forced_minus_absolute": {
+          "delta": -0.4166666666666667,
+          "percentile95": [
+            -0.5166666666666667,
+            -0.30000000000000004
+          ]
+        }
+      },
+      "logit": {
+        "gates": {
+          "nominal": false,
+          "change": true,
+          "gain": false,
+          "fluency": true,
+          "completion": true,
+          "answer": true
+        },
+        "passed": false,
+        "forced_minus_absolute": {
+          "delta": -0.016666666666666663,
+          "percentile95": [
+            -0.23333333333333336,
+            0.20000000000000004
+          ]
+        }
+      }
+    }
+  }
+}
