@@ -1,0 +1,1689 @@
+{
+  "sources": {
+    "sky": "0b6d3919a234c7fcc6ee29fbf87317cc03d66849257195ee0d266af27170ed1f",
+    "birds": "a0de29e936dd2a03e3c8d045f543530eb4cf819ce4bcd9ad91500d0c5117d056",
+    "noise": "5ca7584cf4aacc400718e5a140cab38c0e8ce125d6b6c50fbcbceed330ce3bc4"
+  },
+  "observations": "little-endian uint16, first success in the specified order; 0 means none",
+  "first_trial_checksum": "1835e8f2a6ff00017a985f6502b56b8c344049656dc5d28304a2b20ab89186dc",
+  "results": [
+    {
+      "material": "sky",
+      "seed": 2027,
+      "table": 16,
+      "total": 65536,
+      "n": 21,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 69,
+      "reachable": 65536,
+      "cpu_seconds": 1.951448328,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "0": 7,
+        "1": 47108,
+        "2": 10925,
+        "3": 2879,
+        "4": 1307,
+        "5": 743,
+        "6": 430,
+        "7": 281,
+        "8": 191,
+        "9": 147,
+        "10": 140,
+        "11": 136,
+        "12": 140,
+        "13": 131,
+        "14": 127,
+        "15": 116,
+        "16": 98,
+        "17": 67,
+        "18": 51,
+        "19": 50,
+        "20": 38,
+        "21": 30,
+        "22": 24,
+        "23": 17,
+        "24": 12,
+        "25": 22,
+        "26": 8,
+        "27": 17,
+        "28": 13,
+        "29": 12,
+        "30": 13,
+        "31": 16,
+        "32": 13,
+        "33": 5,
+        "34": 12,
+        "35": 17,
+        "36": 8,
+        "37": 11,
+        "38": 13,
+        "39": 5,
+        "40": 8,
+        "41": 11,
+        "42": 8,
+        "43": 10,
+        "44": 5,
+        "45": 6,
+        "46": 5,
+        "47": 8,
+        "48": 9,
+        "49": 8,
+        "50": 6,
+        "51": 6,
+        "52": 9,
+        "53": 3,
+        "54": 7,
+        "55": 9,
+        "56": 4,
+        "57": 4,
+        "58": 3,
+        "59": 3,
+        "60": 7,
+        "61": 5,
+        "62": 1,
+        "66": 5,
+        "67": 2,
+        "68": 2,
+        "69": 2
+      },
+      "examples_uncovered": [
+        11501,
+        29350,
+        29441,
+        29443,
+        29444,
+        29445,
+        29446,
+        29447
+      ],
+      "byte_offset": 0,
+      "sha256": "c7a2e18ffd6425ffabbd7ec3d86f86671f65703f157804d98767fae1b3970c5d",
+      "limits": {
+        "1": {
+          "certified": 47108,
+          "missed": 18428,
+          "mean_cost": 18.50551923240214,
+          "max_cost": 32.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 62219,
+          "missed": 3317,
+          "mean_cost": 17.203314100194476,
+          "max_cost": 32.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 64899,
+          "missed": 637,
+          "mean_cost": 17.114346908272854,
+          "max_cost": 32.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65302,
+          "missed": 234,
+          "mean_cost": 17.11465192490276,
+          "max_cost": 32.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65529,
+          "missed": 7,
+          "mean_cost": 17.126096842619297,
+          "max_cost": 32.0,
+          "max_tries": 69
+        }
+      }
+    },
+    {
+      "material": "sky",
+      "seed": 2039,
+      "table": 16,
+      "total": 65536,
+      "n": 21,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 69,
+      "reachable": 65536,
+      "cpu_seconds": 1.8484058260000005,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "1": 49916,
+        "2": 8905,
+        "3": 2444,
+        "4": 1273,
+        "5": 614,
+        "6": 350,
+        "7": 243,
+        "8": 203,
+        "9": 133,
+        "10": 118,
+        "11": 126,
+        "12": 135,
+        "13": 139,
+        "14": 127,
+        "15": 150,
+        "16": 97,
+        "17": 69,
+        "18": 61,
+        "19": 51,
+        "20": 43,
+        "21": 37,
+        "22": 30,
+        "23": 25,
+        "24": 25,
+        "25": 18,
+        "26": 14,
+        "27": 20,
+        "28": 27,
+        "29": 12,
+        "30": 14,
+        "31": 7,
+        "32": 10,
+        "33": 13,
+        "34": 9,
+        "35": 12,
+        "36": 6,
+        "37": 7,
+        "38": 2,
+        "39": 5,
+        "40": 6,
+        "41": 10,
+        "42": 4,
+        "43": 2,
+        "44": 3,
+        "45": 2,
+        "46": 4,
+        "47": 2,
+        "48": 2,
+        "49": 1,
+        "50": 2,
+        "52": 3,
+        "53": 2,
+        "54": 1,
+        "55": 1,
+        "59": 1
+      },
+      "examples_uncovered": [
+        9728,
+        9746,
+        9757,
+        9768,
+        9784,
+        9794,
+        9810,
+        9821
+      ],
+      "byte_offset": 131072,
+      "sha256": "d6b520c6c111b0ac7e9c5fa57f4a6e60b2359794af853b219f0b9e1a1740b78e",
+      "limits": {
+        "1": {
+          "certified": 49916,
+          "missed": 15620,
+          "mean_cost": 18.493669364532415,
+          "max_cost": 30.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 62538,
+          "missed": 2998,
+          "mean_cost": 17.40778406728709,
+          "max_cost": 30.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 64973,
+          "missed": 563,
+          "mean_cost": 17.32685884906038,
+          "max_cost": 30.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65436,
+          "missed": 100,
+          "mean_cost": 17.325615868940645,
+          "max_cost": 30.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65536,
+          "missed": 0,
+          "mean_cost": 17.328765869140625,
+          "max_cost": 30.0,
+          "max_tries": 59
+        }
+      }
+    },
+    {
+      "material": "sky",
+      "seed": 2053,
+      "table": 16,
+      "total": 65536,
+      "n": 21,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 69,
+      "reachable": 65536,
+      "cpu_seconds": 2.092997083,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "1": 47082,
+        "2": 10559,
+        "3": 3135,
+        "4": 1297,
+        "5": 790,
+        "6": 463,
+        "7": 273,
+        "8": 207,
+        "9": 158,
+        "10": 132,
+        "11": 132,
+        "12": 150,
+        "13": 127,
+        "14": 98,
+        "15": 92,
+        "16": 98,
+        "17": 107,
+        "18": 115,
+        "19": 139,
+        "20": 76,
+        "21": 55,
+        "22": 48,
+        "23": 30,
+        "24": 24,
+        "25": 16,
+        "26": 17,
+        "27": 11,
+        "28": 14,
+        "29": 12,
+        "30": 10,
+        "31": 9,
+        "32": 5,
+        "33": 10,
+        "34": 7,
+        "35": 7,
+        "36": 5,
+        "37": 2,
+        "38": 5,
+        "39": 5,
+        "40": 4,
+        "41": 2,
+        "42": 1,
+        "43": 1,
+        "44": 1,
+        "45": 1,
+        "47": 1,
+        "51": 2,
+        "54": 1
+      },
+      "examples_uncovered": [
+        5120,
+        5135,
+        5140,
+        5144,
+        5145,
+        5166,
+        5187,
+        5191
+      ],
+      "byte_offset": 262144,
+      "sha256": "3ddbdf62f5507c7e0fb662cb61dbfdc665602af179904de351ea053db8bf617b",
+      "limits": {
+        "1": {
+          "certified": 47082,
+          "missed": 18454,
+          "mean_cost": 18.495199864066947,
+          "max_cost": 30.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 62073,
+          "missed": 3463,
+          "mean_cost": 17.23138884861373,
+          "max_cost": 30.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 64793,
+          "missed": 743,
+          "mean_cost": 17.145401509422314,
+          "max_cost": 30.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65481,
+          "missed": 55,
+          "mean_cost": 17.132862967883813,
+          "max_cost": 30.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65536,
+          "missed": 0,
+          "mean_cost": 17.13433837890625,
+          "max_cost": 30.0,
+          "max_tries": 54
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2027,
+      "table": 16,
+      "total": 65536,
+      "n": 18,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 39,
+      "reachable": 65536,
+      "cpu_seconds": 1.2899241410000002,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "1": 49861,
+        "2": 9577,
+        "3": 2739,
+        "4": 1069,
+        "5": 573,
+        "6": 365,
+        "7": 387,
+        "8": 252,
+        "9": 167,
+        "10": 110,
+        "11": 78,
+        "12": 55,
+        "13": 51,
+        "14": 33,
+        "15": 35,
+        "16": 23,
+        "17": 23,
+        "18": 20,
+        "19": 21,
+        "20": 19,
+        "21": 8,
+        "22": 11,
+        "23": 8,
+        "24": 11,
+        "25": 4,
+        "26": 4,
+        "27": 10,
+        "28": 1,
+        "29": 4,
+        "30": 2,
+        "31": 1,
+        "32": 4,
+        "33": 2,
+        "34": 1,
+        "35": 1,
+        "36": 4,
+        "39": 2
+      },
+      "examples_uncovered": [
+        23809,
+        23816,
+        23825,
+        23943,
+        23951,
+        23967,
+        23985,
+        24054
+      ],
+      "byte_offset": 393216,
+      "sha256": "63838b9b96d03e5e4dac6e0530f5a7682a9ef9216f9d28b32c8a25a9c1ba68c0",
+      "limits": {
+        "1": {
+          "certified": 49861,
+          "missed": 15675,
+          "mean_cost": 18.489340366218087,
+          "max_cost": 30.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 63246,
+          "missed": 2290,
+          "mean_cost": 17.448992821680424,
+          "max_cost": 30.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 65375,
+          "missed": 161,
+          "mean_cost": 17.397889101338432,
+          "max_cost": 30.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65526,
+          "missed": 10,
+          "mean_cost": 17.402374629917894,
+          "max_cost": 30.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65536,
+          "missed": 0,
+          "mean_cost": 17.403289794921875,
+          "max_cost": 30.0,
+          "max_tries": 39
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2039,
+      "table": 16,
+      "total": 65536,
+      "n": 18,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 39,
+      "reachable": 65536,
+      "cpu_seconds": 1.0188529549999998,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 26,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "1": 50153,
+        "2": 9622,
+        "3": 2901,
+        "4": 971,
+        "5": 319,
+        "6": 189,
+        "7": 124,
+        "8": 129,
+        "9": 213,
+        "10": 379,
+        "11": 199,
+        "12": 98,
+        "13": 55,
+        "14": 39,
+        "15": 27,
+        "16": 24,
+        "17": 16,
+        "18": 14,
+        "19": 13,
+        "20": 10,
+        "21": 7,
+        "22": 8,
+        "23": 4,
+        "24": 7,
+        "25": 3,
+        "26": 6,
+        "28": 2,
+        "32": 1,
+        "33": 2,
+        "39": 1
+      },
+      "examples_uncovered": [
+        14430,
+        14573,
+        14577
+      ],
+      "byte_offset": 524288,
+      "sha256": "9f8c143a304f860d9493c827f32f710736cf96e06c9aa63f8ca06f4917d6f0c3",
+      "limits": {
+        "1": {
+          "certified": 50153,
+          "missed": 15383,
+          "mean_cost": 18.514545490798156,
+          "max_cost": 31.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 63647,
+          "missed": 1889,
+          "mean_cost": 17.481405250836644,
+          "max_cost": 31.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 65442,
+          "missed": 94,
+          "mean_cost": 17.432856575288042,
+          "max_cost": 31.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65533,
+          "missed": 3,
+          "mean_cost": 17.434910655700183,
+          "max_cost": 31.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65536,
+          "missed": 0,
+          "mean_cost": 17.435195922851562,
+          "max_cost": 31.0,
+          "max_tries": 39
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2053,
+      "table": 16,
+      "total": 65536,
+      "n": 18,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 39,
+      "reachable": 65536,
+      "cpu_seconds": 1.0660407539999994,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "0": 4,
+        "1": 50393,
+        "2": 9715,
+        "3": 2398,
+        "4": 887,
+        "5": 454,
+        "6": 305,
+        "7": 479,
+        "8": 272,
+        "9": 133,
+        "10": 103,
+        "11": 64,
+        "12": 53,
+        "13": 44,
+        "14": 44,
+        "15": 31,
+        "16": 21,
+        "17": 25,
+        "18": 11,
+        "19": 12,
+        "20": 15,
+        "21": 10,
+        "22": 8,
+        "23": 9,
+        "24": 11,
+        "25": 7,
+        "26": 8,
+        "27": 2,
+        "28": 5,
+        "29": 1,
+        "30": 3,
+        "31": 3,
+        "32": 3,
+        "33": 1,
+        "35": 1,
+        "38": 1
+      },
+      "examples_uncovered": [
+        551,
+        578,
+        587,
+        606,
+        657,
+        60929,
+        61058
+      ],
+      "byte_offset": 655360,
+      "sha256": "987bd8c969687bb6a9f221a8b039205b3e13ead74c151539b58126a891291953",
+      "limits": {
+        "1": {
+          "certified": 50393,
+          "missed": 15143,
+          "mean_cost": 18.48848054293255,
+          "max_cost": 31.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 63393,
+          "missed": 2143,
+          "mean_cost": 17.49742085088259,
+          "max_cost": 31.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 65396,
+          "missed": 140,
+          "mean_cost": 17.446357575386873,
+          "max_cost": 31.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65529,
+          "missed": 7,
+          "mean_cost": 17.450457049550582,
+          "max_cost": 31.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65532,
+          "missed": 4,
+          "mean_cost": 17.45068058353171,
+          "max_cost": 31.0,
+          "max_tries": 38
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2027,
+      "table": 16,
+      "total": 65536,
+      "n": 19,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 51,
+      "reachable": 65536,
+      "cpu_seconds": 1.2774576819999979,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "2": 12364,
+        "3": 8776,
+        "4": 7464,
+        "5": 6059,
+        "6": 4768,
+        "7": 3926,
+        "8": 3201,
+        "9": 2557,
+        "10": 2062,
+        "11": 1633,
+        "12": 1310,
+        "13": 1173,
+        "14": 1188,
+        "15": 1197,
+        "16": 1111,
+        "17": 1032,
+        "18": 892,
+        "19": 865,
+        "20": 701,
+        "21": 614,
+        "22": 527,
+        "23": 402,
+        "24": 345,
+        "25": 284,
+        "26": 252,
+        "27": 186,
+        "28": 155,
+        "29": 111,
+        "30": 92,
+        "31": 83,
+        "32": 45,
+        "33": 45,
+        "34": 30,
+        "35": 20,
+        "36": 19,
+        "37": 18,
+        "38": 9,
+        "39": 5,
+        "40": 1,
+        "41": 6,
+        "42": 3,
+        "43": 2,
+        "45": 1,
+        "47": 1,
+        "50": 1
+      },
+      "examples_uncovered": [
+        457,
+        461,
+        943,
+        1598,
+        2639,
+        2704,
+        2753,
+        3158
+      ],
+      "byte_offset": 786432,
+      "sha256": "840f092d623b15a02dfb24be5917f15a28c1d48a0d548eee0e82aac664eb6d75",
+      "limits": {
+        "1": {
+          "certified": 0,
+          "missed": 65536,
+          "mean_cost": null,
+          "max_cost": null,
+          "max_tries": null
+        },
+        "4": {
+          "certified": 28604,
+          "missed": 36932,
+          "mean_cost": 13.872290588728848,
+          "max_cost": 18.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 58789,
+          "missed": 6747,
+          "mean_cost": 15.088485941247512,
+          "max_cost": 20.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65375,
+          "missed": 161,
+          "mean_cost": 15.364910133843212,
+          "max_cost": 22.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65536,
+          "missed": 0,
+          "mean_cost": 15.377899169921875,
+          "max_cost": 25.0,
+          "max_tries": 50
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2039,
+      "table": 16,
+      "total": 65536,
+      "n": 19,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 51,
+      "reachable": 65536,
+      "cpu_seconds": 1.7130529940000017,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "0": 16,
+        "1": 48852,
+        "2": 9634,
+        "3": 2575,
+        "4": 1291,
+        "5": 612,
+        "6": 402,
+        "7": 276,
+        "8": 195,
+        "9": 164,
+        "10": 186,
+        "11": 155,
+        "12": 212,
+        "13": 142,
+        "14": 105,
+        "15": 85,
+        "16": 59,
+        "17": 56,
+        "18": 41,
+        "19": 46,
+        "20": 43,
+        "21": 42,
+        "22": 36,
+        "23": 31,
+        "24": 17,
+        "25": 20,
+        "26": 21,
+        "27": 17,
+        "28": 11,
+        "29": 14,
+        "30": 13,
+        "31": 22,
+        "32": 11,
+        "33": 18,
+        "34": 9,
+        "35": 6,
+        "36": 10,
+        "37": 10,
+        "38": 16,
+        "39": 6,
+        "40": 6,
+        "41": 8,
+        "42": 8,
+        "43": 5,
+        "44": 3,
+        "45": 7,
+        "46": 5,
+        "47": 4,
+        "48": 5,
+        "49": 3,
+        "50": 2,
+        "51": 3
+      },
+      "examples_uncovered": [
+        1181,
+        16693,
+        16734,
+        16741,
+        16760,
+        16785,
+        16786,
+        16822
+      ],
+      "byte_offset": 917504,
+      "sha256": "0d17f9b29b126f59ac79e6847afc8b23e39488abf66e76e8e2e5495cfaec8bcf",
+      "limits": {
+        "1": {
+          "certified": 48852,
+          "missed": 16684,
+          "mean_cost": 18.49590600180136,
+          "max_cost": 31.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 62352,
+          "missed": 3184,
+          "mean_cost": 17.40941750064152,
+          "max_cost": 31.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 64945,
+          "missed": 591,
+          "mean_cost": 17.340364924166604,
+          "max_cost": 31.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65386,
+          "missed": 150,
+          "mean_cost": 17.34700088704004,
+          "max_cost": 31.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65520,
+          "missed": 16,
+          "mean_cost": 17.356028693528692,
+          "max_cost": 31.0,
+          "max_tries": 51
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2053,
+      "table": 16,
+      "total": 65536,
+      "n": 19,
+      "width": 37,
+      "rank": 37,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 51,
+      "reachable": 65536,
+      "cpu_seconds": 1.9602493159999987,
+      "verified": {
+        "random": 20,
+        "archived": 4,
+        "checked": 27,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "0": 41,
+        "1": 48173,
+        "2": 10430,
+        "3": 2678,
+        "4": 980,
+        "5": 454,
+        "6": 230,
+        "7": 192,
+        "8": 183,
+        "9": 149,
+        "10": 154,
+        "11": 170,
+        "12": 181,
+        "13": 188,
+        "14": 141,
+        "15": 87,
+        "16": 83,
+        "17": 65,
+        "18": 71,
+        "19": 71,
+        "20": 53,
+        "21": 61,
+        "22": 42,
+        "23": 35,
+        "24": 35,
+        "25": 46,
+        "26": 46,
+        "27": 41,
+        "28": 38,
+        "29": 38,
+        "30": 34,
+        "31": 34,
+        "32": 28,
+        "33": 20,
+        "34": 21,
+        "35": 32,
+        "36": 17,
+        "37": 15,
+        "38": 21,
+        "39": 24,
+        "40": 12,
+        "41": 13,
+        "42": 17,
+        "43": 9,
+        "44": 16,
+        "45": 8,
+        "46": 11,
+        "47": 12,
+        "48": 9,
+        "49": 13,
+        "50": 6,
+        "51": 8
+      },
+      "examples_uncovered": [
+        9753,
+        9780,
+        9795,
+        9808,
+        9847,
+        9857,
+        9873,
+        9914
+      ],
+      "byte_offset": 1048576,
+      "sha256": "57dc1bacc5367767732f40f21da84b18ea86851ec308172d4499d6fa2d34c189",
+      "limits": {
+        "1": {
+          "certified": 48173,
+          "missed": 17363,
+          "mean_cost": 18.47846303946194,
+          "max_cost": 30.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 62261,
+          "missed": 3275,
+          "mean_cost": 17.343473442443905,
+          "max_cost": 30.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 64473,
+          "missed": 1063,
+          "mean_cost": 17.290648798721946,
+          "max_cost": 30.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 65211,
+          "missed": 325,
+          "mean_cost": 17.305025225805462,
+          "max_cost": 30.0,
+          "max_tries": 32
+        },
+        "all": {
+          "certified": 65495,
+          "missed": 41,
+          "mean_cost": 17.322971219177035,
+          "max_cost": 30.0,
+          "max_tries": 51
+        }
+      }
+    },
+    {
+      "material": "sky",
+      "seed": 2027,
+      "table": 8,
+      "total": 257,
+      "n": 21,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 77,
+      "reachable": 257,
+      "cpu_seconds": 0.7224809969999981,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 24,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "1": 193,
+        "2": 44,
+        "3": 10,
+        "4": 3,
+        "5": 1,
+        "6": 2,
+        "10": 1,
+        "11": 1,
+        "14": 1,
+        "15": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1179648,
+      "sha256": "d15672d39aa6f932a9d1ed7f2c289c9a7e8fb2b654910f3d38fd07a3cdc0dd0c",
+      "limits": {
+        "1": {
+          "certified": 193,
+          "missed": 64,
+          "mean_cost": 14.663212435233161,
+          "max_cost": 20.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 250,
+          "missed": 7,
+          "mean_cost": 13.492,
+          "max_cost": 20.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.431906614785992,
+          "max_cost": 20.0,
+          "max_tries": 15
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.431906614785992,
+          "max_cost": 20.0,
+          "max_tries": 15
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.431906614785992,
+          "max_cost": 20.0,
+          "max_tries": 15
+        }
+      }
+    },
+    {
+      "material": "sky",
+      "seed": 2039,
+      "table": 8,
+      "total": 257,
+      "n": 21,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 77,
+      "reachable": 257,
+      "cpu_seconds": 0.5555261760000008,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "1": 205,
+        "2": 35,
+        "3": 8,
+        "4": 6,
+        "6": 1,
+        "8": 1,
+        "11": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1180162,
+      "sha256": "2e563634cd847dda68ca04e408f1fcc831cd7aa8c6ba9bf8c5bdedf6e24b51d4",
+      "limits": {
+        "1": {
+          "certified": 205,
+          "missed": 52,
+          "mean_cost": 14.560975609756097,
+          "max_cost": 22.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 254,
+          "missed": 3,
+          "mean_cost": 13.633858267716535,
+          "max_cost": 22.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.603112840466926,
+          "max_cost": 22.0,
+          "max_tries": 11
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.603112840466926,
+          "max_cost": 22.0,
+          "max_tries": 11
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.603112840466926,
+          "max_cost": 22.0,
+          "max_tries": 11
+        }
+      }
+    },
+    {
+      "material": "sky",
+      "seed": 2053,
+      "table": 8,
+      "total": 257,
+      "n": 21,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1417,
+      "variants": 77,
+      "reachable": 257,
+      "cpu_seconds": 0.5635019150000034,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1377
+      },
+      "trials_hist": {
+        "1": 188,
+        "2": 48,
+        "3": 12,
+        "4": 3,
+        "5": 3,
+        "6": 3
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1180676,
+      "sha256": "e235f27a9ac5efdf44cccdb4e2b4b8f07095da5123c5be51d0e36bd4803a3fd1",
+      "limits": {
+        "1": {
+          "certified": 188,
+          "missed": 69,
+          "mean_cost": 14.574468085106384,
+          "max_cost": 22.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 251,
+          "missed": 6,
+          "mean_cost": 13.370517928286853,
+          "max_cost": 22.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.315175097276265,
+          "max_cost": 22.0,
+          "max_tries": 6
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.315175097276265,
+          "max_cost": 22.0,
+          "max_tries": 6
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.315175097276265,
+          "max_cost": 22.0,
+          "max_tries": 6
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2027,
+      "table": 8,
+      "total": 257,
+      "n": 18,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 47,
+      "reachable": 257,
+      "cpu_seconds": 0.5902337079999995,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "1": 203,
+        "2": 37,
+        "3": 9,
+        "4": 4,
+        "5": 1,
+        "6": 2,
+        "8": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1181190,
+      "sha256": "c142d3a34c348d9eadcdf375f671f8021789d8866bbb2c9d35f5f0aca2db7b84",
+      "limits": {
+        "1": {
+          "certified": 203,
+          "missed": 54,
+          "mean_cost": 14.566502463054187,
+          "max_cost": 22.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 253,
+          "missed": 4,
+          "mean_cost": 13.624505928853756,
+          "max_cost": 22.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.61089494163424,
+          "max_cost": 22.0,
+          "max_tries": 8
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.61089494163424,
+          "max_cost": 22.0,
+          "max_tries": 8
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.61089494163424,
+          "max_cost": 22.0,
+          "max_tries": 8
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2039,
+      "table": 8,
+      "total": 257,
+      "n": 18,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 47,
+      "reachable": 257,
+      "cpu_seconds": 0.42058994599999977,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "1": 204,
+        "2": 40,
+        "3": 9,
+        "4": 2,
+        "5": 1,
+        "11": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1181704,
+      "sha256": "3339d56151f8891b30d916e33704b0d8615ac2d70e16ad189062c06d322395c8",
+      "limits": {
+        "1": {
+          "certified": 204,
+          "missed": 53,
+          "mean_cost": 14.03921568627451,
+          "max_cost": 22.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 255,
+          "missed": 2,
+          "mean_cost": 13.282352941176471,
+          "max_cost": 22.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.268482490272374,
+          "max_cost": 22.0,
+          "max_tries": 11
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.268482490272374,
+          "max_cost": 22.0,
+          "max_tries": 11
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.268482490272374,
+          "max_cost": 22.0,
+          "max_tries": 11
+        }
+      }
+    },
+    {
+      "material": "noise",
+      "seed": 2053,
+      "table": 8,
+      "total": 257,
+      "n": 18,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1261,
+      "variants": 47,
+      "reachable": 257,
+      "cpu_seconds": 0.4637893410000018,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1185
+      },
+      "trials_hist": {
+        "1": 205,
+        "2": 39,
+        "3": 9,
+        "4": 2,
+        "6": 2
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1182218,
+      "sha256": "6d9c3aa90b1eb6013b88a59d04b0e2336b85d3c1b0737e1396b9308eabcca539",
+      "limits": {
+        "1": {
+          "certified": 205,
+          "missed": 52,
+          "mean_cost": 14.487804878048781,
+          "max_cost": 22.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 255,
+          "missed": 2,
+          "mean_cost": 13.64313725490196,
+          "max_cost": 22.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.626459143968871,
+          "max_cost": 22.0,
+          "max_tries": 6
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.626459143968871,
+          "max_cost": 22.0,
+          "max_tries": 6
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.626459143968871,
+          "max_cost": 22.0,
+          "max_tries": 6
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2027,
+      "table": 8,
+      "total": 257,
+      "n": 19,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 59,
+      "reachable": 257,
+      "cpu_seconds": 0.5788930790000038,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "1": 196,
+        "2": 40,
+        "3": 10,
+        "4": 4,
+        "6": 2,
+        "7": 1,
+        "12": 2,
+        "14": 1,
+        "16": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1182732,
+      "sha256": "536cb5da769e05c21bc5771eda7870e14b52fe60e13b8f8e746887dff7e2d1c2",
+      "limits": {
+        "1": {
+          "certified": 196,
+          "missed": 61,
+          "mean_cost": 14.642857142857142,
+          "max_cost": 21.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 250,
+          "missed": 7,
+          "mean_cost": 13.564,
+          "max_cost": 21.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.505836575875486,
+          "max_cost": 21.0,
+          "max_tries": 16
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.505836575875486,
+          "max_cost": 21.0,
+          "max_tries": 16
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.505836575875486,
+          "max_cost": 21.0,
+          "max_tries": 16
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2039,
+      "table": 8,
+      "total": 257,
+      "n": 19,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 59,
+      "reachable": 257,
+      "cpu_seconds": 0.47833218899999963,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 25,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "1": 202,
+        "2": 34,
+        "3": 7,
+        "4": 7,
+        "6": 2,
+        "7": 3,
+        "10": 1,
+        "11": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1183246,
+      "sha256": "5225efbd38d35c6d8bc994672a5d0bd1ff8dc0bcb77eb2ad6c681905b95d2ed5",
+      "limits": {
+        "1": {
+          "certified": 202,
+          "missed": 55,
+          "mean_cost": 14.509900990099009,
+          "max_cost": 21.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 250,
+          "missed": 7,
+          "mean_cost": 13.572,
+          "max_cost": 21.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.525291828793774,
+          "max_cost": 21.0,
+          "max_tries": 11
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.525291828793774,
+          "max_cost": 21.0,
+          "max_tries": 11
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 13.525291828793774,
+          "max_cost": 21.0,
+          "max_tries": 11
+        }
+      }
+    },
+    {
+      "material": "birds",
+      "seed": 2053,
+      "table": 8,
+      "total": 257,
+      "n": 19,
+      "width": 29,
+      "rank": 29,
+      "admissible": true,
+      "alignments": 1312,
+      "variants": 59,
+      "reachable": 257,
+      "cpu_seconds": 0.47584592799999825,
+      "verified": {
+        "random": 20,
+        "archived": 5,
+        "checked": 26,
+        "per_state_observations": 1249
+      },
+      "trials_hist": {
+        "1": 165,
+        "2": 68,
+        "3": 12,
+        "4": 8,
+        "5": 2,
+        "7": 1,
+        "11": 1
+      },
+      "examples_uncovered": [],
+      "byte_offset": 1183760,
+      "sha256": "99e952f81bc3cca5b14a7739c37d15b767d649700aaed293d6869f8c278488d8",
+      "limits": {
+        "1": {
+          "certified": 165,
+          "missed": 92,
+          "mean_cost": 14.484848484848484,
+          "max_cost": 23.0,
+          "max_tries": 1
+        },
+        "4": {
+          "certified": 253,
+          "missed": 4,
+          "mean_cost": 12.972332015810277,
+          "max_cost": 23.0,
+          "max_tries": 4
+        },
+        "16": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 12.949416342412452,
+          "max_cost": 23.0,
+          "max_tries": 11
+        },
+        "32": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 12.949416342412452,
+          "max_cost": 23.0,
+          "max_tries": 11
+        },
+        "all": {
+          "certified": 257,
+          "missed": 0,
+          "mean_cost": 12.949416342412452,
+          "max_cost": 23.0,
+          "max_tries": 11
+        }
+      }
+    }
+  ]
+}
