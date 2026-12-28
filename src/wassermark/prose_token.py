@@ -61,7 +61,7 @@ def _hypergeom(types, hits, vocab=VOCAB):
 
 
 class ProseToken:
-    def __init__(self, tokenizer_path, *, method, seed, table_path=None):
+    def __init__(self, tokenizer_path, *, method, seed, table_path=None, words_only=False):
         path = Path(tokenizer_path)
         if path.is_dir():
             path = path/"tokenizer.json"
@@ -70,6 +70,7 @@ class ProseToken:
                 raise ValueError("Use a pinned Qwen tokenizer for detection")
         self.tok = Tokenizer.from_file(str(path))
         self.method = method
+        self.words_only = bool(words_only)
         seed = int(seed)
         if method == "unigram":
             self._weights = _unigram(seed).astype(np.float32)
@@ -97,7 +98,11 @@ class ProseToken:
         """Whole input, never a scan over endpoints, fragments or keys."""
         if not isinstance(text, str):
             raise TypeError("Pass one text string")
-        text = text.strip()
+        if self.words_only:
+            from .wordcode import lexical_text
+            text = lexical_text(text)
+        else:
+            text = text.strip()
         ids = [t for t in self.tok.encode(text, add_special_tokens=False).ids if t < VOCAB]
         unique = sorted(set(ids))
         report = dict(method=self.method, n_tokens=len(ids), n_unique=len(unique),
