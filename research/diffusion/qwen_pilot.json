@@ -1,0 +1,19 @@
+{
+  "entry": "research/diffusion/qwen_pilot.py",
+  "files": [
+    "src/wassermark/__init__.py",
+    "src/wassermark/diffusion.py",
+    "src/wassermark/qwen3.py",
+    "research/qwen/prepare.py",
+    "research/qwen/sources.json"
+  ],
+  "deps": ["transformers==4.57.6"],
+  "args": [
+    "--data", "/kaggle/temp/wassermark/pilot.jsonl",
+    "--tune", "/kaggle/temp/wassermark/tune.jsonl",
+    "--models", "/kaggle/temp/models",
+    "--out", "/kaggle/working/qpilot",
+    "--device", "cuda", "--family", "both", "--arms", "clean", "--variants", "1",
+    "--engineering"
+  ]
+}
