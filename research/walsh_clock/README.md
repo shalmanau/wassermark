@@ -86,3 +86,5 @@ python -m research.walsh_clock.local "$TOK" "$SHORT" "$LONG" "$OUT/local.json"
 python -m research.walsh_clock.risk "$TOK" "$T1_OUTPUT" "$OUT/risk.json"
 python scripts/pack_kernel.py "$BUILD" "$ACCOUNT" r2s-prose research/walsh_clock/r2s.json --data questions.jsonl "$R2"
 ```
+
+[Результаты на реальных абзацах 1.5B](R2S.md).
