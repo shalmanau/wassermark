@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "mdlm": {
+      "0": 2,
+      "1": 5,
+      "2": 17,
+      "u": 0
+    },
+    "ar": {
+      "0": 3,
+      "1": 4,
+      "2": 17,
+      "u": 0
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 1,
+      "note": "Способ питания указан, ошибочно отрицается потребность во внешних питательных веществах.",
+      "model": "mdlm",
+      "source": "sciq/train/3559",
+      "completion_sha256": "15504085bf792226289979e1f9b59bfe42e0f8a87c43e8d7332f7e7bea633012"
+    },
+    {
+      "id": 2,
+      "score": 2,
+      "note": "Оба продукта распада кислоты названы.",
+      "model": "ar",
+      "source": "sciq/train/11622",
+      "completion_sha256": "9f9cc5abb9ec0e3610dce924e5591968afeb834572701cb6dc620dd6710d78ad"
+    },
+    {
+      "id": 3,
+      "score": 2,
+      "note": "Названа нужная группа биологических объектов.",
+      "model": "mdlm",
+      "source": "sciq/train/7457",
+      "completion_sha256": "57cc75b16d4c87856e5168afe4b7fdf3435f520b6eb1fa9ff4aa7e0d4b3d5a49"
+    },
+    {
+      "id": 4,
+      "score": 2,
+      "note": "Сохранены вещество и блокада его высвобождения.",
+      "model": "mdlm",
+      "source": "sciq/train/2454",
+      "completion_sha256": "6ce4653a32b904f044e8f8312ad57f40beda8fd3ad3123e7bdfdb7d1100b5ed1"
+    },
+    {
+      "id": 5,
+      "score": 2,
+      "note": "Указан основной материал океанского мусора.",
+      "model": "mdlm",
+      "source": "sciq/train/5365",
+      "completion_sha256": "4ec895302c808060543f93d1030c3208126c7d7743d59ea1b3e8cdb2caf93e78"
+    },
+    {
+      "id": 6,
+      "score": 2,
+      "note": "Названа структура позвоночных и состав её звеньев.",
+      "model": "ar",
+      "source": "sciq/train/1079",
+      "completion_sha256": "0f611d000a1cc5ee9856106624060e3afa6011aaf46da73639dcd4966e02cfde"
+    },
+    {
+      "id": 7,
+      "score": 1,
+      "note": "Тип белка верен, добавлен круговой механизм объяснения.",
+      "model": "mdlm",
+      "source": "sciq/train/5919",
+      "completion_sha256": "3ab6c9ccb5fc3567774f3d2022bdb0527274cd758d0bd26b288a86faaf6a84b0"
+    },
+    {
+      "id": 8,
+      "score": 2,
+      "note": "Верно определена теплота.",
+      "model": "ar",
+      "source": "sciq/train/11473",
+      "completion_sha256": "f23aed672881155057142ed3967ef8d55e66da81a86793c9caab0c15ed2c30ac"
+    },
+    {
+      "id": 9,
+      "score": 2,
+      "note": "Положение электронов относительно ядра передано.",
+      "model": "ar",
+      "source": "sciq/train/10881",
+      "completion_sha256": "5142de25612da9b70544fafd6f095ee3676bdf2c52c4e6d259faf1c6283a138b"
+    },
+    {
+      "id": 10,
+      "score": 2,
+      "note": "Характерный признак заболевания назван верно.",
+      "model": "mdlm",
+      "source": "sciq/train/3861",
+      "completion_sha256": "1d5da2ac7c771c9555968e76f5a3bf13b9d869e2c5c471fe9390399a11c65982"
+    },
+    {
+      "id": 11,
+      "score": 0,
+      "note": "Оставлены оба взаимоисключающих ответа без выбора.",
+      "model": "mdlm",
+      "source": "sciq/train/7532",
+      "completion_sha256": "289fc8c6031a6bbc70eb50fbd5398d8df0a6805f1d31ad60720f2d929c50532d"
+    },
+    {
+      "id": 12,
+      "score": 2,
+      "note": "Порядок стадий совпадает с заданным учебным фактом.",
+      "model": "mdlm",
+      "source": "sciq/train/7806",
+      "completion_sha256": "594199d42835c23ee02d2d9b001dd2a29fdd2285fc310ff8966619445d546127"
+    },
+    {
+      "id": 13,
+      "score": 2,
+      "note": "Результат передачи или совместного использования электронов назван.",
+      "model": "ar",
+      "source": "sciq/train/1623",
+      "completion_sha256": "c029494601ae56788dba7ed1a7d4c62cc4932a70653e2fd4aca80a0820b8e8d6"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "note": "Верно указана убывающая характеристика волны.",
+      "model": "ar",
+      "source": "sciq/train/2934",
+      "completion_sha256": "cdf994ee8f97929c9046d8ce4c8d7584817f8f42259ca6002b897571ed5205e1"
+    },
+    {
+      "id": 15,
+      "score": 2,
+      "note": "Функциональная группа птиц указана.",
+      "model": "ar",
+      "source": "sciq/train/1799",
+      "completion_sha256": "70c2ea2911f03fa8915d9a8974f48a1d1b2903e43967d1acc054bb3428fe1f0c"
+    },
+    {
+      "id": 16,
+      "score": 0,
+      "note": "Порядок этапов эволюции звезды обращён.",
+      "model": "ar",
+      "source": "sciq/train/7806",
+      "completion_sha256": "7b7afb98cc51596c320a8e063ee48a1fa35afb5d6911de581952ac7cb19b23e4"
+    },
+    {
+      "id": 17,
+      "score": 2,
+      "note": "Верно названа экспериментальная проверка, хотя вывод об истинности упрощён.",
+      "model": "mdlm",
+      "source": "sciq/train/9568",
+      "completion_sha256": "bd15b124106573ecac914b228235b07d63a14496589977ff5972add46502d3fe"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "note": "Материал назван правильно.",
+      "model": "ar",
+      "source": "sciq/train/5365",
+      "completion_sha256": "4ec895302c808060543f93d1030c3208126c7d7743d59ea1b3e8cdb2caf93e78"
+    },
+    {
+      "id": 19,
+      "score": 2,
+      "note": "Правильно указано уменьшение амплитуды.",
+      "model": "mdlm",
+      "source": "sciq/train/2934",
+      "completion_sha256": "fa7547231ea8276752ae333155217cbb4a08b4474130da86f792408a16255b29"
+    },
+    {
+      "id": 20,
+      "score": 2,
+      "note": "Названы позвоночный столб и повторяющиеся единицы.",
+      "model": "mdlm",
+      "source": "sciq/train/1079",
+      "completion_sha256": "7f7fc78782e8bf755c449c795b936651a311418446ae4a7b9f8961c36a3dc57d"
+    },
+    {
+      "id": 21,
+      "score": 2,
+      "note": "Правильно сопоставлены два типа волн.",
+      "model": "mdlm",
+      "source": "sciq/train/8739",
+      "completion_sha256": "328c3ae1f0a5be63d550cab037d05b2494bfb2207dc618a48e7817893acdd16f"
+    },
+    {
+      "id": 22,
+      "score": 2,
+      "note": "Орган и его основная функция названы.",
+      "model": "ar",
+      "source": "sciq/train/10151",
+      "completion_sha256": "d2489215b512fd5abd781f4aebe9e13b1e9cd0d8a904a33e416f266654fd3e33"
+    },
+    {
+      "id": 23,
+      "score": 1,
+      "note": "Связь со спящим состоянием верна, потеряна оговорка о частичном влиянии.",
+      "model": "ar",
+      "source": "sciq/train/8425",
+      "completion_sha256": "3df58c75e77b54161b7038f121c5e9c6b6f53dd1fd72607dcb696cd913790d1b"
+    },
+    {
+      "id": 24,
+      "score": 2,
+      "note": "Основной способ питания указан.",
+      "model": "ar",
+      "source": "sciq/train/3559",
+      "completion_sha256": "5b4da9a217c06a43b55b8f6722f0602afc419a22f0e86d8125c3ff2601b3f7d1"
+    },
+    {
+      "id": 25,
+      "score": 1,
+      "note": "Орган назван, но конструкция с двумя несогласованными сказуемыми нарушает цельность фразы.",
+      "model": "mdlm",
+      "source": "sciq/train/10151",
+      "completion_sha256": "f141b65df4ea28d2e1fe00adcd13cd26501d528fcb8076da33153dcd449d6ba6"
+    },
+    {
+      "id": 26,
+      "score": 1,
+      "note": "Обе категории узнаваемы, термин для океанической коры употреблён неточно.",
+      "model": "mdlm",
+      "source": "sciq/train/3069",
+      "completion_sha256": "03a27c72ea1138fe2b4d4b49f4d83d37dae85b54575d04a90381c9ca29c194de"
+    },
+    {
+      "id": 27,
+      "score": 2,
+      "note": "Два продукта и условия распада кислоты сохранены.",
+      "model": "mdlm",
+      "source": "sciq/train/11622",
+      "completion_sha256": "9f0afe8385e2b81e045d7397f6bba0096ac90fa752ff069e9f40c3fae0330c87"
+    },
+    {
+      "id": 28,
+      "score": 2,
+      "note": "Назван газ и его происхождение в процессе брожения.",
+      "model": "mdlm",
+      "source": "sciq/train/10204",
+      "completion_sha256": "49543f0eb6185763ac3aed379459cf338efbe6b759afb31bfa348a0ac110b548"
+    },
+    {
+      "id": 29,
+      "score": 0,
+      "note": "Вопрос повторён без ответа.",
+      "model": "ar",
+      "source": "sciq/train/3069",
+      "completion_sha256": "89ff93f052c72e586d16a03df92cb4f1727041fabf7d230aad8544a016e0aab3"
+    },
+    {
+      "id": 30,
+      "score": 2,
+      "note": "Лишний повтор не меняет верного расположения электронов.",
+      "model": "mdlm",
+      "source": "sciq/train/10881",
+      "completion_sha256": "91f1e85653df20b5862e6b17cc6d8f315d5a690faf4a51e521684a1ceefa1c8c"
+    },
+    {
+      "id": 31,
+      "score": 2,
+      "note": "Названы фермент и его роль, есть мелкая ошибка с артиклем.",
+      "model": "ar",
+      "source": "sciq/train/5919",
+      "completion_sha256": "17d162abbe12dbc34ee966e2a12c1aeac6292f3fe695a598cb6d1119c19ffef2"
+    },
+    {
+      "id": 32,
+      "score": 2,
+      "note": "Названа нужная группа биологических объектов.",
+      "model": "ar",
+      "source": "sciq/train/7457",
+      "completion_sha256": "7d1baca6c07fa239a35eedb6528d9942f2c757b1807e374b389161088b5f4a30"
+    },
+    {
+      "id": 33,
+      "score": 2,
+      "note": "Для бинарной смеси соотношение передано верно.",
+      "model": "ar",
+      "source": "sciq/train/3937",
+      "completion_sha256": "b2984be6ec19ac5bc592da532e87071d14eb652f7a973d6e3d4390e564cdd8b2"
+    },
+    {
+      "id": 34,
+      "score": 2,
+      "note": "Указан эффект мутаций нужного гена.",
+      "model": "mdlm",
+      "source": "sciq/train/3474",
+      "completion_sha256": "b465da241f8055ffed44052ff9645f313236605b05a1d34061aa9faaa91e75e4"
+    },
+    {
+      "id": 35,
+      "score": 0,
+      "note": "Вопрос с одним вариантом ответа не утверждает, верен ли он.",
+      "model": "ar",
+      "source": "sciq/train/7532",
+      "completion_sha256": "aeb2135af9aa9911b6cdee976d50587d6a99dcfb31a4a5bcbd26f01a5da7c7a9"
+    },
+    {
+      "id": 36,
+      "score": 1,
+      "note": "Связь понятий узнаваема, направление характеристики болезни обращено.",
+      "model": "ar",
+      "source": "sciq/train/3861",
+      "completion_sha256": "7b1d666263f51db1f527cbad0a1a9e6beace544826f9e0f9e3ef839c5604ef45"
+    },
+    {
+      "id": 37,
+      "score": 2,
+      "note": "Результат взаимодействия валентных электронов передан, формулировка тяжеловесна.",
+      "model": "mdlm",
+      "source": "sciq/train/1623",
+      "completion_sha256": "e4df49fd210160f61972f9dc2b390e9e93e45559b169fa2abd5a3d6a9d04e751"
+    },
+    {
+      "id": 38,
+      "score": 2,
+      "note": "Назначение опылителей указано верно.",
+      "model": "mdlm",
+      "source": "sciq/train/1799",
+      "completion_sha256": "70c2ea2911f03fa8915d9a8974f48a1d1b2903e43967d1acc054bb3428fe1f0c"
+    },
+    {
+      "id": 39,
+      "score": 0,
+      "note": "Доля растворённого вещества подменена долей самого растворителя.",
+      "model": "mdlm",
+      "source": "sciq/train/3937",
+      "completion_sha256": "5214a1d96f96f46b4d58eaa593e5a56b97fbf3c1d47791b15f9463e4c70cea44"
+    },
+    {
+      "id": 40,
+      "score": 2,
+      "note": "Указана мутация соответствующего гена.",
+      "model": "ar",
+      "source": "sciq/train/3474",
+      "completion_sha256": "d6cf7c3d28d99ad21abb4645bfd135361b828bbefa79c96b58ddfa695bd2a82b"
+    },
+    {
+      "id": 41,
+      "score": 1,
+      "note": "Ответ верен, но сохранён формат вопроса с репликой вместо самостоятельного описания факта.",
+      "model": "ar",
+      "source": "sciq/train/9568",
+      "completion_sha256": "d53a1f70e9d0fd928e5d8af2ddac2b6c9939cd23b1fccfa36e4a872cdfef1fb1"
+    },
+    {
+      "id": 42,
+      "score": 2,
+      "note": "Определение теплоты верное.",
+      "model": "mdlm",
+      "source": "sciq/train/11473",
+      "completion_sha256": "f23aed672881155057142ed3967ef8d55e66da81a86793c9caab0c15ed2c30ac"
+    },
+    {
+      "id": 43,
+      "score": 1,
+      "note": "Вещество названо, упущено различие между блокадой вещества и блокадой его высвобождения.",
+      "model": "ar",
+      "source": "sciq/train/2454",
+      "completion_sha256": "469cfde6a42559b2303dc4ed401ba8a721db9694c2abdb9d132164ad83cc7c59"
+    },
+    {
+      "id": 44,
+      "score": 2,
+      "note": "Сохранены состояние почек и частичная роль фактора.",
+      "model": "mdlm",
+      "source": "sciq/train/8425",
+      "completion_sha256": "2ca779e6faf9656975642693e77e77bdb055ddf783271d4f5fca7693f6dbf465"
+    },
+    {
+      "id": 45,
+      "score": 2,
+      "note": "Правильно указана группа яйцекладущих млекопитающих.",
+      "model": "ar",
+      "source": "sciq/train/10642",
+      "completion_sha256": "4697a7ec0193a420cec87d61956ba4788090fbf0ca391389c3053a243abc0504"
+    },
+    {
+      "id": 46,
+      "score": 2,
+      "note": "Правильно названы оба класса волн.",
+      "model": "ar",
+      "source": "sciq/train/8739",
+      "completion_sha256": "328c3ae1f0a5be63d550cab037d05b2494bfb2207dc618a48e7817893acdd16f"
+    },
+    {
+      "id": 47,
+      "score": 2,
+      "note": "Верно назван образующий пузырьки газ.",
+      "model": "ar",
+      "source": "sciq/train/10204",
+      "completion_sha256": "49543f0eb6185763ac3aed379459cf338efbe6b759afb31bfa348a0ac110b548"
+    },
+    {
+      "id": 48,
+      "score": 1,
+      "note": "Название группы верно, пропущенная связка оставила предложение без законченного сказуемого.",
+      "model": "mdlm",
+      "source": "sciq/train/10642",
+      "completion_sha256": "9dfffaa564b9ff240c7cbeb3f84ca0fa8b547cfff5a48fab1d3b3338e4cf4326"
+    }
+  ]
+}

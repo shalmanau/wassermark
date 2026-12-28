@@ -1,0 +1,72 @@
+{
+  "system": "Turn the science question and its supplied correct answer into one complete English statement of at most 18 words. Preserve the fact. Output only the statement.",
+  "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+  "start_offset": 48,
+  "batch": 8,
+  "seed_base": 41017,
+  "options": {
+    "max_new_tokens": 32,
+    "top_k": 64,
+    "temperature": 0.3,
+    "stop_at_eos": true
+  },
+  "diffusion": {
+    "block_size": 16,
+    "steps": 32
+  },
+  "device": "cpu",
+  "threads": 2,
+  "python": "3.13.18",
+  "torch": "2.11.0+cpu",
+  "transformers": "4.57.6",
+  "families": {
+    "ar": {
+      "n": 384,
+      "nonempty": 384,
+      "ended": 380,
+      "mean_repeat3_bpe": 0.0010482247786935284,
+      "any_repeat3_bpe": 5,
+      "answer_present": 341,
+      "bare_answer": 3,
+      "copied_question": 23,
+      "over_18_words": 18,
+      "mean_new_word_fraction": 0.06415018636925081,
+      "visible_tokens": 5507,
+      "computed_tokens": 8776,
+      "seconds": 659.6453467140004,
+      "visible_tokens_per_second": 8.348425449270463,
+      "computed_tokens_per_second": 13.304118711239802,
+      "formal_gate": true,
+      "dtype": "torch.float32",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "fetch_and_load_seconds": 31.98554311600003,
+      "sample_sha256": "bfa0f835c0df398f606e08458e40cf0844076a5a2387cd8a88f73cd09bf78eaa",
+      "warmup_seconds": 10.912942832999988,
+      "peak_rss_process_kib": 4926376
+    },
+    "mdlm": {
+      "n": 384,
+      "nonempty": 384,
+      "ended": 384,
+      "mean_repeat3_bpe": 0.0018563885379505542,
+      "any_repeat3_bpe": 10,
+      "answer_present": 351,
+      "bare_answer": 0,
+      "copied_question": 8,
+      "over_18_words": 42,
+      "mean_new_word_fraction": 0.10947384536750587,
+      "visible_tokens": 6587,
+      "computed_tokens": 12288,
+      "seconds": 10097.282995387006,
+      "visible_tokens_per_second": 0.6523537077260589,
+      "computed_tokens_per_second": 1.2169610384906349,
+      "formal_gate": true,
+      "dtype": "torch.float32",
+      "revision": "c8d24a3f4adaeef46881b450e1bf7d1005203bd7",
+      "fetch_and_load_seconds": 23.11350715900005,
+      "sample_sha256": "965c58c94aa9263be8698a82192dd1ce017c52aa2de0a2e59d825c5c358ffecb",
+      "warmup_seconds": 195.728037351,
+      "peak_rss_process_kib": 5184160
+    }
+  }
+}
