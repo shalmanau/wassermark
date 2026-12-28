@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page.js"></script><link rel="stylesheet" href="pages.css">
 <title>Метка в порядке вопросов · Wassermark</title>
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
@@ -12,9 +13,13 @@
 <script defer src="demo/app.js"></script>
 </head>
 <body>
+<header class="site"><div class="top">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="33" height="33">Wassermark</a>
+<nav aria-label="Разделы"><a href="/chat">Чат</a><a href="/detector">Детектор</a><a href="how.html">Как это работает</a><a href="results.html">Результаты</a></nav>
+<span class="local"><i></i><span class="online">Локально</span><span class="offline">НПК</span></span></div></header>
+<style>body{max-width:none;margin:0;padding:0}main{max-width:818px;margin:1.75rem auto;padding:0 1.1rem}.site .top{font-family:system-ui,sans-serif}.site{--green:#06786a;--muted:#536965;font-size:16px}</style>
 <main>
-<nav><a href="index.html">← Wassermark</a> · Демонстрация <span hidden data-live-nav> · <a href="/chat">Чат</a> · <a href="/detector">Детектор</a></span></nav>
-<script src="live-nav.js"></script>
+
 <h1>Метка в порядке вопросов</h1>
 <p>Метка меняет только порядок 12 вопросов об астрономии. Переведите их или уберите несколько и сравните три детектора.</p>
 <noscript><p class="alert">Для расчёта нужен JavaScript. Можно скачать страницу вместе с папкой demo и открыть локально.</p></noscript>
