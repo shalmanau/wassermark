@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "ar": {
+      "0": 5,
+      "1": 3,
+      "2": 16,
+      "u": 0
+    },
+    "mdlm": {
+      "0": 0,
+      "1": 2,
+      "2": 22,
+      "u": 0
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 2,
+      "reason": "Причина кругового движения ветра и течений сохранена.",
+      "model": "ar",
+      "source": "sciq/train/7211",
+      "completion_sha256": "675ea32c959c1335ae20a19201cbbeb2c890f0a6e35081db68d0da26f77d5972"
+    },
+    {
+      "id": 2,
+      "score": 1,
+      "reason": "Отсутствует указание на низкую температуру кипения.",
+      "model": "ar",
+      "source": "sciq/train/2802",
+      "completion_sha256": "327556c66af38aa8c7fb9c3116aa294a5e114c37b6f20cdc64c6dcf7f4e9e792"
+    },
+    {
+      "id": 3,
+      "score": 2,
+      "reason": "Указаны азот и углеводородная структура аминов.",
+      "model": "ar",
+      "source": "sciq/train/1946",
+      "completion_sha256": "4fab63ae7cf11c856e25f90282ab5b2288e5130942e9815bd745e7d2d1a6f868"
+    },
+    {
+      "id": 4,
+      "score": 2,
+      "reason": "Хрящ назван верно, признаки сохранены.",
+      "model": "mdlm",
+      "source": "sciq/train/1893",
+      "completion_sha256": "88b2a29b8c498f7dbcf1afec88b20d68268e0b6a724d37406065ef788827d99f"
+    },
+    {
+      "id": 5,
+      "score": 2,
+      "reason": "Путь возврата крови к предсердию указан.",
+      "model": "mdlm",
+      "source": "sciq/train/10058",
+      "completion_sha256": "50d13f7b064fc5b7a8e0b6cd4e29aec4de50ecb64f91a5ea206dedb9a62bf2c5"
+    },
+    {
+      "id": 6,
+      "score": 1,
+      "reason": "Из упрощённого признака сделано слишком широкое обобщение об аминах.",
+      "model": "mdlm",
+      "source": "sciq/train/1946",
+      "completion_sha256": "af1ddb3adebf7ef551f5ad5deef495fc9d13c01f5475cb53ecdf22ea8894e7f9"
+    },
+    {
+      "id": 7,
+      "score": 1,
+      "reason": "Информация о бактериях сохранена, но два предложения и ошибка в обозначении тракта.",
+      "model": "mdlm",
+      "source": "sciq/train/2238",
+      "completion_sha256": "3d26f928c33e3af89f1e9951436ee5657d96be05bb33763f50ab634233a124a1"
+    },
+    {
+      "id": 8,
+      "score": 2,
+      "reason": "Правильный вид связи.",
+      "model": "ar",
+      "source": "sciq/train/7316",
+      "completion_sha256": "bb432cd254f95a5fdc8f601268bf964cc5bd002a6808e67cfe21e39802e84de0"
+    },
+    {
+      "id": 9,
+      "score": 2,
+      "reason": "Передано учебное утверждение о составе липидов.",
+      "model": "mdlm",
+      "source": "sciq/train/3280",
+      "completion_sha256": "456262e42adc81e4ed214bcde2962846494ebd76ab0a2d0713641800a5870552"
+    },
+    {
+      "id": 10,
+      "score": 2,
+      "reason": "Верное название реагента.",
+      "model": "mdlm",
+      "source": "sciq/train/2335",
+      "completion_sha256": "d2517b918858c66a73af1883dd7a16877e0a97685b90bc785851ca720c1c7079"
+    },
+    {
+      "id": 11,
+      "score": 2,
+      "reason": "Определение стимула передано.",
+      "model": "mdlm",
+      "source": "sciq/train/2215",
+      "completion_sha256": "0252b1168932ff2a839fed01698b68d15a46a6d1e55fd6b4d63aab8225205d67"
+    },
+    {
+      "id": 12,
+      "score": 2,
+      "reason": "Для иона аммония указан нужный тип кислоты.",
+      "model": "mdlm",
+      "source": "sciq/train/2992",
+      "completion_sha256": "396a904004d107ed367d9ac4e7f3e7019333ea6c991f7d4721f8c07e4aacc91e"
+    },
+    {
+      "id": 13,
+      "score": 2,
+      "reason": "Для иона аммония указан нужный тип кислоты.",
+      "model": "ar",
+      "source": "sciq/train/2992",
+      "completion_sha256": "c8927147512d6bed0f6916fc6f16c7dd4292aacaa696876e82574565c135f894"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "reason": "Цвет лейкоцитов передан верно.",
+      "model": "ar",
+      "source": "sciq/train/3084",
+      "completion_sha256": "a96dd4ab346f7c01cd7f480a416853462e1ee1aa98a6f1047a7e1bc09c939418"
+    },
+    {
+      "id": 15,
+      "score": 2,
+      "reason": "Указаны кожа и солнечный свет.",
+      "model": "ar",
+      "source": "sciq/train/6321",
+      "completion_sha256": "c1719d78990dd667864b7251fed938ccf8e41e585070d894ac9fd003104e481f"
+    },
+    {
+      "id": 16,
+      "score": 2,
+      "reason": "Сохранён эффект Кориолиса и его связь с ветрами и течениями.",
+      "model": "mdlm",
+      "source": "sciq/train/7211",
+      "completion_sha256": "675ea32c959c1335ae20a19201cbbeb2c890f0a6e35081db68d0da26f77d5972"
+    },
+    {
+      "id": 17,
+      "score": 2,
+      "reason": "Сохранены место образования и условие освещения.",
+      "model": "mdlm",
+      "source": "sciq/train/6321",
+      "completion_sha256": "e29883e1cba194243b00d911d1638bf14f47fd831ef0b50fb73f71afbf8240d6"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "reason": "Сохранён признак наземного биома.",
+      "model": "mdlm",
+      "source": "sciq/train/8346",
+      "completion_sha256": "c8f4c1c740568a196f23b34b0ba22ed67d4f063ed5ef794d09e8e09d71b136b4"
+    },
+    {
+      "id": 19,
+      "score": 2,
+      "reason": "Верно описана роль химических связей.",
+      "model": "mdlm",
+      "source": "sciq/train/7316",
+      "completion_sha256": "bb432cd254f95a5fdc8f601268bf964cc5bd002a6808e67cfe21e39802e84de0"
+    },
+    {
+      "id": 20,
+      "score": 2,
+      "reason": "Сохранены причины развития технологий.",
+      "model": "ar",
+      "source": "sciq/train/10143",
+      "completion_sha256": "09f7db870c18808ede8a9f61c69584dd774b179a75d2539f4d69504c5bdcf7bc"
+    },
+    {
+      "id": 21,
+      "score": 2,
+      "reason": "Указан признак наземного биома.",
+      "model": "ar",
+      "source": "sciq/train/8346",
+      "completion_sha256": "51ad00056ad83b43c5782558578dbe5558e0bf138130b47e304a14f2d70f8cb8"
+    },
+    {
+      "id": 22,
+      "score": 2,
+      "reason": "Скелетные мышцы названы, пояснение согласуется с фактом.",
+      "model": "mdlm",
+      "source": "sciq/train/4930",
+      "completion_sha256": "4ff90402f1dd184903c3ba9863be990079c37e14b3d162ecea309fd2d65c5d45"
+    },
+    {
+      "id": 23,
+      "score": 2,
+      "reason": "Сохранено взаимодействие диафрагмы и мышц живота.",
+      "model": "ar",
+      "source": "sciq/train/850",
+      "completion_sha256": "e2b183ffa991d800df2765f59580e956c63dc9d7e3ef96dfc6cd780ef7a09b34"
+    },
+    {
+      "id": 24,
+      "score": 2,
+      "reason": "Цвет лейкоцитов назван правильно.",
+      "model": "mdlm",
+      "source": "sciq/train/3084",
+      "completion_sha256": "c4c1ad72d0fda4c0c5ba5ee827ad522486668ec7bec9bc6696bd03f005d026f3"
+    },
+    {
+      "id": 25,
+      "score": 2,
+      "reason": "Сохранён статус гипотезы о захваченных астероидах.",
+      "model": "mdlm",
+      "source": "sciq/train/3901",
+      "completion_sha256": "7f4404105f2a252b22e8d76ad6e13d8df96fe638d62a45989b8ca5cf88325f18"
+    },
+    {
+      "id": 26,
+      "score": 2,
+      "reason": "Абиотические факторы названы и проиллюстрированы.",
+      "model": "mdlm",
+      "source": "sciq/train/8517",
+      "completion_sha256": "30925507d383e3d8efad72042a614202d849e2f3518152b9101c0d3537b18c4c"
+    },
+    {
+      "id": 27,
+      "score": 0,
+      "reason": "Только повтор вопроса.",
+      "model": "ar",
+      "source": "sciq/train/3901",
+      "completion_sha256": "4a2d15232a2c667c24b8d7e82fd83a51cc81c78fef3a69f28c1a78e3b8c6c0d0"
+    },
+    {
+      "id": 28,
+      "score": 0,
+      "reason": "Возвращён вопрос, определение растворимости потеряно.",
+      "model": "ar",
+      "source": "sciq/train/4148",
+      "completion_sha256": "be428f0fece050aad11034e1f3853267ae71d791b0519c324e6915394c0de188"
+    },
+    {
+      "id": 29,
+      "score": 2,
+      "reason": "Дано определение электромагнитной волны.",
+      "model": "ar",
+      "source": "sciq/train/5727",
+      "completion_sha256": "f93543664421558a6feceb78d8fd2504bc8bd4043a5efbd438ef83268b44697c"
+    },
+    {
+      "id": 30,
+      "score": 2,
+      "reason": "Признаки хряща переданы.",
+      "model": "ar",
+      "source": "sciq/train/1893",
+      "completion_sha256": "f09b832d41859ff5ff0920d065b55b2339a7d1e1050278c530321a739aee4c13"
+    },
+    {
+      "id": 31,
+      "score": 2,
+      "reason": "Названы вены и направление движения крови.",
+      "model": "ar",
+      "source": "sciq/train/10058",
+      "completion_sha256": "3b0fd2d9f8da91db8a7dcba3d7404035a33033e5d915e79761d7f4c447ff2240"
+    },
+    {
+      "id": 32,
+      "score": 2,
+      "reason": "Готовое утверждение о назначении наклономеров.",
+      "model": "mdlm",
+      "source": "sciq/train/8337",
+      "completion_sha256": "da492ab4850308405c42dd7517f1246b81827e33e52a0764d564d400baeff71d"
+    },
+    {
+      "id": 33,
+      "score": 0,
+      "reason": "Возвращён исходный вопрос с отдельной строкой ответа.",
+      "model": "ar",
+      "source": "sciq/train/8517",
+      "completion_sha256": "f2c39c8bf649cace01db6127698c78f8a04146f13e2a3a1aa5f8d10d167f91de"
+    },
+    {
+      "id": 34,
+      "score": 0,
+      "reason": "Отсутствует связь с пищеварительным трактом, остался лишь сам ответ.",
+      "model": "ar",
+      "source": "sciq/train/2238",
+      "completion_sha256": "a63b82ad578935a9dc72b75ea68aabe3e27a0aa4741451778c7db91d2f687423"
+    },
+    {
+      "id": 35,
+      "score": 0,
+      "reason": "Только вопрос без названия прибора.",
+      "model": "ar",
+      "source": "sciq/train/8337",
+      "completion_sha256": "39003b9523cf40ab5d418af75c2fe93f8e4ca1a80d81a800ce5ca9709c702413"
+    },
+    {
+      "id": 36,
+      "score": 1,
+      "reason": "Пропущены обычность пути оттока и указание на артерии.",
+      "model": "ar",
+      "source": "sciq/train/9468",
+      "completion_sha256": "43f3b728c1c937bdd197e316551003647bf3f0b497d57541aebe8927d018bccf"
+    },
+    {
+      "id": 37,
+      "score": 2,
+      "reason": "Сохранились роль хладагента и физические признаки.",
+      "model": "mdlm",
+      "source": "sciq/train/2802",
+      "completion_sha256": "f446dbe3b0d2ee70e511d99be7ec36321e387ef0f13925d32210df400eaab490"
+    },
+    {
+      "id": 38,
+      "score": 2,
+      "reason": "Воспроизведено учебное утверждение о составе липидов.",
+      "model": "ar",
+      "source": "sciq/train/3280",
+      "completion_sha256": "b3333931e77ea25ca60eccf194dfe2471819306d7da9df6bd57294cbd445a302"
+    },
+    {
+      "id": 39,
+      "score": 2,
+      "reason": "Указаны органы и процессы.",
+      "model": "mdlm",
+      "source": "sciq/train/850",
+      "completion_sha256": "29874793d31aa3ae27648fee0c045d4e09e1b132d9b10b97db018e2079e5ef16"
+    },
+    {
+      "id": 40,
+      "score": 2,
+      "reason": "Правильное определение электромагнитной волны.",
+      "model": "mdlm",
+      "source": "sciq/train/5727",
+      "completion_sha256": "e6b7f9cee56f7e18332215c5574b269c61c014ead0523a20d3385334446f92f6"
+    },
+    {
+      "id": 41,
+      "score": 2,
+      "reason": "Передано определение стимула.",
+      "model": "ar",
+      "source": "sciq/train/2215",
+      "completion_sha256": "251acf340d431179837ce71c6994f6dec5ab065475d3450c93ed2a106d0d145e"
+    },
+    {
+      "id": 42,
+      "score": 2,
+      "reason": "Определена растворимость при данной температуре.",
+      "model": "mdlm",
+      "source": "sciq/train/4148",
+      "completion_sha256": "2bc7e104481b05e57ac24427b686c9da3e9bdd23a604e6b897a7ea01a6cb0e7b"
+    },
+    {
+      "id": 43,
+      "score": 2,
+      "reason": "Правильно назван тип мышц.",
+      "model": "ar",
+      "source": "sciq/train/4930",
+      "completion_sha256": "d62b92fb4c639ce0d0a37590716547e414e7e86b1377997942c991ec4b0e9aa1"
+    },
+    {
+      "id": 44,
+      "score": 2,
+      "reason": "Сохранено усиление эрозии при стоке по обнажённому грунту.",
+      "model": "mdlm",
+      "source": "sciq/train/177",
+      "completion_sha256": "3a5f1d134519b068a1f609cc15af955cbfcca026082817d7dc1876cda5f099c7"
+    },
+    {
+      "id": 45,
+      "score": 2,
+      "reason": "Верно назван субстрат.",
+      "model": "ar",
+      "source": "sciq/train/2335",
+      "completion_sha256": "e7f5809aaebc869b65c5bdd37be093d55b0e19a667173016ed2d8c0c2fb12051"
+    },
+    {
+      "id": 46,
+      "score": 1,
+      "reason": "Указана эрозия, но пропущено усиление эффекта.",
+      "model": "ar",
+      "source": "sciq/train/177",
+      "completion_sha256": "1a4a078d16db5bd46b8a6a3d56719859ba962102c69258b4e1e71ac19e4f5699"
+    },
+    {
+      "id": 47,
+      "score": 2,
+      "reason": "Сохранены основной путь оттока и расположение вен.",
+      "model": "mdlm",
+      "source": "sciq/train/9468",
+      "completion_sha256": "1f5e99ae09ba856479df7040cdbd4b482955f1c2b485743e9405001f2e142425"
+    },
+    {
+      "id": 48,
+      "score": 2,
+      "reason": "Сохранены факторы развития технологии.",
+      "model": "mdlm",
+      "source": "sciq/train/10143",
+      "completion_sha256": "09f7db870c18808ede8a9f61c69584dd774b179a75d2539f4d69504c5bdcf7bc"
+    }
+  ]
+}

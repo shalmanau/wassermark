@@ -43,8 +43,8 @@ def input_text(row):
     return chat_text(f"Question\n{row['prompt']}\n\nCorrect answer\n{row['answer']}", SYSTEM)
 
 
-def metrics(rows):
-    if len(rows) != 24:
+def metrics(rows, *, expected=24):
+    if len(rows) != expected:
         raise ValueError("Expected one answer for every assigned question")
     repeats, copied, bare, reference, new, over = [], 0, 0, 0, [], 0
     nonempty = ended = visible = computed = 0
@@ -73,15 +73,15 @@ def metrics(rows):
                 mean_new_word_fraction=sum(new)/len(new), visible_tokens=visible,
                 computed_tokens=computed, seconds=seconds, visible_tokens_per_second=visible/seconds,
                 computed_tokens_per_second=computed/seconds,
-                formal_gate=nonempty >= 22 and ended >= 18 and repetition <= .10)
+                formal_gate=nonempty*24 >= 22*expected and ended*24 >= 18*expected and repetition <= .10)
 
 
 @torch.inference_mode()
-def generate(net, rows):
+def generate(net, rows, *, start_offset=24):
     kwargs = {**OPTIONS, **(DIFFUSION if net.family == "mdlm" else {})}
     for i in range(0, len(rows), BLOCK):
         group = rows[i:i+BLOCK]
-        seed = SEED + 24 + i
+        seed = SEED + start_offset + i
         sync(net.device)
         t0 = time.perf_counter()
         enc = net.tokenizer.encode_batch([input_text(r) for r in group], add_special_tokens=False)

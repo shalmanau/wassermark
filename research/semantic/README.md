@@ -2,6 +2,7 @@
 
 Рассматриваем только явно разрешённые перестановки. Например, сервис выдаёт 12 карточек для самопроверки без обязательной очерёдности. Кодировщик превращает каждую карточку в вектор. После симметричного отбеливания сортируем карточки по гауссовой проекции. Детектор получает сам список и ключ, повторно вычисляет оценки и считает нарушения порядка. Приём применим после произвольного генератора. Сам по себе он ничего не говорит об авторстве человека или модели.
 
+- [Итоги H1](RESULTS.md), [интерактивная демонстрация H1 и H5b](DEMO.md) и [ограничения новизны](../smooth/PRIOR.md).
 - [Предварительные критерии и ограничения](PROTOCOL.md), [уточнение сравнений и дополнительные абляции](EXTENSIONS.md).
 - [Математика](THEORY.md) и [независимая экспертиза родственной H5](ASSIGNMENT_REVIEW.md).
 - [Результаты пилота](pilot.json), [пилот геометрии](results/geometry_pilot.json), [естественный порядок](results/natural.json).
@@ -65,6 +66,8 @@ python "$H1_DIR/prepare.py" --data corpus --model model --cache cache multi30k p
 python "$H1_DIR/evaluate.py" --cache cache --output results multi30k
 python "$H1_DIR/evaluate.py" --cache cache --output results paws
 python "$H1_DIR/geometry.py" --cache cache --output results multi30k
+python "$H1_DIR/describe_data.py" --data corpus --cache cache --model model --output results/input_audit.json
+python "$H1_DIR/check_results.py" --data corpus --results results multi30k paws
 ```
 
 ### Контрольные точки
