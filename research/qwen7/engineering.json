@@ -1,0 +1,78 @@
+{
+  "ar": {
+    "family": "ar",
+    "name": "Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weights": [
+      7773383680,
+      7457849344
+    ],
+    "tensors": 339,
+    "parameters": 7615616512,
+    "kv_bytes_per_token": [
+      24576,
+      32768
+    ],
+    "shards": 4,
+    "context": 32768,
+    "prompt_lengths": [
+      541,
+      430,
+      413,
+      692,
+      518,
+      430
+    ],
+    "widths": [
+      1056,
+      960,
+      928,
+      1216,
+      1056,
+      960
+    ],
+    "warmup": 105,
+    "kv_bytes": [
+      29884416,
+      39845888
+    ]
+  },
+  "fast": {
+    "family": "fast",
+    "name": "Fast_dLLM_v2_7B",
+    "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+    "weights": [
+      7773383680,
+      7457849344
+    ],
+    "tensors": 339,
+    "parameters": 7615616512,
+    "kv_bytes_per_token": [
+      24576,
+      32768
+    ],
+    "shards": 4,
+    "context": 32768,
+    "prompt_lengths": [
+      541,
+      430,
+      413,
+      692,
+      518,
+      430
+    ],
+    "widths": [
+      1056,
+      960,
+      928,
+      1216,
+      1056,
+      960
+    ],
+    "warmup": 105,
+    "kv_bytes": [
+      29884416,
+      39845888
+    ]
+  }
+}
