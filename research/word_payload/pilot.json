@@ -1,0 +1,1580 @@
+{
+  "sky_sha256": "0b6d3919a234c7fcc6ee29fbf87317cc03d66849257195ee0d266af27170ed1f",
+  "results": [
+    {
+      "alpha": 0.01,
+      "seed": 2027,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 21,
+          "pair": 29,
+          "expected": [
+            0.125,
+            0.0625
+          ],
+          "prepare_ms": 0.617225
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 24,
+          "pair": 32,
+          "expected": [
+            1.0,
+            0.5
+          ],
+          "prepare_ms": 0.5070819999999999
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.619178
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.774098
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.986242
+        }
+      ],
+      "available": [
+        1,
+        256,
+        65536
+      ],
+      "random_hits": 2,
+      "s7": {
+        "size": 0.008898556232452393,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 2393
+          },
+          "sub": {
+            "right": 2384
+          },
+          "drop": {
+            "right": 2384
+          },
+          "two": {
+            "right": 100,
+            "silent": 440,
+            "wrong": 36
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 260,
+            "changed": 17,
+            "write_ms": 0.8075869999999999,
+            "text_sha256": "80bb9adb95704a55a69f6d2b551a1537ca635e403bc482b11cca67c532bf72c8"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 262,
+            "changed": 16,
+            "write_ms": 0.257912,
+            "text_sha256": "211add991662a3914d4fe2a29323b0b2fb807beb9f387286ade59ec6a524808d"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 263,
+            "changed": 10,
+            "write_ms": 0.283701,
+            "text_sha256": "32e9aa510422ebf21e7ae83125f0903f8c9c75f3a6b271d59dd2e45741e48e9b"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 263,
+            "changed": 18,
+            "write_ms": 0.32164699999999996,
+            "text_sha256": "df1d79a9912c09daf0ae769c96ffadb9643d622c6b8eaae325afec71f9b56fed"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 260,
+            "changed": 14,
+            "write_ms": 0.28995,
+            "text_sha256": "133c1ee1c5edb9b87f3d126efeb8798a19601009bacd2fecfd602251a53e8b59"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 267,
+            "changed": 19,
+            "write_ms": 0.33222199999999996,
+            "text_sha256": "7c75ab55900f598979eb0709241b38f289d6de5b252b49b63876e645f53d8911"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 267,
+            "changed": 18,
+            "write_ms": 0.285323,
+            "text_sha256": "7783b662dcac19ae14b84ce7e612ab9ebb30060d0626e483f5a9e03ad046c9d2"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 270,
+            "changed": 17,
+            "write_ms": 0.280045,
+            "text_sha256": "0363f642b52ca83087946ba152f92b05abd8290d5208168335ac63ec8e476606"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 272,
+            "changed": 19,
+            "write_ms": 0.262569,
+            "text_sha256": "28a7848b1c5fdee9577e668c778e5e297a7e72e86b29782169eb3c9d70b61321"
+          }
+        ],
+        "read_median_ms": 0.110995,
+        "read_p95_ms": 0.14907699999999996
+      },
+      "simple": {
+        "size": 0.0078277587890625,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "wrong": 4,
+            "silent": 5
+          },
+          "insert": {
+            "wrong": 2097,
+            "silent": 262
+          },
+          "sub": {
+            "wrong": 1518,
+            "right": 71,
+            "silent": 761
+          },
+          "drop": {
+            "wrong": 732,
+            "right": 997,
+            "silent": 621
+          },
+          "two": {
+            "right": 20,
+            "wrong": 307,
+            "silent": 249
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 261,
+            "changed": 9,
+            "write_ms": 0.078066,
+            "text_sha256": "3c1d33a40a3319218d0c552044b90d97b07a77018e2293bbd2766bc4156f829d"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 262,
+            "changed": 9,
+            "write_ms": 0.065076,
+            "text_sha256": "2f7fb182a37a13e2acc14743e051aeccaff22650cff6ae03c62bc80653d3a51c"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 261,
+            "changed": 10,
+            "write_ms": 0.090164,
+            "text_sha256": "f533042ac605a7fc4f754e8cd750ccd3911281a297f790d2164f40044e219328"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 263,
+            "changed": 13,
+            "write_ms": 0.059198,
+            "text_sha256": "eb4f4bed284a47bfea1729af72aed95725a281d0fbf1f8d15b4a21df4b8cfafb"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 261,
+            "changed": 8,
+            "write_ms": 0.060809999999999996,
+            "text_sha256": "795b1abb9c095a5cebbf6e8f9cf5a817935436a6f426329e688da9531ed5b719"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 259,
+            "changed": 15,
+            "write_ms": 0.065508,
+            "text_sha256": "631ed72843ff56c87d00e0780aae1aacf7fde32aebc28a5a002508dabeaf89eb"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 259,
+            "changed": 14,
+            "write_ms": 0.063203,
+            "text_sha256": "103678d178a1b0949ee9ce97dae2585c858b8a5da9b03a3b6be205436941d8a8"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 262,
+            "changed": 15,
+            "write_ms": 0.07721399999999999,
+            "text_sha256": "e84fa5ff312a19eee46248a497a02f83638ccdf17b14e3aa62e268a83874e2ab"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 262,
+            "changed": 13,
+            "write_ms": 0.057856,
+            "text_sha256": "498c7896074a2e8d6491e0ebfc9e61374dbb3439e1535426c874216dd6b3088e"
+          }
+        ],
+        "read_median_ms": 0.10514599999999999,
+        "read_p95_ms": 0.142732
+      }
+    },
+    {
+      "alpha": 0.01,
+      "seed": 2039,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 24,
+          "pair": 31,
+          "expected": [
+            1.0,
+            0.25
+          ],
+          "prepare_ms": 0.492701
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.422276
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.552049
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.759506
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.9791219999999999
+        }
+      ],
+      "available": [
+        1,
+        256,
+        65536
+      ],
+      "random_hits": 2,
+      "s7": {
+        "size": 0.008898556232452393,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 2383
+          },
+          "sub": {
+            "right": 2374
+          },
+          "drop": {
+            "right": 2374
+          },
+          "two": {
+            "right": 94,
+            "silent": 403,
+            "wrong": 79
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 264,
+            "changed": 9,
+            "write_ms": 0.386793,
+            "text_sha256": "b03bd52a60629571aedc65fd07e10ec2ea12e8dc84652848ab7a96017d2547dd"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 262,
+            "changed": 8,
+            "write_ms": 0.265193,
+            "text_sha256": "be790986314c56cda881846a854a55898e692cb801afe4ac6e9a11dab3f3fda4"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 261,
+            "changed": 12,
+            "write_ms": 4.990729,
+            "text_sha256": "34d60b1175aa5b4f2add259219360da9fe6a3b501f188fe34389a87e3d7703ae"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 263,
+            "changed": 10,
+            "write_ms": 0.28013499999999997,
+            "text_sha256": "444845e834ba2ebfdf57dc15ed263cf49d9e1e4b2123181f294125ba7f927305"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 261,
+            "changed": 13,
+            "write_ms": 0.251583,
+            "text_sha256": "fba30ed76fbb3a5c4bf89cc3b03b1b9516e0d042cf0129271afeba87cbd93c0e"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 265,
+            "changed": 16,
+            "write_ms": 0.285844,
+            "text_sha256": "7c6c478efa123995b1672cdc5b68d3fd7e5948e37666c92dc1d63e34de14b33a"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 263,
+            "changed": 11,
+            "write_ms": 0.291462,
+            "text_sha256": "2dcbbf0ff2c4bab194820e3df5c083d324edee80cde99817ba6997e42dde3892"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 267,
+            "changed": 20,
+            "write_ms": 0.292714,
+            "text_sha256": "7391b159f9c0f5a6914a94fb5b86bf9b02fae21d20e57478d39f5fdfd230ce58"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 268,
+            "changed": 17,
+            "write_ms": 0.255679,
+            "text_sha256": "f7c6a3686f774f48852943e980df38b4ab8f609a3ee90ea001c9d94d83ed13ae"
+          }
+        ],
+        "read_median_ms": 0.11086499999999999,
+        "read_p95_ms": 0.2470919999999974
+      },
+      "simple": {
+        "size": 0.0078277587890625,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "silent": 9
+          },
+          "insert": {
+            "wrong": 2102,
+            "silent": 262
+          },
+          "sub": {
+            "silent": 779,
+            "wrong": 1559,
+            "right": 17
+          },
+          "drop": {
+            "silent": 637,
+            "right": 908,
+            "wrong": 810
+          },
+          "two": {
+            "wrong": 71,
+            "silent": 400,
+            "right": 105
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 260,
+            "changed": 7,
+            "write_ms": 0.061841999999999994,
+            "text_sha256": "54f8fa3c25480bf5adcf8544b687fc838cd6f1a00bcb1d217ff299967c91c67c"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 260,
+            "changed": 5,
+            "write_ms": 0.053409,
+            "text_sha256": "033821c1edc1abaf56dc3b438cdd8857974ed92926d4dcb8819b4818811776de"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 260,
+            "changed": 6,
+            "write_ms": 0.062173,
+            "text_sha256": "d0e1206b8bad59f70d0c4d23525291f185530776d3ee39376b5ddabd464629a8"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 261,
+            "changed": 7,
+            "write_ms": 0.064636,
+            "text_sha256": "5a8e3d67b6f649d95fb36ec3079f317ad684939d55656674ba58299e66265e56"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 261,
+            "changed": 7,
+            "write_ms": 0.046648999999999996,
+            "text_sha256": "fa9721c71ccc47ddd54c1d6b8080c95f9a8151b6aff75613f4170204dbe1dbc4"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 264,
+            "changed": 8,
+            "write_ms": 0.061942,
+            "text_sha256": "c3b98ba1766c3badf84c88f7a762bb09893ccdece0aadf3188d586cb2d06ecdd"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 263,
+            "changed": 8,
+            "write_ms": 0.058107,
+            "text_sha256": "2f64c20be297b540f7ff1f63c437e4128720cc70d1b8d751c08181029f358beb"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 262,
+            "changed": 9,
+            "write_ms": 0.05395,
+            "text_sha256": "413c30df8f204564eb80043425501b8e6882e92dcba1d38cc1921be97be7f54a"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 264,
+            "changed": 15,
+            "write_ms": 0.049163,
+            "text_sha256": "bbeda2d3c14a248a8e5bbcbb6a842f1f138869cf2a02e586856fc43f33696ac4"
+          }
+        ],
+        "read_median_ms": 0.0973195,
+        "read_p95_ms": 0.21246549999999978
+      }
+    },
+    {
+      "alpha": 0.01,
+      "seed": 2053,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 22,
+          "pair": 29,
+          "expected": [
+            0.25,
+            0.0625
+          ],
+          "prepare_ms": 1.032081
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 22,
+          "pair": 31,
+          "expected": [
+            0.25,
+            0.25
+          ],
+          "prepare_ms": 1.001755
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 23,
+          "pair": 32,
+          "expected": [
+            0.5,
+            0.5
+          ],
+          "prepare_ms": 0.574191
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 1.061533
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 24,
+          "pair": 33,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 1.454307
+        }
+      ],
+      "available": [
+        1,
+        256,
+        65536
+      ],
+      "random_hits": 1,
+      "s7": {
+        "size": 0.008898556232452393,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 2400
+          },
+          "sub": {
+            "right": 2391
+          },
+          "drop": {
+            "right": 2391
+          },
+          "two": {
+            "right": 351,
+            "wrong": 36,
+            "silent": 189
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 269,
+            "changed": 15,
+            "write_ms": 0.211774,
+            "text_sha256": "257c28a2902f1522e7c66a7f94e5465e4844a1e83538a81c58ea2415323fc0ea"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 262,
+            "changed": 12,
+            "write_ms": 0.187237,
+            "text_sha256": "7f19654933d6461aaec7ab1cd241a60dcbd9e78978279b18379cb6d898d0d229"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 263,
+            "changed": 15,
+            "write_ms": 1.183725,
+            "text_sha256": "1ed60bbad2eee88ea9e635dbb5b70a3199032dc03f173d47b42b460015f457d3"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 266,
+            "changed": 11,
+            "write_ms": 0.32611399999999996,
+            "text_sha256": "dc7c01441ac50f80b6045f945723c98ec34f63a54e84ab1cc5fcb3f45635ffd5"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 265,
+            "changed": 12,
+            "write_ms": 0.18412299999999998,
+            "text_sha256": "253ae79d5b3ca0019a4bcee732e4a5b6d70d9c5cf82a7ef90b34de89a5ad2ecc"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 267,
+            "changed": 16,
+            "write_ms": 0.315027,
+            "text_sha256": "31b27be95dd97ec16a819f0ff13e4c3289b605dd5c4d6da179516054bc055c53"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 263,
+            "changed": 15,
+            "write_ms": 0.307536,
+            "text_sha256": "8dcedda3cebf4f393486beea8af632763dd66266a6e1eebcd509153ba08d4b38"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 268,
+            "changed": 19,
+            "write_ms": 0.299645,
+            "text_sha256": "d471fa1da537465d4fbb8e33ac5e6a3aceb53b77124e545491ed7b30078741b5"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 268,
+            "changed": 18,
+            "write_ms": 0.29467699999999997,
+            "text_sha256": "4aef028e65fde72b8fc42023fe523ff711f23479d3d2ebcff8c36292c4a0e9e1"
+          }
+        ],
+        "read_median_ms": 0.10631199999999999,
+        "read_p95_ms": 0.24407474999999998
+      },
+      "simple": {
+        "size": 0.0078277587890625,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 1333,
+            "silent": 1067
+          },
+          "sub": {
+            "right": 716,
+            "silent": 1376,
+            "wrong": 299
+          },
+          "drop": {
+            "right": 972,
+            "silent": 567,
+            "wrong": 852
+          },
+          "two": {
+            "silent": 262,
+            "wrong": 221,
+            "right": 93
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 265,
+            "changed": 7,
+            "write_ms": 0.060981,
+            "text_sha256": "aecd1173080592a5f001b6ac28f944312630534f6d60fdee15317c8b60742865"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 265,
+            "changed": 8,
+            "write_ms": 0.061451,
+            "text_sha256": "20255dc83bf804292b3b0e5d0ca092b4b1f1fcad82520c68b0483dec4474e8a2"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 267,
+            "changed": 7,
+            "write_ms": 0.068151,
+            "text_sha256": "98191c5f2f2b65e9c04a657d3f217722dbbff42de7f55d57deb3f96fd8cb2648"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 266,
+            "changed": 6,
+            "write_ms": 0.055701999999999995,
+            "text_sha256": "de3a1f7e95b1bfdbd67e496fe0a0b939844aa94c9e2656907a03982fe62b8cb4"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 265,
+            "changed": 7,
+            "write_ms": 0.097966,
+            "text_sha256": "cf890f93649dd045d0de9d2c99c0376984a613c0a117289420ca69612aa57f2c"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 268,
+            "changed": 14,
+            "write_ms": 0.12143999999999999,
+            "text_sha256": "2e8e698df4fc375f92f936c5d4400789ce195120c23625c21d7bfc956d82d4fb"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 268,
+            "changed": 14,
+            "write_ms": 0.051927,
+            "text_sha256": "809b529ae5002f85a8d04b123e6631e4b5e4e31407f89b29ef47409ae9b8d687"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 265,
+            "changed": 10,
+            "write_ms": 1.1207019999999999,
+            "text_sha256": "532b26ee5dcbe0dd1c5ef8727c47a759a35d182c9ad5a53718e98f9125cba850"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 262,
+            "changed": 15,
+            "write_ms": 0.06382399999999999,
+            "text_sha256": "d1a1f906ec2d9bf1f482973a9d50a1dbffed3bb123faa43467d5c114c65c017d"
+          }
+        ],
+        "read_median_ms": 0.10714399999999999,
+        "read_p95_ms": 0.17769325
+      }
+    },
+    {
+      "alpha": 0.001,
+      "seed": 2027,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 24,
+          "pair": 30,
+          "expected": [
+            0.125,
+            0.00390625
+          ],
+          "prepare_ms": 0.5799
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 25,
+          "pair": 35,
+          "expected": [
+            0.25,
+            0.125
+          ],
+          "prepare_ms": 0.447804
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 26,
+          "pair": 36,
+          "expected": [
+            0.5,
+            0.25
+          ],
+          "prepare_ms": 1.0737619999999999
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 26,
+          "pair": 36,
+          "expected": [
+            0.5,
+            0.25
+          ],
+          "prepare_ms": 0.733026
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 26,
+          "pair": 37,
+          "expected": [
+            0.5,
+            0.5
+          ],
+          "prepare_ms": 0.967915
+        }
+      ],
+      "available": [
+        0,
+        129,
+        32768
+      ],
+      "random_hits": 0,
+      "s7": {
+        "size": 0.000902615487575531,
+        "counts": {
+          "typed": {
+            "right": 5
+          },
+          "synonym": {
+            "right": 5
+          },
+          "insert": {
+            "right": 1338
+          },
+          "sub": {
+            "right": 1333
+          },
+          "drop": {
+            "right": 1333
+          },
+          "two": {
+            "silent": 255,
+            "right": 65
+          }
+        },
+        "examples": [
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 267,
+            "changed": 15,
+            "write_ms": 0.223051,
+            "text_sha256": "46eefd1378b28030e9927f1c12a47d0aaf3d0e4f784377efcc82c911298cdeeb"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 266,
+            "changed": 11,
+            "write_ms": 1.024329,
+            "text_sha256": "b278d4ef8ba001b91e70dc00008d7b66c0dd78b49d6accb84cad1d1b2b4f03ee"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 266,
+            "changed": 16,
+            "write_ms": 0.270902,
+            "text_sha256": "c78512a356929454b00195dd266b6b2fd15380176a882e2934a8b515e02f9c1c"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 268,
+            "changed": 17,
+            "write_ms": 0.267447,
+            "text_sha256": "b8ef168f8ffa2ab87ca683211a14ecc742d1a360597a387778c467656ccef553"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 266,
+            "changed": 17,
+            "write_ms": 0.278914,
+            "text_sha256": "0be1e246b59d743fc807e5e73c7acbb99ff1be55d19059b129242aac6204ec51"
+          }
+        ],
+        "read_median_ms": 0.108441,
+        "read_p95_ms": 0.21290649999999986
+      },
+      "simple": {
+        "size": 0.0009784698486328125,
+        "counts": {
+          "typed": {
+            "right": 1
+          },
+          "synonym": {
+            "silent": 1
+          },
+          "insert": {
+            "right": 264
+          },
+          "sub": {
+            "wrong": 107,
+            "right": 83,
+            "silent": 73
+          },
+          "drop": {
+            "wrong": 107,
+            "right": 83,
+            "silent": 73
+          },
+          "two": {
+            "silent": 64
+          }
+        },
+        "examples": [
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 263,
+            "changed": 13,
+            "write_ms": 0.052438,
+            "text_sha256": "c9d99343d00ea6b4e815cde1e194c56b1d9bb243a27da78a6aac5ec9e55350f0"
+          }
+        ],
+        "read_median_ms": 0.099247,
+        "read_p95_ms": 0.18890774999999999
+      }
+    },
+    {
+      "alpha": 0.001,
+      "seed": 2039,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 24,
+          "pair": 30,
+          "expected": [
+            0.125,
+            0.00390625
+          ],
+          "prepare_ms": 0.47206
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 25,
+          "pair": 36,
+          "expected": [
+            0.25,
+            0.25
+          ],
+          "prepare_ms": 0.383378
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 26,
+          "pair": 37,
+          "expected": [
+            0.5,
+            0.5
+          ],
+          "prepare_ms": 0.5380579999999999
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 27,
+          "pair": 38,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.664806
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 27,
+          "pair": 38,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.8003359999999999
+        }
+      ],
+      "available": [
+        1,
+        256,
+        65536
+      ],
+      "random_hits": 1,
+      "s7": {
+        "size": 0.000902615487575531,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 2404
+          },
+          "sub": {
+            "right": 2395
+          },
+          "drop": {
+            "right": 2395
+          },
+          "two": {
+            "silent": 454,
+            "right": 93,
+            "wrong": 29
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 269,
+            "changed": 14,
+            "write_ms": 0.825133,
+            "text_sha256": "b7a5af489fca20e06f2560321859aee72c1853b5c6bbe82314421868545d43df"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 266,
+            "changed": 13,
+            "write_ms": 0.329439,
+            "text_sha256": "12ee9bae4898a1037d0cb3addb897dc2552ab9b290a8c557e8fad19100da204b"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 268,
+            "changed": 14,
+            "write_ms": 0.25346599999999997,
+            "text_sha256": "a59af0b83e687f523d619d30e186547dbe090373bc73a56301342fe506ad1515"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 263,
+            "changed": 9,
+            "write_ms": 0.268098,
+            "text_sha256": "b460290fc0304aae2b75f29a53fdb59f6650430510e46462550655003cf90817"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 266,
+            "changed": 16,
+            "write_ms": 0.253005,
+            "text_sha256": "85d7e2b71246b9dc90ee87ee3ce4d238c2c7d186672f8950f68dd7a7ed55d191"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 261,
+            "changed": 18,
+            "write_ms": 0.270021,
+            "text_sha256": "ca284be8a3550aeebe2054e410d5a2f7da6c6e877deb1b136701cb03060de98b"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 267,
+            "changed": 23,
+            "write_ms": 0.31716,
+            "text_sha256": "01f4d144729e9f7f303f472743d5440e35b2e2ae952414b5349e9187faaf959a"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 270,
+            "changed": 24,
+            "write_ms": 0.28895899999999997,
+            "text_sha256": "23913ff0067a92bbb79125d7ba5b613b8dd439e756f06f72d3819940a45370f8"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 265,
+            "changed": 18,
+            "write_ms": 0.315608,
+            "text_sha256": "4331cc3a421fb5145be7a4e118a72a5d915cef4249962120d4239918fd272aa2"
+          }
+        ],
+        "read_median_ms": 0.10650799999999999,
+        "read_p95_ms": 0.14878984999999997
+      },
+      "simple": {
+        "size": 0.0009784698486328125,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "silent": 9
+          },
+          "insert": {
+            "right": 2403
+          },
+          "sub": {
+            "right": 1135,
+            "wrong": 628,
+            "silent": 631
+          },
+          "drop": {
+            "right": 1135,
+            "wrong": 628,
+            "silent": 631
+          },
+          "two": {
+            "silent": 439,
+            "right": 1,
+            "wrong": 136
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 262,
+            "changed": 8,
+            "write_ms": 0.071716,
+            "text_sha256": "48bb7a75713ad07deb6e49126569c8581d686f691eb2d70058698866ea9caf72"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 261,
+            "changed": 9,
+            "write_ms": 0.068502,
+            "text_sha256": "b200e0c819dd5fb90288140091f87294c14219f65b5213142c976a2aed28515e"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 263,
+            "changed": 8,
+            "write_ms": 0.058005999999999995,
+            "text_sha256": "9f28f7037385c68b5a9b0e2b684e99b2f6e47f7540b14b7bea4ab4ad583b6a02"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 262,
+            "changed": 9,
+            "write_ms": 0.057085,
+            "text_sha256": "624804b967c30905025bb0d84aab108798c7a239a031a0fc3da35ff59e8f26ee"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 262,
+            "changed": 7,
+            "write_ms": 0.065688,
+            "text_sha256": "156b3de2641cf1933c3070dc97c37459f77c930c27ece96a2405518182c1b31f"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 271,
+            "changed": 16,
+            "write_ms": 0.059497999999999995,
+            "text_sha256": "bbbab785453bb590b169a81d21eb92f847475c798da59686bfaf7062f0e73db1"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 271,
+            "changed": 15,
+            "write_ms": 0.057374999999999995,
+            "text_sha256": "9521a2b4019c3e249fca42340df4f93828f4ca852e0eb1e70ae53c79194a2415"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 270,
+            "changed": 12,
+            "write_ms": 0.14640699999999998,
+            "text_sha256": "51f89fc388fca3d5aaf7591a7d09e752915e83a453a60377b121be81d075917b"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 272,
+            "changed": 20,
+            "write_ms": 0.06332399999999999,
+            "text_sha256": "3b08d6daabbb04a40c32062b28d88e109ce3527906d5d815121896dcafd51c63"
+          }
+        ],
+        "read_median_ms": 0.101241,
+        "read_p95_ms": 0.13245699999999996
+      }
+    },
+    {
+      "alpha": 0.001,
+      "seed": 2053,
+      "prefixes": [
+        {
+          "sentences": 6,
+          "pairs": 31,
+          "words": 75,
+          "byte": 25,
+          "pair": 30,
+          "expected": [
+            0.25,
+            0.00390625
+          ],
+          "prepare_ms": 0.8641709999999999
+        },
+        {
+          "sentences": 9,
+          "pairs": 45,
+          "words": 106,
+          "byte": 25,
+          "pair": 35,
+          "expected": [
+            0.25,
+            0.125
+          ],
+          "prepare_ms": 0.367485
+        },
+        {
+          "sentences": 12,
+          "pairs": 58,
+          "words": 149,
+          "byte": 26,
+          "pair": 36,
+          "expected": [
+            0.5,
+            0.25
+          ],
+          "prepare_ms": 0.488033
+        },
+        {
+          "sentences": 16,
+          "pairs": 76,
+          "words": 196,
+          "byte": 27,
+          "pair": 37,
+          "expected": [
+            1.0,
+            0.5
+          ],
+          "prepare_ms": 0.55326
+        },
+        {
+          "sentences": 21,
+          "pairs": 100,
+          "words": 260,
+          "byte": 27,
+          "pair": 38,
+          "expected": [
+            1.0,
+            1.0
+          ],
+          "prepare_ms": 0.90421
+        }
+      ],
+      "available": [
+        1,
+        256,
+        65536
+      ],
+      "random_hits": 0,
+      "s7": {
+        "size": 0.000902615487575531,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "right": 9
+          },
+          "insert": {
+            "right": 2379
+          },
+          "sub": {
+            "right": 2370
+          },
+          "drop": {
+            "right": 2370
+          },
+          "two": {
+            "silent": 365,
+            "right": 210,
+            "wrong": 1
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 263,
+            "changed": 9,
+            "write_ms": 0.213667,
+            "text_sha256": "7e3b2c4315e754e7fc1aa17b74c5b4a83eb13b7edcd25519b84877c540a93345"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 265,
+            "changed": 14,
+            "write_ms": 0.313035,
+            "text_sha256": "0cf86b7ead0ecb2b86f6fbace3600f788938a132bc2c6570937af54cdbcbb431"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 262,
+            "changed": 17,
+            "write_ms": 0.313976,
+            "text_sha256": "4330fd9e650f8445808541c9a41dc42484abbbb121f6264f0e20239f857f0464"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 260,
+            "changed": 8,
+            "write_ms": 0.250261,
+            "text_sha256": "9c2a9b881b5ee49effccf9833f18d3cad59da57db3ba2fc8da37cfa30113eb9b"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 262,
+            "changed": 15,
+            "write_ms": 0.241859,
+            "text_sha256": "a8748333a53768819aaadded3e76aedab0f07cb9803546abbaa60fc9ba218b12"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 266,
+            "changed": 17,
+            "write_ms": 0.281958,
+            "text_sha256": "eaa9ca7540295cb61c98ee3192aaaa75d46bc41907ca0f17f72405f296ef40af"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 267,
+            "changed": 23,
+            "write_ms": 0.283089,
+            "text_sha256": "5aa9e4e5345c22f276640dbc17b1afdf3d44d69532a87b68d7ea6a449df45eb5"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 265,
+            "changed": 22,
+            "write_ms": 0.288337,
+            "text_sha256": "c45d3aa146808965e7885dbcec1cf11e26695f7f2f57fff233ee4832c9e5719a"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 260,
+            "changed": 18,
+            "write_ms": 0.284872,
+            "text_sha256": "fa6a86a240c2d5650e78a519fb280b23679f91af18b45a0b98bfdd16f3a5029d"
+          }
+        ],
+        "read_median_ms": 0.10582699999999999,
+        "read_p95_ms": 0.146805
+      },
+      "simple": {
+        "size": 0.0009784698486328125,
+        "counts": {
+          "typed": {
+            "right": 9
+          },
+          "synonym": {
+            "silent": 5,
+            "wrong": 4
+          },
+          "insert": {
+            "right": 1310,
+            "silent": 1060
+          },
+          "sub": {
+            "right": 756,
+            "silent": 1402,
+            "wrong": 203
+          },
+          "drop": {
+            "right": 1073,
+            "silent": 686,
+            "wrong": 602
+          },
+          "two": {
+            "wrong": 301,
+            "silent": 263,
+            "right": 12
+          }
+        },
+        "examples": [
+          {
+            "bits": 0,
+            "value": null,
+            "words": 260,
+            "changed": 9,
+            "write_ms": 0.060319,
+            "text_sha256": "7d36d889b94a41a2dab0d84445c28e8285ad583e96eb9cef6f14e9b973660ab0"
+          },
+          {
+            "bits": 8,
+            "value": 0,
+            "words": 260,
+            "changed": 8,
+            "write_ms": 0.058095999999999995,
+            "text_sha256": "fa8575de0dc8fb28a6e4696d2fa6122581fc56a2b4c6de1949feb3cfdfd8c4be"
+          },
+          {
+            "bits": 8,
+            "value": 7,
+            "words": 260,
+            "changed": 8,
+            "write_ms": 0.056944999999999996,
+            "text_sha256": "3d647546a8bdbd02977de6693f02412a7c4a3e175e68ad3073c9120dc87a58f7"
+          },
+          {
+            "bits": 8,
+            "value": 42,
+            "words": 262,
+            "changed": 7,
+            "write_ms": 0.061972,
+            "text_sha256": "8b0bf389f9b3c0298b157a670753d6dce1ce1f3e22e52a593e078c2cd704d176"
+          },
+          {
+            "bits": 8,
+            "value": 255,
+            "words": 263,
+            "changed": 8,
+            "write_ms": 0.058055999999999996,
+            "text_sha256": "1df306090e6f0276cdd919891cf26721ee9283cad35d48046cd7b67341f0152d"
+          },
+          {
+            "bits": 16,
+            "value": 0,
+            "words": 263,
+            "changed": 9,
+            "write_ms": 0.093389,
+            "text_sha256": "47d277225217aed455a20fc04e9833df14503c288d2113620d028af9e8bde404"
+          },
+          {
+            "bits": 16,
+            "value": 256,
+            "words": 263,
+            "changed": 9,
+            "write_ms": 0.060089,
+            "text_sha256": "a10d52438c1cdb81a074958dee656125b07bce53493c111835e853ee35699f79"
+          },
+          {
+            "bits": 16,
+            "value": 2026,
+            "words": 266,
+            "changed": 12,
+            "write_ms": 0.170462,
+            "text_sha256": "b3cd31dde764b29c92fa82438943c89f0ac99fbda5e4761af2367af09a4f5c53"
+          },
+          {
+            "bits": 16,
+            "value": 65535,
+            "words": 264,
+            "changed": 15,
+            "write_ms": 0.232225,
+            "text_sha256": "9d817c4f265251d0ae3a9f1324d9fb3ee76108b8b790109fbc4eea6376531322"
+          }
+        ],
+        "read_median_ms": 0.0989065,
+        "read_p95_ms": 0.1396445
+      }
+    }
+  ]
+}
