@@ -6,12 +6,21 @@
 body{max-width:780px;margin:3rem auto;padding:0 1.1rem}a{color:#1059a1}h1{font-size:2.1rem;letter-spacing:-.04em;margin-bottom:.3rem}h2{font-size:1.28rem;margin-top:1.7rem}p,li{margin:.65rem 0}small,footer{color:#526776}ul{padding-left:1.3rem}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #d5dfe6}.alert{background:#ffeded;color:#990e16;border-left:5px solid #bf101d;padding:.8rem}table{border-collapse:collapse;font-size:.92rem;width:100%}td,th{border-bottom:1px solid #dde4ec;text-align:left;padding:.45rem} .scroll{overflow:auto}
 </style>
 <main>
-<small>НПК · Исследовательский журнал · 28 декабря 2026, 19:40 Минск</small>
+<small>НПК · Исследовательский журнал · 28 декабря 2026, 19:46 Минск</small>
 <h1>Wassermark</h1>
 <p>Можно ли распознать метку языковой модели после перевода или пересказа, не заставляя модель заново писать ответ?</p>
 <!-- blockers -->
-<h2>Состояние проверки</h2>
-<p>Доступны четыре реализации для сравнения и Kaggle API. Готовим данные. Измерений качества пока нет.</p>
+<h2>Что обнаружил детектор</h2>
+<p>Первый пилот на 84 подборках из 12 реальных подписей Multi30K. Метка меняет порядок карточек и сохраняет каждое слово. Сами подборки собраны для опыта.</p>
+<div class="scroll"><table><thead><tr><th>Текст</th><th>Обнаружено</th><th>Доля</th></tr></thead><tbody>
+<tr><td>Английский оригинал</td><td>84 / 84</td><td>100%</td></tr>
+<tr><td>Немецкий перевод</td><td>63 / 84</td><td>75%</td></tr>
+<tr><td>Французский перевод</td><td>67 / 84</td><td>79,8%</td></tr>
+<tr><td>Другая подпись того же фото</td><td>30 / 84</td><td>35,7%</td></tr>
+<tr><td>Случайный порядок</td><td>1 / 84</td><td>1,2%</td></tr></tbody></table></div>
+<p><small>Первый ключ 2027, номинальный уровень 1%. Ложные тревоги на немецком 0/84. Выборка слишком мала для подтверждения уровня 1%. Более простая сортировка выявила 68/84 немецких переводов. Преимущество пока не доказано. <a href="https://github.com/shalmanau/wassermark/blob/main/research/semantic/pilot.json">Числа</a></small></p>
+<h2>Зачем усложнять сортировку</h2>
+<p>Порядок пунктов может быть закономерным и без маркировки. На искусственном примере с плавно меняющейся темой обычный детектор сработал для 39,57% из 20 000 случайных ключей. После коррекции взаимосвязи векторов — для 0,82%. Проверяем эффект на естественных последовательностях.</p>
 <h2>Направления</h2>
 <ul>
 <li><strong>Семантика.</strong> Проверяем, сохранится ли сигнал в порядке независимых пунктов после перевода.</li>
