@@ -84,6 +84,7 @@ class Features:
     gram: np.ndarray
     ok: dict
     cols: dict
+    valid: dict
 
 
 def project(batch,key,root=None):
@@ -103,17 +104,27 @@ def project(batch,key,root=None):
     inv=(q[:,:,1:]/np.sqrt(np.where(full[:,None],eig[:,1:],1.))[:,None,:]) @ q[:,:,1:].transpose(0,2,1)
     projections=y@key.T
     white=(inv@projections)/math.sqrt(1-1/m)
-    scales=np.sqrt(np.maximum(0.,np.diagonal(gram,axis1=1,axis2=2)))
+    # Forming Y Y^T squares the condition number. Fall back to the public
+    # SVD near the rank boundary rather than letting an ill-conditioned
+    # Gram matrix turn an abstention into a strong positive.
+    near=np.flatnonzero(good & (eig[:,1]<=np.maximum(1.e-8*eig[:,-1],16*floor)))
+    for i in near:
+        u,s,vt=np.linalg.svd(y[i],full_matrices=False)
+        full[i]=s[m-2]>max(1.e-6*s[0],math.sqrt(floor))
+        if full[i]:
+            white[i]=((u[:,:m-1]@vt[:m-1])@key.T)/math.sqrt(1-1/m)
+    scales=np.linalg.norm(y,axis=2)
     raw=projections/np.where(scales[:,:,None]>0,scales[:,:,None],1.)
     slots={'W':white,'R':raw,'M':white@root}
-    ok={'raw':good&distinct(projections[:,:,0]),'white':full&distinct(white[:,:,0])}
+    ok={'raw':good&distinct(projections[:,:,0]),
+        'white':full&distinct(white[:,:,0]*math.sqrt(1-1/m))}
+    valid={'W':full,'R':full&(scales.min(-1)>=np.finfo(float).eps),'M':full,
+           'raw':good,'white':full}
     cols={}
     for method,s in slots.items():
         cols[method],unique=optimal(s)
-        ok[method]=full&unique
-        if method=='R':
-            ok[method] &= scales.min(-1)>=np.finfo(float).eps
-    return Features(projections[:,:,0],white[:,:,0],slots,gram,ok,cols)
+        ok[method]=valid[method]&unique
+    return Features(projections[:,:,0],white[:,:,0],slots,gram,ok,cols,valid)
 
 
 def embed(features):
@@ -130,7 +141,8 @@ def score(features,orders,source_ok=None):
     """Larger score = stronger signal. A failed embedding cannot count as a TP."""
     out={}
     def add(name,value,method,extra=True):
-        ok=features.ok[method] & extra
+        needs_order=name.endswith(('_rank','_refit'))
+        ok=(features.ok if needs_order else features.valid)[method] & extra
         if source_ok is not None:
             ok=ok&source_ok[method]
         out[name]=np.where(ok,value,SKIP)

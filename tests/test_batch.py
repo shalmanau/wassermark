@@ -132,3 +132,95 @@ def test_design_no_overlap_and_distortions(n):
             assert np.all((base!=before).sum(axis=1)==n//2)
         if name=='delete':
             assert before.shape[1]==3*n//4
+
+
+def test_near_rank_boundary_and_ties():
+    x=np.eye(8,10)[None].repeat(4,axis=0)
+    x[:,-1]=x[:,0]
+    x[:,-1,-1]=[0.,1.e-7,1.e-6,1.e-5]
+    key=slot_key(100,8,10)
+    f=project(x,key)
+    for i,sample in enumerate(x):
+        ref=slot_scores(sample,key)
+        assert f.valid['W'][i] == (ref is not None)
+        if ref is not None:
+            np.testing.assert_allclose(f.slots['W'][i],ref,atol=1.e-9)
+    # A degenerate *key* must prevent embedding, but a valid observation
+    # still has a well-defined score without re-solving the optimization.
+    x=np.eye(8,10)[None]
+    tied=np.broadcast_to(key[0],key.shape)
+    f=project(x,tied)
+    assert not f.ok['W'][0] and f.valid['W'][0]
+    observed=score(f,embed(f))
+    assert observed['W_dp'][0]!=SKIP
+    assert observed['W_refit'][0]==SKIP
+
+
+def test_discrete_boundary_has_exact_expected_level():
+    from research.assignment.analysis import rank_weight,rank_cdf,null_p
+    for m in (3,8,9,12,16):
+        cdf=rank_cdf(m)
+        counts=np.diff(np.r_[0.,cdf])
+        scores=-np.arange(len(cdf))
+        for alpha in (.001,.01,.05):
+            assert counts@rank_weight(scores,m,alpha)==pytest.approx(alpha,abs=1.e-14)
+        _,p=null_p('raw_rank',scores,m,m)
+        np.testing.assert_allclose(p,cdf)
+        for method in ('raw_rank','W_diag','white_trend','W_refit','M_diag','R_dp'):
+            assert null_p(method,np.asarray([SKIP]),m,m)[1][0]==1.
+
+
+def test_disjoint_calibration_and_conservative_ties():
+    from research.assignment.analysis import decisions,summary_blocks
+    a=np.arange(200,dtype=float)[:,None].repeat(2,axis=1)
+    a[:100,1]=10000
+    a[100:,0]=99
+    a[100:,1]=99
+    a[101,1]=101
+    t,hit=decisions(a,.01)
+    assert t==99
+    assert hit.sum()==1 and hit[1,1]
+    result=list(summary_blocks({'en':{'W_diag':a}},'bel',12,2027,secondary=False))
+    assert len(result)==2 and result[0]['tp']==1 and result[0]['fp']==0
+    assert result[1]['mode']=='insufficient' and result[1]['tpr'] is None
+
+
+def test_primary_has_no_posthoc_switching():
+    from research.assignment.analysis import confirm
+    null=np.arange(400,dtype=float)%100
+    def make(n):
+        pos=np.zeros(400)
+        pos[200:200+n]=110
+        return np.column_stack([null,pos])
+    data={'trans_delete':{'W_dp':make(150),'W_diag':make(25),'raw_trend':make(181)},
+          'trans':{'W_dp':make(175),'raw_rank':make(122)}}
+    result=confirm(data,draws=500)
+    assert result['passed']
+    assert [r['meets_margin'] for r in result['comparisons']]==[True,True,False]
+    data['trans']['raw_rank']=make(169)
+    assert not confirm(data,draws=500)['passed']
+    data['trans']['raw_rank']=make(122)
+    data['trans']['raw_rank'][200:240,0]=110
+    assert not confirm(data,draws=500)['passed']
+
+
+def test_synthetic_end_to_end_and_batch_stability(tmp_path):
+    import csv
+    from research.assignment.heldout import evaluate,save_scores,load_scores,publish_csv
+    from research.assignment.analysis import summary_blocks
+    data=np.random.default_rng(42).standard_normal((12*204,2,17))
+    x=evaluate(data,'eng',12,2027,batch=128)
+    y=evaluate(data,'eng',12,2027,batch=29)
+    assert len(x)==7
+    save_scores(tmp_path,'eng',12,2027,x)
+    z=load_scores(tmp_path/'eng-12-2027.npz')
+    for scenario,result in x.items():
+        for m,a in result.items():
+            np.testing.assert_array_equal(a,z[scenario][m])
+            np.testing.assert_allclose(a,y[scenario][m],atol=1.e-9,rtol=1.e-9)
+    rows=list(summary_blocks(x,'eng',12,2027))
+    publish_csv(tmp_path/'test.csv',rows)
+    with (tmp_path/'test.csv').open() as fp:
+        table=list(csv.DictReader(fp))
+    assert len(rows)==len(table)==7*13*2*2
+    assert {r['mode'] for r in table}=={'gaussian','gaussian_mc','cal','insufficient','markov','uniform_order'}
