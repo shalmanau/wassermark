@@ -14,6 +14,7 @@ import numpy as np
 
 from wassermark.word_payload import _indices
 from wassermark.wordcode import MIN_WORDS, words
+from .reader import mixtures
 
 
 def _span(start, cols):
@@ -287,13 +288,15 @@ class Catalog:
         return best, tries, chosen
 
 
-def compute(r, src, bits):
+def compute(r, src, bits, *, mixed=False):
     if r.t != 1 or bits not in (8,16):
         raise ValueError("S9c verifies one edit, specify 8 (including marker) or 16 bits")
     q = 16 if bits == 16 else 9
     size = 65536 if q == 16 else 257
     p = r.base.prepare(src)
     reach, mask, directions, flips = _masks(r,p,q)
+    if mixed:
+        flips = [0, *mixtures(flips[1:],q)]
     particular = _span(mask,directions)[:size]
     admissible = r.admissible(len(src))
     reach = reach[:size] & admissible

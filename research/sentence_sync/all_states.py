@@ -22,7 +22,7 @@ def parse(state,table):
     return (state-1,8) if state else (None,0)
 
 
-def verify(name, seed, table, c, selected, tries, src, r, previous):
+def verify(name, seed, table, c, selected, tries, src, r, previous, mixed):
     """Compare with independent direct checks and with the frozen pilot."""
     p = r.base.prepare(src)
     if name == "sky":
@@ -44,22 +44,22 @@ def verify(name, seed, table, c, selected, tries, src, r, previous):
         value,bits = parse(i,table)
         ordinary = p.solve(value,bits=bits)
         assert bool(c.reachable[i]) == (ordinary is not None and c.admissible)
-        z = r.certify(src,value,bits=bits)
+        z = r.certify(src,value,bits=bits,mixed=mixed)
         if 0 < tries[i] <= 32:
             assert z.written is not None
             expected = p.render(c.particular[i] ^ c.flips[selected[i]])
             assert z.written.text == expected and z.attempts == tries[i]
-            if i in archived:
+            if i in archived and not mixed:
                 assert hashlib.sha256(expected.encode()).hexdigest() == archived[i]["sha256"]
         else:
             assert z.written is None
-            if i in archived:
+            if i in archived and not mixed:
                 assert "sha256" not in archived[i]
     return dict(random=20, archived=len(archived), checked=len(verified),
                 per_state_observations=64*len(src)+33)
 
 
-def run(out):
+def run(out, mixed=False):
     folder = Path(__file__).parent
     previous = json.loads((folder/"transfer.json").read_bytes())
     previous["sky"] = json.loads((folder/"pilot.json").read_bytes())["certificate"]["results"]
@@ -71,10 +71,10 @@ def run(out):
             for seed in SEEDS:
                 r = Sync(key(seed))
                 start = time.process_time()
-                c = compute(r,src,table)
+                c = compute(r,src,table,mixed=mixed)
                 selected, tries, cost = c.winners()
                 seconds = time.process_time()-start
-                verify_counts = verify(name,seed,table,c,selected,tries,src,r,previous)
+                verify_counts = verify(name,seed,table,c,selected,tries,src,r,previous,mixed)
                 count = len(tries)
                 raw = tries.astype("<u2").tobytes()
                 record = dict(material=name,seed=seed,table=table,total=count,
@@ -88,6 +88,15 @@ def run(out):
                               byte_offset=len(payload),sha256=hashlib.sha256(raw).hexdigest(),
                               limits={})
                 payload.extend(raw)
+                if mixed:
+                    old = compute(r,src,table)
+                    _, old_tries, old_cost = old.winners()
+                    assert np.array_equal(old_tries == 1, tries == 1)
+                    shared = ((tries > 0) & (tries <= 32) & (old_tries > 0) & (old_tries <= 32))
+                    record["shared"] = dict(n=int(shared.sum()),
+                                            previous=float(old_cost[shared].mean()),
+                                            mixed=float(cost[shared].mean()))
+                    del old
                 for limit in (1,4,16,32,"all"):
                     yes = (tries > 0) & (tries <= (len(c.flips) if limit=="all" else limit))
                     record["limits"][limit] = dict(
@@ -106,10 +115,13 @@ def run(out):
     data = dict(sources={"sky":FROZEN,**{k:v[0] for k,v in HASHES.items()}},
                 observations="little-endian uint16, first success in the specified order; 0 means none",
                 first_trial_checksum=hashlib.sha256(payload).hexdigest(),results=results)
+    if mixed:
+        data["mixed"] = True
     out.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out",type=Path)
+    p.add_argument("--mixed",action="store_true")
     run(**vars(p.parse_args()))

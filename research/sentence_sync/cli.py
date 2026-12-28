@@ -43,6 +43,7 @@ def main(args=None):
             parser.add_argument("--value",type=int,help="omit to send only the presence marker")
             parser.add_argument("--bits",type=int,choices=[8,16],help="preserve leading zeroes")
             parser.add_argument("--limit",type=int,choices=range(1,33),default=32,metavar="1..32")
+            parser.add_argument("--mixed",action="store_true",help="verify the S9c+ fixed mixture of free choices")
             parser.add_argument("--uncertified",action="store_true",help="skip exhaustive check, required for two")
             parser.add_argument("--report",action="store_true",help="print sender statistics on stderr")
         else:
@@ -51,6 +52,8 @@ def main(args=None):
     try:
         if a.action == "encode" and a.protection == "two" and not a.uncertified:
             cmd.error("the certificate is for one sentence edit, use --uncertified for two")
+        if a.action == "encode" and a.mixed and a.uncertified:
+            cmd.error("--mixed is for certified encoding")
         reader = _reader(a)
         if a.action == "encode":
             rows = _parts(a.input)
@@ -58,7 +61,7 @@ def main(args=None):
                 out = reader.encode(rows,a.value,bits=a.bits)
                 meta = dict(certified=False,reason="unavailable" if out is None else "written")
             else:
-                test = reader.certify(rows,a.value,bits=a.bits,limit=a.limit)
+                test = reader.certify(rows,a.value,bits=a.bits,limit=a.limit,mixed=a.mixed)
                 out = test.written
                 meta = dict(certified=out is not None,reason=test.reason,
                             attempts=test.attempts,observations=test.observations,

@@ -90,6 +90,16 @@ def perturbations(seq):
                     yield a + (z,) + b[1:]
 
 
+def mixtures(directions, q):
+    """31 fixed uniform linear combinations of free directions, including repeats."""
+    import numpy as np
+
+    k = len(directions)
+    rng = np.random.default_rng([541211, q, k])
+    return [reduce(xor, (x for x,c in zip(directions,row,strict=True) if c), 0)
+            for row in rng.integers(2, size=(31,k), dtype=np.uint8)]
+
+
 @dataclass(frozen=True)
 class Certificate:
     written: Written | None
@@ -274,7 +284,7 @@ class Sync:
                 return False, checks
         return True, checks
 
-    def certify(self, rows, value=None, *, bits=None, limit=32):
+    def certify(self, rows, value=None, *, bits=None, limit=32, mixed=False):
         """Describe a single proof-carrying selection, or explicit refusal.
 
         All selected messages still use the same receive rule. No payload,
@@ -296,15 +306,17 @@ class Sync:
             return sum(p.parts[j].cost for j in _indices(x))
 
         independent = BinaryBasis()
-        choices = []
+        directions = []
         for j, column in enumerate(p.columns):
             remainder, used = basis.reduce(column & ((1 << width)-1))
             if remainder:
                 raise ArithmeticError("column outside its own span")
             kernel = used ^ (1 << j)
             if kernel and independent.add(kernel, j):
-                other = mask ^ kernel
-                choices.append((cost(other), j, other))
+                directions.append(kernel)
+        if mixed:
+            directions = mixtures(directions, 16 if bits == 16 else 9)
+        choices = [(cost(mask ^ u), i, mask ^ u) for i,u in enumerate(directions)]
         total = 0
         attempts = 0
         for attempt in chain([mask], (x[-1] for x in sorted(choices)[:limit-1])):

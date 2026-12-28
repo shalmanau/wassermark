@@ -101,3 +101,18 @@ def test_incomplete_rank():
         assert catalog.particular[i] == mask
         assert independent(r,p,mask,int(i),16) == catalog.ok[0,i]
     assert not catalog.ok[:,~reachable].any()
+@pytest.mark.parametrize("bits", [8,16])
+def test_mixed(bits):
+    r, src = example(4)
+    p = r.base.prepare(src)
+    catalog = compute(r,src,bits,mixed=True)
+    best, tries, cost = catalog.winners()
+    for i in Random(541211).sample(range(len(tries)),20):
+        value, width = ordinary(i,bits)
+        check = r.certify(src,value,bits=width,mixed=True)
+        if tries[i]:
+            assert check.written is not None
+            assert tries[i] == check.attempts and check.written.cost == cost[i]
+            assert p.render(catalog.particular[i] ^ catalog.flips[best[i]]) == check.written.text
+        else:
+            assert check.written is None
