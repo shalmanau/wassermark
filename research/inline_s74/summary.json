@@ -1,0 +1,672 @@
+{
+  "coverage": {
+    "all": {
+      "candidates": 197,
+      "forward": 192,
+      "backward": 164,
+      "bilateral": 163
+    },
+    "review": {
+      "candidates": 82,
+      "forward": 78,
+      "backward": 68,
+      "bilateral": 67
+    }
+  },
+  "choices": {
+    "review": {
+      "R": {
+        "total": 42,
+        "issued": 42,
+        "strict": 9,
+        "meaning": 17,
+        "grammar": 38,
+        "style": 18
+      },
+      "fill": {
+        "total": 42,
+        "issued": 42,
+        "strict": 10,
+        "meaning": 16,
+        "grammar": 38,
+        "style": 18
+      },
+      "AB": {
+        "total": 42,
+        "issued": 42,
+        "strict": 9,
+        "meaning": 16,
+        "grammar": 38,
+        "style": 18
+      },
+      "ABE": {
+        "total": 42,
+        "issued": 42,
+        "strict": 8,
+        "meaning": 15,
+        "grammar": 38,
+        "style": 17
+      },
+      "ABED": {
+        "total": 42,
+        "issued": 42,
+        "strict": 8,
+        "meaning": 15,
+        "grammar": 38,
+        "style": 17
+      },
+      "gate": {
+        "total": 42,
+        "issued": 7,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 7,
+        "style": 6
+      },
+      "both": {
+        "total": 42,
+        "issued": 7,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 7,
+        "style": 6
+      }
+    },
+    "multi": {
+      "R": {
+        "total": 23,
+        "issued": 23,
+        "strict": 7,
+        "meaning": 11,
+        "grammar": 21,
+        "style": 13
+      },
+      "fill": {
+        "total": 23,
+        "issued": 23,
+        "strict": 8,
+        "meaning": 10,
+        "grammar": 21,
+        "style": 13
+      },
+      "AB": {
+        "total": 23,
+        "issued": 23,
+        "strict": 7,
+        "meaning": 10,
+        "grammar": 21,
+        "style": 13
+      },
+      "ABE": {
+        "total": 23,
+        "issued": 23,
+        "strict": 6,
+        "meaning": 9,
+        "grammar": 21,
+        "style": 12
+      },
+      "ABED": {
+        "total": 23,
+        "issued": 23,
+        "strict": 6,
+        "meaning": 9,
+        "grammar": 21,
+        "style": 12
+      },
+      "gate": {
+        "total": 23,
+        "issued": 6,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 6,
+        "style": 5
+      },
+      "both": {
+        "total": 23,
+        "issued": 6,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 6,
+        "style": 5
+      }
+    },
+    "has_both": {
+      "R": {
+        "total": 34,
+        "issued": 34,
+        "strict": 6,
+        "meaning": 13,
+        "grammar": 31,
+        "style": 14
+      },
+      "fill": {
+        "total": 34,
+        "issued": 34,
+        "strict": 8,
+        "meaning": 12,
+        "grammar": 31,
+        "style": 15
+      },
+      "AB": {
+        "total": 34,
+        "issued": 34,
+        "strict": 7,
+        "meaning": 12,
+        "grammar": 31,
+        "style": 15
+      },
+      "ABE": {
+        "total": 34,
+        "issued": 34,
+        "strict": 6,
+        "meaning": 11,
+        "grammar": 31,
+        "style": 14
+      },
+      "ABED": {
+        "total": 34,
+        "issued": 34,
+        "strict": 6,
+        "meaning": 11,
+        "grammar": 31,
+        "style": 14
+      },
+      "gate": {
+        "total": 34,
+        "issued": 7,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 7,
+        "style": 6
+      },
+      "both": {
+        "total": 34,
+        "issued": 7,
+        "strict": 2,
+        "meaning": 2,
+        "grammar": 7,
+        "style": 6
+      }
+    }
+  },
+  "paired": {
+    "R": {
+      "win": 2,
+      "loss": 3,
+      "both": 6,
+      "neither": 31
+    },
+    "fill": {
+      "win": 0,
+      "loss": 2,
+      "both": 8,
+      "neither": 32
+    },
+    "AB": {
+      "win": 0,
+      "loss": 1,
+      "both": 8,
+      "neither": 33
+    },
+    "ABE": {
+      "win": 0,
+      "loss": 0,
+      "both": 8,
+      "neither": 34
+    }
+  },
+  "documents": [
+    {
+      "doc": 1,
+      "words": 97,
+      "base": 21,
+      "fixed": 5,
+      "lexical": 16,
+      "inspected": 7,
+      "inspected_oracle": 1,
+      "oracle_upper": 15,
+      "meaning_oracle": 3,
+      "gate_upper": 5,
+      "binary_upper": 32768,
+      "gate_count": 32,
+      "mixed_upper": 737280,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 5,
+          "style": 1
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 5,
+          "style": 1
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 5,
+          "style": 1
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 5,
+          "style": 1
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 5,
+          "style": 1
+        },
+        "gate": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        },
+        "both": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        }
+      }
+    },
+    {
+      "doc": 2,
+      "words": 104,
+      "base": 23,
+      "fixed": 5,
+      "lexical": 18,
+      "inspected": 7,
+      "inspected_oracle": 5,
+      "oracle_upper": 21,
+      "meaning_oracle": 6,
+      "gate_upper": 5,
+      "binary_upper": 2097152,
+      "gate_count": 32,
+      "mixed_upper": 66355200,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 4,
+          "grammar": 7,
+          "style": 4
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 5
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 5
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 5
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 5
+        },
+        "gate": {
+          "total": 7,
+          "issued": 2,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 2,
+          "style": 1
+        },
+        "both": {
+          "total": 7,
+          "issued": 2,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 2,
+          "style": 1
+        }
+      }
+    },
+    {
+      "doc": 3,
+      "words": 99,
+      "base": 24,
+      "fixed": 3,
+      "lexical": 21,
+      "inspected": 7,
+      "inspected_oracle": 2,
+      "oracle_upper": 19,
+      "meaning_oracle": 3,
+      "gate_upper": 8,
+      "binary_upper": 524288,
+      "gate_count": 256,
+      "mixed_upper": 119439360,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 6
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 6
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 6
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 6
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 6
+        },
+        "gate": {
+          "total": 7,
+          "issued": 4,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 4,
+          "style": 4
+        },
+        "both": {
+          "total": 7,
+          "issued": 4,
+          "strict": 2,
+          "meaning": 2,
+          "grammar": 4,
+          "style": 4
+        }
+      }
+    },
+    {
+      "doc": 4,
+      "words": 98,
+      "base": 20,
+      "fixed": 3,
+      "lexical": 17,
+      "inspected": 7,
+      "inspected_oracle": 1,
+      "oracle_upper": 14,
+      "meaning_oracle": 2,
+      "gate_upper": 4,
+      "binary_upper": 16384,
+      "gate_count": 16,
+      "mixed_upper": 230400,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 0,
+          "meaning": 1,
+          "grammar": 7,
+          "style": 3
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 3
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 3
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 3
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 2,
+          "grammar": 7,
+          "style": 3
+        },
+        "gate": {
+          "total": 7,
+          "issued": 1,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 1,
+          "style": 1
+        },
+        "both": {
+          "total": 7,
+          "issued": 1,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 1,
+          "style": 1
+        }
+      }
+    },
+    {
+      "doc": 5,
+      "words": 96,
+      "base": 22,
+      "fixed": 6,
+      "lexical": 16,
+      "inspected": 7,
+      "inspected_oracle": 1,
+      "oracle_upper": 16,
+      "meaning_oracle": 2,
+      "gate_upper": 7,
+      "binary_upper": 65536,
+      "gate_count": 128,
+      "mixed_upper": 331776,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 2,
+          "grammar": 5,
+          "style": 1
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 0,
+          "meaning": 2,
+          "grammar": 5,
+          "style": 0
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 0,
+          "meaning": 2,
+          "grammar": 5,
+          "style": 0
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 0,
+          "meaning": 2,
+          "grammar": 5,
+          "style": 0
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 0,
+          "meaning": 2,
+          "grammar": 5,
+          "style": 0
+        },
+        "gate": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        },
+        "both": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        }
+      }
+    },
+    {
+      "doc": 6,
+      "words": 97,
+      "base": 19,
+      "fixed": 5,
+      "lexical": 14,
+      "inspected": 7,
+      "inspected_oracle": 3,
+      "oracle_upper": 15,
+      "meaning_oracle": 6,
+      "gate_upper": 6,
+      "binary_upper": 32768,
+      "gate_count": 64,
+      "mixed_upper": 921600,
+      "passed": {
+        "R": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 5,
+          "grammar": 7,
+          "style": 3
+        },
+        "fill": {
+          "total": 7,
+          "issued": 7,
+          "strict": 3,
+          "meaning": 4,
+          "grammar": 7,
+          "style": 3
+        },
+        "AB": {
+          "total": 7,
+          "issued": 7,
+          "strict": 2,
+          "meaning": 4,
+          "grammar": 7,
+          "style": 3
+        },
+        "ABE": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 2
+        },
+        "ABED": {
+          "total": 7,
+          "issued": 7,
+          "strict": 1,
+          "meaning": 3,
+          "grammar": 7,
+          "style": 2
+        },
+        "gate": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        },
+        "both": {
+          "total": 7,
+          "issued": 0,
+          "strict": 0,
+          "meaning": 0,
+          "grammar": 0,
+          "style": 0
+        }
+      }
+    }
+  ],
+  "limits": {
+    "binary_upper": {
+      "one": 0.6967976888020834,
+      "bytes": 0.06876627604166667
+    },
+    "mixed_upper": {
+      "one": 1,
+      "bytes": 0.3884938557942708
+    },
+    "gate_count": {
+      "one": 0.0013014674186706543,
+      "bytes": 1.3113021850585938e-05
+    }
+  }
+}
