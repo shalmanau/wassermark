@@ -16,8 +16,8 @@ SAMPLE=6000
 ALPHAS=(.001,.01)
 
 
-def corpus(n):
-    rng=np.random.default_rng([632825,n])
+def corpus(n,seed=632825):
+    rng=np.random.default_rng([seed,n])
     d=3 if n==8 else 4
     for _ in range(SAMPLE):
         plain=tuple(tuple(map(int,rng.permutation(n))) for _ in range(d))

@@ -37,3 +37,22 @@ def test_read_raw_lengths_and_retyping():
         assert detected.value==(int.from_bytes(msg,"big") if msg else None)
     a="Zoe in Vienna and Lena in Oslo picked a bucket and a sweater."
     assert r.detect(a)==JointReader(Toy(),k).detect(a)
+
+
+def test_public_routing_suppresses_spurious_prose_on_both_outcomes(monkeypatch):
+    from research.combined7.controls import corpus
+    from wassermark.relation_reader import RoutedReader
+    k=JointKey.demo(632823)
+    r=RoutedReader(Toy(),k)
+    assert r.detect('A short note.')==JointReader(Toy(),k).detect('A short note.')
+    def check_for_leak(*args,**kwargs):
+        raise AssertionError('The ordinary check cannot run in an observed game')
+    monkeypatch.setattr(JointReader,'evaluate',check_for_leak)
+    for n in (8,10):
+        for label,text in [(True,r.game.encode(b'Hi',animals=n)),(False,next(corpus(n)))]:
+            scores=r.evaluate(text)
+            assert scores.costs.game>0 and scores.prose.p==1
+            for a in (.001,.01):
+                z=scores.decide(a)
+                assert z.detected==label
+                assert z.channels==(('game',) if label else ())

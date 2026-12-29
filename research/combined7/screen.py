@@ -24,7 +24,7 @@ def readlines(path):
     return {row['id']:row['text'] for row in map(json.loads,path.read_text().splitlines())}
 
 
-def examples(tok):
+def examples(tok,factory=RelationReader):
     ru=readlines(R/"mt_ru.jsonl")
     de=readlines(R/"mt_de.jsonl")
     outputs=readlines(R/"outputs.jsonl")
@@ -32,7 +32,7 @@ def examples(tok):
     for c in cases():
         i,n,seed,data=c['id'],c['animals'],c['seed'],c['data']
         if seed not in readers:
-            readers[seed]=RelationReader(tok,JointKey.demo(seed))
+            readers[seed]=factory(tok,JointKey.demo(seed))
         r=readers[seed]
         r.detect(c['text'])
         for name,text in (("original",c['text']),("mt_ru",ru[i]),("mt_de",de[i])):
@@ -45,18 +45,18 @@ def examples(tok):
                 edited=" ".join(v for i,v in enumerate(sentences) if i not in part)
                 yield r,n,"minus"+str(count),data,edited
     for seed in (2039,2047,2053):
-        reader=RelationReader(tok,JointKey.demo(seed))
+        reader=factory(tok,JointKey.demo(seed))
         for data in (None,b"x",b"AB",bytes(3),b"Quiz",b"hello",b"school",b"student",
                      "парк".encode(),b"\xff"*8):
             n=8 if not data or len(data)<=4 else 10
             yield reader,n,"widths",data,reader.game.encode(data,animals=n)
 
 
-def run(tokenizer,out):
+def run(tokenizer,out,factory=RelationReader):
     tok=vocabulary(tokenizer)
     seen=defaultdict(Counter)
     ms=defaultdict(list)
-    for i,(r,n,name,data,text) in enumerate(examples(tok),1):
+    for i,(r,n,name,data,text) in enumerate(examples(tok,factory),1):
         solo=r.game.decode(text,alpha=.001)
         bits,value=(8*len(data),int.from_bytes(data,"big")) if data else (0,None)
         t=time.process_time_ns()

@@ -1,4 +1,4 @@
-"""One text-only reader, five writing profiles. No model or network on read."""
+"""One text-only reader, six writing profiles. No model or network on read."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,8 @@ import sys
 import time
 
 from .combined import CombinedKey, CombinedReader, write_order
-from .joint_reader import JointKey, JointReader, FORMAT
+from .joint_reader import JointKey, FORMAT
+from .relation_reader import RoutedReader
 from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
@@ -91,8 +92,8 @@ def payload(args):
         if n is not None:
             raise ValueError("--bits requires --value")
         return 0,None
-    if args.action != "edit" and n > 16:
-        raise ValueError("Only edited prose accepts more than two bytes")
+    if args.action not in ("edit","game") and n > 16:
+        raise ValueError("Only approved edits and picture games accept more than two bytes")
     return n,value
 
 
@@ -108,6 +109,12 @@ def generate(args,key,reader,tok):
         facts = entities.select(key.entities,bits,value)
         text = entities.story(facts,args.lang)
         stage = "fictional orders"
+    elif args.action == "game":
+        if not isinstance(key, JointKey):
+            raise ValueError("This legacy key predates games. Generate a new key in a different file.")
+        raw = value.to_bytes(bits//8,"big") if bits else None
+        text = reader.game.encode(raw,animals=8 if bits<=32 else 10)
+        stage = "picture game"
     elif args.action == "order":
         rows = [s for s in read_text(args.file).splitlines() if s.strip()]
         text = "\n".join(write_order(key,rows,bits=bits,value=value))
@@ -151,10 +158,11 @@ def cli():
     ex = choices.add_parser("example",help="Create an illustrative calculation")
     story = choices.add_parser("story",help="Illustrate a spreadsheet mistake using fictional orders")
     story.add_argument("--lang",choices=("ru","en"),default="ru")
+    game = choices.add_parser("game",help="Create a picture game in English with up to 8 bytes")
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
-    for cmd in (read,ex,story,order,edit,chat):
+    for cmd in (read,ex,story,game,order,edit,chat):
         key = cmd.add_mutually_exclusive_group(required=True)
         key.add_argument("--demo-key",type=int,help="Public study seed")
         key.add_argument("--key-file",type=Path)
@@ -192,14 +200,14 @@ def main(argv=None):
             raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
         tok = vocabulary(args.tokenizer)
         key = key_material(args)
-        factory = JointReader if isinstance(key, JointKey) else CombinedReader
+        factory = RoutedReader if isinstance(key, JointKey) else CombinedReader
         reader = factory(tok,key,fast_scores=True)
         if args.action == "read":
             text = read_text(args.file)
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
-            info["reader"] = "R6" if isinstance(key,JointKey) else "R5"
+            info["reader"] = "R7b" if isinstance(key,JointKey) else "R5"
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)
             print(json.dumps(info,ensure_ascii=False))
         else:

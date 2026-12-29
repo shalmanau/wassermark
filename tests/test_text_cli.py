@@ -107,7 +107,7 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
     cli.main(["read",*public,str(path)])
     got=json.loads(capsys.readouterr().out)
-    assert got["detected"] and got["value"]==2026 and got["reader"]=="R6"
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R7b"
     path.write_text("Just an ordinary phrase.")
     old=tmp_path/"old.wmkey"
     old.write_bytes(CombinedKey.fresh().to_bytes())
@@ -116,3 +116,22 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     assert json.loads(capsys.readouterr().out)["reader"]=="R5"
     with pytest.raises(SystemExit):
         cli.main(["story","--key-file",str(old)])
+
+
+def test_game_loses_two_sentences_and_keeps_bytes(tmp_path,capsys,monkeypatch):
+    monkeypatch.setenv("WM_TOKENIZER","dummy")
+    monkeypatch.setattr(cli,"vocabulary",lambda _: Toy())
+    public=["--demo-key","2039"]
+    for rest,w,expected in [([],0,None),(["--message","парк"],64,"парк"),
+                             (["--message","ABC"],24,"ABC"),(["--value",str(2**64-1)],64,None)]:
+        cli.main(["game",*public,*rest])
+        sent=capsys.readouterr()
+        assert json.loads(sent.err)["confirmed"]
+        path=tmp_path/"retyped.txt"
+        path.write_text(sent.out.split(". ",2)[-1].lower().replace("  "," "))
+        cli.main(["read",*public,str(path)])
+        result=json.loads(capsys.readouterr().out)
+        assert result["channels"]==["game"] and result["bits"]==w
+        assert result.get("as_utf8")==expected
+        if w==64 and expected is None:
+            assert result["value"]==str(2**64-1)

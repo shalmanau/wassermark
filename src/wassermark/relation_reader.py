@@ -49,3 +49,20 @@ class RelationReader(JointReader):
                 raise ArithmeticError("Game result exceeds preassigned budget")
             supported=(*supported,Hit("game",hit.bits,hit.value,hit.p))
         return JointScores(costs,supported,base.prose)
+
+
+class RoutedReader(RelationReader):
+    """R7b. An eligible game uses only the strict test, even when it abstains."""
+
+    def evaluate(self,text):
+        s=structural_cost(text)
+        if not 0<s or math.nextafter(s,math.inf)>LIMIT:
+            return JointReader.evaluate(self,text)
+        costs=RelationCosts(0.,0.,0.,0.,s)
+        hit=self.game.decode(text,alpha=LIMIT,soft=False)
+        found=()
+        if hit.detected:
+            if hit.p>s:
+                raise ArithmeticError("Game result exceeds preassigned budget")
+            found=(Hit("game",hit.bits,hit.value,hit.p),)
+        return JointScores(costs,found,Hit("prose",0,None,1.))
