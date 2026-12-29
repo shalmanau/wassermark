@@ -80,3 +80,42 @@ def test_long_and_mixed(race):
         profile(reader, text, extra=["аb"])
     with pytest.raises(ValueError):
         b.interval("removed")
+
+
+def test_last_branch(race):
+    from research.word_tracks.attain_last import additional, attain_last, suffixes
+
+    x = "Там летали похожие на птиц звуки из леса и люди смотрели"
+    assert len(additional()) == 1024
+    assert {len(s) for group in suffixes().values() for s in group} == {160}
+    large = TrackReader(race)
+    with pytest.raises(ValueError):
+        attain_last(large, x, profile(large, x))
+    for scale in (1, 3):
+        reader = TrackReader(race, mode="rim1", scale=scale)
+        for text in (x, "У ёжа есть ежонок и много малышей в лесу",
+                     "heat travels to the sides of the metal plate",
+                     "а а а а а а а а а а", "слишком короткий текст"):
+            band = profile(reader, text, verify=True)
+            lo, counts = attain_last(reader, text, band)
+            assert band.lower <= lo <= band.upper
+            assert counts["equal"] == (lo == band.upper)
+            if text == x:
+                assert counts["words"] > 0 and band.lower < lo == band.upper
+
+
+def test_cli(monkeypatch, race, capsys, tmp_path):
+    import json
+    from research.word_tracks import profile_cli
+    x = "Солнечные лучи в воде меняют направление движения на границе"
+    path = tmp_path / "input.txt"
+    path.write_text(x, encoding="utf-8")
+    monkeypatch.setattr(profile_cli, "vocabulary", lambda _: race.tok)
+    args = ["input.json", "--file", str(path), "--seed", "636889", "--replace", "3"]
+    profile_cli.main(args + ["воздухе", "--json"])
+    data = json.loads(capsys.readouterr().out)
+    assert data["changed"]["p"] == TrackReader(race).detect(x.replace("воде", "воздухе"))
+    assert data["changed"]["p"] <= data["upper"]
+    assert data["profile"]["count"] == len(words(x))
+    with pytest.raises(SystemExit):
+        profile_cli.main(args + ["аb"])
