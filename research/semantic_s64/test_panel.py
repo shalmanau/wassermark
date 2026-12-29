@@ -39,3 +39,16 @@ def test_repetition_and_invalid():
     with pytest.raises(c.Refusal):
         panel.extract("я"*16001)
 
+
+
+def test_preserved_panel_results():
+    import json
+    from pathlib import Path
+    from . import panel_trial as pt
+    data = Path(__file__).parent / "replay_b"
+    for label in ("machine", "manual"):
+        expected = json.loads((data / (label+".json")).read_text())
+        assert pt.summary(data, label == "manual") == expected
+        assert all("wrong" not in row["status"].values() for row in expected["rows"])
+    # The archived manual transfer failed the joint gate. Do not silently drop it.
+    assert expected["counts"]["panel-extended-all"]["joint"] == 3

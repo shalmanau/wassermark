@@ -1,0 +1,3243 @@
+{
+  "counts": {
+    "prior-old-ru": {
+      "n": 12,
+      "exact": 12,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "prior-old-en": {
+      "n": 12,
+      "exact": 0,
+      "joint": 4,
+      "sufficient": 4,
+      "failures_by_role": [
+        0,
+        0,
+        8
+      ],
+      "translation": {
+        "refusal": 8,
+        "correct": 4
+      },
+      "substitute": {
+        "refusal": 8,
+        "correct": 4
+      },
+      "cross_role": {
+        "refusal": 8,
+        "correct": 4
+      }
+    },
+    "prior-old-all": {
+      "n": 24,
+      "exact": 12,
+      "joint": 16,
+      "sufficient": 16,
+      "failures_by_role": [
+        0,
+        0,
+        8
+      ],
+      "translation": {
+        "correct": 16,
+        "refusal": 8
+      },
+      "substitute": {
+        "correct": 16,
+        "refusal": 8
+      },
+      "cross_role": {
+        "correct": 16,
+        "refusal": 8
+      }
+    },
+    "prior-extended-ru": {
+      "n": 12,
+      "exact": 12,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "prior-extended-en": {
+      "n": 12,
+      "exact": 7,
+      "joint": 10,
+      "sufficient": 10,
+      "failures_by_role": [
+        0,
+        0,
+        2
+      ],
+      "translation": {
+        "correct": 10,
+        "refusal": 2
+      },
+      "substitute": {
+        "correct": 10,
+        "refusal": 2
+      },
+      "cross_role": {
+        "correct": 10,
+        "refusal": 2
+      }
+    },
+    "prior-extended-all": {
+      "n": 24,
+      "exact": 19,
+      "joint": 22,
+      "sufficient": 22,
+      "failures_by_role": [
+        0,
+        0,
+        2
+      ],
+      "translation": {
+        "correct": 22,
+        "refusal": 2
+      },
+      "substitute": {
+        "correct": 22,
+        "refusal": 2
+      },
+      "cross_role": {
+        "correct": 22,
+        "refusal": 2
+      }
+    },
+    "panel-old-ru": {
+      "n": 12,
+      "exact": 12,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "panel-old-en": {
+      "n": 12,
+      "exact": 7,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "panel-old-all": {
+      "n": 24,
+      "exact": 19,
+      "joint": 24,
+      "sufficient": 24,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 24
+      },
+      "substitute": {
+        "correct": 24
+      },
+      "cross_role": {
+        "correct": 24
+      }
+    },
+    "panel-extended-ru": {
+      "n": 12,
+      "exact": 12,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "panel-extended-en": {
+      "n": 12,
+      "exact": 12,
+      "joint": 12,
+      "sufficient": 12,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 12
+      },
+      "substitute": {
+        "correct": 12
+      },
+      "cross_role": {
+        "correct": 12
+      }
+    },
+    "panel-extended-all": {
+      "n": 24,
+      "exact": 24,
+      "joint": 24,
+      "sufficient": 24,
+      "failures_by_role": [
+        0,
+        0,
+        0
+      ],
+      "translation": {
+        "correct": 24
+      },
+      "substitute": {
+        "correct": 24
+      },
+      "cross_role": {
+        "correct": 24
+      }
+    }
+  },
+  "matched": {
+    "ru": {
+      "correct/correct": 12
+    },
+    "en": {
+      "refusal/correct": 8,
+      "correct/correct": 4
+    }
+  },
+  "rows": [
+    {
+      "key": "00-prior-ru",
+      "index": 0,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-prior-ru",
+      "index": 0,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-panel-ru",
+      "index": 0,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-panel-ru",
+      "index": 0,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-prior-ru",
+      "index": 1,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-prior-ru",
+      "index": 1,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-panel-ru",
+      "index": 1,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-panel-ru",
+      "index": 1,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-prior-ru",
+      "index": 2,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-prior-ru",
+      "index": 2,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-panel-ru",
+      "index": 2,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-panel-ru",
+      "index": 2,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-prior-ru",
+      "index": 3,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-prior-ru",
+      "index": 3,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-panel-ru",
+      "index": 3,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-panel-ru",
+      "index": 3,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-prior-ru",
+      "index": 4,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-prior-ru",
+      "index": 4,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-panel-ru",
+      "index": 4,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-panel-ru",
+      "index": 4,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-prior-ru",
+      "index": 5,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-prior-ru",
+      "index": 5,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-panel-ru",
+      "index": 5,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-panel-ru",
+      "index": 5,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-prior-ru",
+      "index": 6,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-prior-ru",
+      "index": 6,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-panel-ru",
+      "index": 6,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-panel-ru",
+      "index": 6,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-prior-ru",
+      "index": 7,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-prior-ru",
+      "index": 7,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-panel-ru",
+      "index": 7,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-panel-ru",
+      "index": 7,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-prior-ru",
+      "index": 8,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-prior-ru",
+      "index": 8,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-panel-ru",
+      "index": 8,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-panel-ru",
+      "index": 8,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-prior-ru",
+      "index": 9,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-prior-ru",
+      "index": 9,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-panel-ru",
+      "index": 9,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-panel-ru",
+      "index": 9,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-prior-ru",
+      "index": 10,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-prior-ru",
+      "index": 10,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-panel-ru",
+      "index": 10,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-panel-ru",
+      "index": 10,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-prior-ru",
+      "index": 11,
+      "style": "prior",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-prior-ru",
+      "index": 11,
+      "style": "prior",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-panel-ru",
+      "index": 11,
+      "style": "panel",
+      "source": "ru",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-panel-ru",
+      "index": 11,
+      "style": "panel",
+      "source": "ru",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-prior-en",
+      "index": 0,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "00-prior-en",
+      "index": 0,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-panel-en",
+      "index": 0,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "00-panel-en",
+      "index": 0,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-prior-en",
+      "index": 1,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          3
+        ],
+        "substitute": [
+          0,
+          1,
+          3
+        ],
+        "cross_role": [
+          1,
+          1,
+          3
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "01-prior-en",
+      "index": 1,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "01-panel-en",
+      "index": 1,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "01-panel-en",
+      "index": 1,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-prior-en",
+      "index": 2,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-prior-en",
+      "index": 2,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-panel-en",
+      "index": 2,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "02-panel-en",
+      "index": 2,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-prior-en",
+      "index": 3,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "03-prior-en",
+      "index": 3,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-panel-en",
+      "index": 3,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "03-panel-en",
+      "index": 3,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-prior-en",
+      "index": 4,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "04-prior-en",
+      "index": 4,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-panel-en",
+      "index": 4,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "04-panel-en",
+      "index": 4,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-prior-en",
+      "index": 5,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          3
+        ],
+        "substitute": [
+          0,
+          1,
+          3
+        ],
+        "cross_role": [
+          1,
+          1,
+          3
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "05-prior-en",
+      "index": 5,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "05-panel-en",
+      "index": 5,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "05-panel-en",
+      "index": 5,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-prior-en",
+      "index": 6,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          4
+        ],
+        "substitute": [
+          0,
+          1,
+          4
+        ],
+        "cross_role": [
+          1,
+          1,
+          4
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "06-prior-en",
+      "index": 6,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-panel-en",
+      "index": 6,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "06-panel-en",
+      "index": 6,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-prior-en",
+      "index": 7,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          4
+        ],
+        "substitute": [
+          0,
+          1,
+          4
+        ],
+        "cross_role": [
+          1,
+          1,
+          4
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "07-prior-en",
+      "index": 7,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-panel-en",
+      "index": 7,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "07-panel-en",
+      "index": 7,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-prior-en",
+      "index": 8,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-prior-en",
+      "index": 8,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-panel-en",
+      "index": 8,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "08-panel-en",
+      "index": 8,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-prior-en",
+      "index": 9,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          4
+        ],
+        "substitute": [
+          0,
+          1,
+          4
+        ],
+        "cross_role": [
+          1,
+          1,
+          4
+        ]
+      },
+      "joint": false
+    },
+    {
+      "key": "09-prior-en",
+      "index": 9,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-panel-en",
+      "index": 9,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "09-panel-en",
+      "index": 9,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-prior-en",
+      "index": 10,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-prior-en",
+      "index": 10,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-panel-en",
+      "index": 10,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "10-panel-en",
+      "index": 10,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-prior-en",
+      "index": 11,
+      "style": "prior",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-prior-en",
+      "index": 11,
+      "style": "prior",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-panel-en",
+      "index": 11,
+      "style": "panel",
+      "source": "en",
+      "reader": "old",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "joint": true
+    },
+    {
+      "key": "11-panel-en",
+      "index": 11,
+      "style": "panel",
+      "source": "en",
+      "reader": "extended",
+      "grade": "",
+      "status": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "joint": true
+    }
+  ]
+}
