@@ -19,10 +19,10 @@ def status(marked,correct,detected):
     return ('correct' if correct else 'wrong') if detected else 'refusal'
 
 
-def outcomes(c,reader,r,tag):
+def outcomes(c,reader,r,tag,*,extractor=extract,compare_short=True):
     body=r["text"]
     start=time.process_time_ns()
-    rows=extract(body)
+    rows=extractor(body)
     result=reader.read(rows)
     ms=(time.process_time_ns()-start)/1e6
     m=c['marked']
@@ -35,11 +35,11 @@ def outcomes(c,reader,r,tag):
     full=zero and result.observed==result.size*3
     tests=dict(robust=status(m,correct,result.detected),loss=status(m,correct,zero),
                full=status(m,correct,full))
-    if c['n']==2:
+    if compare_short and c['n']==2:
         code,p=unordered(reader,rows)
         tests['S17_001']=status(m,c['data']==code,p<=.001)
         tests['S17_01']=status(m,c['data']==code,p<=.01)
-    shape=plan(len(rows),result.observed)[0]
+    shape=plan(len(rows),result.observed,reader.version)[0]
     return dict(id=r['id'],i=c['i'],kind=tag,n=c['n'],bits=len(c['data'] or b'')*8 if m else None,
                 censored=r['capped'],matches=equivalent,rows=len(rows),available=bool(shape),observed=result.observed,
                 tests=tests,received=result.data.hex() if result.data is not None else None,
