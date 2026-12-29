@@ -1,0 +1,118 @@
+"""Inspect the single-word robustness intervals of one public S33 experiment."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+
+from wassermark.prose_generate import vocabulary
+from wassermark.word_tracks import TrackReader
+from wassermark.word_track_race import TrackRace
+from wassermark.word_track_profile import profile, KINDS, Site
+from wassermark.wordcode import words
+from .workload import HERE
+
+TITLES = {"deletion": "Удаление", "substitution": "Замена", "insertion": "Вставка"}
+STATUS = {"protected": "гарантия", "failure": "есть отказ", "unknown": "не установлено"}
+
+
+def get_reader(tok, seed):
+    key = np.random.default_rng([8, seed]).bytes(32)
+    return TrackReader(TrackRace(tok, key), mode="rim3", scale=3)
+
+
+def load_answer(model, source):
+    rows = json.loads((HERE / "answers.json").read_bytes())
+    match, = (r for r in rows if (r["model"], r["source"], r["arm"])
+              == (model, source, "tracks"))
+    return match["text"], match["key"]
+
+
+def report(result, seq, alpha, show_all):
+    lo, hi = result.interval()
+    state = STATUS[Site(-1, lo, hi).state(alpha)]
+    print(f"Слов {len(seq)}, p до правки {result.clean:.7g}, порог {alpha:.6g}")
+    print(f"Любая одна правка — {state}. Максимальное p лежит в [{lo:.7g}, {hi:.7g}].")
+    print("Индексы считаем с нуля после нормализации. Вставка — перед словом.")
+    for kind in KINDS:
+        sites = getattr(result, kind)
+        groups = [sum(s.state(alpha) == status for s in sites) for status in STATUS]
+        print(f"{TITLES[kind]} — " + ", ".join(
+            f"{name} {n}" for name, n in zip(STATUS.values(), groups, strict=True)))
+        for site in sites:
+            state = site.state(alpha)
+            if show_all or state != "protected":
+                token = seq[site.index] if site.index < len(seq) else "(конец)"
+                print(f"  {site.index:3} {token[:28]:28} "
+                      f"[{site.lower:.7g}, {site.upper:.7g}] {STATUS[state]}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Сертификат S33 для одной правки слова")
+    parser.add_argument("tokenizer", type=Path, help="Закреплённый tokenizer.json Qwen3-0.6B")
+    src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument("--file", help="Файл UTF-8 или - для stdin")
+    src.add_argument("--s33", nargs=2, metavar=("MODEL", "SOURCE"),
+                     help="Публичный ответ S33-G, ar/fast и индекс 0…11")
+    parser.add_argument("--seed", type=int, help="Публичный номер опыта, обязателен для --file")
+    parser.add_argument("--alpha", type=float, default=.01, help="Порог, по умолчанию 0.01")
+    parser.add_argument("--verify", action="store_true", help="Повторно проверять примеры")
+    parser.add_argument("--all", action="store_true", help="Показать и защищённые позиции")
+    parser.add_argument("--json", action="store_true", help="Значения без текста, все позиции")
+    parser.add_argument("--replace", nargs=2, metavar=("INDEX", "WORD"),
+                        help="Отдельно показать результат после замены одного слова")
+    args = parser.parse_args(argv)
+    if not 0 < args.alpha < 1:
+        parser.error("Нужен уровень от 0 до 1 без границ")
+    if args.s33:
+        model, source = args.s33
+        if model not in ("ar", "fast") or source not in {str(i) for i in range(12)}:
+            parser.error("Укажите ar или fast и номер вопроса от 0 до 11")
+        if args.seed is not None:
+            parser.error("У --s33 уже определён номер опыта")
+        text, seed = load_answer(model, int(source))
+    else:
+        if args.seed is None or args.seed < 0:
+            parser.error("Для --file укажите неотрицательный --seed")
+        text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
+        seed = args.seed
+
+    seq = words(text)
+    if args.replace:
+        pos, word = args.replace
+        if not pos.isdecimal() or int(pos) >= len(seq) or len(words(word)) != 1:
+            parser.error("Нужны индекс существующего слова от нуля и одно слово")
+        idx = int(pos)
+        new, = words(word)
+        if new == seq[idx]:
+            parser.error("После нормализации слово совпадает с исходным")
+    reader = get_reader(vocabulary(args.tokenizer), seed)
+    p = profile(reader, text, verify=args.verify)
+    data = {"seed": seed, "alpha": args.alpha, "profile": asdict(p),
+            "lower": p.lower, "upper": p.upper}
+    if not args.json:
+        print(f"Публичный номер {seed} служит только для воспроизведения опыта.")
+        if args.s33:
+            print(text, "\n")
+        report(p, seq, args.alpha, args.all)
+    if args.replace:
+        changed = seq.copy()
+        changed[idx] = new
+        value = reader.detect(" ".join(changed))
+        if value > p.substitution[idx].upper:
+            raise ArithmeticError("Нарушена верхняя оценка")
+        data["changed"] = dict(index=idx, p=value, detected=value <= args.alpha)
+        if not args.json:
+            status = "метка обнаружена" if value <= args.alpha else "порог не пройден"
+            print(f"Слово {idx}, «{seq[idx]}» → «{new}». "
+                  f"Исходное p {p.clean:.7g}, новое p {value:.7g}, {status}.")
+    if args.json:
+        print(json.dumps(data, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
