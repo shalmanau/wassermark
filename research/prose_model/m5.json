@@ -1,0 +1,703 @@
+{
+ "profile": "S56-M5",
+ "sha256": "e2095b4845c06a63271fec8e0d369f165a148bb87f6913e42bffad82292481f6",
+ "law": {
+  "blob": "ef6c935f8cf9cb81fb004bcb1de52d6aa229415d",
+  "file": "ru_syntagrus-ud-train-a.conllu",
+  "rev": "6377522610550b696fcc70d39074d2ce03da0e7b",
+  "sentences": 24516,
+  "sha256": "72be9449d83462917410e8d156ea46daeebad06a856c13a7e8bfea636c59d97c",
+  "tokens": 425631
+ },
+ "load": 17.09,
+ "items": [
+  {
+   "id": 1,
+   "words": 105,
+   "retained": 54,
+   "removed": 18,
+   "capacity": {
+    "edits": {
+     "lo": 746475,
+     "hi": 857054,
+     "ideal": {
+      "1": [
+       0.005530911078183532,
+       0.006385549902915955
+      ],
+      "8": [
+       0.042598048698647376,
+       0.05108439922332764
+      ],
+      "65": [
+       0.2655207573128335,
+       0.41506074368953705
+      ],
+      "1032": [
+       0.8516252185481011,
+       1.0
+      ]
+     }
+    },
+    "style": {
+     "lo": 112725,
+     "hi": 123152,
+     "ideal": {
+      "1": [
+       0.0008391619198899145,
+       0.0009175539016723633
+      ],
+      "8": [
+       0.006674091204586873,
+       0.007340431213378906
+      ],
+      "65": [
+       0.05176541717664659,
+       0.05964100360870361
+      ],
+      "1032": [
+       0.46430936977666826,
+       0.9469156265258789
+      ]
+     }
+    }
+   },
+   "parse": 28.0205,
+   "counting": 0.2573,
+   "total": 30.0371,
+   "trials": {
+    "one": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0710561590094585,
+       "pair": {
+        "cost": 18,
+        "price": 2711,
+        "choices": [
+         0,
+         2,
+         1,
+         0,
+         4,
+         4,
+         0,
+         0,
+         5
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.09759269900678191,
+       "pair": {
+        "cost": 23,
+        "price": 1740,
+        "choices": [
+         3,
+         0,
+         2,
+         2,
+         4,
+         1,
+         0,
+         0,
+         0
+        ]
+       },
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.08650372100237291,
+       "pair": {
+        "cost": 18,
+        "price": 1184,
+        "choices": [
+         1,
+         1,
+         1,
+         0,
+         0,
+         7,
+         0,
+         2,
+         2
+        ]
+       },
+       "ordinary": {
+        "cost": 20,
+        "price": 1208,
+        "choices": [
+         1,
+         0,
+         1,
+         0,
+         6,
+         9,
+         0,
+         1,
+         2
+        ]
+       }
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.055513025989057496,
+       "pair": {
+        "cost": 18,
+        "price": 1184,
+        "choices": [
+         1,
+         1,
+         1,
+         0,
+         0,
+         7,
+         0,
+         2,
+         2
+        ]
+       },
+       "ordinary": {
+        "cost": 20,
+        "price": 1208,
+        "choices": [
+         1,
+         0,
+         1,
+         0,
+         6,
+         9,
+         0,
+         1,
+         2
+        ]
+       }
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.05662889199447818,
+       "pair": {
+        "cost": 19,
+        "price": 2618,
+        "choices": [
+         3,
+         2,
+         1,
+         1,
+         1,
+         4,
+         0,
+         2,
+         0
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.4242971600033343,
+       "pair": {
+        "cost": 22,
+        "price": 1811,
+        "choices": [
+         2,
+         0,
+         4,
+         8,
+         1,
+         6,
+         0,
+         0,
+         0
+        ]
+       },
+       "ordinary": null
+      }
+     }
+    },
+    "tenth": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.11619156299275346,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.42021757799375337,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.2256311689998256,
+       "pair": {
+        "cost": 19,
+        "price": 1733,
+        "choices": [
+         0,
+         0,
+         5,
+         0,
+         4,
+         0,
+         0,
+         0,
+         5
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.05460830600350164,
+       "pair": {
+        "cost": 19,
+        "price": 1733,
+        "choices": [
+         0,
+         0,
+         5,
+         0,
+         4,
+         0,
+         0,
+         0,
+         5
+        ]
+       },
+       "ordinary": null
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.03844329999992624,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.05620922399975825,
+       "pair": null,
+       "ordinary": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 2,
+   "words": 103,
+   "retained": 21,
+   "removed": 8,
+   "capacity": {
+    "edits": {
+     "lo": 200,
+     "hi": 200,
+     "ideal": {
+      "1": [
+       1.4901139100442223e-06,
+       1.4901161193847656e-06
+      ],
+      "8": [
+       1.1920787558750856e-05,
+       1.1920928955078125e-05
+      ],
+      "65": [
+       9.684821418188183e-05,
+       9.685754776000977e-05
+      ],
+      "1032": [
+       0.0015354504258702686,
+       0.0015377998352050781
+      ]
+     }
+    },
+    "style": {
+     "lo": 200,
+     "hi": 200,
+     "ideal": {
+      "1": [
+       1.4901139100442223e-06,
+       1.4901161193847656e-06
+      ],
+      "8": [
+       1.1920787558750856e-05,
+       1.1920928955078125e-05
+      ],
+      "65": [
+       9.684821418188183e-05,
+       9.685754776000977e-05
+      ],
+      "1032": [
+       0.0015354504258702686,
+       0.0015377998352050781
+      ]
+     }
+    }
+   },
+   "parse": 3.819,
+   "counting": 0.0065,
+   "total": 3.9021,
+   "trials": {
+    "one": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0012186250096419826,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.005248171990388073,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0014007639983901754,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.0007450779958162457,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0008300229965243489,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.0013273450022097677,
+       "pair": null,
+       "ordinary": null
+      }
+     }
+    },
+    "tenth": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0007922069926280528,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.006071294003049843,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0011545909947017208,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.04139355200459249,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.0017089989996748045,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.006774010995286517,
+       "pair": null,
+       "ordinary": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "words": 104,
+   "retained": 134,
+   "removed": 38,
+   "capacity": {
+    "edits": {
+     "lo": 840683,
+     "hi": 840683,
+     "ideal": {
+      "1": [
+       0.006224588309606192,
+       0.006263576447963715
+      ],
+      "8": [
+       0.04771755404645889,
+       0.05010861158370972
+      ],
+      "65": [
+       0.2893349547212919,
+       0.40713246911764145
+      ],
+      "1032": [
+       0.8660246675281653,
+       1.0
+      ]
+     }
+    },
+    "style": {
+     "lo": 80042,
+     "hi": 80042,
+     "ideal": {
+      "1": [
+       0.0005960039440416914,
+       0.000596359372138977
+      ],
+      "8": [
+       0.004748222086191128,
+       0.004770874977111816
+      ],
+      "65": [
+       0.03731685077089117,
+       0.03876335918903351
+      ],
+      "1032": [
+       0.3809765185911782,
+       0.6154428720474243
+      ]
+     }
+    }
+   },
+   "parse": 31.51,
+   "counting": 0.3311,
+   "total": 33.1899,
+   "trials": {
+    "one": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.138404552009888,
+       "pair": {
+        "cost": 18,
+        "price": 2024,
+        "choices": [
+         3,
+         27,
+         2,
+         2,
+         0,
+         0,
+         1,
+         1,
+         0
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.038255375999142416,
+       "pair": {
+        "cost": 18,
+        "price": 2024,
+        "choices": [
+         3,
+         27,
+         2,
+         2,
+         0,
+         0,
+         1,
+         1,
+         0
+        ]
+       },
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.047672597007476725,
+       "pair": {
+        "cost": 12,
+        "price": 694,
+        "choices": [
+         0,
+         19,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         3
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.1650149600027362,
+       "pair": {
+        "cost": 12,
+        "price": 694,
+        "choices": [
+         0,
+         19,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         3
+        ]
+       },
+       "ordinary": null
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.048862858006032184,
+       "pair": {
+        "cost": 16,
+        "price": 2126,
+        "choices": [
+         3,
+         14,
+         3,
+         3,
+         1,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.0772371709899744,
+       "pair": {
+        "cost": 22,
+        "price": 1787,
+        "choices": [
+         0,
+         84,
+         1,
+         0,
+         0,
+         0,
+         0,
+         1,
+         4
+        ]
+       },
+       "ordinary": null
+      }
+     }
+    },
+    "tenth": {
+     "2027": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.34643839100317564,
+       "pair": {
+        "cost": 20,
+        "price": 2157,
+        "choices": [
+         1,
+         89,
+         1,
+         2,
+         1,
+         0,
+         0,
+         0,
+         5
+        ]
+       },
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.048168052002438344,
+       "pair": {
+        "cost": 20,
+        "price": 2157,
+        "choices": [
+         1,
+         89,
+         1,
+         2,
+         1,
+         0,
+         0,
+         0,
+         5
+        ]
+       },
+       "ordinary": null
+      }
+     },
+     "2039": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.062420572998235,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.08007853200251702,
+       "pair": null,
+       "ordinary": null
+      }
+     },
+     "2053": {
+      "distance": {
+       "resource_limit": false,
+       "seconds": 0.045617798998137005,
+       "pair": null,
+       "ordinary": null
+      },
+      "price": {
+       "resource_limit": false,
+       "seconds": 0.15326760399329942,
+       "pair": null,
+       "ordinary": null
+      }
+     }
+    }
+   }
+  }
+ ],
+ "rss_kib": 328196
+}
