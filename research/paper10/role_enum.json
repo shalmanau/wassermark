@@ -1,0 +1,172 @@
+{
+  "summary": {
+    "normal": {
+      "total": 648,
+      "target": 648,
+      "any_mixed_window": 408
+    },
+    "partial": {
+      "total": 648,
+      "target": 648,
+      "any_mixed_window": 408
+    },
+    "conflict": {
+      "total": 648,
+      "span_conflict": 648,
+      "any_mixed_window": 408
+    }
+  },
+  "examples": {
+    "normal_target": {
+      "order": [
+        [
+          "ru",
+          "target",
+          "0126345"
+        ],
+        [
+          "ru",
+          "foil",
+          "0126345"
+        ],
+        [
+          "en",
+          "target",
+          "0126345"
+        ],
+        [
+          "en",
+          "foil",
+          "0126345"
+        ]
+      ],
+      "crossing": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "selected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "partial_target": {
+      "order": [
+        [
+          "ru",
+          "target",
+          "012645"
+        ],
+        [
+          "ru",
+          "foil",
+          "0126345"
+        ],
+        [
+          "en",
+          "target",
+          "026345"
+        ],
+        [
+          "en",
+          "foil",
+          "0126345"
+        ]
+      ],
+      "crossing": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "selected": [
+        0,
+        0,
+        0,
+        null,
+        0,
+        0,
+        0
+      ]
+    },
+    "conflict_span_conflict": {
+      "order": [
+        [
+          "ru",
+          "target",
+          "0126345"
+        ],
+        [
+          "ru",
+          "foil",
+          "0126345"
+        ],
+        [
+          "en",
+          "target",
+          "0126345"
+        ],
+        [
+          "en",
+          "foil",
+          "0126345"
+        ]
+      ],
+      "crossing": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "selected": null
+    }
+  }
+}

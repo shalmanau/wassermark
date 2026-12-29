@@ -27,8 +27,8 @@ def pixels(path,dpi,models):
     return audit.recognize(raw,dpi,"rus+eng",models)
 
 
-def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, detector=detect, description=__doc__):
+    parser=argparse.ArgumentParser(description=description)
     parser.add_argument("file",nargs="?",default="-",help="Raw text, or an image with --dpi")
     parser.add_argument("--demo-key",type=int,required=True,help="Public study seed")
     parser.add_argument("--tokenizer",type=Path,default=os.environ.get("WM_TOKENIZER"))
@@ -45,7 +45,7 @@ def main(argv=None):
         else:
             raw=sys.stdin.read() if opts.file=="-" else Path(opts.file).read_text(encoding="utf-8")
         reader=CompleteExerciseReader(vocabulary(opts.tokenizer),ExerciseKey.demo(opts.demo_key))
-        task,r=detect(reader," ".join(raw.split()),alpha=.001)
+        task,r=detector(reader," ".join(raw.split()),alpha=.001)
         data=report(r) if r is not None else dict(detected=False,p=1.,reason=task.reason)
         data.update(preprocess=task.reason,rows_before=task.original,rows_after=task.retained)
         print(json.dumps(data,ensure_ascii=False))
