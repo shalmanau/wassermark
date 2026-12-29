@@ -1,0 +1,67 @@
+{
+  "experiment": "S30-G",
+  "data": "af07411f928eeabb486cf4b117eaf312d6bf36f8af15b5ba10bf41078d7793a9",
+  "counts": {
+    "concepts": 12,
+    "plain": 12,
+    "example": 12
+  },
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "numpy": "2.1.3",
+  "temp": 0.6,
+  "top": 64,
+  "threshold": 0.9,
+  "subblock": 8,
+  "limit": 160,
+  "dtype": "float16",
+  "models": {
+    "ar": {
+      "name": "Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "parameters": 7615616512,
+      "n": 36,
+      "forwards": 1497,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "peak": 7831939584,
+          "reserved": 7883194368
+        },
+        {
+          "name": "Tesla T4",
+          "peak": 7521875968,
+          "reserved": 7597981696
+        }
+      ]
+    },
+    "fast": {
+      "name": "Fast_dLLM_v2_7B",
+      "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "parameters": 7615616512,
+      "n": 36,
+      "forwards": 2227,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "peak": 7827928064,
+          "reserved": 7883194368
+        },
+        {
+          "name": "Tesla T4",
+          "peak": 7514163200,
+          "reserved": 7600078848
+        }
+      ]
+    }
+  }
+}

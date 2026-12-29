@@ -1,0 +1,4417 @@
+{
+  "passed": false,
+  "models": {
+    "ar": {
+      "table": {
+        "plain": {
+          "n": 12,
+          "strict": 7,
+          "criteria": [
+            9,
+            11,
+            10,
+            11
+          ],
+          "prefix": 11,
+          "all_roles": 12,
+          "capped": 0,
+          "mt_capped": 0,
+          "primary": {
+            "negative": 12
+          },
+          "primary_1pct": {
+            "negative": 12
+          },
+          "primary_six": {
+            "negative": 12
+          },
+          "translated": {
+            "negative": 12
+          },
+          "translated_1pct": {
+            "negative": 12
+          },
+          "translated_six": {
+            "negative": 12
+          },
+          "fp_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "quality_ci": [
+            0.2766696856821058,
+            0.8483477701915653
+          ],
+          "avg_words": 32.666666666666664,
+          "avg_seconds": 2.6797832293333292,
+          "avg_sampler": 0.018442944750068097,
+          "avg_tokens": 40.333333333333336,
+          "avg_prompt_tokens": 120.08333333333333,
+          "avg_forwards": 41.333333333333336,
+          "tokens_per_s": 15.050968635014325
+        },
+        "example": {
+          "n": 12,
+          "strict": 8,
+          "criteria": [
+            8,
+            12,
+            12,
+            12
+          ],
+          "prefix": 12,
+          "all_roles": 12,
+          "capped": 0,
+          "mt_capped": 0,
+          "primary": {
+            "correct": 12
+          },
+          "primary_1pct": {
+            "correct": 12
+          },
+          "primary_six": {
+            "correct": 12
+          },
+          "translated": {
+            "correct": 10,
+            "refusal": 2
+          },
+          "translated_1pct": {
+            "correct": 10,
+            "refusal": 2
+          },
+          "translated_six": {
+            "correct": 9,
+            "refusal": 3
+          },
+          "joint": 8,
+          "joint_ci": [
+            0.3488755064192816,
+            0.9007539088504167
+          ],
+          "joint_mt": 7,
+          "joint_mt_ci": [
+            0.2766696856821058,
+            0.8483477701915653
+          ],
+          "primary_ci": [
+            0.7353515306029488,
+            1.0
+          ],
+          "translated_ci": [
+            0.5158622513139235,
+            0.9791374745403382
+          ],
+          "quality_ci": [
+            0.3488755064192816,
+            0.9007539088504167
+          ],
+          "avg_words": 32.583333333333336,
+          "avg_seconds": 2.7749255819166714,
+          "avg_sampler": 0.019078490250057218,
+          "avg_tokens": 41.833333333333336,
+          "avg_prompt_tokens": 119.58333333333333,
+          "avg_forwards": 42.833333333333336,
+          "tokens_per_s": 15.07547935913964
+        },
+        "concepts": {
+          "n": 12,
+          "strict": 4,
+          "criteria": [
+            10,
+            9,
+            11,
+            6
+          ],
+          "prefix": 0,
+          "all_roles": 7,
+          "capped": 0,
+          "mt_capped": 0,
+          "primary": {
+            "correct": 12
+          },
+          "primary_1pct": {
+            "correct": 12
+          },
+          "primary_six": {
+            "correct": 12
+          },
+          "translated": {
+            "refusal": 1,
+            "correct": 11
+          },
+          "translated_1pct": {
+            "refusal": 1,
+            "correct": 11
+          },
+          "translated_six": {
+            "refusal": 3,
+            "correct": 9
+          },
+          "joint": 4,
+          "joint_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "joint_mt": 4,
+          "joint_mt_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "primary_ci": [
+            0.7353515306029488,
+            1.0
+          ],
+          "translated_ci": [
+            0.6152038348490562,
+            0.9978924067681384
+          ],
+          "quality_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "avg_words": 31.5,
+          "avg_seconds": 2.7003391934166623,
+          "avg_sampler": 0.01797869616669819,
+          "avg_tokens": 39.583333333333336,
+          "avg_prompt_tokens": 145.75,
+          "avg_forwards": 40.583333333333336,
+          "tokens_per_s": 14.658652301842745
+        }
+      },
+      "by_bits": {
+        "plain": {
+          "0": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              2,
+              4,
+              2,
+              3
+            ],
+            "prefix": 3,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 31.5,
+            "avg_seconds": 2.608209862999985,
+            "avg_sampler": 0.018192564250014698,
+            "avg_tokens": 39.25,
+            "avg_prompt_tokens": 118.25,
+            "avg_forwards": 40.25,
+            "tokens_per_s": 15.048635677979656
+          },
+          "8": {
+            "n": 4,
+            "strict": 3,
+            "criteria": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "prefix": 4,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 32.5,
+            "avg_seconds": 2.609762324000002,
+            "avg_sampler": 0.017992977750068917,
+            "avg_tokens": 39.25,
+            "avg_prompt_tokens": 120.5,
+            "avg_forwards": 40.25,
+            "tokens_per_s": 15.03968374401284
+          },
+          "16": {
+            "n": 4,
+            "strict": 3,
+            "criteria": [
+              4,
+              3,
+              4,
+              4
+            ],
+            "prefix": 4,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 34.0,
+            "avg_seconds": 2.8213775010000006,
+            "avg_sampler": 0.01914329225012068,
+            "avg_tokens": 42.5,
+            "avg_prompt_tokens": 121.5,
+            "avg_forwards": 43.5,
+            "tokens_per_s": 15.063563803474164
+          }
+        },
+        "example": {
+          "0": {
+            "n": 4,
+            "strict": 2,
+            "criteria": [
+              2,
+              4,
+              4,
+              4
+            ],
+            "prefix": 4,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 4
+            },
+            "translated_1pct": {
+              "correct": 4
+            },
+            "translated_six": {
+              "correct": 4
+            },
+            "joint": 2,
+            "joint_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "joint_mt": 2,
+            "joint_mt_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "quality_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "avg_words": 29.0,
+            "avg_seconds": 2.5572426987500023,
+            "avg_sampler": 0.01751704875007931,
+            "avg_tokens": 38.5,
+            "avg_prompt_tokens": 117.75,
+            "avg_forwards": 39.5,
+            "tokens_per_s": 15.055278100439612
+          },
+          "8": {
+            "n": 4,
+            "strict": 3,
+            "criteria": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "prefix": 4,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 2,
+              "refusal": 2
+            },
+            "translated_1pct": {
+              "correct": 2,
+              "refusal": 2
+            },
+            "translated_six": {
+              "correct": 2,
+              "refusal": 2
+            },
+            "joint": 3,
+            "joint_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "joint_mt": 2,
+            "joint_mt_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "quality_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 33.25,
+            "avg_seconds": 2.8191748002499963,
+            "avg_sampler": 0.019461516000021106,
+            "avg_tokens": 42.5,
+            "avg_prompt_tokens": 120.25,
+            "avg_forwards": 43.5,
+            "tokens_per_s": 15.07533339054791
+          },
+          "16": {
+            "n": 4,
+            "strict": 3,
+            "criteria": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "prefix": 4,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 4
+            },
+            "translated_1pct": {
+              "correct": 4
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 3,
+            "joint_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "joint_mt": 3,
+            "joint_mt_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "quality_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 35.5,
+            "avg_seconds": 2.948359246750016,
+            "avg_sampler": 0.02025690600007124,
+            "avg_tokens": 44.5,
+            "avg_prompt_tokens": 120.75,
+            "avg_forwards": 45.5,
+            "tokens_per_s": 15.093140379366071
+          }
+        },
+        "concepts": {
+          "0": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              3,
+              3,
+              4,
+              1
+            ],
+            "prefix": 0,
+            "all_roles": 2,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "translated_1pct": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "translated_six": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "joint": 1,
+            "joint_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "joint_mt": 1,
+            "joint_mt_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "quality_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 32.75,
+            "avg_seconds": 2.792463880000014,
+            "avg_sampler": 0.01862131325002281,
+            "avg_tokens": 41.0,
+            "avg_prompt_tokens": 144.5,
+            "avg_forwards": 42.0,
+            "tokens_per_s": 14.682374333880299
+          },
+          "8": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "prefix": 0,
+            "all_roles": 2,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 4
+            },
+            "translated_1pct": {
+              "correct": 4
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 1,
+            "joint_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "joint_mt": 1,
+            "joint_mt_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "quality_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 29.0,
+            "avg_seconds": 2.482509948499981,
+            "avg_sampler": 0.01641615100004401,
+            "avg_tokens": 36.25,
+            "avg_prompt_tokens": 146.5,
+            "avg_forwards": 37.25,
+            "tokens_per_s": 14.60215699111438
+          },
+          "16": {
+            "n": 4,
+            "strict": 2,
+            "criteria": [
+              4,
+              3,
+              4,
+              2
+            ],
+            "prefix": 0,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 4
+            },
+            "translated_1pct": {
+              "correct": 4
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 2,
+            "joint_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "joint_mt": 2,
+            "joint_mt_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "quality_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "avg_words": 32.75,
+            "avg_seconds": 2.8260437517499923,
+            "avg_sampler": 0.01889862425002775,
+            "avg_tokens": 41.5,
+            "avg_prompt_tokens": 146.25,
+            "avg_forwards": 42.5,
+            "tokens_per_s": 14.684839884131886
+          }
+        }
+      },
+      "comparison": {
+        "example_only": 5,
+        "concepts_only": 1,
+        "p": 0.21875,
+        "bonferroni": 0.4375
+      },
+      "checks": {
+        "joint": false,
+        "original": true,
+        "translated": true,
+        "subgroups": true,
+        "quality": true,
+        "no_wrong": true
+      },
+      "passed": false
+    },
+    "fast": {
+      "table": {
+        "plain": {
+          "n": 12,
+          "strict": 6,
+          "criteria": [
+            9,
+            8,
+            9,
+            12
+          ],
+          "prefix": 4,
+          "all_roles": 9,
+          "capped": 0,
+          "mt_capped": 0,
+          "primary": {
+            "negative": 12
+          },
+          "primary_1pct": {
+            "negative": 12
+          },
+          "primary_six": {
+            "negative": 12
+          },
+          "translated": {
+            "negative": 12
+          },
+          "translated_1pct": {
+            "negative": 12
+          },
+          "translated_six": {
+            "negative": 12
+          },
+          "fp_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "quality_ci": [
+            0.2109446382392967,
+            0.7890553617607032
+          ],
+          "avg_words": 51.166666666666664,
+          "avg_seconds": 3.709387116499992,
+          "avg_sampler": 0.02751636950007234,
+          "avg_tokens": 65.25,
+          "avg_prompt_tokens": 120.08333333333333,
+          "avg_forwards": 44.916666666666664,
+          "tokens_per_s": 17.59050698962014
+        },
+        "example": {
+          "n": 12,
+          "strict": 4,
+          "criteria": [
+            8,
+            10,
+            6,
+            10
+          ],
+          "prefix": 3,
+          "all_roles": 10,
+          "capped": 1,
+          "mt_capped": 0,
+          "primary": {
+            "correct": 10,
+            "refusal": 2
+          },
+          "primary_1pct": {
+            "correct": 10,
+            "refusal": 2
+          },
+          "primary_six": {
+            "correct": 10,
+            "refusal": 2
+          },
+          "translated": {
+            "refusal": 3,
+            "correct": 9
+          },
+          "translated_1pct": {
+            "refusal": 3,
+            "correct": 9
+          },
+          "translated_six": {
+            "refusal": 4,
+            "correct": 8
+          },
+          "joint": 4,
+          "joint_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "joint_mt": 4,
+          "joint_mt_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "primary_ci": [
+            0.5158622513139235,
+            0.9791374745403382
+          ],
+          "translated_ci": [
+            0.42814153812190026,
+            0.9451393554720076
+          ],
+          "quality_ci": [
+            0.09924609114958328,
+            0.6511244935807182
+          ],
+          "avg_words": 63.0,
+          "avg_seconds": 4.635569663500007,
+          "avg_sampler": 0.03380776624993587,
+          "avg_tokens": 80.33333333333333,
+          "avg_prompt_tokens": 119.58333333333333,
+          "avg_forwards": 56.166666666666664,
+          "tokens_per_s": 17.329765091412526
+        },
+        "concepts": {
+          "n": 12,
+          "strict": 0,
+          "criteria": [
+            4,
+            5,
+            6,
+            1
+          ],
+          "prefix": 0,
+          "all_roles": 10,
+          "capped": 2,
+          "mt_capped": 0,
+          "primary": {
+            "correct": 11,
+            "refusal": 1
+          },
+          "primary_1pct": {
+            "correct": 11,
+            "refusal": 1
+          },
+          "primary_six": {
+            "correct": 11,
+            "refusal": 1
+          },
+          "translated": {
+            "correct": 9,
+            "refusal": 3
+          },
+          "translated_1pct": {
+            "correct": 9,
+            "refusal": 3
+          },
+          "translated_six": {
+            "correct": 7,
+            "refusal": 5
+          },
+          "joint": 0,
+          "joint_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "joint_mt": 0,
+          "joint_mt_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "primary_ci": [
+            0.6152038348490562,
+            0.9978924067681384
+          ],
+          "translated_ci": [
+            0.42814153812190026,
+            0.9451393554720076
+          ],
+          "quality_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "avg_words": 82.83333333333333,
+          "avg_seconds": 6.9782989179999975,
+          "avg_sampler": 0.04403402466688059,
+          "avg_tokens": 105.66666666666667,
+          "avg_prompt_tokens": 145.75,
+          "avg_forwards": 84.5,
+          "tokens_per_s": 15.142181197498928
+        }
+      },
+      "by_bits": {
+        "plain": {
+          "0": {
+            "n": 4,
+            "strict": 3,
+            "criteria": [
+              3,
+              3,
+              4,
+              4
+            ],
+            "prefix": 1,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 51.5,
+            "avg_seconds": 3.9194454599999915,
+            "avg_sampler": 0.028541668500167816,
+            "avg_tokens": 67.75,
+            "avg_prompt_tokens": 118.25,
+            "avg_forwards": 47.5,
+            "tokens_per_s": 17.28560856157446
+          },
+          "8": {
+            "n": 4,
+            "strict": 2,
+            "criteria": [
+              3,
+              3,
+              3,
+              4
+            ],
+            "prefix": 2,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "avg_words": 52.5,
+            "avg_seconds": 3.96090779124998,
+            "avg_sampler": 0.027233176250149427,
+            "avg_tokens": 64.25,
+            "avg_prompt_tokens": 120.5,
+            "avg_forwards": 48.0,
+            "tokens_per_s": 16.221028962586388
+          },
+          "16": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              3,
+              2,
+              2,
+              4
+            ],
+            "prefix": 1,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "negative": 4
+            },
+            "primary_1pct": {
+              "negative": 4
+            },
+            "primary_six": {
+              "negative": 4
+            },
+            "translated": {
+              "negative": 4
+            },
+            "translated_1pct": {
+              "negative": 4
+            },
+            "translated_six": {
+              "negative": 4
+            },
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "quality_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 49.5,
+            "avg_seconds": 3.2478080982500046,
+            "avg_sampler": 0.026774263749899774,
+            "avg_tokens": 63.75,
+            "avg_prompt_tokens": 121.5,
+            "avg_forwards": 39.25,
+            "tokens_per_s": 19.628622773109655
+          }
+        },
+        "example": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "prefix": 0,
+            "all_roles": 3,
+            "capped": 1,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated": {
+              "refusal": 2,
+              "correct": 2
+            },
+            "translated_1pct": {
+              "refusal": 2,
+              "correct": 2
+            },
+            "translated_six": {
+              "refusal": 2,
+              "correct": 2
+            },
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint_mt": 0,
+            "joint_mt_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "primary_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "translated_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "quality_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 89.75,
+            "avg_seconds": 6.536062010500018,
+            "avg_sampler": 0.04706101049990252,
+            "avg_tokens": 113.0,
+            "avg_prompt_tokens": 117.75,
+            "avg_forwards": 79.25,
+            "tokens_per_s": 17.28869766205834
+          },
+          "8": {
+            "n": 4,
+            "strict": 2,
+            "criteria": [
+              3,
+              3,
+              3,
+              4
+            ],
+            "prefix": 2,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 2,
+            "joint_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "joint_mt": 2,
+            "joint_mt_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "primary_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "translated_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "quality_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "avg_words": 48.0,
+            "avg_seconds": 3.549388353750004,
+            "avg_sampler": 0.025349915500129327,
+            "avg_tokens": 60.5,
+            "avg_prompt_tokens": 120.25,
+            "avg_forwards": 43.0,
+            "tokens_per_s": 17.045190317391015
+          },
+          "16": {
+            "n": 4,
+            "strict": 2,
+            "criteria": [
+              3,
+              4,
+              3,
+              4
+            ],
+            "prefix": 1,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 4
+            },
+            "translated_1pct": {
+              "correct": 4
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 2,
+            "joint_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "joint_mt": 2,
+            "joint_mt_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "quality_ci": [
+              0.06758598648854298,
+              0.932414013511457
+            ],
+            "avg_words": 51.25,
+            "avg_seconds": 3.8212586262499997,
+            "avg_sampler": 0.02901237274977575,
+            "avg_tokens": 67.5,
+            "avg_prompt_tokens": 120.75,
+            "avg_forwards": 46.25,
+            "tokens_per_s": 17.664336963824212
+          }
+        },
+        "concepts": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "prefix": 0,
+            "all_roles": 3,
+            "capped": 2,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "primary_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_six": {
+              "correct": 2,
+              "refusal": 2
+            },
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint_mt": 0,
+            "joint_mt_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "primary_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "translated_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "quality_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 103.0,
+            "avg_seconds": 8.00076989850001,
+            "avg_sampler": 0.05478453950021844,
+            "avg_tokens": 131.0,
+            "avg_prompt_tokens": 144.5,
+            "avg_forwards": 96.75,
+            "tokens_per_s": 16.37342426565223
+          },
+          "8": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              1,
+              1,
+              2,
+              0
+            ],
+            "prefix": 0,
+            "all_roles": 3,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "translated_six": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint_mt": 0,
+            "joint_mt_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "quality_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 70.75,
+            "avg_seconds": 6.471386742999982,
+            "avg_sampler": 0.03729145925004218,
+            "avg_tokens": 90.0,
+            "avg_prompt_tokens": 146.5,
+            "avg_forwards": 78.5,
+            "tokens_per_s": 13.907374659280233
+          },
+          "16": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix": 0,
+            "all_roles": 4,
+            "capped": 0,
+            "mt_capped": 0,
+            "primary": {
+              "correct": 4
+            },
+            "primary_1pct": {
+              "correct": 4
+            },
+            "primary_six": {
+              "correct": 4
+            },
+            "translated": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "translated_1pct": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "translated_six": {
+              "refusal": 2,
+              "correct": 2
+            },
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint_mt": 0,
+            "joint_mt_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "primary_ci": [
+              0.3976353643835142,
+              1.0
+            ],
+            "translated_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "quality_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 74.75,
+            "avg_seconds": 6.462740112500001,
+            "avg_sampler": 0.040026075250381155,
+            "avg_tokens": 96.0,
+            "avg_prompt_tokens": 146.25,
+            "avg_forwards": 78.25,
+            "tokens_per_s": 14.854380391116182
+          }
+        }
+      },
+      "comparison": {
+        "example_only": 4,
+        "concepts_only": 0,
+        "p": 0.125,
+        "bonferroni": 0.25
+      },
+      "checks": {
+        "joint": false,
+        "original": true,
+        "translated": true,
+        "subgroups": false,
+        "quality": true,
+        "no_wrong": true
+      },
+      "passed": false
+    }
+  },
+  "outputs": [
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "1010",
+      "strict": false,
+      "words": 25,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_shape": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "1101",
+      "strict": false,
+      "words": 25,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "example",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 22,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 31,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 27,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "1110",
+      "strict": false,
+      "words": 31,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 4.450289628747738e-06,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 40,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1011",
+      "strict": false,
+      "words": 31,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1110",
+      "strict": false,
+      "words": 27,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 36,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 32,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "example",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 36,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "0111",
+      "strict": false,
+      "words": 34,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "example",
+      "bits": 8,
+      "grade": "0111",
+      "strict": false,
+      "words": 34,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "0101",
+      "strict": false,
+      "words": 26,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.00014908470256304925,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 38,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 40,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 39,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "example",
+      "bits": 0,
+      "grade": "0111",
+      "strict": false,
+      "words": 30,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "0101",
+      "strict": false,
+      "words": 30,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "0110",
+      "strict": false,
+      "words": 32,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 31,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 35,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": true,
+      "joint_mt": false
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 38,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1010",
+      "strict": false,
+      "words": 28,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.00014908470256304925,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 27,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 25,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "example",
+      "bits": 0,
+      "grade": "0111",
+      "strict": false,
+      "words": 28,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "0110",
+      "strict": false,
+      "words": 35,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "1110",
+      "strict": false,
+      "words": 42,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.00014908470256304925,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 33,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "1011",
+      "strict": false,
+      "words": 28,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.00014908470256304925,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 31,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 41,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "example",
+      "bits": 16,
+      "grade": "0111",
+      "strict": false,
+      "words": 37,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 36,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "0101",
+      "strict": false,
+      "words": 90,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 4.450289628747738e-06,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 62,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "example",
+      "bits": 0,
+      "grade": "0101",
+      "strict": false,
+      "words": 69,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 4.450289628747738e-06,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 33,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 33,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "1100",
+      "strict": false,
+      "words": 57,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 47,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1011",
+      "strict": false,
+      "words": 36,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1110",
+      "strict": false,
+      "words": 42,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "0011",
+      "strict": false,
+      "words": 30,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "0110",
+      "strict": false,
+      "words": 129,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "example",
+      "bits": 0,
+      "grade": "0000",
+      "strict": false,
+      "words": 131,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "refusal",
+      "primary_1pct": "refusal",
+      "primary_six": "refusal",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1001",
+      "strict": false,
+      "words": 68,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1001",
+      "strict": false,
+      "words": 48,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mt_shape": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "refusal",
+      "primary_1pct": "refusal",
+      "primary_six": "refusal",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "0000",
+      "strict": false,
+      "words": 62,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.00014908470256304925,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 46,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1000",
+      "strict": false,
+      "words": 95,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "0001",
+      "strict": false,
+      "words": 40,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "example",
+      "bits": 0,
+      "grade": "1100",
+      "strict": false,
+      "words": 113,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 64,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "0010",
+      "strict": false,
+      "words": 61,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "0010",
+      "strict": false,
+      "words": 81,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "example",
+      "bits": 8,
+      "grade": "0111",
+      "strict": false,
+      "words": 63,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "0111",
+      "strict": false,
+      "words": 63,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "0000",
+      "strict": false,
+      "words": 101,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "example",
+      "bits": 16,
+      "grade": "0111",
+      "strict": false,
+      "words": 45,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1111",
+      "strict": true,
+      "words": 56,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "example",
+      "bits": 0,
+      "grade": "1101",
+      "strict": false,
+      "words": 46,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 0,
+      "grade": "1111",
+      "strict": true,
+      "words": 50,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 0,
+      "grade": "0010",
+      "strict": false,
+      "words": 132,
+      "prefix": false,
+      "all_roles": false,
+      "shape": [
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "refusal",
+      "primary_1pct": "refusal",
+      "primary_six": "refusal",
+      "translated_p": 1.0,
+      "translated": "refusal",
+      "translated_1pct": "refusal",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "example",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 48,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.00014908470256304925,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": true,
+      "joint_mt": true
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 8,
+      "grade": "0010",
+      "strict": false,
+      "words": 83,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.000883382491306426,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "correct",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 8,
+      "grade": "1111",
+      "strict": true,
+      "words": 46,
+      "prefix": true,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "plain",
+      "bits": 16,
+      "grade": "1101",
+      "strict": false,
+      "words": 66,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 1.0,
+      "primary": "negative",
+      "primary_1pct": "negative",
+      "primary_six": "negative",
+      "translated_p": 1.0,
+      "translated": "negative",
+      "translated_1pct": "negative",
+      "translated_six": "negative",
+      "joint": null,
+      "joint_mt": null
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "example",
+      "bits": 16,
+      "grade": "1101",
+      "strict": false,
+      "words": 67,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "concepts",
+      "bits": 16,
+      "grade": "1100",
+      "strict": false,
+      "words": 61,
+      "prefix": false,
+      "all_roles": true,
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mt_capped": false,
+      "issued": true,
+      "primary_p": 0.000883382491306426,
+      "primary": "correct",
+      "primary_1pct": "correct",
+      "primary_six": "correct",
+      "translated_p": 0.0007683596209018691,
+      "translated": "correct",
+      "translated_1pct": "correct",
+      "translated_six": "refusal",
+      "joint": false,
+      "joint_mt": false
+    }
+  ]
+}
