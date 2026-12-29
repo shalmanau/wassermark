@@ -1,11 +1,11 @@
-"""Descriptive AR4 joint rates with the original grader conjunction."""
+"""Descriptive S49 joint rates with the original grader conjunction."""
 import json
 from pathlib import Path
 
 
-def summarize(rows, ratings):
+def summarize(rows, ratings, expected=48):
     assert set(ratings) == {"1", "2"}
-    assert len(rows) == len({row["file"] for row in rows}) == 48
+    assert len(rows) == len({row["file"] for row in rows}) == expected
     names = {row["file"].removesuffix(".npz") for row in rows}
     assert all(set(r["rows"]) == names for r in ratings.values())
     result = []
@@ -25,7 +25,8 @@ def summarize(rows, ratings):
 
 if __name__ == "__main__":
     folder = Path(__file__).parent
-    scores = json.loads((folder/"ar4.json").read_text())
-    grades = json.loads((folder.parent/"trace_s49"/"quality_ar4.json").read_text())
-    packed = summarize(scores["rows"], grades)
-    (folder/"ar4_joint.json").write_text(json.dumps(packed, indent=2)+"\n")
+    for label, expected in (("ar4", 48), ("paired", 24)):
+        scores = json.loads((folder/f"{label}.json").read_text())
+        grades = json.loads((folder.parent/"trace_s49"/f"quality_{label}.json").read_text())
+        packed = summarize(scores["rows"], grades, expected)
+        (folder/f"{label}_joint.json").write_text(json.dumps(packed, indent=2)+"\n")
