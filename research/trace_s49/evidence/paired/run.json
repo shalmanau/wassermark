@@ -1,0 +1,214 @@
+{
+  "experiment": "S49-paired",
+  "data": "242faa4ab2a5e5c5dc5fa975cf32cdf5e38b81a088d94e91b291ade6b7171d7b",
+  "counts": {
+    "plain": 12
+  },
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "numpy": "2.1.3",
+  "temp": 0.75,
+  "top": 64,
+  "threshold": 0.9,
+  "subblock": 8,
+  "limit": 320,
+  "dtype": "float16",
+  "initial": [
+    {
+      "name": "Tesla T4",
+      "free": 15526068224,
+      "allocated": 0,
+      "peak": 0,
+      "reserved": 0
+    },
+    {
+      "name": "Tesla T4",
+      "free": 15526068224,
+      "allocated": 0,
+      "peak": 0,
+      "reserved": 0
+    }
+  ],
+  "models": {
+    "ar": {
+      "family": "ar",
+      "name": "Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "tensors": 339,
+      "parameters": 7615616512,
+      "kv_bytes_per_token": [
+        24576,
+        32768
+      ],
+      "shards": 4,
+      "context": 32768,
+      "fetch_s": 72.876766928,
+      "load_s": 67.98249343000003,
+      "prepared": [
+        {
+          "name": "Tesla T4",
+          "free": 7659651072,
+          "allocated": 7793307136,
+          "peak": 7793317888,
+          "reserved": 7849639936
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7944863744,
+          "allocated": 7483015168,
+          "peak": 7483018752,
+          "reserved": 7564427264
+        }
+      ],
+      "widths": [
+        416,
+        416,
+        416,
+        416,
+        416,
+        416,
+        448,
+        448,
+        448,
+        448,
+        448,
+        448
+      ],
+      "cache": {
+        "n": 28,
+        "length": 33
+      },
+      "warm_s": 0.791005876999975,
+      "n": 12,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "free": 7607222272,
+          "allocated": 7802875392,
+          "peak": 7834301952,
+          "reserved": 7889485824
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7888240640,
+          "allocated": 7492583424,
+          "peak": 7526868992,
+          "reserved": 7608467456
+        }
+      ],
+      "forwards": 3537,
+      "peak_kib": 5062584,
+      "cleared": [
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7834301952,
+          "reserved": 7889485824
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7526868992,
+          "reserved": 7608467456
+        }
+      ]
+    },
+    "fast": {
+      "family": "fast",
+      "name": "Fast_dLLM_v2_7B",
+      "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "tensors": 339,
+      "parameters": 7615616512,
+      "kv_bytes_per_token": [
+        24576,
+        32768
+      ],
+      "shards": 4,
+      "context": 32768,
+      "fetch_s": 66.9080457340001,
+      "load_s": 66.89855632399997,
+      "prepared": [
+        {
+          "name": "Tesla T4",
+          "free": 7626096640,
+          "allocated": 7802875392,
+          "peak": 7802893312,
+          "reserved": 7870611456
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7932280832,
+          "allocated": 7492583424,
+          "peak": 7492587008,
+          "reserved": 7564427264
+        }
+      ],
+      "widths": [
+        416,
+        416,
+        416,
+        416,
+        416,
+        416,
+        448,
+        448,
+        448,
+        448,
+        448,
+        448
+      ],
+      "cache": {
+        "n": 28,
+        "length": 32
+      },
+      "warm_s": 0.7716333160000204,
+      "n": 12,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "free": 7605125120,
+          "allocated": 7802875392,
+          "peak": 7831075840,
+          "reserved": 7889485824
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7888240640,
+          "allocated": 7492583424,
+          "peak": 7514663936,
+          "reserved": 7608467456
+        }
+      ],
+      "forwards": 2600,
+      "peak_kib": 6722100,
+      "cleared": [
+        {
+          "name": "Tesla T4",
+          "free": 15471542272,
+          "allocated": 9568256,
+          "peak": 7831075840,
+          "reserved": 7889485824
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7514663936,
+          "reserved": 7608467456
+        }
+      ]
+    }
+  },
+  "elapsed_s": 725.0650657399999
+}
