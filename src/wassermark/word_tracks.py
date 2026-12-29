@@ -42,10 +42,13 @@ def tail(n,s,scale=3):
     if n<=0 or s<=0:
         return 1.
     N=n+s-1
-    total=term=7**N
+    # Factor out 7**s. Horner summation keeps large common powers out
+    # of the inner exact divisions, notably on long control documents.
+    total=term=1
     for j in range(1,n):
-        term=term*(N-j+1)//(7*j)
-        total+=term
+        term=term*(N-j+1)//j
+        total=7*total+term
+    total*=7**s
     return min(1.,nextafter(total/(1<<(3*N)),inf))
 
 
