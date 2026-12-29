@@ -119,3 +119,46 @@ def test_cli(monkeypatch, race, capsys, tmp_path):
     assert data["profile"]["count"] == len(words(x))
     with pytest.raises(SystemExit):
         profile_cli.main(args + ["аb"])
+
+@pytest.mark.parametrize("lang,model,index,arm,edit", [
+    ("en", "ar", 1, "tracks", (4, "quicker")),
+    ("en", "ar", 1, "plain", None),
+    ("en", "fast", 8, "tracks", (106, "equivalent")),
+    ("ru", "ar", 1, "tracks", (1, "размешивании")),
+])
+def test_s36_public_replay(race, capsys, monkeypatch, lang, model, index, arm, edit):
+    import json
+    from research.word_tracks import profile_cli
+
+    monkeypatch.setattr(profile_cli, "vocabulary", lambda _: race.tok)
+    args = ["input.json", "--s36", lang, model, str(index), "--json"]
+    if edit:
+        args += ["--replace", str(edit[0]), edit[1]]
+    if arm == "plain":
+        args += ["--plain"]
+    profile_cli.main(args)
+    d = json.loads(capsys.readouterr().out)
+    folder = "word_boundary_en" if lang == "en" else "word_boundary"
+    root = Path(__file__).resolve().parents[1] / "research" / folder
+    rows = json.loads((root / "results.json").read_bytes())["records"]
+    row, = (r for r in rows if (r["source"], r["model"], r["arm"]) == (index, model, arm))
+    score = row["scores"]["rim1"]
+    assert d["mode"] == "rim1" and d["seed"] == row["key"]
+    assert d["profile"]["clean"] == pytest.approx(score["clean"], rel=1e-8, abs=1e-15)
+    assert d["upper"] <= score["worst"] + 1e-12
+    if edit:
+        assert d["changed"]["detected"] == (lang == "en")
+    if arm == "plain":
+        assert d["profile"]["clean"] > .01
+
+
+@pytest.mark.parametrize("bad", [
+    ["--s36", "ru", "fast", "1"],
+    ["--s36", "en", "ar", "12"],
+    ["--s36", "en", "ar", "1", "--seed", "0"],
+    ["--s33", "ar", "0", "--plain"],
+])
+def test_s36_rejects_mismatched_metadata(bad):
+    from research.word_tracks import profile_cli
+    with pytest.raises(SystemExit):
+        profile_cli.main(["input.json", *bad])

@@ -1,4 +1,4 @@
-"""Inspect the single-word robustness intervals of one public S33 experiment."""
+"""Inspect the single-word robustness intervals of a public S33 or S36 experiment."""
 from __future__ import annotations
 
 import argparse
@@ -25,10 +25,12 @@ def get_reader(tok, seed, mode="rim3"):
     return TrackReader(TrackRace(tok, key), mode=mode, scale=3)
 
 
-def load_answer(model, source):
-    rows = json.loads((HERE / "answers.json").read_bytes())
+def load_answer(model, source, *, study="s33", arm="tracks"):
+    folder = {"s33": HERE, "ru": HERE.parent / "word_boundary",
+              "en": HERE.parent / "word_boundary_en"}[study]
+    rows = json.loads((folder / "answers.json").read_bytes())
     match, = (r for r in rows if (r["model"], r["source"], r["arm"])
-              == (model, source, "tracks"))
+              == (model, source, arm))
     return match["text"], match["key"]
 
 
@@ -54,15 +56,19 @@ def report(result, seq, alpha, show_all, critical):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Сертификат S33 для одной правки слова")
+    parser = argparse.ArgumentParser(description="Сертификат S33 или S36 для одной правки слова")
     parser.add_argument("tokenizer", type=Path, help="Закреплённый tokenizer.json Qwen3-0.6B")
     src = parser.add_mutually_exclusive_group(required=True)
     src.add_argument("--file", help="Файл UTF-8 или - для stdin")
     src.add_argument("--s33", nargs=2, metavar=("MODEL", "SOURCE"),
                      help="Публичный ответ S33-G, ar/fast и индекс 0…11")
+    src.add_argument("--s36", nargs=3, metavar=("LANG", "MODEL", "SOURCE"),
+                     help="S36 на русском (ru ar), S36-EN (en ar или en fast), индекс 0…11")
+    parser.add_argument("--plain", action="store_true",
+                        help="Для --s36 показать непомеченный контроль по тому же вопросу")
     parser.add_argument("--seed", type=int, help="Публичный номер опыта, обязателен для --file")
-    parser.add_argument("--mode", choices=("rim1", "rim3"), default="rim3",
-                        help="Заранее выберите одно правило чтения, по умолчанию rim3")
+    parser.add_argument("--mode", choices=("rim1", "rim3"),
+                        help="Заранее выберите одно правило чтения, для --s36 по умолчанию rim1, иначе rim3")
     parser.add_argument("--alpha", type=float, default=.01, help="Порог, по умолчанию 0.01")
     parser.add_argument("--verify", action="store_true", help="Повторно проверять примеры")
     parser.add_argument("--critical", action="store_true", help="Все незащищённые и неразрешённые места")
@@ -73,13 +79,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not 0 < args.alpha < 1:
         parser.error("Нужен уровень от 0 до 1 без границ")
-    if args.s33:
-        model, source = args.s33
+    if args.plain and not args.s36:
+        parser.error("--plain применяется только к --s36")
+    args.mode = args.mode or ("rim1" if args.s36 else "rim3")
+    if args.s36 or args.s33:
+        study, model, source = args.s36 or ("s33", *args.s33)
+        if args.s36 and (study not in ("ru", "en") or (study == "ru" and model != "ar")):
+            parser.error("Допустимы ru ar, en ar или en fast")
         if model not in ("ar", "fast") or source not in {str(i) for i in range(12)}:
             parser.error("Укажите ar или fast и номер вопроса от 0 до 11")
         if args.seed is not None:
-            parser.error("У --s33 уже определён номер опыта")
-        text, seed = load_answer(model, int(source))
+            parser.error("В записи уже определён номер опыта")
+        text, seed = load_answer(model, int(source), study=study,
+                                 arm="plain" if args.plain else "tracks")
     else:
         if args.seed is None or args.seed < 0:
             parser.error("Для --file укажите неотрицательный --seed")
@@ -101,7 +113,7 @@ def main(argv=None):
             "lower": p.lower, "upper": p.upper}
     if not args.json:
         print(f"Режим {args.mode}. Публичный номер {seed} служит только для воспроизведения опыта.")
-        if args.s33:
+        if args.s33 or args.s36:
             print(text, "\n")
         report(p, seq, args.alpha, args.all, args.critical)
     if args.replace:
