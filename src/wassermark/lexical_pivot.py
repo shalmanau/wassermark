@@ -161,42 +161,42 @@ class Table:
             nxt = previous+delta
             n += bool(nxt)-bool(previous)
             if set(nxt)!=set(previous):
-                s += self.score(set(nxt))-self.scores.get(g,0)
+                s = s+self.score(set(nxt))-self.scores.get(g,0)
         return n,s
 
     def clean(self):
         return tail(self.n,self.s) if len(self.terms)>=MIN_WORDS else 1.
+
+    def changes(self):
+        """Known partial edits, plus number of still unknown new edges."""
+        m = len(self.terms)
+        yield "ins",(self.n,self.s),1  # prepend or append
+        for i in range(m):
+            if i:
+                yield "ins",self.changed([i-1]),2
+            remove = list(range(max(0,i-1),min(m-1,i+1)))
+            base = self.changed(remove)
+            yield "sub",base,len(remove)
+            if 0 < i < m-1:
+                path = self.edges[i].path
+                bridge = Edge((self.terms[i-1],path[0]),path)
+                yield "del",self.changed(remove,bridge),0
+            else:
+                yield "del",base,0
 
     def certificate(self):
         m,n,s = len(self.terms),self.n,self.s
         clean = self.clean()
         if m < MIN_WORDS:
             return Certificate(m,n,s,clean,1.,1.,1.)
-
         bounds = {k:{n:s} for k in ("ins","del","sub")}
-
-        def allow(kind,remainder,unknown):
+        for kind,(size,total),unknown in self.changes():
             # Each unknown edge either creates a group or slightly dilutes
             # an existing group. Keep only the lowest score per group count.
-            size,total = remainder
             for collisions in range(unknown+1):
                 g = size+unknown-collisions
                 least = max(0,total-collisions*self.loss)
                 bounds[kind][g] = min(bounds[kind].get(g,least),least)
-
-        allow("ins",(n,s),1)  # prepend or append
-        for i in range(m):
-            if i:
-                allow("ins",self.changed([i-1]),2)
-            remove = list(range(max(0,i-1),min(m-1,i+1)))
-            base = self.changed(remove)
-            allow("sub",base,len(remove))
-            if 0 < i < m-1:
-                path = self.edges[i].path
-                bridge = Edge((self.terms[i-1],path[0]),path)
-                allow("del",self.changed(remove,bridge),0)
-            else:
-                allow("del",base,0)
 
         def worst(kind):
             return max(tail(g,x) for g,x in bounds[kind].items())
