@@ -6,7 +6,7 @@ It checks visible links, not the truth of the text. Reading is a single test.
 from dataclasses import dataclass,field
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations
+from itertools import product
 import math
 from operator import index
 import secrets
@@ -292,6 +292,25 @@ class EventCode:
             if d<=e:
                 yield slot,d
 
+    def _exact(self,complete,n):
+        """One compatible triple per hidden row, at most four products for S26b.
+
+        The cost must still include all subsets of the unfiltered observations.
+        """
+        positions=self.watch[n]
+        bins=[set() for _ in range(n)]
+        for row in complete:
+            a,b,c=(positions[i][x] for i,x in enumerate(row))
+            if a is None or b is None or c is None:
+                continue
+            if a[0]+1==b[0] and b[0]+1==c[0]:
+                bins[a[0]//3].add((a[1],b[1],c[1]))
+        for triples in product(*bins):
+            symbols=sum(triples,())
+            for slot,poly in rs.recover(n,symbols,_fields(self.version)):
+                if symbols==poly:
+                    yield slot
+
     def read(self,rows,*,alpha=.001):
         if not 0<alpha<1:
             raise ValueError("Invalid level")
@@ -304,10 +323,9 @@ class EventCode:
         if extra:
             complete=tuple(row for row in observed if None not in row)
             for n in extra:
-                for subset in combinations(complete,n):
-                    for slot,d in self._read(subset,n,3*n,0):
-                        # Repeated inputs can witness the very same answer.
-                        hits[n,slot]=d
+                for slot in self._exact(complete,n):
+                    # Repeated inputs can witness the very same answer.
+                    hits[n,slot]=0
         if len(hits)!=1:
             return EventResult(False,0,None,1.,"conflict" if hits else "outside",s)
         (n,slot),d=next(iter(hits.items()))

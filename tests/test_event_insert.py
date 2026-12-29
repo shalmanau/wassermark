@@ -53,3 +53,25 @@ def test_text_single_word():
             assert hit.detected and hit.data==data
     with pytest.raises(ValueError):
         EventText(EventKey.demo(191),version='insert')
+
+
+def test_exact_and_exhaustive_agree():
+    from itertools import combinations
+    import numpy as np
+    rng=np.random.default_rng(349097)
+    for n in range(2,9):
+        r=EventCode(EventKey.demo(n,q=187),version='insert')
+        for k in range(12):
+            rows=list(r.encode(rng.bytes(n)))
+            other=list(r.encode(rng.bytes(n)))
+            for j in range(1+(n>=6)):
+                index=(k+j)%n
+                rows.append([rows[index],other[index],tuple(rng.integers(187,size=3))][k%3])
+            if k%4==0:
+                rows[0]=other[0]
+            rng.shuffle(rows)
+            for m in range(2,9):
+                if not 0<=len(rows)-m<=(1 if m<6 else 2):
+                    continue
+                exhaustive=set(num for group in combinations(rows,m) for num,d in r._read(group,m,3*m,0))
+                assert exhaustive==set(r._exact(rows,m))

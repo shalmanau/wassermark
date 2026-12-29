@@ -102,15 +102,16 @@ def texts(n,lang):
     return dict(n=n,lang=lang,edits=int(length),counts=dict(counts),failures=failures,ms=np.percentile(times,[50,95,99]).tolist())
 
 
-def run():
+def run(filename=None):
     data={}
     for n in range(2,9):
         plain=[trials(n,seed) for seed in KEYS]
         words=[texts(n,lang) for lang in ('ru','en')]
         data[n]=dict(numeric=plain,words=words)
         print(n,plain[0]['counts'],words[0]['counts'],round(max(row['ms'][1] for row in plain+words),2),flush=True)
-    Path(__file__).with_suffix('.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
+    (Path(filename) if filename else Path(__file__).with_suffix('.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
 
 
 if __name__=="__main__":
-    run()
+    import sys
+    run(*sys.argv[1:])
