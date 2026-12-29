@@ -1,0 +1,1568 @@
+{
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.3.5"
+  },
+  "dtype": "float32",
+  "device": "cpu",
+  "batch": 1,
+  "max_new_tokens": 96,
+  "beams": 1,
+  "items": [
+    {
+      "uid": 0,
+      "doc": 3,
+      "i": 0,
+      "j": 0,
+      "en": "The cloths can dry without boiling because evaporation occurs at room temperature.",
+      "de": {
+        "text": "Die Tücher können ohne Sieden trocknen, weil Verdunstung bei Raumtemperatur auftritt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Ткани могут высыхать без кипения, поскольку испарение происходит при комнатной температуре.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 3,
+      "doc": 3,
+      "i": 0,
+      "j": 3,
+      "en": "The cloths can dry without boiling because evaporation comes at room temperature.",
+      "de": {
+        "text": "Die Tücher können ohne Sieden trocknen, weil Verdunstung bei Raumtemperatur erfolgt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Ткани могут высыхать без кипения, поскольку испарение происходит при комнатной температуре.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 5,
+      "doc": 3,
+      "i": 1,
+      "j": 0,
+      "en": "Evaporation is the process where liquid water turns into water vapor and escapes into the air.",
+      "de": {
+        "text": "Verdampfung ist der Prozess, bei dem flüssiges Wasser in Wasserdampf verwandelt und in die Luft entweicht.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Испарение - это процесс, в котором жидкая вода превращается в водяной пар и выпадает в воздух.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 6,
+      "doc": 3,
+      "i": 1,
+      "j": 1,
+      "en": "Evaporation is the process where liquid water converts into water vapor and escapes into the air.",
+      "de": {
+        "text": "Verdampfung ist der Prozess, bei dem flüssiges Wasser in Wasserdampf umwandelt und in die Luft entweicht.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Испарение - это процесс, в рамках которого жидкая вода превращается в водяной пар и выпадает в воздух.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 10,
+      "doc": 3,
+      "i": 2,
+      "j": 0,
+      "en": "Molecules in the water have different energies, and those with enough energy can escape from the damp cloth's surface.",
+      "de": {
+        "text": "Moleküle im Wasser haben unterschiedliche Energien, und diejenigen mit genügend Energie können von der feuchten Oberfläche des Tuches entkommen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Молекулы в воде имеют разные источники энергии, а те, у кого достаточно энергии, могут ускользнуть с поверхности сырой ткани.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 17,
+      "doc": 3,
+      "i": 3,
+      "j": 0,
+      "en": "When you spread out the cloth, you expose more of its surface to the air, allowing more water molecules to escape.",
+      "de": {
+        "text": "Wenn Sie das Tuch ausbreiten, setzen Sie mehr von seiner Oberfläche der Luft aus, so dass mehr Wassermoleküle zu entkommen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда вы размножаете ткань, вы подвергаете больше поверхности ее воздуха, что позволяет большему количеству молекул воды уйти.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 19,
+      "doc": 3,
+      "i": 3,
+      "j": 2,
+      "en": "When you spread out the cloth, you expose more of its surface to the air, permitting more water molecules to escape.",
+      "de": {
+        "text": "Wenn Sie das Tuch ausbreiten, setzen Sie mehr seiner Oberfläche der Luft aus, so dass mehr Wassermoleküle zu entkommen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда вы размножаете ткань, вы обнаруживаете больше поверхности ее воздуха, что позволяет большему количеству молекул воды уходить.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 22,
+      "doc": 3,
+      "i": 4,
+      "j": 0,
+      "en": "This is why spreading the cloth helps it dry faster.",
+      "de": {
+        "text": "Deshalb hilft das Tuch schneller zu trocknen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Поэтому разложение ткани помогает ему высушиться быстрее.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 23,
+      "doc": 3,
+      "i": 4,
+      "j": 1,
+      "en": "This is why spreading the cloth helps it dry quicker.",
+      "de": {
+        "text": "Deshalb hilft das Tuch schneller zu trocknen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Поэтому разложение ткани помогает ему быстрее высыхать.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 26,
+      "doc": 3,
+      "i": 5,
+      "j": 0,
+      "en": "In contrast, when the cloth is folded, the moist air can get trapped inside, reducing the effectiveness of evaporation.",
+      "de": {
+        "text": "Im Gegensatz dazu kann die feuchte Luft, wenn das Tuch gefaltet wird, innen gefangen werden, wodurch die Wirksamkeit der Verdunstung verringert wird.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "В отличие от этого, когда ткань сломана, влажный воздух может попасть внутрь, что снижает эффективность испарения.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 33,
+      "doc": 3,
+      "i": 6,
+      "j": 0,
+      "en": "Moving, relatively dry air helps carry away the released vapor, further aiding the drying process.",
+      "de": {
+        "text": "Bewegliche, relativ trockene Luft hilft, den freigesetzten Dampf wegzutragen, was den Trocknungsprozess weiter unterstützt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Передвигающийся относительно сухой воздух помогает улавливать высвобожденный пар, что еще больше способствует сушки.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 36,
+      "doc": 3,
+      "i": 6,
+      "j": 3,
+      "en": "Moving, relatively dry air helps carry away the released vapor, further helping the drying process.",
+      "de": {
+        "text": "Bewegliche, relativ trockene Luft hilft dabei, den freigesetzten Dampf wegzutragen und den Trocknungsprozess weiter zu unterstützen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Передвигающийся относительно сухой воздух помогает улавливать высвобожденный пар, что еще больше облегчает процесс сушки.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 40,
+      "doc": 3,
+      "i": 7,
+      "j": 0,
+      "en": "By spreading the cloth, you increase the surface area exposed to the air and allow for more efficient evaporation, which is why the spread cloth dries faster than the folded one.",
+      "de": {
+        "text": "Durch die Ausbreitung des Tuches erhöhen Sie die der Luft ausgesetzte Oberfläche und ermöglichen eine effizientere Verdunstung, weshalb das aufgestreute Tuch schneller trocknet als das gefaltete.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Распространяя ткань, вы увеличиваете поверхность поверхности, подверженной воздействию воздуха, и позволяете более эффективно испаряться, поэтому разветвленная ткань дышит быстрее, чем сложенная.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 44,
+      "doc": 3,
+      "i": 7,
+      "j": 4,
+      "en": "By spreading the cloth, you widen the surface area exposed to the air and allow for more efficient evaporation, which is why the spread cloth dries faster than the folded one.",
+      "de": {
+        "text": "Durch die Verbreitung des Tuches erweitern Sie die der Luft ausgesetzte Oberfläche und ermöglichen eine effizientere Verdunstung, weshalb das aufgestreute Tuch schneller trocknet als das gefaltete.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Распространяя ткань, вы расширяете поверхность поверхности, подверженной воздействию воздуха, и позволяете более эффективно испаряться, поэтому разветвленная ткань дышит быстрее, чем сложенная.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 47,
+      "doc": 4,
+      "i": 0,
+      "j": 0,
+      "en": "Condensation trails, or contrails, are formed when a jet plane expels warm, moist exhaust into the very cold air at high altitudes.",
+      "de": {
+        "text": "Kondensationswege oder Kontrale entstehen, wenn ein Jet-Flugzeug in hohen Höhen warme, feuchte Abgase in die sehr kalte Luft austreibt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Конденсационные пути, или контралы, формируются, когда реактивный самолет на больших высотах изгоняет тепло, влажные отработавшие газы в очень холодный воздух.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 49,
+      "doc": 4,
+      "i": 0,
+      "j": 2,
+      "en": "Condensation trails, or contrails, are created when a jet plane expels warm, moist exhaust into the very cold air at high altitudes.",
+      "de": {
+        "text": "Kondensationswege oder Kontrale entstehen, wenn ein Jet-Flugzeug in hohen Höhen warme, feuchte Abgase in die sehr kalte Luft austreibt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Конденсационные пути, или контралы, создаются, когда реактивный самолет на больших высотах изгоняет тепло, влажные отработавшие газы в очень холодный воздух.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 53,
+      "doc": 4,
+      "i": 0,
+      "j": 6,
+      "en": "Condensation tracks, or contrails, are formed when a jet plane expels warm, moist exhaust into the very cold air at high altitudes.",
+      "de": {
+        "text": "Kondensationsspuren oder Kontrale entstehen, wenn ein Jet-Plane warme, feuchte Abgase in die sehr kalte Luft in hohen Höhen austreibt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Следы конденсации, или контралы, формируются, когда реактивный самолет на больших высотах изгоняет тепло, влажные отработавшие газы в очень холодный воздух.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 54,
+      "doc": 4,
+      "i": 1,
+      "j": 0,
+      "en": "When this happens, the warm moisture condenses into tiny ice crystals.",
+      "de": {
+        "text": "Wenn dies geschieht, kondensiert die warme Feuchtigkeit zu winzigen Eiskristallen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда это происходит, теплое влаго конденсируется в крошечные ледяные кристаллы.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 55,
+      "doc": 4,
+      "i": 1,
+      "j": 1,
+      "en": "When this occurs, the warm moisture condenses into tiny ice crystals.",
+      "de": {
+        "text": "Wenn dies geschieht, kondensiert die warme Feuchtigkeit zu winzigen Eiskristallen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда это происходит, теплое влаго конденсируется в крошечные ледяные кристаллы.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 56,
+      "doc": 4,
+      "i": 1,
+      "j": 2,
+      "en": "When this happens, the warm moisture condenses into small ice crystals.",
+      "de": {
+        "text": "Wenn dies geschieht, kondensiert die warme Feuchtigkeit zu kleinen Eiskristallen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда это происходит, теплое влаго конденсируется в маленькие ледяные кристаллы.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 57,
+      "doc": 4,
+      "i": 1,
+      "j": 3,
+      "en": "When this happens, the warm moisture condenses into microscopic ice crystals.",
+      "de": {
+        "text": "Wenn dies geschieht, kondensiert die warme Feuchtigkeit zu mikroskopischen Eiskristallen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда это происходит, теплое влаго конденсируется в микроскопические ледяные кристаллы.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 58,
+      "doc": 4,
+      "i": 1,
+      "j": 4,
+      "en": "When this happens, the warm moisture condenses into smaller ice crystals.",
+      "de": {
+        "text": "Wenn dies geschieht, kondensiert die warme Feuchtigkeit zu kleineren Eiskristallen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Когда это происходит, теплое влаго конденсируется в кристаллы меньшего льда.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 61,
+      "doc": 4,
+      "i": 2,
+      "j": 0,
+      "en": "These crystals then scatter sunlight, making the trail visible.",
+      "de": {
+        "text": "Diese Kristalle streuen dann Sonnenlicht, so dass die Spur sichtbar.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Эти кристаллы рассеивают солнечный свет, делая видимым след.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 66,
+      "doc": 4,
+      "i": 3,
+      "j": 0,
+      "en": "The reason some contrails fade quickly while others last for a long time depends on the atmospheric conditions.",
+      "de": {
+        "text": "Der Grund, warum manche Kontrale schnell verblassen, während andere lange Zeit anhalten, hängt von den atmosphärischen Bedingungen ab.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Причина, по которой некоторые из них сходятся с ума, быстро исчезает, а другие долгое время остаются в силе, зависит от атмосферных условий.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 67,
+      "doc": 4,
+      "i": 3,
+      "j": 1,
+      "en": "The reason some contrails fade quickly while others last for a long time depends on the weather conditions.",
+      "de": {
+        "text": "Der Grund, warum manche Kontrale schnell verblassen, während andere lange halten, hängt von den Wetterbedingungen ab.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Причина, по которой некоторые из них не сходятся, быстро исчезает, а другие долгое время остаются в силе, зависит от погодных условий.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 69,
+      "doc": 4,
+      "i": 3,
+      "j": 3,
+      "en": "The reason some contrails fade quickly while others last for a long period depends on the atmospheric conditions.",
+      "de": {
+        "text": "Der Grund, warum manche Kontrale schnell verblassen, während andere lange dauern, hängt von den atmosphärischen Bedingungen ab.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Причина, по которой некоторые из них не срабатывают быстро, а другие продолжаются в течение длительного периода времени, зависит от атмосферных условий.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 73,
+      "doc": 4,
+      "i": 4,
+      "j": 0,
+      "en": "If the air is relatively dry, the ice crystals will quickly turn back into vapor, causing the trail to disappear in a short time.",
+      "de": {
+        "text": "Wenn die Luft relativ trocken ist, werden die Eiskristalle schnell wieder in Dampf umgekippt, wodurch der Weg in kurzer Zeit verschwindet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Если воздух относительно сух, ледяные кристаллы быстро превратятся в пар, что приведет к исчезновению следа в ближайшее время.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 76,
+      "doc": 4,
+      "i": 4,
+      "j": 3,
+      "en": "If the air is sufficiently dry, the ice crystals will quickly turn back into vapor, causing the trail to disappear in a short time.",
+      "de": {
+        "text": "Wenn die Luft ausreichend trocken ist, werden die Eiskristalle schnell wieder in Dampf umgewandelt, wodurch der Weg in kurzer Zeit verschwindet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Если воздух достаточно сух, ледяные кристаллы быстро превратятся в пар, что приведет к исчезновению следа в ближайшее время.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 80,
+      "doc": 4,
+      "i": 5,
+      "j": 0,
+      "en": "However, if the air is humid enough to support the formation of ice crystals, and the temperature remains low, the crystals can persist or even grow, leading to a longer-lasting contrail.",
+      "de": {
+        "text": "Wenn die Luft jedoch feucht genug ist, um die Bildung von Eiskristallen zu unterstützen und die Temperatur niedrig bleibt, können die Kristalle bestehen bleiben oder sogar wachsen, was zu einem länger anhaltenden Kontrail führt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако, если воздух достаточно влажный для поддержания образования ледяных кристаллов и температура остается низкой, кристаллы могут сохраняться или даже расти, что приводит к более длительному противодействию.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 84,
+      "doc": 4,
+      "i": 5,
+      "j": 4,
+      "en": "However, if the air is humid enough to support the creation of ice crystals, and the temperature remains low, the crystals can persist or even grow, leading to a longer-lasting contrail.",
+      "de": {
+        "text": "Wenn die Luft jedoch feucht genug ist, um die Bildung von Eiskristallen zu unterstützen und die Temperatur niedrig bleibt, können die Kristalle bestehen bleiben oder sogar wachsen, was zu einem länger anhaltenden Kontrail führt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако, если воздух достаточно влажный, чтобы поддерживать создание ледяных кристаллов, а температура остается низкой, кристаллы могут сохраняться или даже расти, что ведет к более длительному противодействию.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 85,
+      "doc": 4,
+      "i": 5,
+      "j": 5,
+      "en": "However, if the air is humid enough to help the formation of ice crystals, and the temperature remains low, the crystals can persist or even grow, leading to a longer-lasting contrail.",
+      "de": {
+        "text": "Wenn die Luft jedoch feucht genug ist, um die Bildung von Eiskristallen zu unterstützen und die Temperatur niedrig bleibt, können die Kristalle bestehen bleiben oder sogar wachsen, was zu einem länger anhaltenden Kontrail führt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако, если воздух достаточно влажный, чтобы помочь образованию ледяных кристаллов, а температура остается низкой, кристаллы могут сохраняться или даже расти, что ведет к более длительному противодействию.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 86,
+      "doc": 4,
+      "i": 5,
+      "j": 6,
+      "en": "However, if the air is humid enough to support the formation of ice crystals, and the temperature remains low, the crystals can persist or even expand, leading to a longer-lasting contrail.",
+      "de": {
+        "text": "Wenn die Luft jedoch feucht genug ist, um die Bildung von Eiskristallen zu unterstützen und die Temperatur niedrig bleibt, können die Kristalle bestehen bleiben oder sogar expandieren, was zu einem länger anhaltenden Kontrail führt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако, если воздух достаточно влажный для поддержания образования ледяных кристаллов и температура остается низкой, кристаллы могут сохраняться или даже расширяться, что ведет к более длительному противодействию.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 87,
+      "doc": 4,
+      "i": 6,
+      "j": 0,
+      "en": "Additionally, wind patterns at high altitudes can spread these crystals out, making the trail wider and more visible.",
+      "de": {
+        "text": "Zusätzlich können Windmuster in hohen Höhen diese Kristalle ausbreiten, wodurch der Weg breiter und sichtbarer wird.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, ветряные модели на больших высотах могут распространять эти кристаллы, делая их более широкими и более видимыми.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 89,
+      "doc": 4,
+      "i": 6,
+      "j": 2,
+      "en": "Additionally, wind patterns at high altitudes can spread these crystals out, making the trail larger and more visible.",
+      "de": {
+        "text": "Zusätzlich können Windmuster in hohen Höhen diese Kristalle ausbreiten, wodurch der Weg größer und sichtbarer wird.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, ветряные модели на больших высотах могут распространять эти кристаллы, делая их более крупными и более видимыми.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 94,
+      "doc": 4,
+      "i": 7,
+      "j": 0,
+      "en": "The key factor is the humidity and temperature at the altitude where the plane is flying.",
+      "de": {
+        "text": "Der Schlüsselfaktor ist die Luftfeuchtigkeit und Temperatur in der Höhe, in der das Flugzeug fliegt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Ключевым фактором является влажность и температура на высоте, на которой летает самолет.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 95,
+      "doc": 4,
+      "i": 7,
+      "j": 1,
+      "en": "The key factor is the humidity and temperature at the altitude where the aircraft is flying.",
+      "de": {
+        "text": "Der Schlüsselfaktor ist die Luftfeuchtigkeit und Temperatur in der Höhe, in der das Flugzeug fliegt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Ключевым фактором является влажность и температура на высоте полета самолета.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 99,
+      "doc": 4,
+      "i": 7,
+      "j": 5,
+      "en": "The main factor is the humidity and temperature at the altitude where the plane is flying.",
+      "de": {
+        "text": "Der Hauptfaktor ist die Luftfeuchtigkeit und Temperatur in der Höhe, in der das Flugzeug fliegt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Основным фактором является влажность и температура на высоте, на которой летает самолет.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 100,
+      "doc": 4,
+      "i": 7,
+      "j": 6,
+      "en": "The key factor is the humidity and heat at the altitude where the plane is flying.",
+      "de": {
+        "text": "Der Schlüsselfaktor ist die Luftfeuchtigkeit und Wärme in der Höhe, in der das Flugzeug fliegt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Ключевой фактор - влажность и тепло на высоте, на которой летит самолет.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 101,
+      "doc": 4,
+      "i": 8,
+      "j": 0,
+      "en": "So, while the ground-level humidity might be different, it's the conditions at the plane's altitude that determine whether a contrail will fade quickly or last for a long time.",
+      "de": {
+        "text": "Während die Bodenfeuchte also unterschiedlich sein könnte, bestimmen die Bedingungen in der Höhe des Flugzeugs, ob ein Kontrail schnell oder lange vergeht.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Так что, хотя влажность наземного уровня может быть иной, именно условия на высоте самолета определяют, быстро ли исчезнет контральт или продлится долгое время.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 102,
+      "doc": 4,
+      "i": 8,
+      "j": 1,
+      "en": "So, while the ground-level humidity might be different, it's the conditions at the plane's altitude that determine whether a contrail will fade quickly or last for a longer time.",
+      "de": {
+        "text": "Während die Bodenfeuchte also unterschiedlich sein könnte, bestimmen die Bedingungen in der Höhe des Flugzeugs, ob ein Kontrail schnell oder länger verblasst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Так что, хотя влажность наземного уровня может быть иной, именно условия на высоте самолета определяют, быстро ли исчезнет контральт или продлится дольше.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 107,
+      "doc": 4,
+      "i": 8,
+      "j": 6,
+      "en": "So, while the ground-level humidity might be different, it's the conditions at the plane's altitude that determine whether a contrail will vanish quickly or last for a long time.",
+      "de": {
+        "text": "Während die Bodenfeuchte also unterschiedlich sein könnte, bestimmen die Bedingungen in der Höhe des Flugzeugs, ob ein Kontrail schnell verschwindet oder lange anhält.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Так что, хотя влажность наземного уровня может быть иной, именно условия на высоте самолета определяют, исчезнет ли контральт быстро или долгое время.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 108,
+      "doc": 13,
+      "i": 0,
+      "j": 0,
+      "en": "The reason for this discrepancy lies in the tilt of Earth's rotational axis and the different positions of the Northern and Southern Hemispheres during June.",
+      "de": {
+        "text": "Der Grund für diese Diskrepanz liegt in der Neigung der Erddrehachse und den verschiedenen Positionen der nördlichen und südlichen Hemisphären im Juni.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это расхождение объясняется наклоном оси вращения Земли и различными позициями Северного и Южного полушария в июне.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 109,
+      "doc": 13,
+      "i": 0,
+      "j": 1,
+      "en": "The reason for this divergence lies in the tilt of Earth's rotational axis and the different positions of the Northern and Southern Hemispheres during June.",
+      "de": {
+        "text": "Der Grund für diese Divergenz liegt in der Neigung der Erddrehachse und den verschiedenen Positionen der nördlichen und südlichen Hemisphären im Juni.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Причина такого расхождения заключается в наклоне оси вращения Земли и в различных позициях Северного и Южного полушария в июне.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 110,
+      "doc": 13,
+      "i": 0,
+      "j": 2,
+      "en": "The explanation for this discrepancy lies in the tilt of Earth's rotational axis and the different positions of the Northern and Southern Hemispheres during June.",
+      "de": {
+        "text": "Die Erklärung für diese Diskrepanz liegt in der Neigung der Erddrehachse und den verschiedenen Positionen der nördlichen und südlichen Hemisphären im Juni.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Объяснение этому расхождением заключается в наклоне оси вращения Земли и в различных позициях Северного и Южного полушария в июне.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 111,
+      "doc": 13,
+      "i": 0,
+      "j": 3,
+      "en": "The cause for this discrepancy lies in the tilt of Earth's rotational axis and the different positions of the Northern and Southern Hemispheres during June.",
+      "de": {
+        "text": "Die Ursache für diese Diskrepanz liegt in der Neigung der Erddrehachse und den verschiedenen Positionen der nördlichen und südlichen Hemisphären im Juni.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это расхождение объясняется наклоном оси вращения Земли и различными позициями Северного и Южного полушария в июне.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 114,
+      "doc": 13,
+      "i": 0,
+      "j": 6,
+      "en": "The reason for this disparity lies in the tilt of Earth's rotational axis and the different positions of the Northern and Southern Hemispheres during June.",
+      "de": {
+        "text": "Der Grund für diese Disparität liegt in der Neigung der Erddrehachse und den verschiedenen Positionen der nördlichen und südlichen Hemisphären im Juni.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Причина такого расхождения заключается в наклоне оси вращения Земли и в различных позициях Северного и Южного полушария в июне.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 115,
+      "doc": 13,
+      "i": 1,
+      "j": 0,
+      "en": "In June, the Northern Hemisphere is tilted towards the Sun, which results in more direct sunlight and longer days, making for a sunny June day.",
+      "de": {
+        "text": "Im Juni ist die nördliche Hemisphäre in Richtung Sonne geneigt, was zu mehr direktem Sonnenlicht und längeren Tagen führt, was einen sonnigen Junitag bedeutet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "В июне Северное полушарие наклонилось к Солнцу, что приводит к более прямому солнечному свету и к более продолжительным дням, что делает день солнца июня.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 116,
+      "doc": 13,
+      "i": 1,
+      "j": 1,
+      "en": "In June, the Northern Hemisphere is tilted towards the Sun, which results in more direct sunshine and longer days, making for a sunny June day.",
+      "de": {
+        "text": "Im Juni ist die nördliche Hemisphäre in Richtung Sonne geneigt, was zu mehr direkter Sonne und längeren Tagen führt, was einen sonnigen Junitag bedeutet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "В июне Северное полушарие наклонилось к Солнцу, что приводит к более прямому солнечному свету и к более продолжительным дням, что делает день солнца июня.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 118,
+      "doc": 13,
+      "i": 1,
+      "j": 3,
+      "en": "In June, the Northern Hemisphere is angled towards the Sun, which results in more direct sunlight and longer days, making for a sunny June day.",
+      "de": {
+        "text": "Im Juni ist die nördliche Hemisphäre in Richtung Sonne abgewinkelt, was zu mehr direktem Sonnenlicht und längeren Tagen führt, was einen sonnigen Junitag bedeutet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "В июне Северное полушарие находится под углом к Солнцу, что приводит к более прямому солнечному свету и к более продолжительным дням, что делает день солнца июня.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 120,
+      "doc": 13,
+      "i": 1,
+      "j": 5,
+      "en": "In June, the Northern Hemisphere is tilted towards the Sun, which results in more direct sunlight and longer days, making for a sunny June date.",
+      "de": {
+        "text": "Im Juni ist die nördliche Hemisphäre in Richtung Sonne geneigt, was zu mehr direktem Sonnenlicht und längeren Tagen führt, was zu einem sonnigen Juni-Datum führt.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "В июне Северное полушарие наклонилось к Солнцу, что приводит к более прямому солнечному свету и к более продолжительным дням, что делает солнечный июньский день.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 121,
+      "doc": 13,
+      "i": 2,
+      "j": 0,
+      "en": "However, during the same time, the Southern Hemisphere is tilted away from the Sun, leading to lower solar angles and shorter days, which can result in a winter day for your friend in Australia.",
+      "de": {
+        "text": "Gleichzeitig wird die südliche Hemisphäre jedoch von der Sonne abgekippt, was zu niedrigeren Sonnenwinkeln und kürzeren Tagen führt, was zu einem Wintertag für Ihren Freund in Australien führen kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако в то же время южное полушарие отходит от Солнца, что приводит к снижению солнечного угла и сокращению дней, что может привести к зимнему дню для вашего друга в Австралии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 123,
+      "doc": 13,
+      "i": 2,
+      "j": 2,
+      "en": "However, during the same time, the Southern Hemisphere is tilted outward from the Sun, leading to lower solar angles and shorter days, which can result in a winter day for your friend in Australia.",
+      "de": {
+        "text": "Gleichzeitig wird die südliche Hemisphäre jedoch von der Sonne nach außen geneigt, was zu niedrigeren Sonnenwinkeln und kürzeren Tagen führt, was zu einem Wintertag für Ihren Freund in Australien führen kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако в то же время южное полушарие наклоняется от Солнца, что приводит к снижению солнечного угла и сокращению дней, что может привести к зимнему дню для вашего друга в Австралии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 125,
+      "doc": 13,
+      "i": 2,
+      "j": 4,
+      "en": "However, during the same time, the Southern Hemisphere is tilted away from the Sun, leading to smaller solar angles and shorter days, which can result in a winter day for your friend in Australia.",
+      "de": {
+        "text": "Gleichzeitig wird die südliche Hemisphäre jedoch von der Sonne abgekippt, was zu kleineren Sonnenwinkeln und kürzeren Tagen führt, was zu einem Wintertag für Ihren Freund in Australien führen kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако в то же время южное полушарие отходит от Солнца, что приводит к меньшему солнечным углам и сокращению дней, что может привести к зимнему дню для вашего друга в Австралии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 126,
+      "doc": 13,
+      "i": 2,
+      "j": 5,
+      "en": "However, during the same time, the Southern Hemisphere is tilted apart from the Sun, leading to lower solar angles and shorter days, which can result in a winter day for your friend in Australia.",
+      "de": {
+        "text": "Gleichzeitig wird die südliche Hemisphäre jedoch von der Sonne abgekoppelt, was zu niedrigeren Sonnenwinkeln und kürzeren Tagen führt, was zu einem Wintertag für Ihren Freund in Australien führen kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако в то же время южное полушарие находится вдали от Солнца, что приводит к снижению солнечного угла и сокращению дней, что может привести к зимнему дню для вашего друга в Австралии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 127,
+      "doc": 13,
+      "i": 2,
+      "j": 6,
+      "en": "However, during the same timeframe, the Southern Hemisphere is tilted away from the Sun, leading to lower solar angles and shorter days, which can result in a winter day for your friend in Australia.",
+      "de": {
+        "text": "Während desselben Zeitrahmens wird die südliche Hemisphäre jedoch von der Sonne abgekippt, was zu niedrigeren Sonnenwinkeln und kürzeren Tagen führt, was zu einem Wintertag für Ihren Freund in Australien führen kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако в те же сроки южное полушарие отходит от Солнца, что приводит к снижению солнечного угла и сокращению дней, что может привести к зимнему дню для вашего друга в Австралии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 128,
+      "doc": 13,
+      "i": 3,
+      "j": 0,
+      "en": "This is because Australia is located in the Southern Hemisphere.",
+      "de": {
+        "text": "Australien liegt in der südlichen Hemisphäre.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это потому, что Австралия расположена в Южном полушарии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 129,
+      "doc": 13,
+      "i": 3,
+      "j": 1,
+      "en": "This is because Australia is situated in the Southern Hemisphere.",
+      "de": {
+        "text": "Australien liegt in der südlichen Hemisphäre.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это потому, что Австралия расположена в Южном полушарии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 130,
+      "doc": 13,
+      "i": 3,
+      "j": 2,
+      "en": "This is because Australia is positioned in the Southern Hemisphere.",
+      "de": {
+        "text": "Australien liegt in der südlichen Hemisphäre.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это потому, что Австралия расположена в Южном полушарии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 131,
+      "doc": 13,
+      "i": 3,
+      "j": 3,
+      "en": "This is because Australia is based in the Southern Hemisphere.",
+      "de": {
+        "text": "Australien ist in der südlichen Hemisphäre beheimatet.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Это потому, что Австралия базируется в Южном полушарии.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 132,
+      "doc": 13,
+      "i": 4,
+      "j": 0,
+      "en": "The Earth's tilt causes the seasons to be opposite between the two hemispheres.",
+      "de": {
+        "text": "Die Neigung der Erde bewirkt, dass die Jahreszeiten zwischen den beiden Hemisphären gegenüberliegen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "При наклоне Земли сезоны между двумя полушариями противоположны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 133,
+      "doc": 13,
+      "i": 4,
+      "j": 1,
+      "en": "The Earth's inclination causes the seasons to be opposite between the two hemispheres.",
+      "de": {
+        "text": "Die Neigung der Erde bewirkt, dass die Jahreszeiten zwischen den beiden Hemisphären entgegengesetzt sind.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Приспособление Земли приводит к тому, что сезоны между двумя полушариями противоположны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 134,
+      "doc": 13,
+      "i": 5,
+      "j": 0,
+      "en": "So, while you are enjoying a sunny June day in northern Europe, your friend in Australia might be experiencing a winter day due to the different positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien aufgrund der unterschiedlichen Positionen der Hemisphären im Vergleich zur Sonne einen Wintertag erleben.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может испытывать зимний день из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 135,
+      "doc": 13,
+      "i": 5,
+      "j": 1,
+      "en": "So, while you are enjoying a sunny June day in northern Europe, your friend in Australia might be experiencing a winter day due to the different locations of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien aufgrund der verschiedenen Orte der Hemisphären im Vergleich zur Sonne einen Wintertag erleben.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может испытывать зимний день из-за различных мест полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 136,
+      "doc": 13,
+      "i": 5,
+      "j": 2,
+      "en": "So, while you are enjoying a sunny June day in northern Europe, your friend in Australia might be facing a winter day due to the different positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien aufgrund der unterschiedlichen Positionen der Hemisphären im Vergleich zur Sonne vor einem Wintertag stehen.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может столкнуться с зимним днем из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 137,
+      "doc": 13,
+      "i": 5,
+      "j": 3,
+      "en": "So, while you are enjoying a sunny June day in north Europe, your friend in Australia might be experiencing a winter day due to the different positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien einen Wintertag erleben, aufgrund der unterschiedlichen Positionen der Hemisphären im Vergleich zur Sonne.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может испытывать зимний день из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 138,
+      "doc": 13,
+      "i": 5,
+      "j": 4,
+      "en": "So, while you are enjoying a sunny June day in northern Europe, your friend in Australia might be suffering a winter day due to the different positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien einen Wintertag erleiden, weil die verschiedenen Positionen der Hemisphären im Vergleich zur Sonne unterschiedlich sind.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может страдать зимой из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 139,
+      "doc": 13,
+      "i": 5,
+      "j": 5,
+      "en": "So, while you are enjoying a bright June day in northern Europe, your friend in Australia might be experiencing a winter day due to the different positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen hellen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien einen Wintertag erleben, aufgrund der unterschiedlichen Positionen der Hemisphären im Vergleich zur Sonne.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь светлым июньским днем в Северной Европе, ваш друг в Австралии может испытывать зимний день из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 140,
+      "doc": 13,
+      "i": 5,
+      "j": 6,
+      "en": "So, while you are enjoying a sunny June day in northern Europe, your friend in Australia might be experiencing a winter day due to the distinct positions of the hemispheres relative to the Sun.",
+      "de": {
+        "text": "Während Sie also einen sonnigen Junitag in Nordeuropa genießen, könnte Ihr Freund in Australien einen Wintertag erleben, aufgrund der unterschiedlichen Positionen der Hemisphären im Vergleich zur Sonne.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Итак, пока вы наслаждаетесь солнечным июньским днем в Северной Европе, ваш друг в Австралии может испытывать зимний день из-за различных позиций полушария по отношению к Солнцу.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 141,
+      "doc": 13,
+      "i": 6,
+      "j": 0,
+      "en": "It's important to note that the Earth's tilt is not the only factor affecting seasons.",
+      "de": {
+        "text": "Es ist wichtig zu beachten, dass die Neigung der Erde nicht der einzige Faktor ist, der Jahreszeiten beeinflusst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Важно отметить, что наклон Земли не единственный фактор, влияющий на сезоны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 144,
+      "doc": 13,
+      "i": 6,
+      "j": 3,
+      "en": "It's important to note that the Earth's tilt is not the only factor impacting seasons.",
+      "de": {
+        "text": "Es ist wichtig zu beachten, dass die Neigung der Erde nicht der einzige Faktor ist, der Jahreszeiten beeinflusst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Важно отметить, что наклон Земли не единственный фактор, влияющий на сезоны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 145,
+      "doc": 13,
+      "i": 6,
+      "j": 4,
+      "en": "It's vital to note that the Earth's tilt is not the only factor affecting seasons.",
+      "de": {
+        "text": "Es ist wichtig zu beachten, dass die Neigung der Erde nicht der einzige Faktor ist, der Jahreszeiten beeinflusst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Важно отметить, что наклон Земли не единственный фактор, влияющий на сезоны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 146,
+      "doc": 13,
+      "i": 6,
+      "j": 5,
+      "en": "It's critical to note that the Earth's tilt is not the only factor affecting seasons.",
+      "de": {
+        "text": "Es ist wichtig zu beachten, dass die Neigung der Erde nicht der einzige Faktor ist, der Jahreszeiten beeinflusst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Важно отметить, что наклон Земли не единственный фактор, влияющий на сезоны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 147,
+      "doc": 13,
+      "i": 6,
+      "j": 6,
+      "en": "It's important to note that the Earth's tilt is not the only element affecting seasons.",
+      "de": {
+        "text": "Es ist wichtig zu beachten, dass die Neigung der Erde nicht das einzige Element ist, das Jahreszeiten beeinflusst.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Важно отметить, что наклон Земли не единственный элемент, влияющий на сезоны.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 148,
+      "doc": 13,
+      "i": 7,
+      "j": 0,
+      "en": "The Earth's orbit is elliptical, and it is closest to the Sun in January and farthest in July.",
+      "de": {
+        "text": "Die Umlaufbahn der Erde ist elliptisch, und sie ist der Sonne im Januar am nächsten und am weitesten im Juli.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Орбита Земли эллиптическая, ближе всего к Солнцу в январе и далеко от него в июле.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 150,
+      "doc": 13,
+      "i": 7,
+      "j": 2,
+      "en": "The Earth's orbit is elliptical, and it is nearest to the Sun in January and farthest in July.",
+      "de": {
+        "text": "Die Umlaufbahn der Erde ist elliptisch, und sie ist der Sonne im Januar am nächsten und am weitesten im Juli.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Орбита Земли эллиптическая, близка к Солнцу в январе и далеко от него в июле.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 151,
+      "doc": 13,
+      "i": 8,
+      "j": 0,
+      "en": "However, this difference is relatively small and does not significantly impact the seasons in the same way as the tilt.",
+      "de": {
+        "text": "Dieser Unterschied ist jedoch relativ gering und beeinflusst die Jahreszeiten nicht signifikant auf die gleiche Weise wie die Neigung.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако эта разница относительно мала и не оказывает существенного влияния на сезоны так же, как и на наклон.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 153,
+      "doc": 13,
+      "i": 8,
+      "j": 2,
+      "en": "However, this difference is relatively small and does not significantly influence the seasons in the same way as the tilt.",
+      "de": {
+        "text": "Dieser Unterschied ist jedoch relativ gering und beeinflusst die Jahreszeiten nicht signifikant in der gleichen Weise wie die Neigung.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако эта разница относительно мала и не оказывает существенного влияния на сезоны так же, как и на наклон.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 154,
+      "doc": 13,
+      "i": 8,
+      "j": 3,
+      "en": "However, this difference is relatively small and does not significantly affect the seasons in the same way as the tilt.",
+      "de": {
+        "text": "Dieser Unterschied ist jedoch relativ gering und beeinflusst die Jahreszeiten nicht signifikant auf die gleiche Weise wie die Neigung.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако эта разница относительно мала и не оказывает существенного влияния на сезоны так же, как и наклон.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 155,
+      "doc": 13,
+      "i": 8,
+      "j": 4,
+      "en": "However, this difference is relatively small and does not significantly impact the seasons in the same manner as the tilt.",
+      "de": {
+        "text": "Dieser Unterschied ist jedoch relativ gering und beeinflusst die Jahreszeiten nicht signifikant in der gleichen Weise wie die Neigung.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако эта разница относительно мала и не оказывает существенного влияния на сезоны таким же образом, как и наклон.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 157,
+      "doc": 13,
+      "i": 8,
+      "j": 6,
+      "en": "However, this difference is fairly small and does not significantly impact the seasons in the same way as the tilt.",
+      "de": {
+        "text": "Dieser Unterschied ist jedoch relativ gering und beeinflusst die Jahreszeiten nicht signifikant auf die gleiche Weise wie die Neigung.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Однако эта разница довольно мала и не оказывает существенного влияния на сезоны так же, как и на наклон.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 158,
+      "doc": 13,
+      "i": 9,
+      "j": 0,
+      "en": "Additionally, the weather on a particular day can vary, so even within the same hemisphere, you might experience different weather conditions on the same day.",
+      "de": {
+        "text": "Zusätzlich kann das Wetter an einem bestimmten Tag variieren, so dass man selbst innerhalb der gleichen Hemisphäre am selben Tag unterschiedliche Wetterbedingungen erleben kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, погода в тот или иной день может быть различной, так что даже в одном и том же полушарии в один и тот же день у вас могут быть разные погодные условия.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 160,
+      "doc": 13,
+      "i": 9,
+      "j": 2,
+      "en": "Additionally, the weather on a particular day can differ, so even within the same hemisphere, you might experience different weather conditions on the same day.",
+      "de": {
+        "text": "Zusätzlich kann das Wetter an einem bestimmten Tag abweichen, so dass man selbst innerhalb der gleichen Hemisphäre am selben Tag unterschiedliche Wetterbedingungen erleben kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, погода в тот или иной день может быть различной, так что даже в одном и том же полушарии в один и тот же день у вас могут быть разные погодные условия.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 162,
+      "doc": 13,
+      "i": 9,
+      "j": 4,
+      "en": "Additionally, the weather on a particular day can vary, so even within the same hemisphere, you might experience different climate conditions on the same day.",
+      "de": {
+        "text": "Zusätzlich kann das Wetter an einem bestimmten Tag variieren, so dass man selbst innerhalb der gleichen Hemisphäre am selben Tag unterschiedliche Klimabedingungen erleben kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, погода в конкретный день может быть различной, так что даже в одном и том же полушарии в один и тот же день вы можете столкнуться с различными климатическими условиями.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 163,
+      "doc": 13,
+      "i": 9,
+      "j": 5,
+      "en": "Additionally, the weather on a particular day can change, so even within the same hemisphere, you might experience different weather conditions on the same day.",
+      "de": {
+        "text": "Zusätzlich kann sich das Wetter an einem bestimmten Tag ändern, so dass man selbst innerhalb derselben Hemisphäre am selben Tag unterschiedliche Wetterbedingungen erleben kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, погода в тот или иной день может измениться, так что даже в одном и том же полушарии в один и тот же день вы можете столкнуться с различными погодными условиями.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 164,
+      "doc": 13,
+      "i": 9,
+      "j": 6,
+      "en": "Additionally, the weather on a particular day can vary, so even within the same hemisphere, you might experience distinct weather conditions on the same day.",
+      "de": {
+        "text": "Zusätzlich kann das Wetter an einem bestimmten Tag variieren, so dass man selbst innerhalb der gleichen Hemisphäre am selben Tag unterschiedliche Wetterbedingungen erleben kann.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Кроме того, погода в тот или иной день может быть различной, так что даже в одном и том же полушарии в один и тот же день вы можете столкнуться с различными погодными условиями.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 165,
+      "doc": 13,
+      "i": 10,
+      "j": 0,
+      "en": "Nonetheless, the tilt is the primary reason for the seasonal differences between the two locations.",
+      "de": {
+        "text": "Dennoch ist die Neigung der Hauptgrund für die saisonalen Unterschiede zwischen den beiden Standorten.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Тем не менее, наклон является главной причиной сезонных различий между двумя точками.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 166,
+      "doc": 13,
+      "i": 10,
+      "j": 1,
+      "en": "Nonetheless, the tilt is the primary explanation for the seasonal differences between the two locations.",
+      "de": {
+        "text": "Dennoch ist die Neigung die primäre Erklärung für die saisonalen Unterschiede zwischen den beiden Standorten.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Тем не менее, наклон является основным объяснением сезонных различий между двумя точками.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 167,
+      "doc": 13,
+      "i": 10,
+      "j": 2,
+      "en": "Nonetheless, the tilt is the main reason for the seasonal differences between the two locations.",
+      "de": {
+        "text": "Dennoch ist die Neigung der Hauptgrund für die saisonalen Unterschiede zwischen den beiden Standorten.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Тем не менее, наклон является главной причиной сезонных различий между двумя точками.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 170,
+      "doc": 13,
+      "i": 10,
+      "j": 5,
+      "en": "Nonetheless, the tilt is the fundamental reason for the seasonal differences between the two locations.",
+      "de": {
+        "text": "Dennoch ist die Neigung der Grund für die saisonalen Unterschiede zwischen den beiden Standorten.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Тем не менее, наклон является основной причиной сезонных различий между двумя точками.",
+        "ended": true,
+        "sentences": 1
+      }
+    },
+    {
+      "uid": 171,
+      "doc": 13,
+      "i": 10,
+      "j": 6,
+      "en": "Nonetheless, the tilt is the primary reason for the seasonal discrepancies between the two locations.",
+      "de": {
+        "text": "Dennoch ist die Neigung der Hauptgrund für die saisonalen Diskrepanzen zwischen den beiden Standorten.",
+        "ended": true,
+        "sentences": 1
+      },
+      "ru": {
+        "text": "Тем не менее, наклон является главной причиной сезонных расхождений между двумя местами расположения.",
+        "ended": true,
+        "sentences": 1
+      }
+    }
+  ],
+  "de": {
+    "pin": [
+      "Helsinki-NLP/opus-mt-en-de",
+      "6183067f769a302e3861815543b9f312c71b0ca4"
+    ],
+    "weights_sha256": "da068344b1b0c20e6d4a8f77f48e06646b90d679029006b18579e68977206bdd",
+    "n": 90,
+    "cpu": 119.137800711,
+    "truncated": 0,
+    "changed_slots": 0
+  },
+  "ru": {
+    "pin": [
+      "Helsinki-NLP/opus-mt-en-ru",
+      "bb09c99d180016eac6819df3dae68edb1690fdee"
+    ],
+    "weights_sha256": "d15fa58c6bc3efd3629c1b6b86d9aa6d15d2751a4620aa4cdd7eed7b5cbe583b",
+    "n": 90,
+    "cpu": 138.29182627499998,
+    "truncated": 0,
+    "changed_slots": 0
+  },
+  "cpu": 268.64332019,
+  "wall": 270.5752503240001
+}

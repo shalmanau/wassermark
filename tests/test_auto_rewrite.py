@@ -157,3 +157,93 @@ def test_teacher_singletons_control_per_document():
     assert counts==dict(one=1,two=0)
     assert filtered[0]["slots"][0]["eligible"][0]["keep"]
     assert slots[0]["eligible"][-1]["keep"]
+
+
+def test_fixed_private_rank_and_duplicates():
+    from research.auto_rewrite.fixed import peel,price
+    r = Reader(KEY,.001)
+    assert price(r,4,0)==(False,r.fee(4),1.,1.)
+    assert price(r,4,15)==(True,r.fee(4),r.fee(4),r.fee(4))
+    a,b = tuple(range(4)),tuple(range(4,8))
+    records = peel(r,[a,b,a,()],8)
+    assert [None if t is None else t["phase"] for t in records]==[
+        "residual","peeled","residual",None]
+    assert records[0]["bound"]==1 and not records[0]["full"]
+    assert records[1]["bound"]==r.fee(4) and records[2]["bound"]==r.fee(4)
+
+
+def test_sequential_tail():
+    from research.auto_rewrite.fixed import poisson_sf
+    p = [0,.1,.25,.5,1.]
+    for k in range(len(p)+2):
+        exact = sum(np.prod([q if x else 1-q for q,x in zip(p,z,strict=True)])
+                    for z in product((False,True),repeat=len(p)) if sum(z)>=k)
+        assert poisson_sf(p,k)==pytest.approx(exact)
+
+
+def test_shared_law_overlapping_windows():
+    from research.auto_rewrite.shared import distribution
+    f = np.zeros((3,4,1024),dtype=np.uint16)
+    x = np.arange(1024)
+    for j,k in enumerate((8,4,0,0)):
+        f[0,j,:] = (x>>k)&1
+    f[2] = 3
+    # Bit 8 feeds the first three windows, bit 16 feeds the last independently.
+    expected = np.zeros(13,dtype=np.int64)
+    expected[[0,1,3,4]] = 1<<24
+    expected[[0,12]] += 1<<26
+    np.testing.assert_array_equal(distribution(f),expected)
+
+
+def test_shared_one_document_per_shift():
+    from research.auto_rewrite.shared import details,observations,SIZE
+    r = Reader(KEY,.01)
+    docs = observations(r,[tuple(range(4))]*4)
+    result = details(r,docs)
+    mass = int(SIZE*r.fee(4))
+    assert result["histogram"]==[SIZE-mass,0,0,0,mass]
+    assert result["variance"]==pytest.approx(4*result["independent"])
+
+
+def test_external_holm_and_grouping():
+    from research.auto_rewrite.external_eval import paired
+    methods = ["S24","S12-A5","S24-W"]
+    report = [dict(method=m,b=8,alpha=.001,model="all",per_source=[int(m!="S12-A5")]*12)
+              for m in methods]
+    first,second = paired(report)
+    assert first["p"]==2/4096 and first["holm"]==4/4096
+    assert second["p"]==second["holm"]==1
+
+
+def test_matching_collisions_are_not_unique_counts():
+    from research.auto_rewrite.translation import matching,volume,capacity
+    # Each translator has three distinct outputs, but no common triple survives.
+    edges = [("a","x"),("a","y"),("a","z"),("b","x"),("c","x"),("b","x")]
+    picks = matching(edges)
+    assert len(picks)==2
+    assert all(len({edges[j][s] for j in picks})==2 for s in (0,1))
+    assert volume([2,3,4],0)==1
+    assert volume([2,3,4])==7
+    assert volume([2,3,4],2)==18
+    assert volume([2,3,4],3)==24
+    assert capacity([1,1,1])["success"][8]==pytest.approx(.001/256)
+
+
+def test_matching_symbol_roundtrip():
+    from research.auto_rewrite.t_eval import Variant,setup,reconstruct,trial
+    r = Reader(KEY)
+    groups = []
+    for i,word in enumerate(("one","two","three","four","five","six","seven","eight")):
+        values = [word,word+" hundred"]
+        groups.append([Variant(2*i+j,v,True,10*j,v+".",v+".",v+".") for j,v in enumerate(values)])
+    prepared = setup(r,groups,"en")
+    # Pick a deterministic test offset so the second variant in slot zero works.
+    source = [group[i==0] for i,group in enumerate(groups)]
+    text = " ".join(v.en for v in source)
+    z = r.symbols(text)
+    r.offset = reduce(xor,(row[v] for row,v in zip(r.tables(len(z)),z,strict=True)))
+    chosen = reconstruct(r,prepared,None,0)
+    assert r.decode(" ".join(v.en for v in chosen)).detected
+    doc = dict(id=0,index=0,text=text,slots=spans(text))
+    hit = next(trial(doc,r,prepared,"en",2027,True))
+    assert hit["success"] and hit["substitutions"]==31*8
