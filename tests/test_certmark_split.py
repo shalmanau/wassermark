@@ -53,3 +53,38 @@ def test_partial_is_not_certified():
     score[1,43] = 1.
     tied = split.summarize(score,n,78)
     assert tied['tie'] and tied['pooled']==1.
+
+
+@pytest.mark.parametrize('family',['ar','fast'])
+def test_tiny_control_active(family):
+    from types import SimpleNamespace
+    from transformers import Qwen2Config,Qwen2ForCausalLM
+    from research.certmark import generate as control
+    from research.walsh_clock import r2s
+    from wassermark.qwen25 import Qwen25
+
+    class Letters:
+        def encode(self,text,**kwargs):
+            return SimpleNamespace(ids=[ord(t) for t in text])
+
+        def decode(self,ids,**kwargs):
+            return ''.join(chr(t) if 32<=t<127 else chr(97+t%26) for t in ids)
+
+    cfg = Qwen2Config(vocab_size=152064,hidden_size=8,intermediate_size=12,num_hidden_layers=1,
+                      num_attention_heads=2,num_key_value_heads=1,max_position_embeddings=2048,
+                      tie_word_embeddings=False)
+    cfg._attn_implementation = 'sdpa'
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(3311)
+        net = Qwen25(Qwen2ForCausalLM(cfg).eval(),Letters(),family)
+    warm = dict(r2s.base.WARMUP,answer='Heat.')
+    for arm in ('raw16','words16'):
+        q = dict(control.request(0,warm,arm),chunk_bits=8)
+        prompt = control.r3.initial(net.tokenizer,q)
+        trial = control.Trial(net.tokenizer,q,prompt)
+        assert trial.writer.chunks==[q['payload']//256,q['payload']%256]
+        record = control.sample(net,q,prompt,8,.75)
+        assert record['model']==family and record['tokens']<=8
+        assert record['arm']==arm and record['forwards']>0
+        assert record['chunk_bits']==8 and record['bits']==16
+        assert record['payload']==q['payload'] and record['source']=='warmup'

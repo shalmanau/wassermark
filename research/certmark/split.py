@@ -13,6 +13,7 @@ import numpy as np
 from scipy.special import gammaincc, gammainccinv
 
 from research.certmark import channel, native, replay, speed, upstream as cm
+from research.certmark.chunk import ChunkWriter, WIDTHS
 from research.walsh_clock.replay import inputs, SEED, save, decode_prefix
 from research.paired_prose.evaluate import forced
 from wassermark.local_race import LocalRace
@@ -20,29 +21,10 @@ from wassermark.walsh_clock import LAW, tail
 from wassermark.walsh_local import LocalClasses, WalshLocal
 from wassermark.wordcode import lexical_text, words, MIN_WORDS
 
-WIDTHS = (2,8,16)
 ARMS = ('cert2','cert8','cert16','walsh')
 LEVELS = (.01,.001)
 TIMING_SEED = 81761
 INDICES = tuple(range(4,20))
-
-
-class ChunkWriter(channel.Writer):
-    """The source processor selects the high chunk first; the context chooses its index."""
-    def __init__(self,tok,mode,key,b,message,rng,prompt,*,synthetic_tail=False):
-        if b not in WIDTHS:
-            raise ValueError('unsupported chunk width')
-        super().__init__(tok,mode,key,16,message,rng,prompt,synthetic_tail=synthetic_tail)
-        self.b,self.c = cm.chunking(16,b)
-        self.chunks = [(message>>(16-b*(j+1)))% (1<<b) for j in range(self.c)]
-
-    def winner(self,addr,pos,candidates,masses):
-        message = self.message
-        self.message = self.chunks[cm.chunk_of(cm.ctx_seed(self.key,addr),self.c)]
-        try:
-            return super().winner(addr,pos,candidates,masses)
-        finally:
-            self.message = message
 
 
 class ChunkReader:

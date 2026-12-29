@@ -38,13 +38,24 @@ def requests(data):
             for arm in np.random.default_rng([55641,i]).permutation(ARMS).tolist()]
 
 
+def split_requests(data):
+    """Preserve R3 prompts, seeds and relative order, including full 16-bit values."""
+    return [dict(q,chunk_bits=8) for q in requests(data) if q['bits']==16]
+
+
 class Trial(r2s.Trial):
     """Reuse R2/R3's exact top-k distribution, timing and forward callback."""
 
     def __init__(self, tok, q, prompt):
         self.local = True  # R2 interface: always pass the actual generated left prefix
-        self.writer = Writer(tok,q['channel'],q['parameter'],q['bits'],q['payload'],
-                             np.random.default_rng(q['seed']),prompt)
+        generator = np.random.default_rng(q['seed'])
+        if 'chunk_bits' in q:
+            from research.certmark.chunk import ChunkWriter
+            if (q['bits'],q['chunk_bits'])!=(16,8):
+                raise ValueError('active split control requires two bytes')
+            self.writer = ChunkWriter(tok,q['channel'],q['parameter'],8,q['payload'],generator,prompt)
+        else:
+            self.writer = Writer(tok,q['channel'],q['parameter'],q['bits'],q['payload'],generator,prompt)
         self.entropy = self.seconds = 0.
         self.forwards = self.decisions = self.no_neighbor = self.off_prefix = 0
 
@@ -96,6 +107,8 @@ def one_model(family,jobs,models,out,devices,meta,start):
     pre = time.perf_counter()
     for arm in dict.fromkeys(q['arm'] for q in jobs):
         q = request(0,warm,arm)
+        if 'chunk_bits' in jobs[0]:
+            q['chunk_bits'] = jobs[0]['chunk_bits']
         q['seed'] = 40001
         sample(net,q,probe,8,temp)
     details['warm_s'] = time.perf_counter()-pre
@@ -117,14 +130,15 @@ def one_model(family,jobs,models,out,devices,meta,start):
             print(family,i,'of',len(jobs),round(meta['elapsed_s'],1),flush=True)
 
 
-def evaluate(data,models,out):
+def evaluate(data,models,out,*,two_bytes=False):
     if transformers.__version__ != '4.57.6' or torch.cuda.device_count() < 2:
         raise RuntimeError('requires two GPUs with Transformers 4.57.6')
-    jobs = requests(data)
+    jobs = split_requests(data) if two_bytes else requests(data)
     start = time.perf_counter()
     out.mkdir(exist_ok=True,parents=True)
     devices = [torch.device('cuda:0'),torch.device('cuda:1')]
-    meta = dict(experiment='CertMark-R3',data=r3.DATA,counts=Counter(r['arm'] for r in jobs),
+    experiment = 'CertMark2x8-R3' if two_bytes else 'CertMark-R3'
+    meta = dict(experiment=experiment,data=r3.DATA,counts=Counter(r['arm'] for r in jobs),
                 author_sha256=check_source(),python=platform.python_version(),torch=torch.__version__,
                 transformers=transformers.__version__,numpy=np.__version__,temp=.75,top=r2s.base.TOP,
                 threshold=r2s.base.THRESHOLD,subblock=r2s.base.SUBBLOCK,limit=384,dtype='float16',
@@ -149,4 +163,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('data','models','out'):
         p.add_argument(name,type=Path)
+    p.add_argument('--two-bytes',action='store_true')
     evaluate(**vars(p.parse_args()))
