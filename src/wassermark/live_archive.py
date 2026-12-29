@@ -114,6 +114,22 @@ class Archive:
         self._check(id)
         return {**self._examples[id], **_answers()[id]}
 
+    def showcase(self, id):
+        item = self.load(id)
+        if item['lang'] == 'ru':
+            # S44 revisions are reader inputs only if selected by the user.
+            from research.editor_words.extract import overwrite, sources
+            key = int(id.split('-')[2]) - 1, item['arm']
+            original, revised = sources()[key]
+            if original != item['text']:
+                raise ValueError('Mismatched S44 source')
+            rows = json.loads((_RESEARCH / 'editor_words' / 'edits.json').read_bytes())
+            edits = next(r['edits'] for r in rows if (r['source'], r['arm']) == key)
+            item['edited'] = revised
+            item['changes'] = [dict(old=e['old'], new=e['new'], text=overwrite(original, [e]))
+                               for e in edits]
+        return item
+
     def detect(self, id, text, alpha=.01, *, detailed=False):
         self._check(id)
         if not isinstance(text, str) or len(text) > 24_000:

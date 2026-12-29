@@ -98,6 +98,27 @@ def main(port, translate):
                 assert shortened["count"] <= result["count"]
     assert hits == Counter({("en", "tracks"): 24, ("ru", "tracks"): 9}), hits
     print("Archive (nominal 1%):", dict(hits))
+    trials = get("payloads")
+    assert len(trials) == 48
+    exact = Counter()
+    alarms = Counter()
+    for example in trials:
+        row = get("payloads/" + example["id"])
+        accepted = []
+        for field in ("text", "edited"):
+            result = read(row[field], kind="payloads", example=row["id"])
+            if row["arm"] == "plain":
+                if result["detected"]:
+                    alarms[field] += 1
+            else:
+                accepted.append(result["detected"] and result["bits"] == row["bits"]
+                                and result["number"] == row["expected"])
+        if accepted and all(accepted):
+            exact[row["bits"]] += 1
+    assert (exact[8], exact[16]) == (5, 2), exact
+    assert (alarms["text"], alarms["edited"]) == (0, 1)
+    print("S38-G recovered both times, alerts:", dict(exact), dict(alarms))
+
     for page, field, value in ((1, "decimal", "2026"), (2, "utf8", "парк")):
         result = read(get(f"paper/{page}")["text"], kind="paper")
         assert result["detected"] and result[field] == value

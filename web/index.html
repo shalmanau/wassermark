@@ -60,7 +60,7 @@
 <input id="word-number" inputmode="numeric" autocomplete="off" maxlength="5" value="42">
 <label class="label" for="reader">Как читать</label>
 <select id="reader"><option value="heads">По началу слов · S38</option><option value="local">По фрагментам · P8d</option></select>
-<p class="small">Ответ может не пройти проверку. Сверяем все биты перед показом успеха.</p>
+<p class="small">Ответ может не пройти проверку. Проверяем все биты. <a class="link" href="/detector?example=numbers">Открыть готовые ответы</a></p>
 </div>
 </div>
 <div id="code-fields" hidden>
@@ -178,7 +178,7 @@
 <optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
 <option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
 <optgroup label="Скрыть данные"><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
-<optgroup label="Опыты"><option value="archive">Архив ответов моделей</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
+<optgroup label="Опыты"><option value="archive">Архив · только метка</option><option value="payloads">Архив · 8 и 16 бит</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
 </select>
 <select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>
 </div>
@@ -187,7 +187,9 @@
 <select id="archive-choice" aria-label="Ответ из архива"></select>
 <p class="small" id="archive-question"></p>
 <div id="cuts" class="wrapping">
-<button class="chip" data-cut="text">Полный ответ</button><button class="chip" data-cut="stop43">Срез S43</button><button class="chip" data-cut="stop45">Срез S45</button></div>
+<button class="chip" data-cut="text">Полный ответ</button><button class="chip" data-cut="stop43">Срез S43</button><button class="chip" data-cut="stop45">Срез S45</button><button class="chip" data-cut="edited">После правки</button></div>
+<select id="isolated-change" hidden aria-label="Замена из редакторской правки"></select>
+<details id="expected-box" hidden><summary>Посмотреть, что передавала модель</summary><p class="small" id="expected"></p></details>
 <label class="check-line"><input type="checkbox" id="position-map"> Показать устойчивость по словам</label></div>
 <div class="wrapping" id="paper-options" hidden><button class="chip" data-paper="1">Страница 1</button><button class="chip" data-paper="2">Страница 2</button><a class="link" href="/paper/s30-lesson" target="_blank">Открыть PDF ↗</a></div>
 <textarea id="inspect" maxlength="24000" rows="12" placeholder="Вставьте сюда ответ из чата или другой текст…" spellcheck="false"></textarea>
@@ -204,7 +206,7 @@
 <div id="plot" hidden></div>
 </section>
 </div>
-<div class="wrapping tool-links"><button class="chip" id="archive-open">Архив · 72 ответа</button><button class="chip" id="paper-open">Печатные задания</button><button class="chip" id="scan-file">Прочитать фото</button><input id="photo" type="file" accept="image/png,image/jpeg" hidden><span class="small" id="photo-note"></span></div>
+<div class="wrapping tool-links"><button class="chip" id="archive-open">Метка · 72 ответа</button><button class="chip" id="numbers-open">8 и 16 бит · 48 ответов</button><button class="chip" id="paper-open">Печатные задания</button><button class="chip" id="scan-file">Прочитать фото</button><input id="photo" type="file" accept="image/png,image/jpeg" hidden><span class="small" id="photo-note"></span></div>
 <details class="faq"><summary>Что означает результат?</summary>
 <p>В автоопределении порог делится между проверками. Если вы знаете режим, выберите его заранее. Архив и ключ из отчёта доступны отдельно. Результат чтения не гарантирует, что каждое значение восстановлено правильно.</p>
 <p>Проверка обычного текста основана на словах. Регистр букв, лишние пробелы, цифры и пунктуация игнорируются. Замена слов может ослабить метку. Если проверяете список, сохраните по одному пункту в строке и выберите режим «Список».</p>

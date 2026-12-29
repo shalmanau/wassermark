@@ -203,19 +203,20 @@ function readerSettings(kind){
     events:'Заказы и связи между ними. Фиксированный порог 0,1%.',
     demo:'Публичный ключ 2039 для повторения опыта из отчёта.',
     studio:'Проверяем задания на локальном ключе, включая свои варианты фраз и порядок строк.',
+    payloads:'Qwen3 4B · 12 вопросов, 4 режима. Детектор получает текст и открытый ключ опыта. В ответах возможны фактические ошибки.',
     archive:'Архив определяет публичный ключ опыта. Можно заменить текст и перепроверить его с тем же ключом.',
     paper:'Вставьте полную страницу, выберите пример или загрузите фото учебного листа. Публичный ключ 2039.'
   };
   $('read-note').textContent=notes[kind]||'';$('read-note').hidden=!notes[kind];
-  $('archive-options').hidden=kind!=='archive';$('paper-options').hidden=kind!=='paper';
+  $('archive-options').hidden=!['archive','payloads'].includes(kind);$('paper-options').hidden=kind!=='paper';
   $('threshold').value=['paper','studio','events','demo'].includes(kind)?'0.001':'0.01';
   $('threshold').disabled=['auto','events'].includes(kind);
 }
 function inspectionRequest(text){
   const kind=$('check-kind').value, q={text,kind};
   if(!$('threshold').disabled)q.alpha=Number($('threshold').value);
-  if(kind==='archive'){
-    q.example=$('archive-choice').value;q.detailed=$('position-map').checked;
+  if(['archive','payloads'].includes(kind)){
+    q.example=$('archive-choice').value;q.detailed=kind==='archive'&&$('position-map').checked;
   }
   return q;
 }
@@ -244,45 +245,67 @@ async function translateText(v,buttonNode){
   finally{updateInspector();}
 }
 
-async function openArchive(){
-  checkKind('archive');
-  const id=archiveLoad,picker=$('archive-choice');
+async function openArchive(kind='archive'){
+  checkKind(kind);
+  const id=archiveLoad,picker=$('archive-choice'),numbers=kind==='payloads';
+  $('position-map').parentElement.hidden=numbers;
+  $('expected-box').hidden=true;$('cuts').hidden=true;$('isolated-change').hidden=true;
+  setInspection('',true);
   try{
-    if(!picker.options.length){
-      const examples=await request('archive');
+    if(picker.dataset.group!==kind){
+      const examples=await request(kind);
       if(id!==archiveLoad)return;
+      picker.replaceChildren();picker.dataset.group=kind;
       const names={ar7:'Qwen2.5 7B',fast7:'Fast-dLLM v2 7B',ar4:'Qwen3 4B'};
       for(const row of examples){
-        const label=names[row.model]+' · '+row.lang.toUpperCase()+' '+row.id.split('-')[2]+
-          (row.arm==='plain'?' · контроль':' · метка');
-        picker.add(new Option(label,row.id));
+        const index=row.id.split('-')[numbers?1:2];
+        const action=row.arm==='plain'?'контроль':row.bits?row.bits+' бит':'только метка';
+        picker.add(new Option(names[row.model]+' · '+row.lang.toUpperCase()+' '+index+' · '+action,row.id));
       }
-      picker.value='en-fast7-11-tracks';
+      picker.value=numbers?'s38-08-local16':'en-fast7-11-tracks';
     }
     await chooseArchive();
   }catch(err){if(id===archiveLoad)message('det-alert',human(err));}
 }
 async function chooseArchive(){
-  const id=++archiveLoad;
+  const id=++archiveLoad,kind=$('check-kind').value;
   setInspection('',true);archiveRow=null;
   $('archive-question').textContent='Загружаем ответ…';
+  $('expected-box').hidden=$('cuts').hidden=$('isolated-change').hidden=true;
   try{
-    const row=await request('archive/'+encodeURIComponent($('archive-choice').value));
+    const row=await request(kind+'/'+encodeURIComponent($('archive-choice').value));
     if(id!==archiveLoad)return;
     archiveRow=row;
     $('archive-question').textContent=row.question+(row.stop45?' В срезе S45 на '+row.saved_tokens+' токенов меньше, чем в S43.':'');
-    $('cuts').hidden=!row.stop45;
+    $('expected-box').hidden=kind!=='payloads';$('expected-box').open=false;
+    $('expected').textContent=row.arm==='plain'?'Ответ без метки.':row.bits?
+      'В исходном опыте передавалось число '+row.expected+' · '+row.bits+' бит.':'Только метка без данных.';
+    $('cuts').hidden=!(row.stop45||row.edited);
+    for(const node of all('[data-cut]')){
+      node.hidden=!row[node.dataset.cut];
+      if(node.dataset.cut==='edited')node.textContent=kind==='payloads'?'Замена слова и нормализация':'После редактуры';
+    }
+    const edits=$('isolated-change');
+    edits.replaceChildren(new Option('Одна замена из редактуры…',''));
+    for(const [index,entry] of (row.changes||[]).entries())edits.add(new Option(entry.old+' → '+entry.new,index));
+    edits.hidden=!row.changes?.length;
     chooseCut('text');
   }catch(err){if(id===archiveLoad)message('det-alert',human(err));}
 }
 function chooseCut(cut){
-  if(!archiveRow?.[cut])return;
+  if(!archiveRow)return;
+  const text=cut==='single'?archiveRow.changes[$('isolated-change').value]?.text:archiveRow[cut];
+  if(!text)return;
+  if(cut!=='single')$('isolated-change').value='';
   for(const node of all('[data-cut]'))node.setAttribute('aria-pressed',String(node.dataset.cut===cut));
-  setInspection(archiveRow[cut],true);verify(false);
+  originals=archiveRow.text;
+  setInspection(text);verify(false);
 }
+$('isolated-change').onchange=()=>chooseCut($('isolated-change').value===''?'text':'single');
 all('[data-cut]').forEach(node=>node.onclick=()=>chooseCut(node.dataset.cut));
 $('archive-choice').onchange=chooseArchive;
 $('archive-open').onclick=()=>{openArchive();$('check-kind').scrollIntoView({block:'center'});};
+$('numbers-open').onclick=()=>{openArchive('payloads');$('check-kind').scrollIntoView({block:'center'});};
 async function openPaper(i=1){
   checkKind('paper');const id=archiveLoad;
   try{
@@ -317,7 +340,7 @@ const params=new URLSearchParams(location.search);
 selectProfile(params.get('profile')||'events');changeFormat('event',64);changeFormat('data',capacity());
 if(location.pathname==='/chat'&&params.get('study')==='events')setMode('events');
 if(location.pathname==='/detector'){
-  const load={list:()=>loadExample(true),64:load64,archive:openArchive,paper:openPaper};
+  const load={list:()=>loadExample(true),64:load64,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};
   if(Object.hasOwn(load,params.get('example')))load[params.get('example')]();
 }
 

@@ -128,13 +128,14 @@ document.addEventListener('click',e=>{
   const page=link.dataset.page||({'/chat':'chat','/encode':'encode','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
   if(!page)return;
   e.preventDefault();
-  if(page==='chat'&&link.search==='?study=order'){setMode('semantic');setPayload('data');}
-  if(page==='chat'&&link.search==='?study=events')setMode('events');
+  if(page==='chat'&&link.search==='?study=order'&&!running){setMode('semantic');setPayload('data');}
+  if(page==='chat'&&link.search==='?study=events'&&!running)setMode('events');
   if(page==='encode'&&new URL(link.href).searchParams.has('profile'))selectProfile(new URL(link.href).searchParams.get('profile'));
   switchView(page,true,link.hash);
   if(page==='detector'&&link.search==='?example=64')load64();
   if(page==='detector'&&link.search==='?example=archive')openArchive();
   if(page==='detector'&&link.search==='?example=paper')openPaper();
+  if(page==='detector'&&link.search==='?example=numbers')openArchive('payloads');
   if(page==='detector'&&link.search==='?example=list')loadExample(true);
 });
 setInterval(()=>{if(!document.hidden)statusPage('results',viewSequence);},45000);
@@ -541,7 +542,7 @@ $('verify').onclick=()=>verify(true);
 $('check-kind').onchange=()=>{
   const kind=$('check-kind').value;
   checkKind(kind);
-  if(kind==='archive'){openArchive();return;}
+  if(['archive','payloads'].includes(kind)){openArchive(kind);return;}
   if($('inspect').value.trim())verify(false);
 };
 $('inspect').oninput=e=>{

@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .exercise_reader import ExerciseKey
 from .live_archive import Archive
+from .live_payload_archive import PayloadArchive
 from .live_events import EventChannel, pack_payload
 from .live_experimental import Experimental
 from .live_mark import MarkError, parse_lines
@@ -33,7 +34,7 @@ class Encode(Params):
 
 class Detect(Params):
     text: str = Field(min_length=1, max_length=24000)
-    kind: Literal['auto', 'words', 'semantic', 'events', 'studio', 'demo', 'archive',
+    kind: Literal['auto', 'words', 'semantic', 'events', 'studio', 'demo', 'archive', 'payloads',
                   'paper', 'rim', 's32', 'local', 'heads'] = 'auto'
     example: str = Field(default='', max_length=64)
     alpha: Literal[.01, .001] | None = None
@@ -66,6 +67,7 @@ class LiveTools:
         self.public = Studio(tok, ExerciseKey.demo(2039), demo=True)
         self.experiment = Experimental(tok, self.events.key.prose)
         self.archive = Archive(tok)
+        self.payloads = PayloadArchive(tok)
 
     def encode(self, request):
         start = time.perf_counter()
@@ -98,6 +100,8 @@ class LiveTools:
             return self.events.detect(text)
         if kind == 'archive':
             return self.archive.detect(params.example, text, budget, detailed=params.detailed)
+        if kind == 'payloads':
+            return self.payloads.detect(params.example, text, budget)
         if kind == 'paper':
             from .live_paper import prepare
             part = prepare(text)

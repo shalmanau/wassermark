@@ -351,7 +351,15 @@ def app_for(service, docs, *, warm=False):
 
     @app.get('/api/archive/{example_id}')
     def archive(example_id: str):
-        return service.tools.archive.load(example_id)
+        return service.tools.archive.showcase(example_id)
+
+    @app.get('/api/payloads')
+    def payload_catalogue():
+        return service.tools.payloads.examples()
+
+    @app.get('/api/payloads/{example_id}')
+    def payload_example(example_id: str):
+        return service.tools.payloads.load(example_id)
 
     @app.post('/api/translate')
     def translate(data: Translation):

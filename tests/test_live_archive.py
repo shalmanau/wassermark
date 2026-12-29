@@ -143,3 +143,14 @@ def test_stops_are_independently_recomputed(archive):
             assert result["certificate"]["worst"] == r[stage]["worst"]
             assert result["certificate"]["certified"] == (r[stage]["worst"] <= .001)
             assert result["detected"] == (r[stage]["clean"] <= .001)
+
+
+def test_s44_revisions_and_isolated_changes_are_display_only():
+    archive = Archive(None)
+    cases = [archive.showcase(e["id"]) for e in archive.examples() if e["lang"] == "ru"]
+    assert len(cases) == 24 and all(e["edited"] for e in cases)
+    assert sum(len(e["changes"]) for e in cases) == 16
+    for case in cases:
+        for change in case["changes"]:
+            assert change["old"] in case["text"] and change["new"] in change["text"]
+            assert sum(a != b for a, b in zip(words(case["text"]), words(change["text"]), strict=True)) == 1
