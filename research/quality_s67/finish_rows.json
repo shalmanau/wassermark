@@ -1,0 +1,5476 @@
+[
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 156,
+        "risk": 0,
+        "score": 4,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 23
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 366,
+        "risk": 1,
+        "score": 4,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 47
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 472,
+        "risk": 1,
+        "score": 3,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 60
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 655,
+        "risk": 1,
+        "score": 5,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 82
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 738,
+        "risk": 1,
+        "score": 4,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 92
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 840,
+        "risk": 1,
+        "score": 3,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 103
+      }
+    ],
+    "id": 1,
+    "index": "01-pivot",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.00033573946617424877,
+          "worst": 0.0043646130602652345
+        },
+        "certificate": {
+          "clean": 0.00019279172237903492,
+          "count": 82,
+          "deletion": 0.0020423694287301135,
+          "insertion": 0.0016406873263061469,
+          "score": 802,
+          "substitution": 0.003957028723625491,
+          "units": 77
+        },
+        "changed": true,
+        "chars": 655,
+        "grades": [
+          "10111",
+          "10110"
+        ],
+        "joint": "10110",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "f93d62a174ed480a53b3069be146e393708a16d593e6a67fcf126376313a0505",
+        "values": {
+          "clean": 0.00019279172237903492,
+          "worst": 0.003957028723625491
+        },
+        "words": 82
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016786973308712439,
+          "worst": 0.00033573946617424877
+        },
+        "certificate": {
+          "clean": 5.587990472228684e-06,
+          "count": 117,
+          "deletion": 6.254580443758617e-05,
+          "insertion": 5.0283354924290214e-05,
+          "score": 1162,
+          "substitution": 0.00012688302364867685,
+          "units": 110
+        },
+        "changed": false,
+        "chars": 924,
+        "grades": [
+          "10110",
+          "10111"
+        ],
+        "joint": "10110",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "a7eb86d7e20dce868f7c804f025976551db259dced555d38f66005d02e324157",
+        "values": {
+          "clean": 5.587990472228684e-06,
+          "worst": 0.00012688302364867685
+        },
+        "words": 117
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.0016786973308712439,
+          "worst": 0.011415141849924459
+        },
+        "certificate": {
+          "clean": 0.0011556985378018984,
+          "count": 60,
+          "deletion": 0.006157132994443124,
+          "insertion": 0.010442795076153538,
+          "score": 601,
+          "substitution": 0.010390073881781068,
+          "units": 58
+        },
+        "changed": true,
+        "chars": 472,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "49b8a71347bdacef2234b7c83a2bb87393c7a46d08ddd0b1e5a83a79fecadb52",
+        "values": {
+          "clean": 0.0011556985378018984,
+          "worst": 0.010442795076153538
+        },
+        "words": 60
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 185,
+        "risk": 0,
+        "score": 4,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 26
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 278,
+        "risk": 0,
+        "score": 3,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 38
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 356,
+        "risk": 0,
+        "score": 5,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 49
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 498,
+        "risk": 0,
+        "score": 4,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 67
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 9,
+        "end": 611,
+        "risk": 0,
+        "score": 7,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 81
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 9,
+        "end": 722,
+        "risk": 1,
+        "score": 5,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 96
+      }
+    ],
+    "id": 1,
+    "index": "01-plain",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.7136142353533658,
+          "worst": 0.9278629501909433
+        },
+        "certificate": {
+          "clean": 0.7115207196676561,
+          "count": 81,
+          "deletion": 0.900340475095506,
+          "insertion": 0.894120837944291,
+          "score": 508,
+          "substitution": 0.9278629501909433,
+          "units": 78
+        },
+        "changed": true,
+        "chars": 611,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "8903aee63e52eb16c56685b7bc422fab0aeaad906891a250c8c9c53a62abb385",
+        "values": {
+          "clean": 0.7115207196676561,
+          "worst": 0.9278629501909433
+        },
+        "words": 81
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.4068700476620343,
+          "worst": 0.6921269095182139
+        },
+        "certificate": {
+          "clean": 0.4068700476620343,
+          "count": 108,
+          "deletion": 0.6363471235355237,
+          "insertion": 0.6299896000085663,
+          "score": 737,
+          "substitution": 0.6901260481425513,
+          "units": 103
+        },
+        "changed": false,
+        "chars": 814,
+        "grades": [
+          "11111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "301925a630d1d319c7200c3a49e5647816cde7cd365305eaa3bbb731a59001e4",
+        "values": {
+          "clean": 0.4068700476620343,
+          "worst": 0.6901260481425513
+        },
+        "words": 108
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 8,
+        "end": 122,
+        "risk": 0,
+        "score": 7,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 19
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 14,
+        "end": 217,
+        "risk": 0,
+        "score": 12,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 32
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 15,
+        "end": 359,
+        "risk": 0,
+        "score": 13,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 51
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 15,
+        "end": 453,
+        "risk": 0,
+        "score": 12,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 66
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 15,
+        "end": 548,
+        "risk": 0,
+        "score": 11,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 79
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 15,
+        "end": 638,
+        "risk": 0,
+        "score": 12,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 90
+      }
+    ],
+    "id": 2,
+    "index": "02-plain",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.4361255665603492,
+          "worst": 0.7629679368809804
+        },
+        "certificate": {
+          "clean": 0.393434208984353,
+          "count": 51,
+          "deletion": 0.5554842397374462,
+          "insertion": 0.7251641039548997,
+          "score": 341,
+          "substitution": 0.7410861727127992,
+          "units": 47
+        },
+        "changed": true,
+        "chars": 359,
+        "grades": [
+          "00110",
+          "00111"
+        ],
+        "joint": "00110",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "0c8c008ae87f26d2300cdc4f56931c128abb2862b1f9edc01a926741446e5092",
+        "values": {
+          "clean": 0.393434208984353,
+          "worst": 0.7410861727127992
+        },
+        "words": 51
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.21554473728386772,
+          "worst": 0.4247104247104247
+        },
+        "certificate": {
+          "clean": 0.17911972886414404,
+          "count": 112,
+          "deletion": 0.3030658808096098,
+          "insertion": 0.3380984623971227,
+          "score": 732,
+          "substitution": 0.3824150811671298,
+          "units": 95
+        },
+        "changed": false,
+        "chars": 794,
+        "grades": [
+          "00110",
+          "00110"
+        ],
+        "joint": "00110",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "01dc3bdb715f7d29cef4a49fb2779a5655b81028d4050b2dc370177c0343ad98",
+        "values": {
+          "clean": 0.17911972886414404,
+          "worst": 0.3824150811671298
+        },
+        "words": 112
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 110,
+        "risk": 0,
+        "score": 6,
+        "sentences": 1,
+        "verdict": 1,
+        "words": 17
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 13,
+        "end": 216,
+        "risk": 0,
+        "score": 12,
+        "sentences": 2,
+        "verdict": 1,
+        "words": 31
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 16,
+        "end": 341,
+        "risk": 0,
+        "score": 14,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 48
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 16,
+        "end": 434,
+        "risk": 0,
+        "score": 15,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 62
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 16,
+        "end": 598,
+        "risk": 0,
+        "score": 14,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 84
+      }
+    ],
+    "id": 2,
+    "index": "02-pivot",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.012422360248447204,
+          "worst": 0.07268759442672486
+        },
+        "certificate": {
+          "clean": 0.0024679351123436002,
+          "count": 62,
+          "deletion": 0.02181008247551553,
+          "insertion": 0.025073880650811026,
+          "score": 584,
+          "substitution": 0.047383736455375254,
+          "units": 58
+        },
+        "changed": true,
+        "chars": 434,
+        "grades": [
+          "00010",
+          "00010"
+        ],
+        "joint": "00010",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "217096121a9a232849389ffcaecb7b2bb45511eca73bf54a9b168b111e2efdec",
+        "values": {
+          "clean": 0.0024679351123436002,
+          "worst": 0.047383736455375254
+        },
+        "words": 62
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.011079402383750209,
+          "worst": 0.05304683565553131
+        },
+        "certificate": {
+          "clean": 0.0020155774597678446,
+          "count": 84,
+          "deletion": 0.014547936624555877,
+          "insertion": 0.016467264220822793,
+          "score": 763,
+          "substitution": 0.029804922140710115,
+          "units": 79
+        },
+        "changed": false,
+        "chars": 598,
+        "grades": [
+          "00010",
+          "00010"
+        ],
+        "joint": "00010",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "5de5d0885d6e1de3abed7a4d990bc575731f5d233f6273e7a87657e54922cea0",
+        "values": {
+          "clean": 0.0020155774597678446,
+          "worst": 0.029804922140710115
+        },
+        "words": 84
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.06530132617089139,
+          "worst": 0.21302669128756085
+        },
+        "certificate": {
+          "clean": 0.04050293291944662,
+          "count": 48,
+          "deletion": 0.14301484189351155,
+          "insertion": 0.1319684524356374,
+          "score": 400,
+          "substitution": 0.17689486272598656,
+          "units": 44
+        },
+        "changed": true,
+        "chars": 341,
+        "grades": [
+          "00010",
+          "00010"
+        ],
+        "joint": "00010",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "56e2f01f2153f96a197eca71fefe135ffb727da1929af695a5f6249bb78faa69",
+        "values": {
+          "clean": 0.04050293291944662,
+          "worst": 0.17689486272598656
+        },
+        "words": 48
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 110,
+        "risk": 0,
+        "score": 6,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 14
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 283,
+        "risk": 0,
+        "score": 5,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 38
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 506,
+        "risk": 2,
+        "score": 2,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 68
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 686,
+        "risk": 2,
+        "score": 1,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 94
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 839,
+        "risk": 2,
+        "score": 0,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 113
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 908,
+        "risk": 2,
+        "score": -1,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 121
+      }
+    ],
+    "id": 3,
+    "index": "03-pivot",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.3474903474903475,
+          "worst": 0.7512170555648816
+        },
+        "certificate": {
+          "clean": 0.30320225321757427,
+          "count": 38,
+          "deletion": 0.5986663089315704,
+          "insertion": 0.6304083248585415,
+          "score": 281,
+          "substitution": 0.7156622806126915,
+          "units": 37
+        },
+        "changed": true,
+        "chars": 283,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "83a44e144fb609a68a25671b89e819e5289779ae97e5a5ddbbcb51122d5b7a94",
+        "values": {
+          "clean": 0.30320225321757427,
+          "worst": 0.7156622806126915
+        },
+        "words": 38
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016786973308712439,
+          "worst": 0.00033573946617424877
+        },
+        "certificate": {
+          "clean": 1.9933004170400072e-06,
+          "count": 166,
+          "deletion": 3.1209072922238735e-05,
+          "insertion": 4.557328717981184e-05,
+          "score": 1592,
+          "substitution": 5.427834766952624e-05,
+          "units": 158
+        },
+        "changed": false,
+        "chars": 1247,
+        "grades": [
+          "10010",
+          "10010"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "3eaf8633e9b3e19b2e41b84b800006045e2b90abf4f578ed91bb95aae22d7db8",
+        "values": {
+          "clean": 1.9933004170400072e-06,
+          "worst": 5.427834766952624e-05
+        },
+        "words": 166
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.29981534329360415,
+          "worst": 0.5981198589894242
+        },
+        "certificate": {
+          "clean": 0.260201274819275,
+          "count": 68,
+          "deletion": 0.46700454306963973,
+          "insertion": 0.49348666122453344,
+          "score": 500,
+          "substitution": 0.559394083310295,
+          "units": 66
+        },
+        "changed": true,
+        "chars": 506,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "665a9f8849d4540b104c587e529738ed8b8c0acb6ffecfe0146359b1bc014638",
+        "values": {
+          "clean": 0.260201274819275,
+          "worst": 0.559394083310295
+        },
+        "words": 68
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 146,
+        "risk": 0,
+        "score": 5,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 18
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 220,
+        "risk": 0,
+        "score": 5,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 28
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 367,
+        "risk": 0,
+        "score": 4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 48
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 467,
+        "risk": 0,
+        "score": 3,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 62
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 600,
+        "risk": 0,
+        "score": 2,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 79
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 719,
+        "risk": 0,
+        "score": 1,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 94
+      }
+    ],
+    "id": 3,
+    "index": "03-plain",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.6231324492194057,
+          "worst": 0.9430921604834648
+        },
+        "certificate": {
+          "clean": 0.5871050896125429,
+          "count": 48,
+          "deletion": 0.8999432739844582,
+          "insertion": 0.8859567219022718,
+          "score": 309,
+          "substitution": 0.9260830441549049,
+          "units": 46
+        },
+        "changed": true,
+        "chars": 367,
+        "grades": [
+          "10010",
+          "10011"
+        ],
+        "joint": "10010",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "1312f901f16bafa895f2567ae1cd8f318e9c7076a305e917e922d6ef2bcc7277",
+        "values": {
+          "clean": 0.5871050896125429,
+          "worst": 0.9260830441549049
+        },
+        "words": 48
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.738123216384086,
+          "worst": 0.9276481450394494
+        },
+        "certificate": {
+          "clean": 0.7006133184263686,
+          "count": 104,
+          "deletion": 0.8890664401590693,
+          "insertion": 0.88099828595852,
+          "score": 673,
+          "substitution": 0.9083541711853969,
+          "units": 102
+        },
+        "changed": false,
+        "chars": 814,
+        "grades": [
+          "10010",
+          "10010"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "088754f603601b1cad5498e1e5bb948216ac78c27a7b683cb2357d2a9188134f",
+        "values": {
+          "clean": 0.7006133184263686,
+          "worst": 0.9083541711853969
+        },
+        "words": 104
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 36,
+        "risk": 0,
+        "score": 1,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 5
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 94,
+        "risk": 0,
+        "score": 0,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 12
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 137,
+        "risk": 0,
+        "score": 0,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 18
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 4,
+        "end": 215,
+        "risk": 0,
+        "score": 3,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 26
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 5,
+        "end": 312,
+        "risk": 0,
+        "score": 5,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 41
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 5,
+        "end": 414,
+        "risk": 0,
+        "score": 4,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 55
+      }
+    ],
+    "id": 4,
+    "index": "04-pivot",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.12086620782272957,
+          "worst": 0.4686922947792513
+        },
+        "certificate": {
+          "clean": 0.1157048888699229,
+          "count": 41,
+          "deletion": 0.35224897849309506,
+          "insertion": 0.4019439737070298,
+          "score": 338,
+          "substitution": 0.4663396277311993,
+          "units": 40
+        },
+        "changed": true,
+        "chars": 312,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "a76bca78270a58138b604d557ffc2dc05c4713762d7b137550186658efb6e6e2",
+        "values": {
+          "clean": 0.1157048888699229,
+          "worst": 0.4663396277311993
+        },
+        "words": 41
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.17659895920765487,
+          "worst": 0.483129091824744
+        },
+        "certificate": {
+          "clean": 0.17271580101507572,
+          "count": 67,
+          "deletion": 0.3891753668660144,
+          "insertion": 0.42853798635347334,
+          "score": 512,
+          "substitution": 0.48016691975804054,
+          "units": 65
+        },
+        "changed": false,
+        "chars": 493,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "bece900af6870d099336a727293883816f1afe30bff58023f9c7b4d921b328f8",
+        "values": {
+          "clean": 0.17271580101507572,
+          "worst": 0.48016691975804054
+        },
+        "words": 67
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.24979016283364108,
+          "worst": 0.8313096168736536
+        },
+        "certificate": {
+          "clean": 0.2474898041931035,
+          "count": 18,
+          "deletion": 0.7522380172038061,
+          "insertion": 0.81326870591908,
+          "score": 139,
+          "substitution": 0.8313096168736536,
+          "units": 17
+        },
+        "changed": true,
+        "chars": 137,
+        "grades": [
+          "01111",
+          "01111"
+        ],
+        "joint": "01111",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "3acb47732223fe71fd9f82d8dd513f35236c2eb6a415ff41a0c8ba94bd56f45b",
+        "values": {
+          "clean": 0.2474898041931035,
+          "worst": 0.8313096168736536
+        },
+        "words": 18
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 36,
+        "risk": 0,
+        "score": 1,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 5
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 102,
+        "risk": 0,
+        "score": 0,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 13
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 4,
+        "end": 156,
+        "risk": 0,
+        "score": 1,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 20
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 4,
+        "end": 186,
+        "risk": 0,
+        "score": 3,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 22
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 5,
+        "end": 283,
+        "risk": 0,
+        "score": 5,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 37
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 5,
+        "end": 392,
+        "risk": 0,
+        "score": 4,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 53
+      }
+    ],
+    "id": 4,
+    "index": "04-plain",
+    "model": "ar4",
+    "profile": "ar4_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.1693805606849085,
+          "worst": 0.5935873761960718
+        },
+        "certificate": {
+          "clean": 0.16453154615669557,
+          "count": 37,
+          "deletion": 0.4640241554794297,
+          "insertion": 0.5176933432397313,
+          "score": 296,
+          "substitution": 0.5897464394464214,
+          "units": 36
+        },
+        "changed": true,
+        "chars": 283,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "885a60c93e759b152f93b1e16dbfe95b6e90bdf86a0d94f681ef22ae881edf42",
+        "values": {
+          "clean": 0.16453154615669557,
+          "worst": 0.5897464394464214
+        },
+        "words": 37
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.0888030888030888,
+          "worst": 0.31358066140674834
+        },
+        "certificate": {
+          "clean": 0.08433136267399635,
+          "count": 64,
+          "deletion": 0.23529732483366408,
+          "insertion": 0.26969170839429774,
+          "score": 510,
+          "substitution": 0.31295700681303085,
+          "units": 61
+        },
+        "changed": false,
+        "chars": 473,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "4e8f0f8b7b1148ebd5f2218cf4cbafa728ab26bacbab830d4ede811875337837",
+        "values": {
+          "clean": 0.08433136267399635,
+          "worst": 0.31295700681303085
+        },
+        "words": 64
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 10,
+        "end": 96,
+        "risk": 0,
+        "score": 9,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 13
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 304,
+        "risk": 0,
+        "score": 10,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 42
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 464,
+        "risk": 0,
+        "score": 9,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 63
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 623,
+        "risk": 0,
+        "score": 8,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 84
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 715,
+        "risk": 0,
+        "score": 7,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 96
+      }
+    ],
+    "id": 5,
+    "index": "05-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.8949135470874602,
+          "worst": 0.9890884673493369
+        },
+        "certificate": {
+          "clean": 0.8769518650966449,
+          "count": 42,
+          "deletion": 0.9622365740379801,
+          "insertion": 0.9801440117981458,
+          "score": 233,
+          "substitution": 0.984934649010522,
+          "units": 41
+        },
+        "changed": true,
+        "chars": 304,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "51443a0d4b5a2a99148583d75d6b4c6a2391910f56e0db3d0544cdf27f923f30",
+        "values": {
+          "clean": 0.8769518650966449,
+          "worst": 0.984934649010522
+        },
+        "words": 42
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.8103072016115495,
+          "worst": 0.9422528118180292
+        },
+        "certificate": {
+          "clean": 0.7850924997608513,
+          "count": 96,
+          "deletion": 0.9020685597884208,
+          "insertion": 0.9097197436162395,
+          "score": 587,
+          "substitution": 0.9293103831415117,
+          "units": 92
+        },
+        "changed": false,
+        "chars": 715,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "53f660e17d099765e1d6306906abbc8a0686b368b596db8031821918d61b7724",
+        "values": {
+          "clean": 0.7850924997608513,
+          "worst": 0.9293103831415117
+        },
+        "words": 96
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 10,
+        "end": 94,
+        "risk": 0,
+        "score": 9,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 13
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 255,
+        "risk": 0,
+        "score": 10,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 35
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 392,
+        "risk": 0,
+        "score": 9,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 51
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 495,
+        "risk": 1,
+        "score": 7,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 67
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 552,
+        "risk": 1,
+        "score": 7,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 73
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 652,
+        "risk": 1,
+        "score": 6,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 85
+      }
+    ],
+    "id": 5,
+    "index": "05-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.7173073694812825,
+          "worst": 0.9711264059090146
+        },
+        "certificate": {
+          "clean": 0.6908783865794277,
+          "count": 35,
+          "deletion": 0.9148795376340038,
+          "insertion": 0.9238394932049451,
+          "score": 215,
+          "substitution": 0.9635915591070326,
+          "units": 34
+        },
+        "changed": true,
+        "chars": 255,
+        "grades": [
+          "10011",
+          "11011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "31222ec689da2691c25d5ace021acd7ba4b6f7c6823bc815e242ffee72d29b29",
+        "values": {
+          "clean": 0.6908783865794277,
+          "worst": 0.9635915591070326
+        },
+        "words": 35
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.002518045996306866,
+          "worst": 0.02786637569246265
+        },
+        "certificate": {
+          "clean": 0.00040642124949652757,
+          "count": 97,
+          "deletion": 0.0050684082553136955,
+          "insertion": 0.006871526564736873,
+          "score": 894,
+          "substitution": 0.00925058717737261,
+          "units": 90
+        },
+        "changed": false,
+        "chars": 741,
+        "grades": [
+          "10010",
+          "10011"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "7d51f8b5401c13e5b97eb0528548cf6885e13ccb4f3589a08b21f685f1478bc5",
+        "values": {
+          "clean": 0.00040642124949652757,
+          "worst": 0.00925058717737261
+        },
+        "words": 97
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.42974651670303843,
+          "worst": 0.7732079905992949
+        },
+        "certificate": {
+          "clean": 0.387263902223346,
+          "count": 51,
+          "deletion": 0.6400687754507296,
+          "insertion": 0.6666021168497155,
+          "score": 349,
+          "substitution": 0.7519902447557928,
+          "units": 48
+        },
+        "changed": true,
+        "chars": 392,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "e27244c1b6f97c57bae955142f98b9860d5a8d5f022cea7e66d4b3940b5238d6",
+        "values": {
+          "clean": 0.387263902223346,
+          "worst": 0.7519902447557928
+        },
+        "words": 51
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 210,
+        "risk": 0,
+        "score": 8,
+        "sentences": 1,
+        "verdict": 1,
+        "words": 28
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 313,
+        "risk": 0,
+        "score": 7,
+        "sentences": 2,
+        "verdict": 1,
+        "words": 41
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 441,
+        "risk": 0,
+        "score": 6,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 56
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 554,
+        "risk": 0,
+        "score": 6,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 71
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 637,
+        "risk": 0,
+        "score": 5,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 81
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 730,
+        "risk": 0,
+        "score": 4,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 94
+      }
+    ],
+    "id": 6,
+    "index": "06-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.2946113815679033,
+          "worst": 0.6968272620446534
+        },
+        "certificate": {
+          "clean": 0.2558097238900784,
+          "count": 41,
+          "deletion": 0.5947261622560368,
+          "insertion": 0.5084036524480754,
+          "score": 310,
+          "substitution": 0.6600022517775329,
+          "units": 40
+        },
+        "changed": true,
+        "chars": 313,
+        "grades": [
+          "11111",
+          "11011"
+        ],
+        "joint": "11011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": false,
+          "E": true,
+          "F": true,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "8755b2e95ab162467f4d2ef3a689bdc5e41319901fc59faa01acfd97362e8550",
+        "values": {
+          "clean": 0.2558097238900784,
+          "worst": 0.6600022517775329
+        },
+        "words": 41
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.6231324492194057,
+          "worst": 0.8714117844552627
+        },
+        "certificate": {
+          "clean": 0.5867439065226181,
+          "count": 101,
+          "deletion": 0.7966411595881937,
+          "insertion": 0.8061074324528203,
+          "score": 661,
+          "substitution": 0.8445884870967337,
+          "units": 97
+        },
+        "changed": false,
+        "chars": 788,
+        "grades": [
+          "10011",
+          "11011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "e485c7b4c7d88a1f3169b982da3c322154f26fe2dff7788c9c6127eaa8499c8a",
+        "values": {
+          "clean": 0.5867439065226181,
+          "worst": 0.8445884870967337
+        },
+        "words": 101
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 162,
+        "risk": 0,
+        "score": 7,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 25
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 256,
+        "risk": 0,
+        "score": 7,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 37
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 388,
+        "risk": 0,
+        "score": 7,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 55
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 428,
+        "risk": 0,
+        "score": 6,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 60
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 546,
+        "risk": 0,
+        "score": 5,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 77
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 7,
+        "end": 611,
+        "risk": 0,
+        "score": 4,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 85
+      }
+    ],
+    "id": 6,
+    "index": "06-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.03525264394829612,
+          "worst": 0.35940909853953334
+        },
+        "certificate": {
+          "clean": 0.026257176748263007,
+          "count": 37,
+          "deletion": 0.24603894735054901,
+          "insertion": 0.1908633051766866,
+          "score": 338,
+          "substitution": 0.31343996664411955,
+          "units": 35
+        },
+        "changed": true,
+        "chars": 256,
+        "grades": [
+          "00110",
+          "00011"
+        ],
+        "joint": "00010",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "41cb6fc8e9e4f2eb69b43699f7ce9ccbf69b0d510378c58dce6e6ff63e51bc38",
+        "values": {
+          "clean": 0.026257176748263007,
+          "worst": 0.31343996664411955
+        },
+        "words": 37
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016786973308712439,
+          "worst": 0.00016786973308712439
+        },
+        "certificate": {
+          "clean": 3.683873714197128e-08,
+          "count": 104,
+          "deletion": 1.1814888582490167e-06,
+          "insertion": 7.337015598541888e-07,
+          "score": 1103,
+          "substitution": 2.7559461162101423e-06,
+          "units": 92
+        },
+        "changed": false,
+        "chars": 743,
+        "grades": [
+          "10010",
+          "10111"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "435d62484d43b13de99ac3f9f7b89628376c0ae9921c488433a64fd23287f9a7",
+        "values": {
+          "clean": 3.683873714197128e-08,
+          "worst": 2.7559461162101423e-06
+        },
+        "words": 104
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.005036091992613732,
+          "worst": 0.08091321134799395
+        },
+        "certificate": {
+          "clean": 0.003411307345560729,
+          "count": 55,
+          "deletion": 0.0432520718280575,
+          "insertion": 0.03244109835374161,
+          "score": 501,
+          "substitution": 0.060538148526859126,
+          "units": 49
+        },
+        "changed": true,
+        "chars": 388,
+        "grades": [
+          "10111",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "fd64e608f6138f35fac62c1493ef99ed111d3cd2b7f92daf910cfec868e13271",
+        "values": {
+          "clean": 0.003411307345560729,
+          "worst": 0.060538148526859126
+        },
+        "words": 55
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 4,
+        "end": 120,
+        "risk": 0,
+        "score": 5,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 19
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 4,
+        "end": 232,
+        "risk": 0,
+        "score": 4,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 36
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 367,
+        "risk": 0,
+        "score": 4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 57
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 449,
+        "risk": 0,
+        "score": 4,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 71
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 562,
+        "risk": 0,
+        "score": 3,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 88
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 635,
+        "risk": 0,
+        "score": 2,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 98
+      }
+    ],
+    "id": 7,
+    "index": "07-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.46533490011750883,
+          "worst": 0.781433607520564
+        },
+        "certificate": {
+          "clean": 0.4635009873901876,
+          "count": 36,
+          "deletion": 0.7278829274867715,
+          "insertion": 0.705014103124126,
+          "score": 240,
+          "substitution": 0.7798214646856253,
+          "units": 34
+        },
+        "changed": true,
+        "chars": 232,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "f35579eba0f17ed0c2aea2de5fae0a8a74142554096499f710593a697d14f480",
+        "values": {
+          "clean": 0.4635009873901876,
+          "worst": 0.7798214646856253
+        },
+        "words": 36
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016786973308712439,
+          "worst": 0.00033573946617424877
+        },
+        "certificate": {
+          "clean": 4.479275183351157e-06,
+          "count": 118,
+          "deletion": 9.69442749274483e-05,
+          "insertion": 8.813470964971001e-05,
+          "score": 1184,
+          "substitution": 0.00013518163780625579,
+          "units": 112
+        },
+        "changed": false,
+        "chars": 794,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "58ee87eecbaced4b69ee153ffb8e478e0924d2a835265c1f6ed94ad6a8c17daf",
+        "values": {
+          "clean": 4.479275183351157e-06,
+          "worst": 0.00013518163780625579
+        },
+        "words": 118
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.18415309719657547,
+          "worst": 0.45677354373006546
+        },
+        "certificate": {
+          "clean": 0.181205910611659,
+          "count": 57,
+          "deletion": 0.3719695721076575,
+          "insertion": 0.39437177307829036,
+          "score": 428,
+          "substitution": 0.4566351967781652,
+          "units": 54
+        },
+        "changed": true,
+        "chars": 367,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "913ac7d65bd9822053c1a43ba6054821d0bc61397290ea1b9767fdecca715c6e",
+        "values": {
+          "clean": 0.181205910611659,
+          "worst": 0.4566351967781652
+        },
+        "words": 57
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 149,
+        "risk": 0,
+        "score": 4,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 23
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 268,
+        "risk": 0,
+        "score": 3,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 38
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 3,
+        "end": 345,
+        "risk": 0,
+        "score": 2,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 50
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 450,
+        "risk": 0,
+        "score": 3,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 68
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 565,
+        "risk": 1,
+        "score": 1,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 83
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 712,
+        "risk": 1,
+        "score": 0,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 105
+      }
+    ],
+    "id": 7,
+    "index": "07-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.7946953164344469,
+          "worst": 0.9504212857495593
+        },
+        "certificate": {
+          "clean": 0.7942158056482024,
+          "count": 38,
+          "deletion": 0.898183126078043,
+          "insertion": 0.9282583847313556,
+          "score": 215,
+          "substitution": 0.9504212857495593,
+          "units": 36
+        },
+        "changed": true,
+        "chars": 268,
+        "grades": [
+          "11111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "d32b9457471e413f59b17b2762da74279cc4a2c63ca1f93501a3bcbb93e56ede",
+        "values": {
+          "clean": 0.7942158056482024,
+          "worst": 0.9504212857495593
+        },
+        "words": 38
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.6804868025259142,
+          "worst": 0.8484427160492993
+        },
+        "certificate": {
+          "clean": 0.6804868025259142,
+          "count": 126,
+          "deletion": 0.8272606356628917,
+          "insertion": 0.8412136249348906,
+          "score": 807,
+          "substitution": 0.8484427160492993,
+          "units": 121
+        },
+        "changed": false,
+        "chars": 835,
+        "grades": [
+          "10011",
+          "10111"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "e85e7ef3dbc7f8a7ca19989d3e0f9cb11171635fad9371ac160bc9e755be654f",
+        "values": {
+          "clean": 0.6804868025259142,
+          "worst": 0.8484427160492993
+        },
+        "words": 126
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 108,
+        "risk": 0,
+        "score": 1,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 13
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 264,
+        "risk": 1,
+        "score": -1,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 32
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 392,
+        "risk": 3,
+        "score": -4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 51
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 526,
+        "risk": 3,
+        "score": -5,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 65
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 652,
+        "risk": 3,
+        "score": -6,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 86
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 741,
+        "risk": 3,
+        "score": -6,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 97
+      }
+    ],
+    "id": 8,
+    "index": "08-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.15527950310559005,
+          "worst": 0.5653852610374349
+        },
+        "certificate": {
+          "clean": 0.12497045830774796,
+          "count": 32,
+          "deletion": 0.4611540394083666,
+          "insertion": 0.4717397161912548,
+          "score": 266,
+          "substitution": 0.5290537985983331,
+          "units": 31
+        },
+        "changed": true,
+        "chars": 264,
+        "grades": [
+          "10111",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "2c41a3521d7a32f7c2592ba2129b19e465272b901542d3a701cb8eb2e8910277",
+        "values": {
+          "clean": 0.12497045830774796,
+          "worst": 0.5290537985983331
+        },
+        "words": 32
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.026019808628504282,
+          "worst": 0.0694980694980695
+        },
+        "certificate": {
+          "clean": 0.00831714016220001,
+          "count": 97,
+          "deletion": 0.03297546331069763,
+          "insertion": 0.03520421424889317,
+          "score": 844,
+          "substitution": 0.04388749877526544,
+          "units": 94
+        },
+        "changed": false,
+        "chars": 741,
+        "grades": [
+          "10011",
+          "10111"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "4d6b37961a9937968665f910def1a78ddcb168a6e4ecbeb7455fbd5ebf27015a",
+        "values": {
+          "clean": 0.00831714016220001,
+          "worst": 0.04388749877526544
+        },
+        "words": 97
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.1900285378546248,
+          "worst": 0.5197246936377371
+        },
+        "certificate": {
+          "clean": 0.15549118634340864,
+          "count": 51,
+          "deletion": 0.4320970685471586,
+          "insertion": 0.440708959218862,
+          "score": 404,
+          "substitution": 0.48491476373177195,
+          "units": 50
+        },
+        "changed": true,
+        "chars": 392,
+        "grades": [
+          "10111",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "e13662273d84e4155057e1a6e2f2d0662d1b3f8a4ae883ec60bb1d3c08ea4f46",
+        "values": {
+          "clean": 0.15549118634340864,
+          "worst": 0.48491476373177195
+        },
+        "words": 51
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 2,
+        "end": 112,
+        "risk": 0,
+        "score": 1,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 15
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 271,
+        "risk": 0,
+        "score": 1,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 32
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 389,
+        "risk": 0,
+        "score": 0,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 48
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 504,
+        "risk": 2,
+        "score": -3,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 65
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 657,
+        "risk": 2,
+        "score": -4,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 86
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 828,
+        "risk": 2,
+        "score": -5,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 110
+      }
+    ],
+    "id": 8,
+    "index": "08-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.3396004700352526,
+          "worst": 0.6830619439315091
+        },
+        "certificate": {
+          "clean": 0.2953523378393036,
+          "count": 32,
+          "deletion": 0.5394100127158296,
+          "insertion": 0.6329484033468682,
+          "score": 238,
+          "substitution": 0.6539335169837357,
+          "units": 31
+        },
+        "changed": true,
+        "chars": 271,
+        "grades": [
+          "11011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "2d4ea859b13e66d1fc007cca1b0a47f9c489e167693978ba146014c89a1c711a",
+        "values": {
+          "clean": 0.2953523378393036,
+          "worst": 0.6539335169837357
+        },
+        "words": 32
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.7523921436964915,
+          "worst": 0.8806446197750546
+        },
+        "certificate": {
+          "clean": 0.7280968709870514,
+          "count": 137,
+          "deletion": 0.8267452688646635,
+          "insertion": 0.8548264315724059,
+          "score": 864,
+          "substitution": 0.861392153571015,
+          "units": 131
+        },
+        "changed": false,
+        "chars": 1041,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "79a8e4e781b1d0a2b11bbfda84dea6a99bed61d7c5396d8370eaa162e27d29e2",
+        "values": {
+          "clean": 0.7280968709870514,
+          "worst": 0.861392153571015
+        },
+        "words": 137
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 7,
+        "end": 317,
+        "risk": 0,
+        "score": 10,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 40
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 7,
+        "end": 492,
+        "risk": 0,
+        "score": 10,
+        "sentences": 2,
+        "verdict": 1,
+        "words": 66
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 729,
+        "risk": 0,
+        "score": 12,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 101
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 853,
+        "risk": 0,
+        "score": 11,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 115
+      }
+    ],
+    "id": 9,
+    "index": "09-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.6981702199093504,
+          "worst": 0.8709081752560014
+        },
+        "certificate": {
+          "clean": 0.662083429024558,
+          "count": 101,
+          "deletion": 0.8153428938795622,
+          "insertion": 0.8388766597765646,
+          "score": 633,
+          "substitution": 0.8437965005450221,
+          "units": 95
+        },
+        "changed": true,
+        "chars": 729,
+        "grades": [
+          "10011",
+          "10111"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "f8ec72f7bb72320927ea7601ed1355cc1cabaa32ed6a58576f803d7bf0790929",
+        "values": {
+          "clean": 0.662083429024558,
+          "worst": 0.8437965005450221
+        },
+        "words": 101
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.573610877958704,
+          "worst": 0.7780762128588216
+        },
+        "certificate": {
+          "clean": 0.5307447402530729,
+          "count": 115,
+          "deletion": 0.6952460168277549,
+          "insertion": 0.7252555259966542,
+          "score": 755,
+          "substitution": 0.7437044796711029,
+          "units": 109
+        },
+        "changed": false,
+        "chars": 853,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "81250fb28cc40a96f5c6ec351eefa3ef5b64314c889df8a3c91ef72bc7d95737",
+        "values": {
+          "clean": 0.5307447402530729,
+          "worst": 0.7437044796711029
+        },
+        "words": 115
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 5,
+        "end": 107,
+        "risk": 0,
+        "score": 4,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 15
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 5,
+        "end": 152,
+        "risk": 0,
+        "score": 3,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 20
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 201,
+        "risk": 0,
+        "score": 3,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 25
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 9,
+        "end": 415,
+        "risk": 0,
+        "score": 7,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 53
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 9,
+        "end": 595,
+        "risk": 0,
+        "score": 6,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 77
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 9,
+        "end": 687,
+        "risk": 0,
+        "score": 5,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 90
+      }
+    ],
+    "id": 9,
+    "index": "09-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.4220245089810307,
+          "worst": 0.7075709249622293
+        },
+        "certificate": {
+          "clean": 0.37635412911529453,
+          "count": 53,
+          "deletion": 0.6039640268520464,
+          "insertion": 0.6718802293224585,
+          "score": 329,
+          "substitution": 0.6568267673785179,
+          "units": 45
+        },
+        "changed": true,
+        "chars": 415,
+        "grades": [
+          "01011",
+          "11111"
+        ],
+        "joint": "01011",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": true,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "cb61eb9ebe65e96a084f1fc9e02add4bcdd54d00520945a5a0af3e55dc6f56da",
+        "values": {
+          "clean": 0.37635412911529453,
+          "worst": 0.6718802293224585
+        },
+        "words": 53
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00033573946617424877,
+          "worst": 0.0035252643948296123
+        },
+        "certificate": {
+          "clean": 0.00014955249956908898,
+          "count": 148,
+          "deletion": 0.0014224061426766912,
+          "insertion": 0.0012059055523438629,
+          "score": 1225,
+          "substitution": 0.0019669156123621103,
+          "units": 127
+        },
+        "changed": false,
+        "chars": 1088,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "6680d72e2c8c4bd9946d826148a29b10ac706c7ec943e2246dde03c061aeb7b2",
+        "values": {
+          "clean": 0.00014955249956908898,
+          "worst": 0.0019669156123621103
+        },
+        "words": 148
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.8012422360248447,
+          "worst": 0.9867382910861172
+        },
+        "certificate": {
+          "clean": 0.768621821169616,
+          "count": 25,
+          "deletion": 0.9645788578002819,
+          "insertion": 0.978670135334658,
+          "score": 115,
+          "substitution": 0.978670135334658,
+          "units": 20
+        },
+        "changed": true,
+        "chars": 201,
+        "grades": [
+          "01001",
+          "01001"
+        ],
+        "joint": "01001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": true,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "32008d9e2fafc4c5592ea31b709fb672f006bae59e45b87d1c6afe92e3cf97d6",
+        "values": {
+          "clean": 0.768621821169616,
+          "worst": 0.978670135334658
+        },
+        "words": 25
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 171,
+        "risk": 0,
+        "score": 6,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 25
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 13,
+        "end": 288,
+        "risk": 0,
+        "score": 11,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 40
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 13,
+        "end": 316,
+        "risk": 0,
+        "score": 10,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 43
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 13,
+        "end": 410,
+        "risk": 0,
+        "score": 11,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 56
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 16,
+        "end": 540,
+        "risk": 0,
+        "score": 13,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 72
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 16,
+        "end": 613,
+        "risk": 0,
+        "score": 12,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 82
+      }
+    ],
+    "id": 10,
+    "index": "10-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.36511666946449556,
+          "worst": 0.6587208326338762
+        },
+        "certificate": {
+          "clean": 0.36411470156595377,
+          "count": 72,
+          "deletion": 0.6029137649308819,
+          "insertion": 0.6263492205782374,
+          "score": 510,
+          "substitution": 0.6580150743702131,
+          "units": 70
+        },
+        "changed": true,
+        "chars": 540,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "11719c4c38f8a2295e85a6dc05660bd83dfc91643dd0d1d93e7cc2d5d858492a",
+        "values": {
+          "clean": 0.36411470156595377,
+          "worst": 0.6580150743702131
+        },
+        "words": 72
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.2768171898606681,
+          "worst": 0.5026019808628505
+        },
+        "certificate": {
+          "clean": 0.2726093678325806,
+          "count": 107,
+          "deletion": 0.4529355264552665,
+          "insertion": 0.47401939887971734,
+          "score": 773,
+          "substitution": 0.5000072195301143,
+          "units": 104
+        },
+        "changed": false,
+        "chars": 815,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "a98b2f29dfa758cbd8194a88a5e295bacbceb69fc7c2f0f0e54e1ad88679e14c",
+        "values": {
+          "clean": 0.2726093678325806,
+          "worst": 0.5000072195301143
+        },
+        "words": 107
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 167,
+        "risk": 0,
+        "score": 5,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 23
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 12,
+        "end": 273,
+        "risk": 0,
+        "score": 10,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 38
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 12,
+        "end": 379,
+        "risk": 0,
+        "score": 9,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 55
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 12,
+        "end": 479,
+        "risk": 0,
+        "score": 10,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 70
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 12,
+        "end": 705,
+        "risk": 0,
+        "score": 9,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 97
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 15,
+        "end": 843,
+        "risk": 0,
+        "score": 11,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 117
+      }
+    ],
+    "id": 10,
+    "index": "10-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.00033573946617424877,
+          "worst": 0.0033573946617424877
+        },
+        "certificate": {
+          "clean": 0.00015370048850347101,
+          "count": 117,
+          "deletion": 0.0015359118449652937,
+          "insertion": 0.0011632348848087692,
+          "score": 1051,
+          "substitution": 0.0029589653386229925,
+          "units": 106
+        },
+        "changed": true,
+        "chars": 843,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "71c2d4a79ba30ea8d609eed195430eebd3e33bf121d5beefa56c3f686bee84df",
+        "values": {
+          "clean": 0.00015370048850347101,
+          "worst": 0.0029589653386229925
+        },
+        "words": 117
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00033573946617424877,
+          "worst": 0.0031895249286553636
+        },
+        "certificate": {
+          "clean": 0.00015756755251135078,
+          "count": 136,
+          "deletion": 0.0013757593547176915,
+          "insertion": 0.0010533960518580685,
+          "score": 1199,
+          "substitution": 0.0025510659398873077,
+          "units": 124
+        },
+        "changed": false,
+        "chars": 998,
+        "grades": [
+          "10011",
+          "11011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "7e3e09955d7824b42f42321287cc3dfde33379fc9b97ba1d4a18f722814a0b8f",
+        "values": {
+          "clean": 0.00015756755251135078,
+          "worst": 0.0025510659398873077
+        },
+        "words": 136
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.0708410273627665,
+          "worst": 0.3021655195568239
+        },
+        "certificate": {
+          "clean": 0.06756948372588806,
+          "count": 55,
+          "deletion": 0.23923966457571869,
+          "insertion": 0.25419973340469815,
+          "score": 448,
+          "substitution": 0.2992978632739751,
+          "units": 52
+        },
+        "changed": true,
+        "chars": 379,
+        "grades": [
+          "10011",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "8883756f4e5917f9e7b9ddc90f501e9916aae1e47d8013a633ff70d630ea1489",
+        "values": {
+          "clean": 0.06756948372588806,
+          "worst": 0.2992978632739751
+        },
+        "words": 55
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 34,
+        "risk": 0,
+        "score": 2,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 6
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 6,
+        "end": 124,
+        "risk": 0,
+        "score": 7,
+        "sentences": 2,
+        "verdict": 1,
+        "words": 17
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 10,
+        "end": 206,
+        "risk": 0,
+        "score": 10,
+        "sentences": 3,
+        "verdict": 1,
+        "words": 32
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 10,
+        "end": 291,
+        "risk": 0,
+        "score": 9,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 44
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 423,
+        "risk": 0,
+        "score": 10,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 66
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 457,
+        "risk": 0,
+        "score": 9,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 70
+      }
+    ],
+    "id": 11,
+    "index": "11-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.6385764646634212,
+          "worst": 0.906832298136646
+        },
+        "certificate": {
+          "clean": 0.6064894737207379,
+          "count": 32,
+          "deletion": 0.8036502116675545,
+          "insertion": 0.8741706538332495,
+          "score": 204,
+          "substitution": 0.8895215732950165,
+          "units": 31
+        },
+        "changed": true,
+        "chars": 206,
+        "grades": [
+          "00111",
+          "00111"
+        ],
+        "joint": "00111",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "a6282d45cffb2d0d1c330a2a31836e07be741f9510b6b726296afcd629edc526",
+        "values": {
+          "clean": 0.6064894737207379,
+          "worst": 0.8895215732950165
+        },
+        "words": 32
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.1624979016283364,
+          "worst": 0.3971797884841363
+        },
+        "certificate": {
+          "clean": 0.1312119004713499,
+          "count": 101,
+          "deletion": 0.2874686521239868,
+          "insertion": 0.34074618256768063,
+          "score": 636,
+          "substitution": 0.3559618964469441,
+          "units": 80
+        },
+        "changed": false,
+        "chars": 698,
+        "grades": [
+          "10010",
+          "10010"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "d631bdcb14a08c08b41a8b08045a8de6900ae42f00edc31fd9efba04ec6eec4c",
+        "values": {
+          "clean": 0.1312119004713499,
+          "worst": 0.3559618964469441
+        },
+        "words": 101
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.6385764646634212,
+          "worst": 0.906832298136646
+        },
+        "certificate": {
+          "clean": 0.6064894737207379,
+          "count": 32,
+          "deletion": 0.8036502116675545,
+          "insertion": 0.8741706538332495,
+          "score": 204,
+          "substitution": 0.8895215732950165,
+          "units": 31
+        },
+        "changed": true,
+        "chars": 206,
+        "grades": [
+          "00111",
+          "00111"
+        ],
+        "joint": "00111",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "a6282d45cffb2d0d1c330a2a31836e07be741f9510b6b726296afcd629edc526",
+        "values": {
+          "clean": 0.6064894737207379,
+          "worst": 0.8895215732950165
+        },
+        "words": 32
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 3,
+        "end": 34,
+        "risk": 0,
+        "score": 2,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 6
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 7,
+        "end": 117,
+        "risk": 0,
+        "score": 7,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 17
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 10,
+        "end": 260,
+        "risk": 0,
+        "score": 9,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 42
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 394,
+        "risk": 0,
+        "score": 10,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 65
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 10,
+        "end": 428,
+        "risk": 0,
+        "score": 10,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 69
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 11,
+        "end": 493,
+        "risk": 0,
+        "score": 10,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 79
+      }
+    ],
+    "id": 11,
+    "index": "11-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.8653684740641262,
+          "worst": 0.9704549269766661
+        },
+        "certificate": {
+          "clean": 0.844847712554795,
+          "count": 65,
+          "deletion": 0.9350593994879779,
+          "insertion": 0.9485419143519896,
+          "score": 310,
+          "substitution": 0.9625692398403036,
+          "units": 52
+        },
+        "changed": true,
+        "chars": 394,
+        "grades": [
+          "00110",
+          "00110"
+        ],
+        "joint": "00110",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "a6af560c9755bd2fdf7a2a3afa4773a9b1fffc255b29b81b3d4cc2015f99df0f",
+        "values": {
+          "clean": 0.844847712554795,
+          "worst": 0.9625692398403036
+        },
+        "words": 65
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.8673829108611717,
+          "worst": 0.9620614403223099
+        },
+        "certificate": {
+          "clean": 0.847006372264813,
+          "count": 150,
+          "deletion": 0.9411911665371364,
+          "insertion": 0.9279619540269076,
+          "score": 644,
+          "substitution": 0.9529532301158321,
+          "units": 103
+        },
+        "changed": false,
+        "chars": 986,
+        "grades": [
+          "10010",
+          "10010"
+        ],
+        "joint": "10010",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "e55530ac8608420eb7d5b145e561c4ab368b65f96bd42e7f307835704a265046",
+        "values": {
+          "clean": 0.847006372264813,
+          "worst": 0.9529532301158321
+        },
+        "words": 150
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 8,
+        "end": 107,
+        "risk": 0,
+        "score": 7,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 16
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 9,
+        "end": 209,
+        "risk": 0,
+        "score": 9,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 27
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 9,
+        "end": 355,
+        "risk": 0,
+        "score": 10,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 43
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 9,
+        "end": 572,
+        "risk": 0,
+        "score": 9,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 69
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 9,
+        "end": 705,
+        "risk": 0,
+        "score": 8,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 86
+      }
+    ],
+    "id": 12,
+    "index": "12-plain",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.3186167533993621,
+          "worst": 0.6551955682390465
+        },
+        "certificate": {
+          "clean": 0.27770112382314444,
+          "count": 43,
+          "deletion": 0.5510615022205104,
+          "insertion": 0.5581129574609991,
+          "score": 314,
+          "substitution": 0.6172587720330976,
+          "units": 41
+        },
+        "changed": true,
+        "chars": 355,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "9da0eb16139b7a69c3127fb58a78e75d1dde07b0883e197e9d444663c7ae4d30",
+        "values": {
+          "clean": 0.27770112382314444,
+          "worst": 0.6172587720330976
+        },
+        "words": 43
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.6031559509820379,
+          "worst": 0.8281013933187846
+        },
+        "certificate": {
+          "clean": 0.5654316417556772,
+          "count": 86,
+          "deletion": 0.7314370562318288,
+          "insertion": 0.7623808569834399,
+          "score": 554,
+          "substitution": 0.7964816663219687,
+          "units": 81
+        },
+        "changed": false,
+        "chars": 705,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "5ab69fd4ac7236a24afc5a389b8cf5829733de637aa412281f5ae22a3cfc97aa",
+        "values": {
+          "clean": 0.5654316417556772,
+          "worst": 0.7964816663219687
+        },
+        "words": 86
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 1,
+        "end": 16,
+        "risk": 0,
+        "score": 0,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 3
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 191,
+        "risk": 0,
+        "score": 4,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 28
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 7,
+        "end": 304,
+        "risk": 0,
+        "score": 4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 41
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 7,
+        "end": 420,
+        "risk": 0,
+        "score": 5,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 55
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 9,
+        "end": 612,
+        "risk": 0,
+        "score": 7,
+        "sentences": 5,
+        "verdict": 1,
+        "words": 79
+      },
+      {
+        "calc": 1,
+        "cause": 0,
+        "covered": 10,
+        "end": 695,
+        "risk": 0,
+        "score": 7,
+        "sentences": 6,
+        "verdict": 1,
+        "words": 88
+      }
+    ],
+    "id": 12,
+    "index": "12-pivot",
+    "model": "ar4",
+    "profile": "ar4_complete",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.13782105086452912,
+          "worst": 0.3056907839516535
+        },
+        "certificate": {
+          "clean": 0.10776617345703919,
+          "count": 79,
+          "deletion": 0.22759288425587754,
+          "insertion": 0.22602984792592193,
+          "score": 622,
+          "substitution": 0.26560788115920514,
+          "units": 77
+        },
+        "changed": true,
+        "chars": 612,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "17f9ae42d9f953b105c9ea59860572abc949a14396b70e4bf312cca9bdee40bb",
+        "values": {
+          "clean": 0.10776617345703919,
+          "worst": 0.26560788115920514
+        },
+        "words": 79
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.15578311230485142,
+          "worst": 0.32667450058754405
+        },
+        "certificate": {
+          "clean": 0.12369877994019748,
+          "count": 88,
+          "deletion": 0.24690776588803684,
+          "insertion": 0.24498649514124493,
+          "score": 676,
+          "substitution": 0.28459162757924866,
+          "units": 85
+        },
+        "changed": false,
+        "chars": 695,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "480aafaa20bbb3be289b11edce82ffeea5c50df1a20fbb0eab76c930c02e3372",
+        "values": {
+          "clean": 0.12369877994019748,
+          "worst": 0.28459162757924866
+        },
+        "words": 88
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.3325499412455934,
+          "worst": 0.6723182810139332
+        },
+        "certificate": {
+          "clean": 0.28888512056264554,
+          "count": 41,
+          "deletion": 0.5689662806640362,
+          "insertion": 0.5588306567273232,
+          "score": 305,
+          "substitution": 0.6353745374887317,
+          "units": 40
+        },
+        "changed": true,
+        "chars": 304,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "615ad1cee2cdea75372290f9462969f85b613bd09840170ffadaa38fa7fb3194",
+        "values": {
+          "clean": 0.28888512056264554,
+          "worst": 0.6353745374887317
+        },
+        "words": 41
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 10,
+        "end": 147,
+        "risk": 0,
+        "score": 9,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 28
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 10,
+        "end": 247,
+        "risk": 0,
+        "score": 8,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 44
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 10,
+        "end": 423,
+        "risk": 3,
+        "score": 4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 74
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 534,
+        "risk": 3,
+        "score": 5,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 98
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 646,
+        "risk": 6,
+        "score": 1,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 117
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 723,
+        "risk": 6,
+        "score": 0,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 133
+      }
+    ],
+    "id": 1,
+    "index": "01-pivot",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.03599400099983336,
+          "worst": 0.240459923346109
+        },
+        "certificate": {
+          "clean": 0.02766459936436428,
+          "count": 44,
+          "deletion": 0.10668366207791515,
+          "insertion": 0.20200404239917308,
+          "score": 402,
+          "substitution": 0.17434884395693387,
+          "units": 43
+        },
+        "changed": true,
+        "chars": 247,
+        "grades": [
+          "01110",
+          "01110"
+        ],
+        "joint": "01110",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "aa278c3a842b0d8e1a7cb0221ffdffd69abe85394b7edb88f40c107d8ffee29b",
+        "values": {
+          "clean": 0.02766459936436428,
+          "worst": 0.20200404239917308
+        },
+        "words": 44
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016663889351774705,
+          "worst": 0.00016663889351774705
+        },
+        "certificate": {
+          "clean": 1.2877514669004866e-12,
+          "count": 266,
+          "deletion": 2.047466599588257e-09,
+          "insertion": 3.343985878288473e-10,
+          "score": 2212,
+          "substitution": 3.1377037107927006e-09,
+          "units": 194
+        },
+        "changed": false,
+        "chars": 1439,
+        "grades": [
+          "10000",
+          "00000"
+        ],
+        "joint": "00000",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "b86d0a56b2460b258effd8a34af8489b837e779d77734142a0589d992f741f12",
+        "values": {
+          "clean": 1.2877514669004866e-12,
+          "worst": 3.1377037107927006e-09
+        },
+        "words": 266
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.013831028161973005,
+          "worst": 0.09131811364772538
+        },
+        "certificate": {
+          "clean": 0.01031517871304904,
+          "count": 74,
+          "deletion": 0.03769179946354533,
+          "insertion": 0.07330698644464084,
+          "score": 614,
+          "substitution": 0.062435611563070266,
+          "units": 66
+        },
+        "changed": true,
+        "chars": 423,
+        "grades": [
+          "00001",
+          "00010"
+        ],
+        "joint": "00000",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "529f92fda3479ce682f9fbd06418cfe9f4a8305e5651c4c19cb85a2bd0f2e72c",
+        "values": {
+          "clean": 0.01031517871304904,
+          "worst": 0.07330698644464084
+        },
+        "words": 74
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 160,
+        "risk": 0,
+        "score": 11,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 30
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 346,
+        "risk": 4,
+        "score": 6,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 59
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 432,
+        "risk": 4,
+        "score": 5,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 76
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 586,
+        "risk": 7,
+        "score": 1,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 97
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 662,
+        "risk": 7,
+        "score": 0,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 111
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 10,
+        "end": 780,
+        "risk": 10,
+        "score": -4,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 127
+      }
+    ],
+    "id": 1,
+    "index": "01-plain",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.9556740543242793,
+          "worst": 0.9915014164305949
+        },
+        "certificate": {
+          "clean": 0.9423486483002244,
+          "count": 59,
+          "deletion": 0.9817653743375874,
+          "insertion": 0.9883051625930596,
+          "score": 302,
+          "substitution": 0.9890670959826158,
+          "units": 55
+        },
+        "changed": true,
+        "chars": 346,
+        "grades": [
+          "00001",
+          "00001"
+        ],
+        "joint": "00001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "0aca365f37589802c69a7bf95935aa25e37fc530a8282c8874089f8a8853181c",
+        "values": {
+          "clean": 0.9423486483002244,
+          "worst": 0.9890670959826158
+        },
+        "words": 59
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.8591901349775037,
+          "worst": 0.988835194134311
+        },
+        "certificate": {
+          "clean": 0.8368018677001955,
+          "count": 247,
+          "deletion": 0.9777027077602758,
+          "insertion": 0.9845148514940183,
+          "score": 1236,
+          "substitution": 0.9867141151441142,
+          "units": 191
+        },
+        "changed": false,
+        "chars": 1463,
+        "grades": [
+          "00010",
+          "00010"
+        ],
+        "joint": "00010",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "029169c2a349e0548ef2aa799c988fd03871c4c43a02d9980650e47768d5b458",
+        "values": {
+          "clean": 0.8368018677001955,
+          "worst": 0.9867141151441142
+        },
+        "words": 247
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 8,
+        "end": 180,
+        "risk": 0,
+        "score": 7,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 30
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 13,
+        "end": 247,
+        "risk": 0,
+        "score": 11,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 39
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 14,
+        "end": 324,
+        "risk": 2,
+        "score": 9,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 50
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 14,
+        "end": 364,
+        "risk": 4,
+        "score": 6,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 55
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 14,
+        "end": 430,
+        "risk": 7,
+        "score": 2,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 63
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 14,
+        "end": 674,
+        "risk": 10,
+        "score": 0,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 105
+      }
+    ],
+    "id": 2,
+    "index": "02-plain",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.995554000060739,
+          "worst": 0.99983355166414
+        },
+        "certificate": {
+          "clean": 0.995554000060739,
+          "count": 39,
+          "deletion": 0.999687393747853,
+          "insertion": 0.9995423212655372,
+          "score": 155,
+          "substitution": 0.99983355166414,
+          "units": 37
+        },
+        "changed": true,
+        "chars": 247,
+        "grades": [
+          "11111",
+          "11111"
+        ],
+        "joint": "11111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": true,
+          "CFLER": true,
+          "E": true,
+          "F": true,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "ac92c7cf630f3eeffa4dc61a4d401136f9374827d140e6b63bc2009d5b7f4bda",
+        "values": {
+          "clean": 0.995554000060739,
+          "worst": 0.99983355166414
+        },
+        "words": 39
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.8944422755574927,
+          "worst": 0.9629184566331136
+        },
+        "certificate": {
+          "clean": 0.8944422755574927,
+          "count": 237,
+          "deletion": 0.9499824554851556,
+          "insertion": 0.9616573491561231,
+          "score": 1243,
+          "substitution": 0.9629184566331136,
+          "units": 196
+        },
+        "changed": false,
+        "chars": 1434,
+        "grades": [
+          "10000",
+          "10000"
+        ],
+        "joint": "10000",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "0dabca366b40efefa48627ea72402ebe67691af390bfcb8bc534ddbfeb4eedd5",
+        "values": {
+          "clean": 0.8944422755574927,
+          "worst": 0.9629184566331136
+        },
+        "words": 237
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 178,
+        "risk": 3,
+        "score": 2,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 24
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 8,
+        "end": 263,
+        "risk": 3,
+        "score": 3,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 39
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 8,
+        "end": 352,
+        "risk": 3,
+        "score": 2,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 55
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 9,
+        "end": 493,
+        "risk": 5,
+        "score": 0,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 77
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 9,
+        "end": 594,
+        "risk": 5,
+        "score": -1,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 95
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 9,
+        "end": 763,
+        "risk": 8,
+        "score": -5,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 125
+      }
+    ],
+    "id": 2,
+    "index": "02-pivot",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.4265776369636124,
+          "worst": 0.7163310625221586
+        },
+        "certificate": {
+          "clean": 0.4265776369636124,
+          "count": 39,
+          "deletion": 0.6142078744751508,
+          "insertion": 0.7163310625221586,
+          "score": 237,
+          "substitution": 0.710981944914953,
+          "units": 33
+        },
+        "changed": true,
+        "chars": 263,
+        "grades": [
+          "01001",
+          "00011"
+        ],
+        "joint": "00001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "1b8fdfb5aff0d91acadf0905abe75d06d153e121ecc3be0b0b6f840b636897fa",
+        "values": {
+          "clean": 0.4265776369636124,
+          "worst": 0.7163310625221586
+        },
+        "words": 39
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.00016663889351774705,
+          "worst": 0.00016663889351774705
+        },
+        "certificate": {
+          "clean": 9.22985552711715e-13,
+          "count": 267,
+          "deletion": 1.3725096728641706e-11,
+          "insertion": 2.2588902249206053e-11,
+          "score": 2316,
+          "substitution": 2.2588902249206053e-11,
+          "units": 205
+        },
+        "changed": false,
+        "chars": 1631,
+        "grades": [
+          "00000",
+          "00000"
+        ],
+        "joint": "00000",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "1a94de96176745e97ab32e96eda03f3ed328bd41fcf6d3b4d6c62399bcb83bef",
+        "values": {
+          "clean": 9.22985552711715e-13,
+          "worst": 2.2588902249206053e-11
+        },
+        "words": 267
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.010872037176954459,
+          "worst": 0.15096944423757128
+        },
+        "certificate": {
+          "clean": 0.010872037176954459,
+          "count": 55,
+          "deletion": 0.0989184478323373,
+          "insertion": 0.07121383382536169,
+          "score": 466,
+          "substitution": 0.15096944423757128,
+          "units": 48
+        },
+        "changed": true,
+        "chars": 352,
+        "grades": [
+          "01001",
+          "00011"
+        ],
+        "joint": "00001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "9803ef3896d28d9992d7f73c11ce405579ac0a7f5d33d5170be40efca177c7c3",
+        "values": {
+          "clean": 0.010872037176954459,
+          "worst": 0.15096944423757128
+        },
+        "words": 55
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 1,
+        "end": 78,
+        "risk": 1,
+        "score": -1,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 10
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 4,
+        "end": 242,
+        "risk": 2,
+        "score": 0,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 34
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 409,
+        "risk": 2,
+        "score": 1,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 58
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 605,
+        "risk": 2,
+        "score": 0,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 88
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 747,
+        "risk": 2,
+        "score": -1,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 108
+      }
+    ],
+    "id": 3,
+    "index": "03-pivot",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.0003332777870354941,
+          "worst": 0.002603359964062074
+        },
+        "certificate": {
+          "clean": 0.000248397374047964,
+          "count": 58,
+          "deletion": 0.001047140016138685,
+          "insertion": 0.002603359964062074,
+          "score": 607,
+          "substitution": 0.002603359964062074,
+          "units": 55
+        },
+        "changed": true,
+        "chars": 409,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "2b3d8ac2d994af0fc47defe9615570e754ef68595fe8b5f091c414a99de2849b",
+        "values": {
+          "clean": 0.000248397374047964,
+          "worst": 0.002603359964062074
+        },
+        "words": 58
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.0003332777870354941,
+          "worst": 0.0025765721116861344
+        },
+        "certificate": {
+          "clean": 0.00016481533179038714,
+          "count": 108,
+          "deletion": 0.0018778207624920147,
+          "insertion": 0.0017592229920513226,
+          "score": 1016,
+          "substitution": 0.0025765721116861344,
+          "units": 102
+        },
+        "changed": false,
+        "chars": 747,
+        "grades": [
+          "10111",
+          "10110"
+        ],
+        "joint": "10110",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": false
+        },
+        "sha256": "9549215039a22c97e227d9c4d5bf153a32631bd39d2612a52c0454b1c8f48ccc",
+        "values": {
+          "clean": 0.00016481533179038714,
+          "worst": 0.0025765721116861344
+        },
+        "words": 108
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.0003332777870354941,
+          "worst": 0.002603359964062074
+        },
+        "certificate": {
+          "clean": 0.000248397374047964,
+          "count": 58,
+          "deletion": 0.001047140016138685,
+          "insertion": 0.002603359964062074,
+          "score": 607,
+          "substitution": 0.002603359964062074,
+          "units": 55
+        },
+        "changed": true,
+        "chars": 409,
+        "grades": [
+          "10111",
+          "10111"
+        ],
+        "joint": "10111",
+        "old": false,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": true,
+          "LER": true,
+          "R": true
+        },
+        "sha256": "2b3d8ac2d994af0fc47defe9615570e754ef68595fe8b5f091c414a99de2849b",
+        "values": {
+          "clean": 0.000248397374047964,
+          "worst": 0.002603359964062074
+        },
+        "words": 58
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 137,
+        "risk": 1,
+        "score": 4,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 19
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 338,
+        "risk": 1,
+        "score": 5,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 54
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 512,
+        "risk": 1,
+        "score": 4,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 77
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 620,
+        "risk": 1,
+        "score": 3,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 94
+      }
+    ],
+    "id": 3,
+    "index": "03-plain",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.17397100483252792,
+          "worst": 0.46642226295617395
+        },
+        "certificate": {
+          "clean": 0.15359865067264233,
+          "count": 54,
+          "deletion": 0.3084447103228158,
+          "insertion": 0.43404955371338955,
+          "score": 412,
+          "substitution": 0.41894213916660167,
+          "units": 51
+        },
+        "changed": true,
+        "chars": 338,
+        "grades": [
+          "00011",
+          "00011"
+        ],
+        "joint": "00011",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "610000d856a28bcd424438fe9f2d5c5e4c436730a028a10d1379ae17bf3cd6d5",
+        "values": {
+          "clean": 0.15359865067264233,
+          "worst": 0.43404955371338955
+        },
+        "words": 54
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.26062322946175637,
+          "worst": 0.5149141809698383
+        },
+        "certificate": {
+          "clean": 0.23466578011802966,
+          "count": 94,
+          "deletion": 0.3773830863691091,
+          "insertion": 0.4774132232548387,
+          "score": 666,
+          "substitution": 0.46598093915169975,
+          "units": 88
+        },
+        "changed": false,
+        "chars": 620,
+        "grades": [
+          "10111",
+          "10011"
+        ],
+        "joint": "10011",
+        "old": true,
+        "quality": {
+          "C": true,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "d38ff36cd6e8d741a51b8c4e58e47b7ab6ea4d6e6c2355e7cf7ee8daee558fc7",
+        "values": {
+          "clean": 0.23466578011802966,
+          "worst": 0.4774132232548387
+        },
+        "words": 94
+      }
+    }
+  },
+  {
+    "arm": "pivot",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 4,
+        "end": 175,
+        "risk": 0,
+        "score": 3,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 32
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 249,
+        "risk": 3,
+        "score": 1,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 47
+      },
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 6,
+        "end": 253,
+        "risk": 3,
+        "score": 0,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 47
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 358,
+        "risk": 3,
+        "score": 1,
+        "sentences": 4,
+        "verdict": 0,
+        "words": 64
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 361,
+        "risk": 3,
+        "score": 0,
+        "sentences": 5,
+        "verdict": 0,
+        "words": 64
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 6,
+        "end": 411,
+        "risk": 3,
+        "score": -1,
+        "sentences": 6,
+        "verdict": 0,
+        "words": 72
+      }
+    ],
+    "id": 4,
+    "index": "04-pivot",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.10614897517080486,
+          "worst": 0.34510914847525415
+        },
+        "certificate": {
+          "clean": 0.0844933549647714,
+          "count": 47,
+          "deletion": 0.2361556811908526,
+          "insertion": 0.2974010349537427,
+          "score": 371,
+          "substitution": 0.30210511621941355,
+          "units": 43
+        },
+        "changed": true,
+        "chars": 249,
+        "grades": [
+          "01001",
+          "01001"
+        ],
+        "joint": "01001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": true,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "05dd6e7bf0266c7c576b0dcd3188ae6daa713bd7d22cd05d302ad7a2db6cce7c",
+        "values": {
+          "clean": 0.0844933549647714,
+          "worst": 0.30210511621941355
+        },
+        "words": 47
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.0003332777870354941,
+          "worst": 0.0013331111481419764
+        },
+        "certificate": {
+          "clean": 2.064240813075795e-05,
+          "count": 161,
+          "deletion": 0.00033711489086250395,
+          "insertion": 0.0005164123011884167,
+          "score": 1141,
+          "substitution": 0.000532682444147474,
+          "units": 111
+        },
+        "changed": false,
+        "chars": 965,
+        "grades": [
+          "00011",
+          "00011"
+        ],
+        "joint": "00011",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "b79605fc68f98aec92fedd6dfc4e09dc7fb9beee2c9631ff0a1fd451b21e7a35",
+        "values": {
+          "clean": 2.064240813075795e-05,
+          "worst": 0.000532682444147474
+        },
+        "words": 161
+      },
+      "three": {
+        "calibrated": {
+          "clean": 0.10614897517080486,
+          "worst": 0.34510914847525415
+        },
+        "certificate": {
+          "clean": 0.0844933549647714,
+          "count": 47,
+          "deletion": 0.2361556811908526,
+          "insertion": 0.2974010349537427,
+          "score": 371,
+          "substitution": 0.30210511621941355,
+          "units": 43
+        },
+        "changed": true,
+        "chars": 253,
+        "grades": [
+          "01001",
+          "01001"
+        ],
+        "joint": "01001",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": true,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "7f6e93d4905d7cf91538c1abbd8671d1071b0fb3fe4ba3d001be39b823c45560",
+        "values": {
+          "clean": 0.0844933549647714,
+          "worst": 0.30210511621941355
+        },
+        "words": 47
+      }
+    }
+  },
+  {
+    "arm": "plain",
+    "endpoints": [
+      {
+        "calc": 0,
+        "cause": 0,
+        "covered": 4,
+        "end": 72,
+        "risk": 0,
+        "score": 3,
+        "sentences": 1,
+        "verdict": 0,
+        "words": 14
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 189,
+        "risk": 0,
+        "score": 5,
+        "sentences": 2,
+        "verdict": 0,
+        "words": 33
+      },
+      {
+        "calc": 0,
+        "cause": 1,
+        "covered": 5,
+        "end": 310,
+        "risk": 3,
+        "score": 1,
+        "sentences": 3,
+        "verdict": 0,
+        "words": 55
+      },
+      {
+        "calc": 1,
+        "cause": 1,
+        "covered": 7,
+        "end": 540,
+        "risk": 6,
+        "score": 2,
+        "sentences": 4,
+        "verdict": 1,
+        "words": 94
+      }
+    ],
+    "id": 4,
+    "index": "04-plain",
+    "model": "fast",
+    "profile": "fast_gate",
+    "versions": {
+      "finish": {
+        "calibrated": {
+          "clean": 0.6807198800199966,
+          "worst": 0.9210131644725879
+        },
+        "certificate": {
+          "clean": 0.6374011075236012,
+          "count": 33,
+          "deletion": 0.8652513682058935,
+          "insertion": 0.8975360111106268,
+          "score": 167,
+          "substitution": 0.9026652905131329,
+          "units": 26
+        },
+        "changed": true,
+        "chars": 189,
+        "grades": [
+          "00101",
+          "00111"
+        ],
+        "joint": "00101",
+        "old": false,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": false,
+          "F": false,
+          "L": true,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "a3a9fd9bbca6da428c015caadedb657aed2001c6c62288128a8a3ae14e36273b",
+        "values": {
+          "clean": 0.6374011075236012,
+          "worst": 0.9026652905131329
+        },
+        "words": 33
+      },
+      "full": {
+        "calibrated": {
+          "clean": 0.818863522746209,
+          "worst": 0.9445092484585902
+        },
+        "certificate": {
+          "clean": 0.7877932751887373,
+          "count": 94,
+          "deletion": 0.9014407505876654,
+          "insertion": 0.9098283534636651,
+          "score": 453,
+          "substitution": 0.9297819948103397,
+          "units": 72
+        },
+        "changed": false,
+        "chars": 540,
+        "grades": [
+          "00011",
+          "00011"
+        ],
+        "joint": "00011",
+        "old": true,
+        "quality": {
+          "C": false,
+          "CF": false,
+          "CFLER": false,
+          "E": true,
+          "F": false,
+          "L": false,
+          "LER": false,
+          "R": true
+        },
+        "sha256": "c1ace95781d93ee69716b9897c9cca7949429036a1698832e2dce3533e36e8fd",
+        "values": {
+          "clean": 0.7877932751887373,
+          "worst": 0.9297819948103397
+        },
+        "words": 94
+      }
+    }
+  }
+]
