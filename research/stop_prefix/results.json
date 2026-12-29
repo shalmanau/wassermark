@@ -1,0 +1,1016 @@
+{
+  "alpha": 0.01,
+  "hashes": {
+    "answers": "bd5813159dfd39329ac83507f6edb53969e311622e0a9fafa3408f527864a05e",
+    "reader": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "s43": "d68fc3d3b65f90810790e10a8f9e5da6cc0a6152ceac8509b054dfbb7c6925e0",
+    "ar": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "fast": "cb2105b66192c5a532e2a098dc899df86eca233b4faa48461211e4312c8b3568"
+  },
+  "groups": {
+    "ar": {
+      "changed": 9,
+      "found": 9,
+      "tokens": 3487,
+      "paid": 2517,
+      "saved": 970,
+      "ceiling": 1534,
+      "displayed_before": 3407,
+      "displayed_after": 2512,
+      "n": 12,
+      "checks": 37,
+      "eligible": 12,
+      "saving_cases": 9,
+      "clean": {
+        "before": 12,
+        "after": 12,
+        "gains": 0,
+        "losses": 0
+      },
+      "worst": {
+        "before": 9,
+        "after": 9,
+        "gains": 0,
+        "losses": 0
+      },
+      "gate": true
+    },
+    "fast": {
+      "changed": 7,
+      "found": 7,
+      "tokens": 3177,
+      "paid": 2427,
+      "saved": 750,
+      "ceiling": 1218,
+      "displayed_before": 3136,
+      "displayed_after": 2412,
+      "n": 12,
+      "checks": 28,
+      "eligible": 10,
+      "saving_cases": 7,
+      "clean": {
+        "before": 12,
+        "after": 12,
+        "gains": 0,
+        "losses": 0
+      },
+      "worst": {
+        "before": 6,
+        "after": 8,
+        "gains": 2,
+        "losses": 0
+      },
+      "gate": true
+    }
+  },
+  "gate": true,
+  "rows": [
+    {
+      "question": 1,
+      "model": "ar",
+      "key": 635309,
+      "boundaries": 12,
+      "attempts": [
+        {
+          "end": 720,
+          "certified": true,
+          "worst": 0.002190173142655319
+        }
+      ],
+      "found": true,
+      "end": 720,
+      "base_end": 1338,
+      "changed": true,
+      "tokens": 320,
+      "paid": 158,
+      "saved": 162,
+      "ceiling": 162,
+      "displayed_before": 289,
+      "displayed_after": 158,
+      "before": {
+        "clean": 7.700460491968373e-12,
+        "worst": 2.1153118869350776e-07
+      },
+      "after": {
+        "clean": 1.3318545760636106e-06,
+        "worst": 0.002190173142655319
+      }
+    },
+    {
+      "question": 2,
+      "model": "ar",
+      "key": 635317,
+      "boundaries": 8,
+      "attempts": [
+        {
+          "end": 883,
+          "certified": true,
+          "worst": 0.00023695716425096384
+        }
+      ],
+      "found": true,
+      "end": 883,
+      "base_end": 1157,
+      "changed": true,
+      "tokens": 222,
+      "paid": 171,
+      "saved": 51,
+      "ceiling": 51,
+      "displayed_before": 222,
+      "displayed_after": 170,
+      "before": {
+        "clean": 2.5689384668061168e-08,
+        "worst": 3.006331952557455e-06
+      },
+      "after": {
+        "clean": 2.9076962680021347e-06,
+        "worst": 0.00023695716425096384
+      }
+    },
+    {
+      "question": 3,
+      "model": "ar",
+      "key": 635329,
+      "boundaries": 10,
+      "attempts": [
+        {
+          "end": 832,
+          "certified": false,
+          "worst": 0.4640502633747132
+        },
+        {
+          "end": 938,
+          "certified": false,
+          "worst": 0.47466548168879685
+        },
+        {
+          "end": 1109,
+          "certified": false,
+          "worst": 0.4266078147126942
+        },
+        {
+          "end": 1212,
+          "certified": false,
+          "worst": 0.25047606862193256
+        },
+        {
+          "end": 1309,
+          "certified": false,
+          "worst": 0.16809790303619512
+        }
+      ],
+      "found": false,
+      "end": 1309,
+      "base_end": 1309,
+      "changed": false,
+      "tokens": 270,
+      "paid": 270,
+      "saved": 0,
+      "ceiling": 90,
+      "displayed_before": 270,
+      "displayed_after": 270,
+      "before": {
+        "clean": 0.0010787312388933254,
+        "worst": 0.16809790303619512
+      },
+      "after": {
+        "clean": 0.0010787312388933254,
+        "worst": 0.16809790303619512
+      }
+    },
+    {
+      "question": 4,
+      "model": "ar",
+      "key": 635309,
+      "boundaries": 12,
+      "attempts": [
+        {
+          "end": 739,
+          "certified": false,
+          "worst": 0.02302215473969887
+        },
+        {
+          "end": 936,
+          "certified": true,
+          "worst": 0.0021651052335890887
+        }
+      ],
+      "found": true,
+      "end": 936,
+      "base_end": 1568,
+      "changed": true,
+      "tokens": 320,
+      "paid": 174,
+      "saved": 146,
+      "ceiling": 183,
+      "displayed_before": 289,
+      "displayed_after": 173,
+      "before": {
+        "clean": 1.0711123673898612e-08,
+        "worst": 3.3819180376860707e-06
+      },
+      "after": {
+        "clean": 3.537054017966353e-05,
+        "worst": 0.0021651052335890887
+      }
+    },
+    {
+      "question": 5,
+      "model": "ar",
+      "key": 635317,
+      "boundaries": 11,
+      "attempts": [
+        {
+          "end": 794,
+          "certified": false,
+          "worst": 0.055830540666341306
+        },
+        {
+          "end": 931,
+          "certified": false,
+          "worst": 0.10037697163951192
+        },
+        {
+          "end": 1041,
+          "certified": false,
+          "worst": 0.10255915048082524
+        },
+        {
+          "end": 1103,
+          "certified": false,
+          "worst": 0.052355204968255596
+        },
+        {
+          "end": 1259,
+          "certified": true,
+          "worst": 0.00660285269548778
+        }
+      ],
+      "found": true,
+      "end": 1259,
+      "base_end": 1436,
+      "changed": true,
+      "tokens": 311,
+      "paid": 275,
+      "saved": 36,
+      "ceiling": 138,
+      "displayed_before": 311,
+      "displayed_after": 275,
+      "before": {
+        "clean": 5.925145770392639e-07,
+        "worst": 0.0024414596043767995
+      },
+      "after": {
+        "clean": 7.752259049146881e-06,
+        "worst": 0.00660285269548778
+      }
+    },
+    {
+      "question": 6,
+      "model": "ar",
+      "key": 635329,
+      "boundaries": 11,
+      "attempts": [
+        {
+          "end": 904,
+          "certified": true,
+          "worst": 0.00014178600773932768
+        }
+      ],
+      "found": true,
+      "end": 904,
+      "base_end": 1527,
+      "changed": true,
+      "tokens": 310,
+      "paid": 182,
+      "saved": 128,
+      "ceiling": 128,
+      "displayed_before": 310,
+      "displayed_after": 182,
+      "before": {
+        "clean": 3.777950488183924e-15,
+        "worst": 2.2397596394005891e-07
+      },
+      "after": {
+        "clean": 6.075072060509852e-09,
+        "worst": 0.00014178600773932768
+      }
+    },
+    {
+      "question": 7,
+      "model": "ar",
+      "key": 635309,
+      "boundaries": 13,
+      "attempts": [
+        {
+          "end": 667,
+          "certified": false,
+          "worst": 0.06818016416993984
+        },
+        {
+          "end": 798,
+          "certified": false,
+          "worst": 0.020781570071686226
+        },
+        {
+          "end": 887,
+          "certified": true,
+          "worst": 0.009576409353760189
+        }
+      ],
+      "found": true,
+      "end": 887,
+      "base_end": 1336,
+      "changed": true,
+      "tokens": 266,
+      "paid": 179,
+      "saved": 87,
+      "ceiling": 134,
+      "displayed_before": 266,
+      "displayed_after": 179,
+      "before": {
+        "clean": 1.143058452492613e-05,
+        "worst": 0.0007268469461322673
+      },
+      "after": {
+        "clean": 0.0002581452341585266,
+        "worst": 0.009576409353760189
+      }
+    },
+    {
+      "question": 8,
+      "model": "ar",
+      "key": 635317,
+      "boundaries": 12,
+      "attempts": [
+        {
+          "end": 450,
+          "certified": false,
+          "worst": 0.23992801371762185
+        },
+        {
+          "end": 547,
+          "certified": false,
+          "worst": 0.07930970888037657
+        },
+        {
+          "end": 601,
+          "certified": false,
+          "worst": 0.06813141112109998
+        },
+        {
+          "end": 672,
+          "certified": false,
+          "worst": 0.09982927582034237
+        },
+        {
+          "end": 825,
+          "certified": false,
+          "worst": 0.05474453803452915
+        },
+        {
+          "end": 929,
+          "certified": false,
+          "worst": 0.07833230732091503
+        },
+        {
+          "end": 1005,
+          "certified": false,
+          "worst": 0.05333665349459062
+        }
+      ],
+      "found": false,
+      "end": 1005,
+      "base_end": 1005,
+      "changed": false,
+      "tokens": 274,
+      "paid": 274,
+      "saved": 0,
+      "ceiling": 141,
+      "displayed_before": 274,
+      "displayed_after": 274,
+      "before": {
+        "clean": 0.0002509579481099526,
+        "worst": 0.05333665349459062
+      },
+      "after": {
+        "clean": 0.0002509579481099526,
+        "worst": 0.05333665349459062
+      }
+    },
+    {
+      "question": 9,
+      "model": "ar",
+      "key": 635329,
+      "boundaries": 14,
+      "attempts": [
+        {
+          "end": 812,
+          "certified": false,
+          "worst": 0.01363367368461792
+        },
+        {
+          "end": 881,
+          "certified": true,
+          "worst": 0.000786255202796192
+        }
+      ],
+      "found": true,
+      "end": 881,
+      "base_end": 1746,
+      "changed": true,
+      "tokens": 320,
+      "paid": 161,
+      "saved": 159,
+      "ceiling": 172,
+      "displayed_before": 318,
+      "displayed_after": 160,
+      "before": {
+        "clean": 3.667164191828761e-11,
+        "worst": 2.894484994916348e-07
+      },
+      "after": {
+        "clean": 5.645084981989212e-07,
+        "worst": 0.000786255202796192
+      }
+    },
+    {
+      "question": 10,
+      "model": "ar",
+      "key": 635309,
+      "boundaries": 8,
+      "attempts": [
+        {
+          "end": 735,
+          "certified": false,
+          "worst": 0.06687915685105586
+        },
+        {
+          "end": 787,
+          "certified": false,
+          "worst": 0.03847406747181465
+        },
+        {
+          "end": 898,
+          "certified": false,
+          "worst": 0.044922379826510955
+        }
+      ],
+      "found": false,
+      "end": 898,
+      "base_end": 898,
+      "changed": false,
+      "tokens": 248,
+      "paid": 248,
+      "saved": 0,
+      "ceiling": 39,
+      "displayed_before": 248,
+      "displayed_after": 248,
+      "before": {
+        "clean": 0.0005793066941074073,
+        "worst": 0.044922379826510955
+      },
+      "after": {
+        "clean": 0.0005793066941074073,
+        "worst": 0.044922379826510955
+      }
+    },
+    {
+      "question": 11,
+      "model": "ar",
+      "key": 635317,
+      "boundaries": 14,
+      "attempts": [
+        {
+          "end": 762,
+          "certified": false,
+          "worst": 0.09570763578128832
+        },
+        {
+          "end": 893,
+          "certified": false,
+          "worst": 0.032456911621288824
+        },
+        {
+          "end": 997,
+          "certified": false,
+          "worst": 0.020490946663744403
+        },
+        {
+          "end": 1068,
+          "certified": false,
+          "worst": 0.013560513922246102
+        },
+        {
+          "end": 1183,
+          "certified": false,
+          "worst": 0.030154932925163823
+        },
+        {
+          "end": 1277,
+          "certified": true,
+          "worst": 0.004348522339611664
+        }
+      ],
+      "found": true,
+      "end": 1277,
+      "base_end": 1653,
+      "changed": true,
+      "tokens": 306,
+      "paid": 240,
+      "saved": 66,
+      "ceiling": 161,
+      "displayed_before": 306,
+      "displayed_after": 239,
+      "before": {
+        "clean": 4.4797479419506807e-07,
+        "worst": 0.0002089506537314129
+      },
+      "after": {
+        "clean": 4.706230000846567e-05,
+        "worst": 0.004348522339611664
+      }
+    },
+    {
+      "question": 12,
+      "model": "ar",
+      "key": 635329,
+      "boundaries": 10,
+      "attempts": [
+        {
+          "end": 845,
+          "certified": true,
+          "worst": 0.0004902633498529513
+        }
+      ],
+      "found": true,
+      "end": 845,
+      "base_end": 1471,
+      "changed": true,
+      "tokens": 320,
+      "paid": 185,
+      "saved": 135,
+      "ceiling": 135,
+      "displayed_before": 304,
+      "displayed_after": 184,
+      "before": {
+        "clean": 2.207412592356252e-17,
+        "worst": 7.563686586503486e-13
+      },
+      "after": {
+        "clean": 5.483441195572683e-07,
+        "worst": 0.0004902633498529513
+      }
+    },
+    {
+      "question": 1,
+      "model": "fast",
+      "key": 635309,
+      "boundaries": 10,
+      "attempts": [
+        {
+          "end": 728,
+          "certified": true,
+          "worst": 0.00445568663518753
+        }
+      ],
+      "found": true,
+      "end": 728,
+      "base_end": 1217,
+      "changed": true,
+      "tokens": 272,
+      "paid": 166,
+      "saved": 106,
+      "ceiling": 106,
+      "displayed_before": 272,
+      "displayed_after": 165,
+      "before": {
+        "clean": 1.5423247915682692e-08,
+        "worst": 4.520841041034531e-05
+      },
+      "after": {
+        "clean": 2.7683911254197306e-06,
+        "worst": 0.00445568663518753
+      }
+    },
+    {
+      "question": 2,
+      "model": "fast",
+      "key": 635317,
+      "boundaries": 5,
+      "attempts": [],
+      "found": false,
+      "end": 707,
+      "base_end": 707,
+      "changed": false,
+      "tokens": 131,
+      "paid": 131,
+      "saved": 0,
+      "ceiling": 0,
+      "displayed_before": 131,
+      "displayed_after": 131,
+      "before": {
+        "clean": 8.78674882334068e-06,
+        "worst": 0.007230795137458526
+      },
+      "after": {
+        "clean": 8.78674882334068e-06,
+        "worst": 0.007230795137458526
+      }
+    },
+    {
+      "question": 3,
+      "model": "fast",
+      "key": 635329,
+      "boundaries": 10,
+      "attempts": [
+        {
+          "end": 648,
+          "certified": false,
+          "worst": 0.11490451779872413
+        },
+        {
+          "end": 754,
+          "certified": false,
+          "worst": 0.03965851100376578
+        },
+        {
+          "end": 891,
+          "certified": false,
+          "worst": 0.013015769636489103
+        },
+        {
+          "end": 1056,
+          "certified": true,
+          "worst": 0.005782870747916956
+        }
+      ],
+      "found": true,
+      "end": 1056,
+      "base_end": 1156,
+      "changed": true,
+      "tokens": 258,
+      "paid": 235,
+      "saved": 23,
+      "ceiling": 114,
+      "displayed_before": 258,
+      "displayed_after": 234,
+      "before": {
+        "clean": 0.0005114741012779793,
+        "worst": 0.015067309498501867
+      },
+      "after": {
+        "clean": 0.0001449491051352968,
+        "worst": 0.005782870747916956
+      }
+    },
+    {
+      "question": 4,
+      "model": "fast",
+      "key": 635309,
+      "boundaries": 10,
+      "attempts": [
+        {
+          "end": 963,
+          "certified": false,
+          "worst": 0.01760566490039388
+        },
+        {
+          "end": 1090,
+          "certified": true,
+          "worst": 0.008943238229680883
+        }
+      ],
+      "found": true,
+      "end": 1090,
+      "base_end": 1572,
+      "changed": true,
+      "tokens": 320,
+      "paid": 212,
+      "saved": 108,
+      "ceiling": 132,
+      "displayed_before": 304,
+      "displayed_after": 212,
+      "before": {
+        "clean": 4.032295155141189e-05,
+        "worst": 0.004363052974419379
+      },
+      "after": {
+        "clean": 8.970928152204932e-05,
+        "worst": 0.008943238229680883
+      }
+    },
+    {
+      "question": 5,
+      "model": "fast",
+      "key": 635317,
+      "boundaries": 8,
+      "attempts": [
+        {
+          "end": 632,
+          "certified": false,
+          "worst": 0.22942016239274443
+        },
+        {
+          "end": 741,
+          "certified": false,
+          "worst": 0.3154357722456774
+        },
+        {
+          "end": 962,
+          "certified": false,
+          "worst": 0.11957826237450662
+        }
+      ],
+      "found": false,
+      "end": 962,
+      "base_end": 962,
+      "changed": false,
+      "tokens": 228,
+      "paid": 228,
+      "saved": 0,
+      "ceiling": 75,
+      "displayed_before": 228,
+      "displayed_after": 228,
+      "before": {
+        "clean": 0.00443284371402389,
+        "worst": 0.11957826237450662
+      },
+      "after": {
+        "clean": 0.00443284371402389,
+        "worst": 0.11957826237450662
+      }
+    },
+    {
+      "question": 6,
+      "model": "fast",
+      "key": 635329,
+      "boundaries": 9,
+      "attempts": [
+        {
+          "end": 659,
+          "certified": true,
+          "worst": 0.00954073272495205
+        }
+      ],
+      "found": true,
+      "end": 659,
+      "base_end": 1126,
+      "changed": true,
+      "tokens": 232,
+      "paid": 138,
+      "saved": 94,
+      "ceiling": 94,
+      "displayed_before": 232,
+      "displayed_after": 137,
+      "before": {
+        "clean": 1.2411349266931461e-07,
+        "worst": 0.0009966849755431726
+      },
+      "after": {
+        "clean": 2.2850504170945362e-05,
+        "worst": 0.00954073272495205
+      }
+    },
+    {
+      "question": 7,
+      "model": "fast",
+      "key": 635309,
+      "boundaries": 14,
+      "attempts": [
+        {
+          "end": 775,
+          "certified": false,
+          "worst": 0.013535716912246028
+        },
+        {
+          "end": 887,
+          "certified": true,
+          "worst": 0.003622923358618577
+        }
+      ],
+      "found": true,
+      "end": 887,
+      "base_end": 1675,
+      "changed": true,
+      "tokens": 317,
+      "paid": 178,
+      "saved": 139,
+      "ceiling": 164,
+      "displayed_before": 317,
+      "displayed_after": 177,
+      "before": {
+        "clean": 4.7313144971360676e-08,
+        "worst": 4.3788983631882605e-05
+      },
+      "after": {
+        "clean": 5.810282851097105e-06,
+        "worst": 0.003622923358618577
+      }
+    },
+    {
+      "question": 8,
+      "model": "fast",
+      "key": 635317,
+      "boundaries": 13,
+      "attempts": [
+        {
+          "end": 701,
+          "certified": false,
+          "worst": 0.5252711573985653
+        },
+        {
+          "end": 755,
+          "certified": false,
+          "worst": 0.5000059697782309
+        },
+        {
+          "end": 804,
+          "certified": false,
+          "worst": 0.4904233651742063
+        },
+        {
+          "end": 899,
+          "certified": false,
+          "worst": 0.25693633604353694
+        },
+        {
+          "end": 1053,
+          "certified": false,
+          "worst": 0.054812795113513
+        },
+        {
+          "end": 1098,
+          "certified": false,
+          "worst": 0.05835206534361582
+        },
+        {
+          "end": 1126,
+          "certified": false,
+          "worst": 0.06560432926604344
+        },
+        {
+          "end": 1211,
+          "certified": false,
+          "worst": 0.024323913902306198
+        }
+      ],
+      "found": false,
+      "end": 1211,
+      "base_end": 1211,
+      "changed": false,
+      "tokens": 320,
+      "paid": 320,
+      "saved": 0,
+      "ceiling": 156,
+      "displayed_before": 311,
+      "displayed_after": 311,
+      "before": {
+        "clean": 0.0003781591041932522,
+        "worst": 0.024323913902306198
+      },
+      "after": {
+        "clean": 0.0003781591041932522,
+        "worst": 0.024323913902306198
+      }
+    },
+    {
+      "question": 9,
+      "model": "fast",
+      "key": 635329,
+      "boundaries": 6,
+      "attempts": [
+        {
+          "end": 809,
+          "certified": false,
+          "worst": 0.019668649455271265
+        }
+      ],
+      "found": false,
+      "end": 809,
+      "base_end": 809,
+      "changed": false,
+      "tokens": 158,
+      "paid": 158,
+      "saved": 0,
+      "ceiling": 0,
+      "displayed_before": 158,
+      "displayed_after": 158,
+      "before": {
+        "clean": 0.0006436077726202573,
+        "worst": 0.019668649455271265
+      },
+      "after": {
+        "clean": 0.0006436077726202573,
+        "worst": 0.019668649455271265
+      }
+    },
+    {
+      "question": 10,
+      "model": "fast",
+      "key": 635309,
+      "boundaries": 5,
+      "attempts": [],
+      "found": false,
+      "end": 1241,
+      "base_end": 1241,
+      "changed": false,
+      "tokens": 301,
+      "paid": 301,
+      "saved": 0,
+      "ceiling": 0,
+      "displayed_before": 301,
+      "displayed_after": 301,
+      "before": {
+        "clean": 0.0018438330614795227,
+        "worst": 0.054433952623177476
+      },
+      "after": {
+        "clean": 0.0018438330614795227,
+        "worst": 0.054433952623177476
+      }
+    },
+    {
+      "question": 11,
+      "model": "fast",
+      "key": 635317,
+      "boundaries": 14,
+      "attempts": [
+        {
+          "end": 594,
+          "certified": false,
+          "worst": 0.3300536281543667
+        },
+        {
+          "end": 722,
+          "certified": false,
+          "worst": 0.09852014849263442
+        },
+        {
+          "end": 822,
+          "certified": false,
+          "worst": 0.013497400730493844
+        },
+        {
+          "end": 938,
+          "certified": false,
+          "worst": 0.01763101318499721
+        },
+        {
+          "end": 1029,
+          "certified": true,
+          "worst": 0.008268771312584395
+        }
+      ],
+      "found": true,
+      "end": 1029,
+      "base_end": 1453,
+      "changed": true,
+      "tokens": 320,
+      "paid": 236,
+      "saved": 84,
+      "ceiling": 181,
+      "displayed_before": 320,
+      "displayed_after": 235,
+      "before": {
+        "clean": 0.0009391338890370957,
+        "worst": 0.03758665367575979
+      },
+      "after": {
+        "clean": 0.00019262032124846715,
+        "worst": 0.008268771312584395
+      }
+    },
+    {
+      "question": 12,
+      "model": "fast",
+      "key": 635329,
+      "boundaries": 11,
+      "attempts": [
+        {
+          "end": 642,
+          "certified": true,
+          "worst": 0.001149567946115729
+        }
+      ],
+      "found": true,
+      "end": 642,
+      "base_end": 1394,
+      "changed": true,
+      "tokens": 320,
+      "paid": 124,
+      "saved": 196,
+      "ceiling": 196,
+      "displayed_before": 304,
+      "displayed_after": 123,
+      "before": {
+        "clean": 1.6092074573616744e-08,
+        "worst": 1.59156186102209e-05
+      },
+      "after": {
+        "clean": 6.876455784616112e-06,
+        "worst": 0.001149567946115729
+      }
+    }
+  ]
+}
