@@ -147,10 +147,9 @@ def prepare(rows,reader,budget,weighted=True,cap=CAP):
     return branch(rows[:cut],reader,budget,weighted,False,cap),branch(rows[cut:],reader,budget,weighted,True,cap)
 
 
-def select(reader,rows,search,budget,bits,value,priority=True):
+def lookup(reader,search,budget,targets):
     # The prefix lookup keeps every distance until the other half's cost is known.
     left,right=search
-    targets=list(blocks(reader.wide,bits,value,priority))
     best=None
     for anchor,group in right.items():
         for symbol,width in targets:
@@ -168,6 +167,11 @@ def select(reader,rows,search,budget,bits,value,priority=True):
                             if best is None or rank<best:
                                 best=rank
                             break
+    return best
+
+
+def select(reader,rows,search,budget,bits,value,priority=True):
+    best=lookup(reader,search,budget,list(blocks(reader.wide,bits,value,priority)))
     if best is None:
         return None
     score,distance,way=best
