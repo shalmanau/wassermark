@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "en-human": {
+      "documents": 6000
+    },
+    "en-chat": {
+      "documents": 6000
+    },
+    "ru-human": {
+      "documents": 6000
+    },
+    "ru-chat": {
+      "documents": 6000
+    },
+    "S29-E": {
+      "documents": 432
+    },
+    "S31-G": {
+      "documents": 128
+    },
+    "entities_E": {
+      "documents": 576
+    },
+    "R4": {
+      "documents": 48
+    },
+    "S25": {
+      "documents": 128
+    },
+    "order": {
+      "documents": 288
+    },
+    "examples": {
+      "documents": 2808
+    },
+    "editorial": {
+      "documents": 4926
+    },
+    "story": {
+      "documents": 3168
+    },
+    "HY": {
+      "documents": 92,
+      "supported": 84,
+      "0.001:miss": 17,
+      "0.01:miss": 16,
+      "0.001:correct": 75,
+      "0.01:correct": 76
+    },
+    "Marian": {
+      "documents": 92,
+      "supported": 88,
+      "0.001:correct": 78,
+      "0.01:correct": 78,
+      "0.001:miss": 14,
+      "0.01:miss": 14
+    },
+    "S30-G": {
+      "documents": 72,
+      "supported": 66,
+      "0.001:correct": 44,
+      "0.01:correct": 44,
+      "0.001:quiet": 24,
+      "0.01:quiet": 24,
+      "0.001:miss": 4,
+      "0.01:miss": 4
+    }
+  },
+  "changes": [],
+  "grammar": [
+    {
+      "group": "S30-G",
+      "i": 8,
+      "a": 0.001,
+      "prior": "correct",
+      "current": "miss",
+      "result": {
+        "detected": false,
+        "bits": 0,
+        "value": null,
+        "p": 0.32721303592836365,
+        "reason": "outside",
+        "channels": []
+      }
+    },
+    {
+      "group": "S30-G",
+      "i": 8,
+      "a": 0.01,
+      "prior": "correct",
+      "current": "miss",
+      "result": {
+        "detected": false,
+        "bits": 0,
+        "value": null,
+        "p": 0.32721303592836365,
+        "reason": "outside",
+        "channels": []
+      }
+    }
+  ]
+}
