@@ -15,6 +15,7 @@ import numpy as np
 from . import event_polynomial as rs
 
 Q=161
+EXTENDED=187
 INITIAL=((),(),("01","01"),("120","201"),("1032","1023"),("42310","12043"),
          ("041235","342510"),("1462053","0132645"),("72143506","12560437"))
 ROBUST=((),(),("01","01"),("120","201"),("0123","0123"),("24013","13240"),
@@ -38,19 +39,28 @@ class EventKey:
         if len(self.permutations)!=3:
             raise ValueError("Expected three independent permutations")
         rows=tuple(tuple(map(_int,row)) for row in self.permutations)
-        if any(sorted(row)!=list(range(Q)) for row in rows):
+        q=len(rows[0])
+        if q not in (Q,EXTENDED) or any(sorted(row)!=list(range(q)) for row in rows):
             raise ValueError("Invalid event dictionary key")
         object.__setattr__(self,"permutations",rows)
 
-    @classmethod
-    def demo(cls,seed):
-        gen=np.random.default_rng(seed)
-        return cls(tuple(gen.permutation(Q) for _ in range(3)))
+    @property
+    def q(self):
+        return len(self.permutations[0])
 
     @classmethod
-    def fresh(cls):
+    def demo(cls,seed,*,q=Q):
+        if q not in (Q,EXTENDED):
+            raise ValueError("Invalid vocabulary size")
+        gen=np.random.default_rng(seed)
+        return cls(tuple(gen.permutation(q) for _ in range(3)))
+
+    @classmethod
+    def fresh(cls,*,q=Q):
+        if q not in (Q,EXTENDED):
+            raise ValueError("Invalid vocabulary size")
         gen=secrets.SystemRandom()
-        return cls(tuple(gen.sample(range(Q),Q) for _ in range(3)))
+        return cls(tuple(gen.sample(range(q),q) for _ in range(3)))
 
 
 def number(data):
@@ -68,9 +78,11 @@ def extract_bytes(slot):
     return (slot-rs.SIZES[n-1]).to_bytes(n,"big")
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=32)
 def intervals(n,version):
     """First and last (exclusive) hidden indices in each evaluation position."""
+    if version=="plus" and n==2:
+        return ((0,79),)*3+((108,187),)*3
     scheme=INITIAL if version=="b" else ROBUST
     block=[None]*(3*n)
     for a,order in enumerate((range(n),*scheme[n])):
@@ -94,17 +106,18 @@ def radius(n,s,version):
     return (s-rs.DIM[n])//2
 
 
-def _price(n,r,s,e):
+def _price(n,r,s,e,version):
     t=s-e
-    u,v=divmod(t,n)
-    denominator=math.perm(Q,n)**u*math.perm(Q,v)
+    q,bound=(EXTENDED,r) if version=="plus" else (Q,n)
+    u,v=divmod(t,bound)
+    denominator=math.perm(q,bound)**u*math.perm(q,v)
     return Fraction(rs.SIZES[n]*math.perm(n,r)*math.comb(s,e),denominator)
 
 
 @lru_cache(maxsize=1024)
 def plan(r,s,version="c",fixed=None):
     """Only public shape parameters. There is no key-dependent model selection."""
-    if version not in ("a","b","c"):
+    if version not in ("a","b","c","plus"):
         raise ValueError("Unknown event version")
     if version=="a":
         if fixed not in (2,None):
@@ -121,7 +134,7 @@ def plan(r,s,version="c",fixed=None):
             continue
         e=radius(n,s,version)
         if e>=0:
-            fee+=_price(n,r,s,e)
+            fee+=_price(n,r,s,e,version)
             options.append((n,e))
     return tuple(options),math.nextafter(float(fee),math.inf) if fee else 0.
 
@@ -148,13 +161,13 @@ def agreement(rows,word):
     return max(reachable.values())
 
 
-def _check(rows):
+def _check(rows,q):
     observed=[]
     for row in rows:
         if len(row)!=3:
             raise ValueError("Each row has exactly three roles")
         entry=tuple(None if x is None else _int(x) for x in row)
-        if any(x is not None and not 0<=x<Q for x in entry):
+        if any(x is not None and not 0<=x<q for x in entry):
             raise ValueError("Invalid event ID")
         if any(x is not None for x in entry):
             observed.append(entry)
@@ -181,19 +194,15 @@ class EventCode:
     def __init__(self,key,*,version="c",fixed=None):
         if not isinstance(key,EventKey):
             raise ValueError("Expected EventKey")
+        if key.q!=(EXTENDED if version=="plus" else Q):
+            raise ValueError("Key and event profile have different dictionary sizes")
         self.version=version
-        self.fixed=fixed
+        self.fixed=None if fixed is None else _int(fixed)
         plan(0,0,version,fixed)
         self.key=key
-        self.inverse=[]
-        for row in key.permutations:
-            inv=[None]*Q
-            for i,x in enumerate(row):
-                inv[x]=i
-            self.inverse.append(tuple(inv))
         self.watch={}
         for n in range(2,9):
-            mapping=[[None]*Q for _ in range(3)]
+            mapping=[[None]*key.q for _ in range(3)]
             for t,(a,b) in enumerate(intervals(n,version)):
                 for loc in range(a,b):
                     mapping[t%3][key.permutations[t%3][loc]]=(t,loc-a)
@@ -238,7 +247,7 @@ class EventCode:
     def read(self,rows,*,alpha=.001):
         if not 0<alpha<1:
             raise ValueError("Invalid level")
-        observed=_check(rows)
+        observed=_check(rows,self.key.q)
         s=sum(x is not None for row in observed for x in row)
         options,cost=plan(len(observed),s,self.version,self.fixed)
         if not options or cost>alpha:

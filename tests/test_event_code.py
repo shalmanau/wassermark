@@ -116,3 +116,23 @@ def test_malformed_and_empty():
         r.encode(b'ABC',n=2)
     assert "permutations" not in repr(key)
     assert EventCode(key).read(r.encode(None)).reason=="presence"
+
+
+def test_extended_dictionary_closes_five_cell_gap():
+    from research.aligned_entities.sharp import cells
+    q=187
+    extended=EventCode(EventKey.demo(137,q=q),version="plus")
+    for n in range(2,9):
+        assert tuple(frozenset(range(*p)) for p in intervals(n,'plus'))==tuple(
+            v for row in cells(187,n) for v in row)
+        assert extended.read(extended.encode(bytes(n),n=n)).data==bytes(n)
+    assert max(plan(r,s,'plus')[1] for r in range(1,9) for s in range(r,r*3+1))<.001
+    assert plan(2,5,'plus')[0]==((2,1),(3,0))
+    assert plan(2,5,'plus')[1]<.000990544
+    (a,c,x),(b,d,y)=extended.encode(b'AB')
+    for data in (((a,c,x),(None,c,y)), ((b,c,None),(b,d,y))):
+        assert extended.read(data).data==b'AB'
+    with pytest.raises(ValueError):
+        EventCode(extended.key)
+    with pytest.raises(ValueError):
+        EventCode(EventKey.fresh(),version="plus")
