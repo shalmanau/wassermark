@@ -82,3 +82,18 @@ def test_null_over_fresh_keys_and_degenerate_refusal():
         assert abs(values.mean())<.05
         assert abs(values.std()-1)<.05
         assert .006<(values>2.326347874).mean()<.014
+
+
+def test_shift_residual_lower_bound_including_large_intervals():
+    for b in range(3,14):
+        for n in range(2,min(b,6)+1):
+            for mids in combinations(range(1,b),n-1):
+                cuts=(0,*mids,b)
+                widths=np.diff(cuts)
+                h=max(0.,2.-b/max(widths))
+                r=np.sum(1./widths)/b
+                lower=n*(1.-r)/3+h*(2*n-4+h+r)/3
+                residual=n-b*np.sum(orbit(cuts)**2)
+                assert residual>=lower-1.e-10
+                if max(widths)==min(widths):
+                    assert abs(residual-lower)<1.e-10
