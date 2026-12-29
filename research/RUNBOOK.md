@@ -125,3 +125,57 @@ python -m research.word_calibration.report
 В [S34](word_calibration/RESULTS.md) повтор статистики использует опубликованные массивы p и не требует весов. Для полной пересборки `HC3_SOURCE` — каталог с HC3-ru.parquet и HC3-en.jsonl, `HC3` — с neg-full.jsonl и neg.jsonl, `KERNEL_RESULTS` — корень рабочих каталогов. [Порядок их подготовки](false_positive/PLAN.md). Хеши моделей, температуры и число выходов в соседних run.json, процедуры публичных данных в соответствующих каталогах.
 
 В приватном GPU-ноутбуке [S33-G](word_tracks/gpu.json), [S35](edited_orders/gpu.json), [S30-G](grammar_example/gpu.json) укажите путь к соответствующему gpu_input.jsonl в параметре `--data questions.jsonl`. После загрузки сверить data с SHA-256 входных байтов. В S30-H используется `hy_gpu.json` и `hy_input.jsonl`. При новом прогоне слепой разметки используйте чистую копию каталога, не применяйте старые оценки к другим выходам. В S33-G отложите присоединение сигналов до `python -m research.word_tracks.blind "$BLIND" --freeze`, в S35 аналогично через `research.edited_orders.blind`. Перед этим в первом случае `--make "$TRACKS" "$MODELS"`, во втором `--make "$ORDERS"`. Оригинальные программы прочитывают каждый ответ по идентификатору, поэтому порядок батчей не влияет на отбор. Обсуждение математических отличий и прямые ссылки на источники собраны в [проверке приоритета](review/PRIORITY.md).
+## S36–S43 и материалы исследования
+
+Последние команды выполняются из корня проекта после установки пакета в редактируемом режиме. Сначала можно проверить все локальные сообщения в восьми открытых примерах без сетевого доступа и весов. Список зависимостей для вёрстки дан в [сборке отчёта](paper/README.md).
+
+~~~bash
+python -m research.paper.replay
+python -m research.read_latency.independent
+python -m pytest -q tests/test_paper_replay.py tests/test_read_latency.py
+bash research/paper/build.sh
+~~~
+
+[Условия S36-RU](word_boundary/PLAN.md), [английской серии](word_boundary_en/PLAN.md), [контролей](word_controls/PLAN.md) и [исправления содержания](proofreading/PLAN.md) закреплялись до соответствующих шагов. В обеих сериях сохранены сгенерированные ответы, последовательности токенов, слепые оценки и системные инструкции. При пересчёте на CPU время может отличаться. Массивы контрольных значений не содержат исходного текста. Для их воспроизведения с нуля нужны HC3 и Википедия по [отдельной инструкции](word_controls/RESULTS.md).
+
+~~~bash
+export WM_TOKENIZER="$MODELS/Qwen3-0.6B/tokenizer.json"
+python -m research.word_boundary.calibrate
+python -m research.word_boundary.score "$MODELS"
+python -m research.word_boundary_en.score "$MODELS"
+python -m research.word_controls.report
+python -m research.proofreading.score "$WM_TOKENIZER"
+~~~
+
+В каталоге MODELS для английской серии дополнительно нужны tokenizer.json для Qwen2.5-7B-Instruct и Fast_dLLM_v2_7B. Токенизаторы на чтении не являются весами генераторов. При новом независимом испытании сначала выделите отдельный каталог для артефактов и задайте собственный набор вопросов, порядок, семена и условия решения. Иначе сохранённые в Git ответы уже раскрыты. При запуске режима со свежими исходниками повторная запись другого содержимого в прежний файл оценок блокируется.
+
+Полный прогон тестов с внешними словарями и прямым сравнением dmark
+
+~~~bash
+export WM_QWEN_TOKENIZER="$WM_TOKENIZER"
+export DMARK_CHECKOUT="$REFERENCES/dmark"
+export GFUSION_DATA="$GFUSION_DIR"
+python -m pytest -q -rs
+~~~
+
+Здесь GFUSION_DIR — каталог проверенных tokenizer.json и chat_template.jinja веса [GFusion](gfusion/), REFERENCES — каталог закреплённых [исходников](SOURCES.md). Без переменных некоторые дополнительные проверки пропускаются. Для необязательного OCR и PDF нужны также [зависимости](paper10/README.md), для транслитерации из S41 — text-unidecode 1.3. Сырые веса и оригинальные частные журналы исполнения хранить отдельно от репозитория.
+
+* Упражнения R10c и архив старых профилей — [переход и проверка](combined10/COMPLETE_RESULTS.md). Отдельно проверяется [распознавание целого двуязычного листа](paper10/ORDER_RESULTS.md). Проверки [S37-G](event_overflow/EXTERNAL_RESULTS.md), [S40b](event_overflow/SHARP.md) и [S41](event_overflow/TRANSLIT.md) не меняют правила установленного читателя.
+* Свободные ответы с полезной нагрузкой — [S38](payload_boundary/README.md). [Проверка всех позиций](payload_boundary/ALL.md) и [частота ложной тревоги](payload_boundary/JOINT.md) имеют разные знаменатели. Часть ранних опытов повторяется из агрегатов и сохранённых решений из-за условий доступа к данным.
+* Проверка времени [S42](read_latency/RESULTS.md) очищает кэши словарей и отдельно измеряет новые процессы. Скорость команды read нельзя оценивать только по чистому времени алгоритма в разогретом процессе.
+* Для приватных GPU-запусков использовать [настройки RU 4B](word_boundary/gpu.json), [EN 7B](word_boundary_en/gpu.json), [двойной вставки](event_overflow/gpu.json) и [многобитного ответа](payload_boundary/gpu.json) с соседним gpu_input.jsonl, передавая его как questions.jsonl при упаковке. Прежде чем запускать повторно, сверить версии и стоимость — сборка отчёта и пересчёт уже опубликованных данных новых GPU-прогонов не требуют.
+
+## Итоговая проверка 29 декабря
+
+Начать с [исследовательского отчёта](../output/pdf/wassermark-study.pdf) и [демонстрации на клавиатуре](paper/README.md). Для учебных текстов достаточно установленного проекта. Для воспроизведения замен слова в свободном ответе нужен ещё [единственный закреплённый файл словаря](combined/README.md#установка). Имена файлов с моделью при чтении обязательны лишь в отдельных протоколах с родными токенизаторами.
+
+~~~bash
+python -m research.paper.replay
+python -m research.word_tracks.profile_cli "$WM_TOKENIZER" --s36 ru ar 1 --replace 1 размешивании
+python -m research.word_tracks.profile_cli "$WM_TOKENIZER" --s36 en fast 1 --replace 4 quicker
+python -m research.word_tracks.profile_cli "$WM_TOKENIZER" --s36 en ar 1 --plain
+~~~
+
+* Повтор [английской серии](word_boundary_en/RESULTS.md) и [калибровки](word_controls/RESULTS.md) использует опубликованные ответы до отсечения. Статистики разного языка и ключа не объединять ради поиска более удачного порога.
+* Полную [процедуру S38-G](payload_boundary/GPU_RESULTS.md) можно проверить на сохранённых данных с новыми номерами, включая отдельный повтор при известной ширине. Итоги A, H и D принадлежат одним и тем же текстам. Слепые оценки уже опубликованы, новый подтверждающий тест должен иметь новые запечатанные вопросы, неизвестные до запуска.
+* [Проверка S43](stop_sentence/RESULTS.md) использует оценки до и после ограничения фразы. Это проверка вторичного анализа одной коллекции. [S40](event_overflow/STRICT_REPLAY.md) проверяется отдельно от более широкого маршрута. Числа этих схем нельзя переносить на текущий публичный читатель без соответствующего изменения версии и общей оценки ложных тревог.
