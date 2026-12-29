@@ -74,8 +74,12 @@ class ExerciseReader(CautiousReader):
         super().__init__(tokenizer,key,fast_scores=fast_scores)
         self.grammar=gs.Grammar(key.grammar)
 
+    @staticmethod
+    def select_grammar(text):
+        return gs.public(text,alpha=.01)
+
     def evaluate(self,text):
-        request=gs.public(text,alpha=.01)
+        request=self.select_grammar(text)
         if request is None:
             return super().evaluate(text)
         obs,price=request
@@ -86,3 +90,32 @@ class ExerciseReader(CautiousReader):
             if r.detected:
                 hits=(Hit("grammar",r.bits,r.value,r.p),)
         return NestedScores(costs,hits,Hit("prose",0,None,1.))
+
+
+def close_roles(text):
+    """Public feasibility only. Neither candidate ranking nor keyed matching in windows."""
+    words=gs.gv.ge._WORD.findall(gs.normalize(text))
+    last=[-18]*8
+    for i,w in enumerate(words):
+        term=gs.gv.ge._load()[1].get(w)
+        if term is not None:
+            last[term[0]]=i
+        elif w in gs.gv._lookup():
+            last[6]=i
+        elif w in gs.TIME_WORDS:
+            last[7]=i
+        else:
+            continue
+        if sum(j>i-17 for j in last)>=6:
+            return True
+    return False
+
+
+def local_request(text):
+    req=gs.public(text,alpha=.01)
+    return req if req is not None and close_roles(text) else None
+
+
+class LocalExerciseReader(ExerciseReader):
+    """R10b. Read the full document only once, behind a public proximity check."""
+    select_grammar=staticmethod(local_request)

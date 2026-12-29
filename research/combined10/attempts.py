@@ -44,11 +44,11 @@ def variants(text):
                 yield "sub"," ".join(w[:j]+[x]+w[j+1:])
 
 
-def positive(out):
+def positive(out,*,factory=ExerciseReader):
     records=[]
     summary=Counter()
     for seed in KEYS:
-        reader=ExerciseReader(None,ExerciseKey.demo(seed))
+        reader=factory(None,ExerciseKey.demo(seed))
         for j in range(30):
             for lang in ("en","ru"):
                 rng=np.random.default_rng([634911,seed,j])
@@ -85,10 +85,10 @@ def sample():
             yield i,k," ".join(terms)
 
 
-def negative(out):
+def negative(out,*,factory=ExerciseReader):
     by_key=[]
     for seed in KEYS:
-        reader=ExerciseReader(None,ExerciseKey.demo(seed))
+        reader=factory(None,ExerciseKey.demo(seed))
         reader.evaluate(next(sample())[2])
         hits=np.zeros((3,2),dtype=np.int64)
         ms=[]

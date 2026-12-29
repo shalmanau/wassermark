@@ -24,19 +24,19 @@ def triple(r):
     return r.detected,r.bits,r.value
 
 
-def run(folder,tok,out):
+def run(folder,tok,out,*,factory=ExerciseReader,eligible=support):
     tokens=vocabulary(tok)
     counts=defaultdict(Counter)
     changes=[]
     grammar=[]
     @lru_cache(maxsize=4)
     def create(seed):
-        return ExerciseReader(tokens,ExerciseKey.demo(seed))
+        return factory(tokens,ExerciseKey.demo(seed))
 
     def check(group,keys,text,bits=None,value=None):
         d=counts[group]
         d['documents']+=1
-        if not support(text):
+        if not eligible(text):
             return
         d["rerouted"]+=1
         for key in keys:
@@ -98,7 +98,7 @@ def run(folder,tok,out):
         current=create(seed)
         d=counts[group]
         d['documents']+=1
-        d['supported']+=int(support(text))
+        d['supported']+=int(bool(eligible(text)))
         overall=current.evaluate(text)
         for a in LEVELS:
             new=overall.decide(a)
