@@ -20,9 +20,9 @@ TITLES = {"deletion": "Удаление", "substitution": "Замена", "inser
 STATUS = {"protected": "гарантия", "failure": "есть отказ", "unknown": "не установлено"}
 
 
-def get_reader(tok, seed):
+def get_reader(tok, seed, mode="rim3"):
     key = np.random.default_rng([8, seed]).bytes(32)
-    return TrackReader(TrackRace(tok, key), mode="rim3", scale=3)
+    return TrackReader(TrackRace(tok, key), mode=mode, scale=3)
 
 
 def load_answer(model, source):
@@ -32,7 +32,7 @@ def load_answer(model, source):
     return match["text"], match["key"]
 
 
-def report(result, seq, alpha, show_all):
+def report(result, seq, alpha, show_all, critical):
     lo, hi = result.interval()
     state = STATUS[Site(-1, lo, hi).state(alpha)]
     print(f"Слов {len(seq)}, p до правки {result.clean:.7g}, порог {alpha:.6g}")
@@ -43,6 +43,8 @@ def report(result, seq, alpha, show_all):
         groups = [sum(s.state(alpha) == status for s in sites) for status in STATUS]
         print(f"{TITLES[kind]} — " + ", ".join(
             f"{name} {n}" for name, n in zip(STATUS.values(), groups, strict=True)))
+        if not (show_all or critical):
+            sites = sorted(sites, key=lambda x: -x.upper)[:1]
         for site in sites:
             state = site.state(alpha)
             if show_all or state != "protected":
@@ -59,8 +61,11 @@ def main(argv=None):
     src.add_argument("--s33", nargs=2, metavar=("MODEL", "SOURCE"),
                      help="Публичный ответ S33-G, ar/fast и индекс 0…11")
     parser.add_argument("--seed", type=int, help="Публичный номер опыта, обязателен для --file")
+    parser.add_argument("--mode", choices=("rim1", "rim3"), default="rim3",
+                        help="Заранее выберите одно правило чтения, по умолчанию rim3")
     parser.add_argument("--alpha", type=float, default=.01, help="Порог, по умолчанию 0.01")
     parser.add_argument("--verify", action="store_true", help="Повторно проверять примеры")
+    parser.add_argument("--critical", action="store_true", help="Все незащищённые и неразрешённые места")
     parser.add_argument("--all", action="store_true", help="Показать и защищённые позиции")
     parser.add_argument("--json", action="store_true", help="Значения без текста, все позиции")
     parser.add_argument("--replace", nargs=2, metavar=("INDEX", "WORD"),
@@ -90,15 +95,15 @@ def main(argv=None):
         new, = words(word)
         if new == seq[idx]:
             parser.error("После нормализации слово совпадает с исходным")
-    reader = get_reader(vocabulary(args.tokenizer), seed)
+    reader = get_reader(vocabulary(args.tokenizer), seed, args.mode)
     p = profile(reader, text, verify=args.verify)
-    data = {"seed": seed, "alpha": args.alpha, "profile": asdict(p),
+    data = {"seed": seed, "mode": args.mode, "alpha": args.alpha, "profile": asdict(p),
             "lower": p.lower, "upper": p.upper}
     if not args.json:
-        print(f"Публичный номер {seed} служит только для воспроизведения опыта.")
+        print(f"Режим {args.mode}. Публичный номер {seed} служит только для воспроизведения опыта.")
         if args.s33:
             print(text, "\n")
-        report(p, seq, args.alpha, args.all)
+        report(p, seq, args.alpha, args.all, args.critical)
     if args.replace:
         changed = seq.copy()
         changed[idx] = new
