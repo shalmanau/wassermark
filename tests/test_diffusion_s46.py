@@ -61,3 +61,61 @@ def test_lexical_projection():
     assert row[0] == reader.detect(text)
     assert row[1] == pytest.approx(gammaincc(x.n,-np.log1p(-u[:x.n]).sum()))
     assert np.all((row>=0.) & (row<=1.))
+
+
+def test_conditional_joint_lottery():
+    from research.diffusion_s46.trace import Race, conditional
+    rng = np.random.default_rng(887)
+    n = 16000
+    trial = Race(7,12,{4:.1,12:.2,32:.7})
+    e = conditional(rng,trial,[4,12,32,55],n)
+    times = np.stack([e[4]/.1,e[12]/.2,e[32]/.7])
+    assert np.all(np.argmin(times,axis=0)==1)
+    residual = np.stack([times[1],e[4]-.1*times[1],e[32]-.7*times[1],e[55]])
+    np.testing.assert_allclose(residual.mean(1),1.,atol=.04)
+    np.testing.assert_allclose(np.corrcoef(residual),np.eye(4),atol=.04)
+
+
+def test_conditional_gates():
+    from research.diffusion_s46.trace import Step, project
+    def trial(i,j,opened=True):
+        return Step(i,opened,np.array([.3,.3,.2,.2]),j,[70,71,72,73],1,.3)
+    steps = [trial(0,0),trial(2,2,False),trial(1,2),trial(3,3),trial(4,1)]
+    def projector(ids,tokens):
+        return ((1,0) if len(ids)<4 else (2,1)),([None,3,3,5] if len(ids)<4 else [None,3,3,3])
+    used, counters = project(steps,[70,72,72,73,71],projector)
+    assert counters["spent"] == counters["hidden"] == counters["invisible"] == counters["single"] == 1
+    assert used[(1,0)].target == 3 and used[(1,0)].probs == pytest.approx({3:5/7,5:2/7})
+
+
+def test_trace_order(tmp_path):
+    from research.diffusion_s46.trace import END, steps
+    path = tmp_path/"a.npz"
+    ids = np.tile(np.arange(64),(4,1))
+    ids[-1,0] = END
+    data = dict(slot=[0,2,1,3],ids=ids,chosen=[0,0,0,END],
+                logits=np.tile(-np.arange(64)*100.,(4,1)),
+                forward=np.array([1,1,2,3]),confidence=np.ones(4),
+                open=[True,False,True,True])
+    answer = dict(model="fast",seed=144,decisions=4,tokens=3,ids=[0]*3,capped=False)
+    np.savez(path,**data)
+    assert [s.slot for s in steps(path,answer)] == [0,2,1,3]
+    data["open"][1] = True
+    np.savez(path,**data)
+    with pytest.raises(ValueError,match="visibility"):
+        steps(path,answer)
+
+
+@pytest.mark.skipif("WM_TOKENIZER" not in os.environ, reason="external Qwen tokenizer")
+def test_coupled_prefix():
+    from research.diffusion_s46.trace import Race, compare, draw
+    race = TrackRace(tokenizer(os.environ["WM_TOKENIZER"]),bytes(32))
+    text = "Some animals move in groups and find food with other animals."
+    sample = layout(race,{},text)
+    used = {a:Race(i,t,{t:.5,t+1:.5}) for i,(a,t) in enumerate(sample.cells)}
+    states = draw(sample,used,np.random.default_rng(9177),64)
+    short = layout(race,{},text,9)
+    result = compare(short,sample,states)
+    assert result["aligned"]==7 and result["known_bits"]==pytest.approx(7)
+    assert result["counts"]["known_full"] == [64,0]
+    assert result["counts"]["exp"] == result["counts"]["known_exp"]
