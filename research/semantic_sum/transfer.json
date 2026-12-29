@@ -1,0 +1,998 @@
+{
+  "original_median_cpu_ms": {
+    "Full": 0.41849,
+    "Inputs": 0.279915,
+    "S16": 0.486351,
+    "Sum": 0.754899
+  },
+  "paired": {
+    "ar/direct/Sum-Full/0.001": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/direct/Sum-Full/0.01": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/direct/Sum-Inputs/0.001": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/direct/Sum-Inputs/0.01": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/direct/Sum-S16/0.001": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/direct/Sum-S16/0.01": {
+      "00": 2,
+      "11": 10
+    },
+    "ar/joined/Sum-Full/0.001": {
+      "11": 12
+    },
+    "ar/joined/Sum-Full/0.01": {
+      "11": 12
+    },
+    "ar/joined/Sum-Inputs/0.001": {
+      "11": 12
+    },
+    "ar/joined/Sum-Inputs/0.01": {
+      "11": 12
+    },
+    "ar/joined/Sum-S16/0.001": {
+      "11": 12
+    },
+    "ar/joined/Sum-S16/0.01": {
+      "11": 12
+    },
+    "fast/direct/Sum-Full/0.001": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/direct/Sum-Full/0.01": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/direct/Sum-Inputs/0.001": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/direct/Sum-Inputs/0.01": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/direct/Sum-S16/0.001": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/direct/Sum-S16/0.01": {
+      "00": 3,
+      "11": 9
+    },
+    "fast/joined/Sum-Full/0.001": {
+      "11": 12
+    },
+    "fast/joined/Sum-Full/0.01": {
+      "11": 12
+    },
+    "fast/joined/Sum-Inputs/0.001": {
+      "11": 12
+    },
+    "fast/joined/Sum-Inputs/0.01": {
+      "11": 12
+    },
+    "fast/joined/Sum-S16/0.001": {
+      "11": 12
+    },
+    "fast/joined/Sum-S16/0.01": {
+      "11": 12
+    }
+  },
+  "results": {
+    "clean/all/joined/Full/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/Full/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/Inputs/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/Inputs/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/S16/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/S16/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/Sum/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joined/Sum/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "clean/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "clean/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joined/Full/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/Full/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/Inputs/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/Inputs/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/S16/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/S16/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/Sum/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joined/Sum/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "converted/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "converted/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joined/Full/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/Full/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/Inputs/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/Inputs/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/S16/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/S16/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "crossed/all/joined/Sum/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "crossed/all/joined/Sum/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "crossed/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "crossed/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joined/Full/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/Full/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/Inputs/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/Inputs/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/S16/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/S16/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_rates/all/joined/Sum/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_rates/all/joined/Sum/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_rates/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_rates/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joined/Full/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_steps/all/joined/Full/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_steps/all/joined/Inputs/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_steps/all/joined/Inputs/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_steps/all/joined/S16/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_steps/all/joined/S16/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "omit_steps/all/joined/Sum/0.001": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_steps/all/joined/Sum/0.01": {
+      "correct": 24,
+      "n": 24
+    },
+    "omit_steps/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "omit_steps/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "original/ar/direct/Full/0.001": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/Full/0.01": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/Inputs/0.001": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/Inputs/0.01": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/S16/0.001": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/S16/0.01": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/Sum/0.001": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/direct/Sum/0.01": {
+      "correct": 10,
+      "joint": 3,
+      "n": 12,
+      "quality": 3,
+      "refused": 2
+    },
+    "original/ar/joined/Full/0.001": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/Full/0.01": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/Inputs/0.001": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/Inputs/0.01": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/S16/0.001": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/S16/0.01": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/Sum/0.001": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joined/Sum/0.01": {
+      "correct": 12,
+      "joint": 5,
+      "n": 12,
+      "quality": 5
+    },
+    "original/ar/joinedplain/Full/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/Full/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/Inputs/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/Inputs/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/S16/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/S16/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/Sum/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/joinedplain/Sum/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Full/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Full/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Inputs/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Inputs/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/S16/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/S16/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Sum/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/local16/Sum/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Full/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Full/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Inputs/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Inputs/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/S16/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/S16/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Sum/0.001": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/ar/plain/Sum/0.01": {
+      "n": 12,
+      "quality": 5,
+      "tn": 12
+    },
+    "original/fast/direct/Full/0.001": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/Full/0.01": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/Inputs/0.001": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/Inputs/0.01": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/S16/0.001": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/S16/0.01": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/Sum/0.001": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/direct/Sum/0.01": {
+      "correct": 9,
+      "joint": 4,
+      "n": 12,
+      "quality": 4,
+      "refused": 3
+    },
+    "original/fast/joined/Full/0.001": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/Full/0.01": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/Inputs/0.001": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/Inputs/0.01": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/S16/0.001": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/S16/0.01": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/Sum/0.001": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joined/Sum/0.01": {
+      "correct": 12,
+      "joint": 7,
+      "n": 12,
+      "quality": 7
+    },
+    "original/fast/joinedplain/Full/0.001": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/Full/0.01": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/Inputs/0.001": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/Inputs/0.01": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/S16/0.001": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/S16/0.01": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/Sum/0.001": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/joinedplain/Sum/0.01": {
+      "n": 12,
+      "quality": 7,
+      "tn": 12
+    },
+    "original/fast/local16/Full/0.001": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/Full/0.01": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/Inputs/0.001": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/Inputs/0.01": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/S16/0.001": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/S16/0.01": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/Sum/0.001": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/local16/Sum/0.01": {
+      "n": 12,
+      "quality": 6,
+      "tn": 12
+    },
+    "original/fast/plain/Full/0.001": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/Full/0.01": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/Inputs/0.001": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/Inputs/0.01": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/S16/0.001": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/S16/0.01": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/Sum/0.001": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "original/fast/plain/Sum/0.01": {
+      "n": 12,
+      "quality": 3,
+      "tn": 12
+    },
+    "rounded/all/joined/Full/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "rounded/all/joined/Full/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "rounded/all/joined/Inputs/0.001": {
+      "correct": 8,
+      "n": 24,
+      "refused": 16
+    },
+    "rounded/all/joined/Inputs/0.01": {
+      "correct": 8,
+      "n": 24,
+      "refused": 16
+    },
+    "rounded/all/joined/S16/0.001": {
+      "correct": 2,
+      "n": 24,
+      "refused": 22
+    },
+    "rounded/all/joined/S16/0.01": {
+      "correct": 2,
+      "n": 24,
+      "refused": 22
+    },
+    "rounded/all/joined/Sum/0.001": {
+      "correct": 2,
+      "n": 24,
+      "refused": 22
+    },
+    "rounded/all/joined/Sum/0.01": {
+      "correct": 2,
+      "n": 24,
+      "refused": 22
+    },
+    "rounded/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "rounded/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joined/Full/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/Full/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/Inputs/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/Inputs/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/S16/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/S16/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/Sum/0.001": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joined/Sum/0.01": {
+      "n": 24,
+      "refused": 24
+    },
+    "severe/all/joinedplain/Full/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/Full/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/Inputs/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/Inputs/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/S16/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/S16/0.01": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/Sum/0.001": {
+      "n": 24,
+      "tn": 24
+    },
+    "severe/all/joinedplain/Sum/0.01": {
+      "n": 24,
+      "tn": 24
+    }
+  }
+}
