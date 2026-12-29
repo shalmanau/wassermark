@@ -49,6 +49,24 @@ def tables():
     return archive
 
 
+def plus_deletion(archive):
+    """Descriptive intersection with existing deletion outcomes. One edit per trial."""
+    deletions = read("edits")
+    summary = {}
+    for a in ("0.01","0.001"):
+        count = Counter()
+        for row,d in zip(archive["details"],deletions,strict=True):
+            check(all(row[k]==d[k] for k in ("group","question","bits","strict")),"deletion order")
+            if row["passed"][a] and row["c2"][a]:
+                r = d["result"]["H"][a]
+                check(r["initial"]=="+" and len(r["delete"])==d["n"],"missing deletion")
+                if set(r["delete"])=={"+"}:
+                    count.update(dict(answers=1,strict=int(row["strict"]),
+                                      deletions=d["n"],lexical_cases=row["tested"]))
+        summary[a] = dict(count)
+    return summary
+
+
 def replay(tok, data, ballots, archive):
     src = [r for r in load(data,ballots) if r.russian and r.bits]
     lex,picks = lexicon(tok,src)
@@ -91,6 +109,7 @@ def replay(tok, data, ballots, archive):
 if __name__=="__main__":
     archive = tables()
     print(archive["summary"])
+    print("C2, C4 and any deletion",plus_deletion(archive))
     if len(sys.argv)>1:
         vocab,data,ballots,dest = map(Path,sys.argv[1:])
         cases = replay(vocabulary(vocab),data,ballots,archive)
