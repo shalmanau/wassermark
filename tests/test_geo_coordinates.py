@@ -58,3 +58,40 @@ def test_profile(profile):
         assert not reader.read(coords,alpha=1e-14).detected
         with pytest.raises(ValueError):
             reader.read(coords,alpha=0)
+
+
+def test_prespecified_map_tasks():
+    from research.geo_coordinates.blind import assignments
+    from research.geo_coordinates.score import retype
+    from research.geo_coordinates.tasks import rows,design
+    labels=design()
+    schedule=assignments()
+    assert len(labels)==72
+    assert {k for block in schedule for k in block}=={j for j,(_,t) in enumerate(labels) if t["i"]%16<4}
+    for block in schedule:
+        assert len({k%36 for k in block})==8
+    for (profile,t),row in zip(labels,rows(),strict=True):
+        points=g.extract(row["input"])
+        assert points==tuple(g.grid(profile)[0][i] for i in t["ids"])
+        if profile=="I":
+            assert g.extract(retype(row["input"]))==points
+
+
+def test_adaptive_corrects_any_single_cell_on_all_shapes():
+    # The unlabelled overlap pattern of a one-point change is determined by
+    # position, repeated/new/outsider, and hemisphere. Include both other widths.
+    for seed in (661,673):
+        author=c.CityReader(c.CityKey.demo(seed))
+        r=g.CoordinateReader(author,"A")
+        for b,v in ((0,None),(8,251),(16,64000)):
+            ids=author.encode(b,v)
+            cells=[r.points[x] for x in ids]
+            probes={*cells,(1,0)}
+            for j,(n,s,*_) in enumerate(c.TABLES):
+                for start,count in ((c.OFFSETS[j],n),(c.OFFSETS[j]+n,s)):
+                    probes.add(r.points[next(k for k in range(start,start+count) if k not in ids)])
+            for j in range(4):
+                reduced=cells[:j]+cells[j+1:]
+                for altered in [reduced]+[reduced+[z] for z in probes]:
+                    h=r.read(altered)
+                    assert (h.detected,h.bits,h.value)==(True,b,v)
