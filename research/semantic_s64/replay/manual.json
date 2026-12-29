@@ -1,0 +1,439 @@
+{
+  "counts": {
+    "tiles-ru": {
+      "n": 2,
+      "exact": 2,
+      "full": 2,
+      "full_ok": 2,
+      "sufficient": 2,
+      "translation": {
+        "correct": 2
+      },
+      "substitute": {
+        "correct": 2
+      },
+      "cross_role": {
+        "correct": 2
+      },
+      "language": [
+        2,
+        2,
+        0
+      ]
+    },
+    "tiles-en": {
+      "n": 2,
+      "exact": 2,
+      "full": 2,
+      "full_ok": 2,
+      "sufficient": 2,
+      "translation": {
+        "correct": 2
+      },
+      "substitute": {
+        "correct": 2
+      },
+      "cross_role": {
+        "correct": 2
+      },
+      "language": [
+        2,
+        2,
+        1
+      ]
+    },
+    "tiles-all": {
+      "n": 4,
+      "exact": 4,
+      "full": 4,
+      "full_ok": 4,
+      "sufficient": 4,
+      "translation": {
+        "correct": 4
+      },
+      "substitute": {
+        "correct": 4
+      },
+      "cross_role": {
+        "correct": 4
+      },
+      "language": [
+        4,
+        4,
+        1
+      ]
+    },
+    "trail-ru": {
+      "n": 2,
+      "exact": 2,
+      "full": 2,
+      "full_ok": 2,
+      "sufficient": 2,
+      "translation": {
+        "correct": 2
+      },
+      "substitute": {
+        "correct": 2
+      },
+      "cross_role": {
+        "correct": 2
+      },
+      "language": [
+        2,
+        2,
+        1
+      ]
+    },
+    "trail-en": {
+      "n": 2,
+      "exact": 1,
+      "full": 2,
+      "full_ok": 1,
+      "sufficient": 1,
+      "translation": {
+        "refusal": 1,
+        "correct": 1
+      },
+      "substitute": {
+        "refusal": 1,
+        "correct": 1
+      },
+      "cross_role": {
+        "refusal": 1,
+        "correct": 1
+      },
+      "language": [
+        2,
+        2,
+        2
+      ]
+    },
+    "trail-all": {
+      "n": 4,
+      "exact": 3,
+      "full": 4,
+      "full_ok": 3,
+      "sufficient": 3,
+      "translation": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "substitute": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "cross_role": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "language": [
+        4,
+        4,
+        3
+      ]
+    },
+    "all-ru": {
+      "n": 4,
+      "exact": 4,
+      "full": 4,
+      "full_ok": 4,
+      "sufficient": 4,
+      "translation": {
+        "correct": 4
+      },
+      "substitute": {
+        "correct": 4
+      },
+      "cross_role": {
+        "correct": 4
+      },
+      "language": [
+        4,
+        4,
+        1
+      ]
+    },
+    "all-en": {
+      "n": 4,
+      "exact": 3,
+      "full": 4,
+      "full_ok": 3,
+      "sufficient": 3,
+      "translation": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "substitute": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "cross_role": {
+        "refusal": 1,
+        "correct": 3
+      },
+      "language": [
+        4,
+        4,
+        3
+      ]
+    },
+    "all-all": {
+      "n": 8,
+      "exact": 7,
+      "full": 8,
+      "full_ok": 7,
+      "sufficient": 7,
+      "translation": {
+        "refusal": 1,
+        "correct": 7
+      },
+      "substitute": {
+        "refusal": 1,
+        "correct": 7
+      },
+      "cross_role": {
+        "refusal": 1,
+        "correct": 7
+      },
+      "language": [
+        8,
+        8,
+        4
+      ]
+    }
+  },
+  "rows": [
+    {
+      "key": "09-trail-en",
+      "theme": "trail",
+      "lang": "en",
+      "width": 64,
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "grade": "111"
+    },
+    {
+      "key": "11-trail-ru",
+      "theme": "trail",
+      "lang": "ru",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "110"
+    },
+    {
+      "key": "10-tiles-ru",
+      "theme": "tiles",
+      "lang": "ru",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "110"
+    },
+    {
+      "key": "08-tiles-en",
+      "theme": "tiles",
+      "lang": "en",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "110"
+    },
+    {
+      "key": "11-trail-en",
+      "theme": "trail",
+      "lang": "en",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "111"
+    },
+    {
+      "key": "09-trail-ru",
+      "theme": "trail",
+      "lang": "ru",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "111"
+    },
+    {
+      "key": "08-tiles-ru",
+      "theme": "tiles",
+      "lang": "ru",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "110"
+    },
+    {
+      "key": "10-tiles-en",
+      "theme": "tiles",
+      "lang": "en",
+      "width": 64,
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "grade": "111"
+    }
+  ]
+}

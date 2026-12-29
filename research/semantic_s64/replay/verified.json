@@ -1,0 +1,870 @@
+{
+  "classes": {
+    "count": 1024,
+    "total": 4294967296,
+    "minimum": 4191716,
+    "maximum": 4197052,
+    "min_volume": 73650474822178949696,
+    "max_volume": 73932101317250204608,
+    "min_log": 65.99732862915828,
+    "max_log": 66.00283472143055,
+    "n_labels": 18519084246547628289,
+    "upper_bit_count": 69.19008618299229,
+    "risk": 2.7499713149725222e-05,
+    "risk_15": 0.0014561073452818627,
+    "cold_ms": 42.85518199999999
+  },
+  "timing": {
+    "tapes_us": 63.91,
+    "three_edits_us": 106.33,
+    "read_text_us": 173.31,
+    "issue_text_us": 352.53
+  },
+  "demo": "Составьте узор для панно. В каждой строке выкладывайте фигуры группами слева направо. В верхней строке выложите пять жёлтых квадратов, четыре зелёных треугольника, два зелёных квадрата и четыре красные звезды. В следующей расположите пять синих квадратов, три жёлтых треугольника, три зелёных квадрата и четыре синих круга. Под ними поместите четыре жёлтых треугольника, четыре жёлтых треугольника, два зелёных квадрата и три зелёные звезды. В нижней строке выложите два зелёных треугольника, пять красных квадратов, четыре красных круга и четыре жёлтые звезды. Каких фигур получилось больше всего, если считать каждую отдельно?",
+  "total": {
+    "changed": 86990,
+    "role_swap": 24576,
+    "words": 5148,
+    "no_punctuation": 48
+  },
+  "trials": [
+    {
+      "key": "00-tiles-ru",
+      "width": 0,
+      "seed": 64001,
+      "solution": {
+        "counts": [
+          16,
+          16,
+          13,
+          2
+        ],
+        "winners": [
+          0,
+          1
+        ]
+      },
+      "changed": 1464,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "00-tiles-en",
+      "width": 0,
+      "seed": 64001,
+      "solution": {
+        "counts": [
+          16,
+          16,
+          13,
+          2
+        ],
+        "winners": [
+          0,
+          1
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "00-trail-ru",
+      "width": 0,
+      "seed": 64001,
+      "solution": {
+        "east": 14,
+        "north": 3,
+        "shortest": 17
+      },
+      "changed": 1978,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "00-trail-en",
+      "width": 0,
+      "seed": 64001,
+      "solution": {
+        "east": 14,
+        "north": 3,
+        "shortest": 17
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "01-tiles-ru",
+      "width": 8,
+      "seed": 64002,
+      "solution": {
+        "counts": [
+          29,
+          12,
+          13,
+          4
+        ],
+        "winners": [
+          0
+        ]
+      },
+      "changed": 1463,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "01-tiles-en",
+      "width": 8,
+      "seed": 64002,
+      "solution": {
+        "counts": [
+          29,
+          12,
+          13,
+          4
+        ],
+        "winners": [
+          0
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "01-trail-ru",
+      "width": 8,
+      "seed": 64002,
+      "solution": {
+        "east": 8,
+        "north": 16,
+        "shortest": 24
+      },
+      "changed": 1975,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "01-trail-en",
+      "width": 8,
+      "seed": 64002,
+      "solution": {
+        "east": 8,
+        "north": 16,
+        "shortest": 24
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "02-tiles-ru",
+      "width": 16,
+      "seed": 64003,
+      "solution": {
+        "counts": [
+          14,
+          16,
+          18,
+          12
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1462,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "02-tiles-en",
+      "width": 16,
+      "seed": 64003,
+      "solution": {
+        "counts": [
+          14,
+          16,
+          18,
+          12
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "02-trail-ru",
+      "width": 16,
+      "seed": 64003,
+      "solution": {
+        "east": 4,
+        "north": -4,
+        "shortest": 8
+      },
+      "changed": 1977,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "02-trail-en",
+      "width": 16,
+      "seed": 64003,
+      "solution": {
+        "east": 4,
+        "north": -4,
+        "shortest": 8
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "03-tiles-ru",
+      "width": 24,
+      "seed": 64004,
+      "solution": {
+        "counts": [
+          7,
+          8,
+          9,
+          24
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1466,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "03-tiles-en",
+      "width": 24,
+      "seed": 64004,
+      "solution": {
+        "counts": [
+          7,
+          8,
+          9,
+          24
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "03-trail-ru",
+      "width": 24,
+      "seed": 64004,
+      "solution": {
+        "east": -16,
+        "north": -2,
+        "shortest": 18
+      },
+      "changed": 1985,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "03-trail-en",
+      "width": 24,
+      "seed": 64004,
+      "solution": {
+        "east": -16,
+        "north": -2,
+        "shortest": 18
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "04-tiles-ru",
+      "width": 32,
+      "seed": 64005,
+      "solution": {
+        "counts": [
+          14,
+          15,
+          7,
+          18
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1463,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "04-tiles-en",
+      "width": 32,
+      "seed": 64005,
+      "solution": {
+        "counts": [
+          14,
+          15,
+          7,
+          18
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "04-trail-ru",
+      "width": 32,
+      "seed": 64005,
+      "solution": {
+        "east": -3,
+        "north": 7,
+        "shortest": 10
+      },
+      "changed": 1977,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "04-trail-en",
+      "width": 32,
+      "seed": 64005,
+      "solution": {
+        "east": -3,
+        "north": 7,
+        "shortest": 10
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "05-tiles-ru",
+      "width": 40,
+      "seed": 64006,
+      "solution": {
+        "counts": [
+          16,
+          12,
+          6,
+          21
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1463,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "05-tiles-en",
+      "width": 40,
+      "seed": 64006,
+      "solution": {
+        "counts": [
+          16,
+          12,
+          6,
+          21
+        ],
+        "winners": [
+          3
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "05-trail-ru",
+      "width": 40,
+      "seed": 64006,
+      "solution": {
+        "east": -9,
+        "north": 10,
+        "shortest": 19
+      },
+      "changed": 1976,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "05-trail-en",
+      "width": 40,
+      "seed": 64006,
+      "solution": {
+        "east": -9,
+        "north": 10,
+        "shortest": 19
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "06-tiles-ru",
+      "width": 48,
+      "seed": 64007,
+      "solution": {
+        "counts": [
+          26,
+          11,
+          2,
+          11
+        ],
+        "winners": [
+          0
+        ]
+      },
+      "changed": 1465,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "06-tiles-en",
+      "width": 48,
+      "seed": 64007,
+      "solution": {
+        "counts": [
+          26,
+          11,
+          2,
+          11
+        ],
+        "winners": [
+          0
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "06-trail-ru",
+      "width": 48,
+      "seed": 64007,
+      "solution": {
+        "east": 0,
+        "north": 24,
+        "shortest": 24
+      },
+      "changed": 1979,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "06-trail-en",
+      "width": 48,
+      "seed": 64007,
+      "solution": {
+        "east": 0,
+        "north": 24,
+        "shortest": 24
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "07-tiles-ru",
+      "width": 56,
+      "seed": 64008,
+      "solution": {
+        "counts": [
+          8,
+          23,
+          7,
+          14
+        ],
+        "winners": [
+          1
+        ]
+      },
+      "changed": 1463,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "07-tiles-en",
+      "width": 56,
+      "seed": 64008,
+      "solution": {
+        "counts": [
+          8,
+          23,
+          7,
+          14
+        ],
+        "winners": [
+          1
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "07-trail-ru",
+      "width": 56,
+      "seed": 64008,
+      "solution": {
+        "east": 9,
+        "north": 1,
+        "shortest": 10
+      },
+      "changed": 1975,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "07-trail-en",
+      "width": 56,
+      "seed": 64008,
+      "solution": {
+        "east": 9,
+        "north": 1,
+        "shortest": 10
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "08-tiles-ru",
+      "width": 64,
+      "seed": 64009,
+      "solution": {
+        "counts": [
+          8,
+          22,
+          17,
+          11
+        ],
+        "winners": [
+          1
+        ]
+      },
+      "changed": 1463,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "08-tiles-en",
+      "width": 64,
+      "seed": 64009,
+      "solution": {
+        "counts": [
+          8,
+          22,
+          17,
+          11
+        ],
+        "winners": [
+          1
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "08-trail-ru",
+      "width": 64,
+      "seed": 64009,
+      "solution": {
+        "east": 11,
+        "north": -9,
+        "shortest": 20
+      },
+      "changed": 1976,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "08-trail-en",
+      "width": 64,
+      "seed": 64009,
+      "solution": {
+        "east": 11,
+        "north": -9,
+        "shortest": 20
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "09-tiles-ru",
+      "width": 64,
+      "seed": 64010,
+      "solution": {
+        "counts": [
+          8,
+          14,
+          28,
+          6
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1464,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "09-tiles-en",
+      "width": 64,
+      "seed": 64010,
+      "solution": {
+        "counts": [
+          8,
+          14,
+          28,
+          6
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "09-trail-ru",
+      "width": 64,
+      "seed": 64010,
+      "solution": {
+        "east": 8,
+        "north": -20,
+        "shortest": 28
+      },
+      "changed": 1979,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "09-trail-en",
+      "width": 64,
+      "seed": 64010,
+      "solution": {
+        "east": 8,
+        "north": -20,
+        "shortest": 28
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "10-tiles-ru",
+      "width": 64,
+      "seed": 64011,
+      "solution": {
+        "counts": [
+          17,
+          17,
+          16,
+          5
+        ],
+        "winners": [
+          0,
+          1
+        ]
+      },
+      "changed": 1464,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "10-tiles-en",
+      "width": 64,
+      "seed": 64011,
+      "solution": {
+        "counts": [
+          17,
+          17,
+          16,
+          5
+        ],
+        "winners": [
+          0,
+          1
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "10-trail-ru",
+      "width": 64,
+      "seed": 64011,
+      "solution": {
+        "east": 12,
+        "north": 1,
+        "shortest": 13
+      },
+      "changed": 1976,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "10-trail-en",
+      "width": 64,
+      "seed": 64011,
+      "solution": {
+        "east": 12,
+        "north": 1,
+        "shortest": 13
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    },
+    {
+      "key": "11-tiles-ru",
+      "width": 64,
+      "seed": 64012,
+      "solution": {
+        "counts": [
+          17,
+          8,
+          22,
+          16
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1462,
+      "role_swap": 512,
+      "words": 87,
+      "no_punctuation": 1
+    },
+    {
+      "key": "11-tiles-en",
+      "width": 64,
+      "seed": 64012,
+      "solution": {
+        "counts": [
+          17,
+          8,
+          22,
+          16
+        ],
+        "winners": [
+          2
+        ]
+      },
+      "changed": 1649,
+      "role_swap": 512,
+      "words": 97,
+      "no_punctuation": 1
+    },
+    {
+      "key": "11-trail-ru",
+      "width": 64,
+      "seed": 64012,
+      "solution": {
+        "east": -8,
+        "north": -5,
+        "shortest": 13
+      },
+      "changed": 1979,
+      "role_swap": 512,
+      "words": 118,
+      "no_punctuation": 1
+    },
+    {
+      "key": "11-trail-en",
+      "width": 64,
+      "seed": 64012,
+      "solution": {
+        "east": -8,
+        "north": -5,
+        "shortest": 13
+      },
+      "changed": 2159,
+      "role_swap": 512,
+      "words": 127,
+      "no_punctuation": 1
+    }
+  ],
+  "negative": {
+    "per_book": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hits": 2,
+    "n": 98304
+  }
+}
