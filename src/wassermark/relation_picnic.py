@@ -4,6 +4,10 @@ Only the winning domain is evaluated. Never select a theme by trying keys.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import combinations, product
+from math import comb, factorial, inf, nextafter
 from functools import lru_cache
 import re
 import unicodedata
@@ -115,3 +119,157 @@ class JointGame(source.RelationGame):
         if selected is None:
             return source.RelationRead(False,None,1.,"theme",0,0,None)
         return super().decode(selected,alpha=alpha,soft=soft)
+
+# S19d. Separate the public routing decision from testing a single chosen key.
+# Actual acceptance can be smaller than the union bound if balls overlap.
+
+
+@lru_cache(maxsize=24)
+def _partial(n,k):
+    """Distribution of agreement with k known, disjoint edges."""
+    prices = {}
+    for j in range(k+1):
+        ways = sum((-1)**(t-j)*comb(t,j)*comb(k,t)*factorial(n-t)
+                   for t in range(j,k+1))
+        cost = max(0,n+k-2*j-2)
+        if ways:
+            prices[cost] = prices.get(cost,0)+ways
+    return tuple(sorted(prices.items()))
+
+
+def _is_partial(col):
+    return len(col)==len({i for i,_ in col})==len({v for _,v in col})
+
+
+@lru_cache(maxsize=128)
+def _simple_sizes(n,shape):
+    exact = {0:1}
+    for size in shape:
+        counts = {}
+        for a,b in exact.items():
+            for c,t in _partial(n,size):
+                counts[a+c] = counts.get(a+c,0)+b*t
+        exact = counts
+    total,sizes = 0,[]
+    for distance in sorted(exact):
+        total += exact[distance]
+        sizes.append((distance,total))
+    return tuple(sizes)
+
+
+def _cost_up(top,bottom):
+    val = top/bottom
+    a,b = val.as_integer_ratio()
+    return val if a*bottom>=top*b else nextafter(val,inf)
+
+
+@dataclass(frozen=True)
+class Search:
+    """Pre-key price for ONE expanded relation search at the stated alpha.
+
+    Use cost in a union allocation even if decode later refuses. A zero cost
+    means that the test cannot return any data. An exact tie in theme selection
+    never tests either theme. See research/relation_picnic/BUDGET_PLAN.md.
+    """
+    theme: str | None
+    animals: int
+    alpha: float
+    graph: source.Edges
+    cap: int
+    radius: int | None
+    volume: int
+    numerator: int
+    denominator: int
+    cost: float
+    complete: bool
+
+    def decode(self,game):
+        """Decode the same public observation. Use RelationGame or JointGame."""
+        if self.theme is None:
+            return source.RelationRead(False,None,1.,"theme",0,0,None)
+        if not self.animals:
+            return source.RelationRead(False,None,1.,"profile",0,0,None)
+        if self.complete and self.radius in (0,2,4):
+            return _complete(self,game)
+        return game.decode_edges(self.graph,animals=self.animals,alpha=self.alpha,soft=True)
+
+
+def public_search(text,alpha=.001):
+    """Choose one vocabulary, then price the largest admissible search before the key."""
+    if not 0<alpha<1:
+        raise ValueError("alpha must be between zero and one")
+    theme,selected = choose(text)
+    n,graph = source.extract(selected) if selected is not None else (0,())
+    if not n:
+        return Search(theme,0,alpha,(),0,None,0,0,1,0.,False)
+    space = factorial(n)**len(graph)
+    labels = source.count(n)
+    cap = int(Fraction(str(alpha))*space/labels)
+    partial = all(_is_partial(col) for col in graph)
+    complete = partial and all(len(col)==n for col in graph)
+    if partial:
+        sizes = _simple_sizes(n,tuple(sorted(map(len,graph))))
+    else:
+        sizes = source._volumes([source._Matching(n,c) for c in graph]).items()
+    radius,volume = None,0
+    for t,v in sizes:
+        if v>cap:
+            break
+        radius,volume = t,v
+    top = volume*labels
+    return Search(theme,n,alpha,graph,cap,radius,volume,top,space,_cost_up(top,space),complete)
+
+
+def soft_cost(text,alpha=.001):
+    """Upward-rounded public cost, including every enabled shell of the chosen theme."""
+    return public_search(text,alpha).cost
+
+
+def _changed_digits(p,multiplier,modulus,cycle):
+    seq = list(p)
+    for indices in combinations(range(len(p)),cycle):
+        for direction in range(1,cycle):
+            for i,j in enumerate(indices):
+                seq[j] = p[indices[(i+direction)%cycle]]
+            yield (source.rank(seq)*multiplier)%modulus
+        for j in indices:
+            seq[j] = p[j]
+
+
+def _complete(search,game):
+    """Exact shortcut for complete assignments and shells of distance <= 4."""
+    n,d = search.animals,len(search.graph)
+    b,size,_,inv = source._numbering(n,d)
+    goal = source.count(n)
+    mult = [pow(b,j,size)*inv%size for j in range(d)]
+    internal = [tuple(back[x] for _,x in sorted(col))
+                for back,col in zip(game._inverse[n],search.graph,strict=True)]
+    ranks = [source.rank(s) for s in internal]
+    odd = [j for j,t in enumerate(ranks) if t is None]
+    constant = (-(size//17)*inv+sum(t*m for t,m in zip(ranks,mult,strict=True)
+                                 if t is not None))%size
+    if not odd and constant<goal:
+        return source._accept(constant,n,1,0)
+    if search.radius==0 or len(odd)>2 or 2*len(odd)>search.radius:
+        return source.RelationRead(False,None,1.,"outside",n,search.volume,None)
+    if odd:
+        tier = 2*len(odd)
+        changes = [_changed_digits(internal[j],mult[j],size,2) for j in odd]
+        candidates = ((constant+sum(xs))%size for xs in product(*changes))
+    elif search.radius==4:
+        tier = 4
+        candidates = ((constant-ranks[j]*mult[j]+value)%size for j in range(d)
+                      for value in _changed_digits(internal[j],mult[j],size,3))
+    else:
+        return source.RelationRead(False,None,1.,"outside",n,search.volume,None)
+    volume = dict(_simple_sizes(n,(n,)*d))[tier]
+    first = None
+    for index in candidates:
+        if index>=goal:
+            continue
+        if first is not None:
+            return source.RelationRead(False,None,1.,"tie",n,volume,tier)
+        first = index
+    if first is None:
+        return source.RelationRead(False,None,1.,"outside",n,search.volume,None)
+    return source._accept(first,n,volume,tier)
