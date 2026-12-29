@@ -1,0 +1,714 @@
+[
+  {
+    "id": 1,
+    "paths": 285141,
+    "profiles": {
+      "letters": {
+        "possible": 45107,
+        "modulus": 67600,
+        "coverage": 0.6672633136094674,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6440259520798673,
+        "insert": 0.0,
+        "cost": 16.77992329350212,
+        "trials": {
+          "7103": 218794,
+          "7109": 214609,
+          "7121": null
+        }
+      },
+      "letters_tenth": {
+        "possible": 70721,
+        "modulus": 676000,
+        "coverage": 0.10461686390532544,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6434147782509355,
+        "insert": 0.0,
+        "cost": 17.96787375744121,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 74332,
+        "modulus": 6553600,
+        "coverage": 0.0113421630859375,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6433767707580205,
+        "insert": 0.0,
+        "cost": 18.0921541193564,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 100,
+        "modulus": 100,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6514126239805236,
+        "insert": 0.0,
+        "cost": 4.06,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 1000,
+        "modulus": 1000,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6490597524300565,
+        "insert": 0.0,
+        "cost": 7.162,
+        "trials": {}
+      }
+    },
+    "readings": {
+      "7103": {
+        "path": [
+          0,
+          5,
+          3,
+          6,
+          3,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        "n": 111,
+        "cost": 21,
+        "tests": {
+          "other": {
+            "insert": {
+              "n": 112,
+              "miss": 112
+            },
+            "delete": {
+              "n": 111,
+              "miss": 107,
+              "wrong": 4
+            },
+            "replace": {
+              "n": 111,
+              "same": 69,
+              "ok": 69,
+              "miss": 41,
+              "wrong": 1
+            }
+          },
+          "anchor": {
+            "insert": {
+              "n": 112,
+              "miss": 112
+            },
+            "delete": {
+              "n": 111,
+              "miss": 107,
+              "wrong": 4
+            },
+            "replace": {
+              "n": 111,
+              "miss": 109,
+              "wrong": 2
+            }
+          }
+        }
+      },
+      "7109": {
+        "path": [
+          0,
+          5,
+          3,
+          2,
+          1,
+          1,
+          5,
+          2,
+          0,
+          0
+        ],
+        "n": 108,
+        "cost": 21,
+        "tests": {
+          "other": {
+            "insert": {
+              "n": 109,
+              "miss": 106,
+              "wrong": 3
+            },
+            "delete": {
+              "n": 108,
+              "miss": 108
+            },
+            "replace": {
+              "n": 108,
+              "same": 68,
+              "ok": 68,
+              "wrong": 1,
+              "miss": 39
+            }
+          },
+          "anchor": {
+            "insert": {
+              "n": 109,
+              "miss": 106,
+              "wrong": 3
+            },
+            "delete": {
+              "n": 108,
+              "miss": 108
+            },
+            "replace": {
+              "n": 108,
+              "wrong": 1,
+              "miss": 107
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 2,
+    "paths": 1162509,
+    "profiles": {
+      "letters": {
+        "possible": 55071,
+        "modulus": 67600,
+        "coverage": 0.8146597633136095,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5509934758657795,
+        "insert": 0.0,
+        "cost": 15.455030778449638,
+        "trials": {
+          "7103": 220882,
+          "7109": 217630,
+          "7121": null
+        }
+      },
+      "letters_tenth": {
+        "possible": 105169,
+        "modulus": 676000,
+        "coverage": 0.15557544378698224,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5496021032433154,
+        "insert": 0.0,
+        "cost": 17.21385579400774,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 113363,
+        "modulus": 6553600,
+        "coverage": 0.017297821044921877,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5494658499496482,
+        "insert": 0.0,
+        "cost": 17.396028686608506,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 100,
+        "modulus": 100,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5584062395631167,
+        "insert": 0.0,
+        "cost": 3.85,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 1000,
+        "modulus": 1000,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.557414744638892,
+        "insert": 0.0,
+        "cost": 6.468,
+        "trials": {}
+      }
+    },
+    "readings": {
+      "7103": {
+        "path": [
+          0,
+          14,
+          1,
+          2,
+          2,
+          2,
+          1,
+          11,
+          1
+        ],
+        "n": 106,
+        "cost": 25,
+        "tests": {
+          "other": {
+            "insert": {
+              "n": 107,
+              "wrong": 1,
+              "miss": 106
+            },
+            "delete": {
+              "n": 106,
+              "miss": 106
+            },
+            "replace": {
+              "n": 106,
+              "miss": 46,
+              "same": 59,
+              "ok": 59,
+              "wrong": 1
+            }
+          },
+          "anchor": {
+            "insert": {
+              "n": 107,
+              "miss": 105,
+              "wrong": 2
+            },
+            "delete": {
+              "n": 106,
+              "miss": 106
+            },
+            "replace": {
+              "n": 106,
+              "miss": 105,
+              "wrong": 1
+            }
+          }
+        }
+      },
+      "7109": {
+        "path": [
+          0,
+          14,
+          0,
+          6,
+          2,
+          2,
+          0,
+          8,
+          0
+        ],
+        "n": 109,
+        "cost": 19,
+        "tests": {
+          "other": {
+            "insert": {
+              "n": 110,
+              "miss": 110
+            },
+            "delete": {
+              "n": 109,
+              "miss": 109
+            },
+            "replace": {
+              "n": 109,
+              "miss": 50,
+              "same": 58,
+              "ok": 58,
+              "wrong": 1
+            }
+          },
+          "anchor": {
+            "insert": {
+              "n": 110,
+              "miss": 108,
+              "wrong": 2
+            },
+            "delete": {
+              "n": 109,
+              "miss": 109
+            },
+            "replace": {
+              "n": 109,
+              "miss": 106,
+              "wrong": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 3,
+    "paths": 402232,
+    "profiles": {
+      "letters": {
+        "possible": 6576,
+        "modulus": 67600,
+        "coverage": 0.09727810650887574,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6625520491732518,
+        "insert": 0.0,
+        "cost": 14.045468369829683,
+        "trials": {
+          "7103": null,
+          "7109": null,
+          "7121": null
+        }
+      },
+      "letters_tenth": {
+        "possible": 6879,
+        "modulus": 676000,
+        "coverage": 0.01017603550295858,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6625323857347415,
+        "insert": 0.0,
+        "cost": 14.155109754324757,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 6911,
+        "modulus": 6553600,
+        "coverage": 0.001054534912109375,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6625226851808502,
+        "insert": 0.0,
+        "cost": 14.166401389089856,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 100,
+        "modulus": 100,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6673320449809669,
+        "insert": 0.0,
+        "cost": 4.52,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 999,
+        "modulus": 1000,
+        "coverage": 0.999,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.664406666128477,
+        "insert": 0.0,
+        "cost": 8.784784784784785,
+        "trials": {}
+      }
+    },
+    "readings": {}
+  },
+  {
+    "id": 4,
+    "paths": 90518,
+    "profiles": {
+      "letters": {
+        "possible": 24469,
+        "modulus": 67600,
+        "coverage": 0.3619674556213018,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6112377553608868,
+        "insert": 0.0,
+        "cost": 16.041808001961666,
+        "trials": {
+          "7103": null,
+          "7109": null,
+          "7121": null
+        }
+      },
+      "letters_tenth": {
+        "possible": 29750,
+        "modulus": 676000,
+        "coverage": 0.04400887573964497,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6118070142029266,
+        "insert": 0.0,
+        "cost": 16.546420168067225,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 30314,
+        "modulus": 6553600,
+        "coverage": 0.00462554931640625,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6118560774416585,
+        "insert": 0.0,
+        "cost": 16.589067757471796,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 100,
+        "modulus": 100,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.596147902664396,
+        "insert": 0.0,
+        "cost": 4.15,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 1000,
+        "modulus": 1000,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.6012302764832257,
+        "insert": 0.0,
+        "cost": 7.523,
+        "trials": {}
+      }
+    },
+    "readings": {}
+  },
+  {
+    "id": 5,
+    "paths": 25600,
+    "profiles": {
+      "letters": {
+        "possible": 192,
+        "modulus": 67600,
+        "coverage": 0.0028402366863905324,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.7107323133078736,
+        "insert": 0.0,
+        "cost": 8.0,
+        "trials": {
+          "7103": null,
+          "7109": null,
+          "7121": null
+        }
+      },
+      "letters_tenth": {
+        "possible": 192,
+        "modulus": 676000,
+        "coverage": 0.00028402366863905325,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.7107323133078736,
+        "insert": 0.0,
+        "cost": 8.0,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 192,
+        "modulus": 6553600,
+        "coverage": 2.9296875e-05,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.7107323133078737,
+        "insert": 0.0,
+        "cost": 8.0,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 84,
+        "modulus": 100,
+        "coverage": 0.84,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.7111425936541219,
+        "insert": 0.0,
+        "cost": 6.309523809523809,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 170,
+        "modulus": 1000,
+        "coverage": 0.17,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.7104849991814974,
+        "insert": 0.0,
+        "cost": 7.723529411764706,
+        "trials": {}
+      }
+    },
+    "readings": {}
+  },
+  {
+    "id": 6,
+    "paths": 1281392,
+    "profiles": {
+      "letters": {
+        "possible": 29549,
+        "modulus": 67600,
+        "coverage": 0.43711538461538463,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5521281825204114,
+        "insert": 0.0,
+        "cost": 14.425158211783817,
+        "trials": {
+          "7103": null,
+          "7109": null,
+          "7121": 1005476
+        }
+      },
+      "letters_tenth": {
+        "possible": 37774,
+        "modulus": 676000,
+        "coverage": 0.05587869822485207,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5518019930623616,
+        "insert": 0.0,
+        "cost": 15.003785672684916,
+        "trials": {}
+      },
+      "bytes": {
+        "possible": 38767,
+        "modulus": 6553600,
+        "coverage": 0.005915374755859375,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5517891168568341,
+        "insert": 0.0,
+        "cost": 15.059715737611887,
+        "trials": {}
+      },
+      "mark": {
+        "possible": 100,
+        "modulus": 100,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.560094691180534,
+        "insert": 0.0,
+        "cost": 3.75,
+        "trials": {}
+      },
+      "mark_tenth": {
+        "possible": 1000,
+        "modulus": 1000,
+        "coverage": 1.0,
+        "joint": 0.0,
+        "upper_joint": 0.0,
+        "given_release": 0.0,
+        "delete": 0.0,
+        "replace": 0.5578035485334337,
+        "insert": 0.0,
+        "cost": 6.603,
+        "trials": {}
+      }
+    },
+    "readings": {
+      "7121": {
+        "path": [
+          7,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        "n": 114,
+        "cost": 13,
+        "tests": {
+          "other": {
+            "insert": {
+              "n": 115,
+              "miss": 115
+            },
+            "delete": {
+              "n": 114,
+              "miss": 114
+            },
+            "replace": {
+              "n": 114,
+              "miss": 50,
+              "same": 64,
+              "ok": 64
+            }
+          },
+          "anchor": {
+            "insert": {
+              "n": 115,
+              "miss": 114,
+              "wrong": 1
+            },
+            "delete": {
+              "n": 114,
+              "miss": 114
+            },
+            "replace": {
+              "n": 114,
+              "miss": 114
+            }
+          }
+        }
+      }
+    }
+  }
+]
