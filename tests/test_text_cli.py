@@ -1,0 +1,96 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
+
+from wassermark import text_cli as cli
+from wassermark.combined import CombinedKey
+from wassermark.paired_examples import DOMAINS,key,read,select
+
+class Toy:
+    def encode(self,text,*,add_special_tokens):
+        assert not add_special_tokens
+        return SimpleNamespace(ids=[ord(c) for c in text])
+
+
+def test_languages_and_payloads():
+    for idx,domain in enumerate(DOMAINS):
+        for bits,value in [(0,None),(8,0),(8,255),(16,0),(16,65535)]:
+            k=key(2039)
+            steps=select(idx,k,bits,value)
+            for lang in ('ru','en'):
+                got=read(cli.example(domain,lang,steps),k,alpha=.001)
+                assert got.detected and (got.bits,got.value)==(bits,value)
+
+
+def test_keys_private_and_never_overwrite(tmp_path,capsys):
+    path=tmp_path/"test.wmkey"
+    cli.main(["keygen",str(path)])
+    first=path.read_bytes()
+    assert first==CombinedKey.from_bytes(first).to_bytes()
+    assert path.stat().st_mode & 0o077==0
+    with pytest.raises(SystemExit):
+        cli.main(["keygen",str(path)])
+    assert path.read_bytes()==first
+    path.chmod(0o644)
+    with pytest.raises(PermissionError):
+        cli.key_material(SimpleNamespace(key_file=path))
+    assert capsys.readouterr().out==""
+
+
+def test_retyped_and_edited_text(tmp_path,capsys,monkeypatch):
+    monkeypatch.setenv("WM_TOKENIZER","dummy")
+    monkeypatch.setattr(cli,"vocabulary",lambda _: Toy())
+    public=["--demo-key","2039"]
+    cli.main(["example","train",*public,"--value","2026"])
+    msg=capsys.readouterr()
+    assert json.loads(msg.err)["confirmed"] and "2026" not in msg.out
+    path=tmp_path/"second.txt"
+    path.write_text("For the first 30 minutes the train ran steadily at 75.6 km/h, covering "
+                    "37.8 km. Over the next 1315 seconds it travelled another 49.97 km. "
+                    "That makes 87.77 km in all.")
+    cli.main(["read",*public,str(path)])
+    got=json.loads(capsys.readouterr().out)
+    assert got["detected"] and got["bits"]==16 and got["value"]==2026
+    cli.main(["example","pump",*public])
+    marker=capsys.readouterr()
+    assert json.loads(marker.err)["confirmed"]
+    path.write_text(marker.out)
+    cli.main(["read",*public,str(path)])
+    got=json.loads(capsys.readouterr().out)
+    assert got["detected"] and got["bits"]==0 and got["value"] is None
+    cli.main(["edit",*public,"--message","парк","research/word_payload/sky.json"])
+    body=capsys.readouterr()
+    assert json.loads(body.err)["confirmed"]
+    path.write_text("Об этом часто спрашивают дети."+body.out.partition(".")[2])
+    cli.main(["read",*public,str(path)])
+    got=json.loads(capsys.readouterr().out)
+    assert got["detected"] and got["bits"]==64 and got["as_utf8"]=="парк"
+    assert got["value"]==str(int.from_bytes("парк".encode(),"big"))
+    cli.main(["order",*public,"--message","я","research/payload_wide/example.txt"])
+    item=capsys.readouterr()
+    assert json.loads(item.err)["confirmed"]
+    lines=item.out.splitlines()
+    lines[5]="Совсем другой утверждённый текст."
+    path.write_text("\n".join(lines))
+    cli.main(["read",*public,str(path)])
+    got=json.loads(capsys.readouterr().out)
+    assert got["detected"] and got["as_utf8"]=="я"
+
+
+@pytest.mark.parametrize("line", [
+    "ask --value 65536 x --models dummy","order --value -1","example train --message парк",
+    "example train --bits 8","edit --message abcdefghi","edit --bits 16 --message a",
+])
+def test_bad_arguments(line):
+    args=cli.cli().parse_args([*line.split(),"--demo-key","1"])
+    with pytest.raises(ValueError):
+        cli.payload(args)
+
+
+def test_reject_unusable_parts(tmp_path):
+    p=tmp_path/"parts.json"
+    for malformed in [[], ["A"], [[]], [[["bad"]]], [[2]], [["abc",[3,"x"]]]]:
+        p.write_text(json.dumps(malformed))
+        with pytest.raises(ValueError):
+            cli.read_parts(p)
