@@ -20,14 +20,14 @@ def classify(reader,rows,n,data):
     return 'correct' if r.detected and r.size==n and r.data==data else 'wrong' if r.detected else 'refused'
 
 
-def mixed(n,seed):
-    expanded=EventCode(EventKey.demo(seed,q=Q),version='plus')
+def mixed(n,seed,*,version="plus"):
+    expanded=EventCode(EventKey.demo(seed,q=Q),version=version)
     control=EventCode(EventKey.demo(seed))
     records=[]
     times=[]
     for s in range(max(4,rs.DIM[n]),3*n+1):
         gen=np.random.default_rng([633211,n,s,seed])
-        e=radius(n,s,'plus')
+        e=radius(n,s,version)
         counts=Counter()
         for i in range(100):
             w=int(gen.integers(n+1))
@@ -35,7 +35,7 @@ def mixed(n,seed):
             places=gen.permutation(n*3)
             edits=[(int(j),float(gen.random())) for j in places[:e]]
             shuffle=gen.permutation(n)
-            for tag,reader in (('plus',expanded),('c',control)):
+            for tag,reader in ((version,expanded),('c',control)):
                 q=reader.key.q
                 source=sum(reader.encode(msg,n=n),())
                 vals=list(source)
@@ -48,15 +48,15 @@ def mixed(n,seed):
                 rows=[rows[t] for t in shuffle]
                 start=time.process_time_ns()
                 status=classify(reader,rows,n,msg)
-                if tag=='plus':
+                if tag==version:
                     times.append((time.process_time_ns()-start)/1.e6)
                 counts[tag+"_"+status]+=1
         records.append(dict(s=s,e=e,**dict(counts)))
     return dict(n=n,seed=seed,groups=records,ms=np.percentile(times,[50,95,99]).tolist())
 
 
-def two(seed):
-    reader=EventCode(EventKey.demo(seed,q=Q),version='plus')
+def two(seed,*,version="plus"):
+    reader=EventCode(EventKey.demo(seed,q=Q),version=version)
     counts=Counter()
     for data in MESSAGES:
         rows=reader.encode(data)
@@ -68,12 +68,12 @@ def two(seed):
     return dict(seed=seed,**dict(counts))
 
 
-def texts(n,lang):
+def texts(n,lang,*,version="plus"):
     counts=Counter()
     failures=[]
     times=[]
     for k,data in enumerate((bytes(n),b'\xff'*n)):
-        reader=EventText(EventKey.demo(KEYS[k],q=Q),version='plus')
+        reader=EventText(EventKey.demo(KEYS[k],q=Q),version=version)
         rows=reader.encode(data,n=n)
         original=lex.render(rows,lang)
         clean=lex.extract(original)

@@ -119,13 +119,13 @@ def extract(text,*,lexicon=None):
 
 class EventText(EventCode):
     def write(self,data=None,*,lang="ru",n=None):
-        if self.version=="plus":
+        if self.version in ("plus","insert"):
             from .event_extra import render as extended_render
             return extended_render(self.encode(data,n=n),lang)
         return render(self.encode(data,n=n),lang)
 
     def detect(self,text,*,alpha=.001):
-        if self.version=="plus":
+        if self.version in ("plus","insert"):
             from .event_extra import extract as extended_extract
             return self.read(extended_extract(text),alpha=alpha)
         return self.read(extract(text),alpha=alpha)

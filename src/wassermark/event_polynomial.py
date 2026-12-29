@@ -7,6 +7,7 @@ research/aligned_entities/DECODE.md for unique decoding with missing rows.
 from functools import lru_cache
 
 PRIME=(0,0,79,53,37,31,23,23,23)
+INSERT_PRIME=(0,0,41,29,*PRIME[4:])
 DIM=(0,0,3,5,7,9,11,13,16)
 SIZES=tuple((256**(n+1)-1)//255 for n in range(9))
 
@@ -32,24 +33,24 @@ def interpolate(points,p):
     return tuple(a)
 
 
-def word(f,n):
-    p=PRIME[n]
+def word(f,n,fields=PRIME):
+    p=fields[n]
     if n==8:
         return tuple(evaluate(f,t,p) for t in range(23))+(f[-1],)
     return tuple(evaluate(f,t,p) for t in range(3*n))
 
 
-def encode(n,slot):
+def encode(n,slot,fields=PRIME):
     if not 2<=n<=8 or not 0<=slot<SIZES[n]:
         raise ValueError("Invalid event slot")
     digit=[]
     for _ in range(DIM[n]):
-        slot,a=divmod(slot,18 if n==8 else PRIME[n])
+        slot,a=divmod(slot,18 if n==8 else fields[n])
         digit.append(a)
     if slot:
         raise ArithmeticError("Message is too long")
     f=interpolate(list(enumerate(digit)),23) if n==8 else digit
-    return word(f,n)
+    return word(f,n,fields)
 
 
 def _solution(rows,p):
@@ -115,9 +116,9 @@ def _finite(points,k,p):
     return tuple(f)
 
 
-def recover(n,votes):
+def recover(n,votes,fields=PRIME):
     """All valid slot candidates after dropping all conflicting coordinate votes."""
-    p=PRIME[n]
+    p=fields[n]
     k=DIM[n]
     points=[]
     high=None
@@ -141,7 +142,7 @@ def recover(n,votes):
         possible.append(f)
     result=[]
     for f in possible:
-        ys=word(f,n)
+        ys=word(f,n,fields)
         digits,base=(ys[:16],18) if n==8 else (f,p)
         if max(digits)>=base:
             continue

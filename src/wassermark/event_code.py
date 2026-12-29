@@ -6,6 +6,7 @@ It checks visible links, not the truth of the text. Reading is a single test.
 from dataclasses import dataclass,field
 from fractions import Fraction
 from functools import lru_cache
+from itertools import combinations
 import math
 from operator import index
 import secrets
@@ -20,6 +21,14 @@ INITIAL=((),(),("01","01"),("120","201"),("1032","1023"),("42310","12043"),
          ("041235","342510"),("1462053","0132645"),("72143506","12560437"))
 ROBUST=((),(),("01","01"),("120","201"),("0123","0123"),("24013","13240"),
         ("031452","540132"),("4615320","6205314"),("64752103","34702156"))
+
+
+def _fields(version):
+    return rs.INSERT_PRIME if version=="insert" else rs.PRIME
+
+
+def _alphabet(version):
+    return EXTENDED if version in ("plus","insert") else Q
 
 
 def _int(x):
@@ -81,19 +90,25 @@ def extract_bytes(slot):
 @lru_cache(maxsize=32)
 def intervals(n,version):
     """First and last (exclusive) hidden indices in each evaluation position."""
-    if version=="plus" and n==2:
-        return ((0,79),)*3+((108,187),)*3
+    p=_fields(version)[n]
+    if version in ("plus","insert") and n==2:
+        return ((0,p),)*3+((EXTENDED-p,EXTENDED),)*3
     scheme=INITIAL if version=="b" else ROBUST
+    ranks=scheme[n]
+    offset=0
+    if version=="insert" and n==4:
+        ranks=("2103","3012")
+        offset=26
     block=[None]*(3*n)
-    for a,order in enumerate((range(n),*scheme[n])):
+    for a,order in enumerate((range(n),*ranks)):
         rank=list(map(int,order))
-        pos=0
+        pos=offset
         for j in sorted(range(n),key=rank.__getitem__):
             t=3*j+a
-            width=18 if n==8 and t<16 else rs.PRIME[n]
+            width=18 if n==8 and t<16 else p
             block[t]=(pos,pos+width)
             pos+=width
-        if pos>Q:
+        if pos>_alphabet(version):
             raise ArithmeticError("Dictionary too short for code")
     return tuple(block)
 
@@ -108,16 +123,17 @@ def radius(n,s,version):
 
 def _price(n,r,s,e,version):
     t=s-e
-    q,bound=(EXTENDED,r) if version=="plus" else (Q,n)
+    q=_alphabet(version)
+    bound=r if q==EXTENDED else n
     u,v=divmod(t,bound)
     denominator=math.perm(q,bound)**u*math.perm(q,v)
     return Fraction(rs.SIZES[n]*math.perm(n,r)*math.comb(s,e),denominator)
 
 
 @lru_cache(maxsize=1024)
-def plan(r,s,version="c",fixed=None):
+def _ordinary(r,s,version="c",fixed=None):
     """Only public shape parameters. There is no key-dependent model selection."""
-    if version not in ("a","b","c","plus"):
+    if version not in ("a","b","c","plus","insert"):
         raise ValueError("Unknown event version")
     if version=="a":
         if fixed not in (2,None):
@@ -126,7 +142,7 @@ def plan(r,s,version="c",fixed=None):
     if fixed is not None and fixed not in range(2,9):
         raise ValueError("Choose 2 to 8 events")
     if not 1<=r<=8 or not r<=s<=3*r:
-        return (),0.
+        return (),Fraction()
     options=[]
     fee=Fraction(0)
     for n in (range(2,9) if fixed is None else (fixed,)):
@@ -136,7 +152,39 @@ def plan(r,s,version="c",fixed=None):
         if e>=0:
             fee+=_price(n,r,s,e,version)
             options.append((n,e))
-    return tuple(options),math.nextafter(float(fee),math.inf) if fee else 0.
+    return tuple(options),fee
+
+
+def _up(fee):
+    return math.nextafter(float(fee),math.inf) if fee else 0.
+
+
+def plan(r,s,version="c",fixed=None):
+    """Ordinary observations only. For S26b also charge for subset tests via full_plan."""
+    options,fee=_ordinary(r,s,version,fixed)
+    return options,_up(fee)
+
+
+@lru_cache(maxsize=1024)
+def full_plan(r,s,f,version="insert",fixed=None):
+    """Charge before looking at values for all ordinary and all complete-row tests."""
+    if not 0<=f<=r or not r+2*f<=s<=2*r+f:
+        raise ValueError("Invalid event shape")
+    options,fee=_ordinary(r,s,version,fixed)
+    extra=[]
+    if version=="insert":
+        for n in range(2,9):
+            if fixed is not None and fixed!=n:
+                continue
+            if n<r and n<=f<=n+(3*n-rs.DIM[n])//3:
+                extra.append(n)
+                fee+=Fraction(math.perm(f,n)*rs.SIZES[n],math.perm(EXTENDED,n)**3)
+    return options,tuple(extra),_up(fee)
+
+
+def shape(observed):
+    counts=[sum(x is not None for x in row) for row in observed]
+    return len(counts),sum(counts),counts.count(3)
 
 
 def agreement(rows,word):
@@ -194,7 +242,7 @@ class EventCode:
     def __init__(self,key,*,version="c",fixed=None):
         if not isinstance(key,EventKey):
             raise ValueError("Expected EventKey")
-        if key.q!=(EXTENDED if version=="plus" else Q):
+        if key.q!=_alphabet(version):
             raise ValueError("Key and event profile have different dictionary sizes")
         self.version=version
         self.fixed=None if fixed is None else _int(fixed)
@@ -216,7 +264,7 @@ class EventCode:
         n=_int(n)
         if not 2<=n<=8 or fixed is not None and n!=fixed:
             raise ValueError("Incorrect number of events")
-        poly=rs.encode(n,slot)
+        poly=rs.encode(n,slot,_fields(self.version))
         ids=[self.key.permutations[t%3][a+poly[t]]
              for t,(a,_) in enumerate(intervals(n,self.version))]
         return tuple(tuple(ids[t:t+3]) for t in range(0,len(ids),3))
@@ -239,7 +287,7 @@ class EventCode:
             rows.append(votes)
         for t in collided:
             symbols[t]=None
-        for slot,poly in rs.recover(n,symbols):
+        for slot,poly in rs.recover(n,symbols,_fields(self.version)):
             d=s-agreement(rows,poly)
             if d<=e:
                 yield slot,d
@@ -248,14 +296,21 @@ class EventCode:
         if not 0<alpha<1:
             raise ValueError("Invalid level")
         observed=_check(rows,self.key.q)
-        s=sum(x is not None for row in observed for x in row)
-        options,cost=plan(len(observed),s,self.version,self.fixed)
-        if not options or cost>alpha:
+        r,s,f=shape(observed)
+        options,extra,cost=full_plan(r,s,f,self.version,self.fixed)
+        if not (options or extra) or cost>alpha:
             return EventResult(False,0,None,1.,"insufficient",s)
-        hits=[(n,slot,d) for n,e in options for slot,d in self._read(observed,n,s,e)]
+        hits={(n,slot):d for n,e in options for slot,d in self._read(observed,n,s,e)}
+        if extra:
+            complete=tuple(row for row in observed if None not in row)
+            for n in extra:
+                for subset in combinations(complete,n):
+                    for slot,d in self._read(subset,n,3*n,0):
+                        # Repeated inputs can witness the very same answer.
+                        hits[n,slot]=d
         if len(hits)!=1:
             return EventResult(False,0,None,1.,"conflict" if hits else "outside",s)
-        n,slot,d=hits[0]
+        (n,slot),d=next(iter(hits.items()))
         data=extract_bytes(slot)
         value=None if data is None else int.from_bytes(data,"big")
         return EventResult(True,8*len(data or b""),value,cost,
