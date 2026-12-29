@@ -1,0 +1,10346 @@
+{
+  "passed": true,
+  "retention": true,
+  "issued": 46,
+  "overlap": 0,
+  "changed": 14,
+  "realized": {
+    "0": 17,
+    "1": 14,
+    "2": 15
+  },
+  "languages": {
+    "en-ru": {
+      "sent": 46,
+      "counts": {
+        "base": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 41,
+            "refusal": 5,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 42,
+            "refusal": 4,
+            "unavailable": 2
+          },
+          "avg_words": 12.804347826086957,
+          "by_bits": [
+            15,
+            10,
+            16
+          ],
+          "primary_ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "quality": 36,
+          "quality_ci": [
+            0.6040406899728815,
+            0.8636277225794199
+          ],
+          "joint": 32,
+          "joint_ci": [
+            0.5158916795538282,
+            0.7960402644190009
+          ],
+          "styles": [
+            {
+              "n": 18,
+              "quality": 13,
+              "correct": 15,
+              "joint": 11
+            },
+            {
+              "n": 15,
+              "quality": 10,
+              "correct": 12,
+              "joint": 9
+            },
+            {
+              "n": 15,
+              "quality": 13,
+              "correct": 14,
+              "joint": 12
+            }
+          ]
+        },
+        "syntax": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 40,
+            "refusal": 6,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 44,
+            "refusal": 2,
+            "unavailable": 2
+          },
+          "avg_words": 13.0,
+          "by_bits": [
+            14,
+            11,
+            15
+          ],
+          "primary_ci": [
+            0.6977775864701198,
+            0.9251891396004068
+          ]
+        },
+        "full": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 42,
+            "refusal": 4,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 45,
+            "unavailable": 2,
+            "refusal": 1
+          },
+          "avg_words": 13.08695652173913,
+          "by_bits": [
+            14,
+            13,
+            15
+          ],
+          "primary_ci": [
+            0.7475394913580472,
+            0.9527162395788205
+          ],
+          "quality": 44,
+          "quality_ci": [
+            0.8001719858006181,
+            0.9768265048632391
+          ],
+          "joint": 40,
+          "joint_ci": [
+            0.6977775864701198,
+            0.9251891396004068
+          ],
+          "styles": [
+            {
+              "n": 18,
+              "quality": 18,
+              "correct": 15,
+              "joint": 15
+            },
+            {
+              "n": 15,
+              "quality": 11,
+              "correct": 12,
+              "joint": 10
+            },
+            {
+              "n": 15,
+              "quality": 15,
+              "correct": 15,
+              "joint": 15
+            }
+          ]
+        },
+        "six": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 33,
+            "refusal": 13,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 45,
+            "unavailable": 2,
+            "refusal": 1
+          },
+          "avg_words": 13.08695652173913,
+          "by_bits": [
+            12,
+            9,
+            12
+          ],
+          "primary_ci": [
+            0.5374864218941467,
+            0.8134037169039876
+          ]
+        }
+      },
+      "paired": {
+        "loss": 2,
+        "gain": 10,
+        "p": 0.03857421875,
+        "bonferroni": 0.0771484375
+      },
+      "gates": {
+        "coverage": true,
+        "quality": true,
+        "own": true,
+        "transfer": true,
+        "no_wrong": true,
+        "joint": true,
+        "retention": true,
+        "style": true
+      }
+    },
+    "ru-en": {
+      "sent": 46,
+      "counts": {
+        "base": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 43,
+            "refusal": 3,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 44,
+            "refusal": 2,
+            "unavailable": 2
+          },
+          "avg_words": 9.0,
+          "by_bits": [
+            14,
+            14,
+            15
+          ],
+          "primary_ci": [
+            0.7734223387162359,
+            0.9653018778789275
+          ],
+          "quality": 35,
+          "quality_ci": [
+            0.5815436346738113,
+            0.8472181313917835
+          ],
+          "joint": 32,
+          "joint_ci": [
+            0.5158916795538282,
+            0.7960402644190009
+          ],
+          "styles": [
+            {
+              "n": 18,
+              "quality": 13,
+              "correct": 18,
+              "joint": 13
+            },
+            {
+              "n": 15,
+              "quality": 9,
+              "correct": 11,
+              "joint": 7
+            },
+            {
+              "n": 15,
+              "quality": 13,
+              "correct": 14,
+              "joint": 12
+            }
+          ]
+        },
+        "syntax": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 44,
+            "refusal": 2,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 45,
+            "refusal": 1,
+            "unavailable": 2
+          },
+          "avg_words": 9.130434782608695,
+          "by_bits": [
+            15,
+            14,
+            15
+          ],
+          "primary_ci": [
+            0.8001719858006181,
+            0.9768265048632391
+          ]
+        },
+        "full": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 44,
+            "refusal": 2,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 45,
+            "refusal": 1,
+            "unavailable": 2
+          },
+          "avg_words": 9.173913043478262,
+          "by_bits": [
+            15,
+            14,
+            15
+          ],
+          "primary_ci": [
+            0.8001719858006181,
+            0.9768265048632391
+          ],
+          "quality": 43,
+          "quality_ci": [
+            0.7734223387162359,
+            0.9653018778789275
+          ],
+          "joint": 41,
+          "joint_ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "styles": [
+            {
+              "n": 18,
+              "quality": 17,
+              "correct": 18,
+              "joint": 17
+            },
+            {
+              "n": 15,
+              "quality": 11,
+              "correct": 12,
+              "joint": 10
+            },
+            {
+              "n": 15,
+              "quality": 15,
+              "correct": 14,
+              "joint": 14
+            }
+          ]
+        },
+        "six": {
+          "before": {
+            "correct": 46,
+            "unavailable": 2
+          },
+          "primary": {
+            "correct": 40,
+            "refusal": 6,
+            "unavailable": 2
+          },
+          "secondary": {
+            "correct": 45,
+            "refusal": 1,
+            "unavailable": 2
+          },
+          "avg_words": 9.173913043478262,
+          "by_bits": [
+            13,
+            14,
+            13
+          ],
+          "primary_ci": [
+            0.6977775864701198,
+            0.9251891396004068
+          ]
+        }
+      },
+      "paired": {
+        "loss": 1,
+        "gain": 10,
+        "p": 0.01171875,
+        "bonferroni": 0.0234375
+      },
+      "gates": {
+        "coverage": true,
+        "quality": true,
+        "own": true,
+        "transfer": true,
+        "no_wrong": true,
+        "joint": true,
+        "retention": true,
+        "style": true
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": 0,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 1,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 2,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 5,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 6,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 15,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 15,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 15,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 7,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 8,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 9,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 13,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 14,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 15,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 16,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 17,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 18,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 19,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 20,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 21,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 22,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 23,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 24,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 25,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 26,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 27,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 28,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 29,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 30,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 31,
+      "lang": "en",
+      "issued": false,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "syntax": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      },
+      "full": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "six": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      }
+    },
+    {
+      "id": 32,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 33,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 34,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 35,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 36,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 37,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal"
+      }
+    },
+    {
+      "id": 38,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 39,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 12,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 40,
+      "lang": "en",
+      "issued": false,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "syntax": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      },
+      "full": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "six": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      }
+    },
+    {
+      "id": 41,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 16,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 42,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 43,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 44,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 45,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 46,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 47,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 13,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 0,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 1,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 2,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 3,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 4,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 5,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 6,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 7,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 8,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 9,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 11,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 12,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal"
+      }
+    },
+    {
+      "id": 13,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 14,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 15,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 16,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 17,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 18,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 19,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 20,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 21,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 22,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 23,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 24,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 25,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 26,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 27,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 28,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 29,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 30,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 31,
+      "lang": "ru",
+      "issued": false,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "syntax": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      },
+      "full": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "six": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      }
+    },
+    {
+      "id": 32,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 33,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 34,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 35,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 36,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 37,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 38,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "101",
+        "joint": false
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 39,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "refusal",
+        "secondary": "refusal",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 40,
+      "lang": "ru",
+      "issued": false,
+      "bits": 8,
+      "style": 1,
+      "base": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "syntax": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      },
+      "full": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable",
+        "joint": false
+      },
+      "six": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "before": "unavailable"
+      }
+    },
+    {
+      "id": 41,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 1,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 11,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 42,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 43,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 44,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 2,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "primary": "refusal",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 45,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 46,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    },
+    {
+      "id": 47,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "style": 0,
+      "base": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "001",
+        "joint": false
+      },
+      "syntax": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      },
+      "full": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct",
+        "grade": "111",
+        "joint": true
+      },
+      "six": {
+        "words": 9,
+        "before": "correct",
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "primary": "correct",
+        "secondary": "correct"
+      }
+    }
+  ]
+}
