@@ -1,0 +1,9556 @@
+{
+  "summary": {
+    "example_ms": [
+      0.008623,
+      0.011818
+    ],
+    "read_ms": {
+      "s29": [
+        0.41428,
+        0.692525
+      ],
+      "r9b": [
+        0.412636,
+        0.677053
+      ]
+    },
+    "s29": {
+      "ar": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              8,
+              12,
+              14
+            ],
+            "strict": 6,
+            "joint": 6,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 15,
+            "del_all": 15,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 84.5625,
+            "generated_tokens": 1788,
+            "seconds": 118.23044789300008
+          },
+          "control": {
+            "rubric": [
+              5,
+              9,
+              13
+            ],
+            "strict": 4,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 85.875,
+            "generated_tokens": 1805,
+            "seconds": 119.35890324500008
+          },
+          "calc": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          },
+          "neutral": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 1,
+          "loss": 4,
+          "p": 0.375,
+          "adjusted": 0.75
+        },
+        "gate": false
+      },
+      "fast": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              4,
+              13,
+              6
+            ],
+            "strict": 2,
+            "joint": 2,
+            "original": {
+              "correct": 15,
+              "miss": 1
+            },
+            "numbers": {
+              "correct": 15,
+              "miss": 1
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 1,
+            "mean_words": 105.5625,
+            "generated_tokens": 2189,
+            "seconds": 133.20987599000023
+          },
+          "control": {
+            "rubric": [
+              2,
+              8,
+              2
+            ],
+            "strict": 0,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 10,
+            "del_all": 10,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 2,
+            "mean_words": 96.8125,
+            "generated_tokens": 1996,
+            "seconds": 122.5551053710002
+          },
+          "calc": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          },
+          "neutral": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 2,
+          "loss": 1,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "gate": false
+      }
+    },
+    "r9b_001": {
+      "ar": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              8,
+              12,
+              14
+            ],
+            "strict": 6,
+            "joint": 6,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 15,
+            "del_all": 15,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 84.5625,
+            "generated_tokens": 1788,
+            "seconds": 118.23044789300008
+          },
+          "control": {
+            "rubric": [
+              5,
+              9,
+              13
+            ],
+            "strict": 4,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 85.875,
+            "generated_tokens": 1805,
+            "seconds": 119.35890324500008
+          },
+          "calc": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          },
+          "neutral": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 1,
+          "loss": 4,
+          "p": 0.375,
+          "adjusted": 0.75
+        },
+        "gate": false
+      },
+      "fast": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              4,
+              13,
+              6
+            ],
+            "strict": 2,
+            "joint": 2,
+            "original": {
+              "correct": 15,
+              "miss": 1
+            },
+            "numbers": {
+              "correct": 15,
+              "miss": 1
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 1,
+            "mean_words": 105.5625,
+            "generated_tokens": 2189,
+            "seconds": 133.20987599000023
+          },
+          "control": {
+            "rubric": [
+              2,
+              8,
+              2
+            ],
+            "strict": 0,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 10,
+            "del_all": 10,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 2,
+            "mean_words": 96.8125,
+            "generated_tokens": 1996,
+            "seconds": 122.5551053710002
+          },
+          "calc": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          },
+          "neutral": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 2,
+          "loss": 1,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "gate": false
+      }
+    },
+    "r9b_01": {
+      "ar": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              8,
+              12,
+              14
+            ],
+            "strict": 6,
+            "joint": 6,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 15,
+            "del_all": 15,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 84.5625,
+            "generated_tokens": 1788,
+            "seconds": 118.23044789300008
+          },
+          "control": {
+            "rubric": [
+              5,
+              9,
+              13
+            ],
+            "strict": 4,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 85.875,
+            "generated_tokens": 1805,
+            "seconds": 119.35890324500008
+          },
+          "calc": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          },
+          "neutral": {
+            "rubric": [
+              4,
+              16,
+              14
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 98.4375,
+            "generated_tokens": 1064,
+            "seconds": 69.76258958099993
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 1,
+          "loss": 4,
+          "p": 0.375,
+          "adjusted": 0.75
+        },
+        "gate": false
+      },
+      "fast": {
+        "groups": {
+          "direct": {
+            "rubric": [
+              4,
+              13,
+              6
+            ],
+            "strict": 2,
+            "joint": 2,
+            "original": {
+              "correct": 15,
+              "miss": 1
+            },
+            "numbers": {
+              "correct": 15,
+              "miss": 1
+            },
+            "sub_all": 14,
+            "del_all": 14,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 1,
+            "mean_words": 105.5625,
+            "generated_tokens": 2189,
+            "seconds": 133.20987599000023
+          },
+          "control": {
+            "rubric": [
+              2,
+              8,
+              2
+            ],
+            "strict": 0,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 10,
+            "del_all": 10,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "absent": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 2,
+            "mean_words": 96.8125,
+            "generated_tokens": 1996,
+            "seconds": 122.5551053710002
+          },
+          "calc": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 3,
+            "original": {
+              "correct": 16
+            },
+            "numbers": {
+              "correct": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "miss": 16
+            },
+            "core": {
+              "miss": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          },
+          "neutral": {
+            "rubric": [
+              3,
+              16,
+              12
+            ],
+            "strict": 3,
+            "joint": 0,
+            "original": {
+              "quiet": 16
+            },
+            "numbers": {
+              "quiet": 16
+            },
+            "sub_all": 16,
+            "del_all": 16,
+            "del3": {
+              "quiet": 16
+            },
+            "core": {
+              "quiet": 16
+            },
+            "wrong": [],
+            "false": [],
+            "capped": 0,
+            "mean_words": 106.8125,
+            "generated_tokens": 1215,
+            "seconds": 82.52597837699989
+          }
+        },
+        "quality": {
+          "gain": 0,
+          "loss": 0,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "test": {
+          "gain": 2,
+          "loss": 1,
+          "p": 1.0,
+          "adjusted": 1.0
+        },
+        "gate": false
+      }
+    }
+  },
+  "documents": [
+    {
+      "i": 0,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 90,
+      "tokens": 116,
+      "capped": false,
+      "seconds": 7.622427017000007,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 71,
+      "tokens": 104,
+      "capped": false,
+      "seconds": 6.850873717000013,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 110,
+      "tokens": 81,
+      "capped": false,
+      "seconds": 5.299718842999994,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 110,
+      "tokens": 81,
+      "capped": false,
+      "seconds": 5.299718842999994,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "011",
+      "words": 81,
+      "tokens": 101,
+      "capped": false,
+      "seconds": 6.362946517999944,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "fast",
+      "arm": "control",
+      "rating": "001",
+      "words": 84,
+      "tokens": 109,
+      "capped": false,
+      "seconds": 7.112908335000043,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 112,
+      "tokens": 84,
+      "capped": false,
+      "seconds": 5.728014360999964,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 112,
+      "tokens": 84,
+      "capped": false,
+      "seconds": 5.728014360999964,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "001",
+      "words": 75,
+      "tokens": 99,
+      "capped": false,
+      "seconds": 6.530122099999971,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "ar",
+      "arm": "control",
+      "rating": "111",
+      "words": 76,
+      "tokens": 95,
+      "capped": false,
+      "seconds": 6.269740906999971,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 96,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.114602591999983,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 96,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.114602591999983,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "000",
+      "words": 119,
+      "tokens": 156,
+      "capped": false,
+      "seconds": 9.696509155000058,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "del0": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "sub1": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "del1": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "sub3": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "del3": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 87,
+      "tokens": 109,
+      "capped": false,
+      "seconds": 6.865404125000055,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "010",
+      "words": 110,
+      "tokens": 79,
+      "capped": false,
+      "seconds": 5.317139986000029,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "010",
+      "words": 110,
+      "tokens": 79,
+      "capped": false,
+      "seconds": 5.317139986000029,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "001",
+      "words": 88,
+      "tokens": 119,
+      "capped": false,
+      "seconds": 7.87702638899998,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "ar",
+      "arm": "control",
+      "rating": "101",
+      "words": 84,
+      "tokens": 106,
+      "capped": false,
+      "seconds": 7.0106571919999965,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 94,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.006420925999976,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 94,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.006420925999976,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "110",
+      "words": 155,
+      "tokens": 192,
+      "capped": true,
+      "seconds": 11.220143816000018,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 98,
+      "tokens": 123,
+      "capped": false,
+      "seconds": 7.438177526000004,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 104,
+      "tokens": 75,
+      "capped": false,
+      "seconds": 4.739810749999947,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 104,
+      "tokens": 75,
+      "capped": false,
+      "seconds": 4.739810749999947,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 83,
+      "tokens": 109,
+      "capped": false,
+      "seconds": 7.220117774000016,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "ar",
+      "arm": "control",
+      "rating": "011",
+      "words": 89,
+      "tokens": 116,
+      "capped": false,
+      "seconds": 7.672048650999955,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "010",
+      "words": 113,
+      "tokens": 80,
+      "capped": false,
+      "seconds": 5.229185503999986,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "010",
+      "words": 113,
+      "tokens": 80,
+      "capped": false,
+      "seconds": 5.229185503999986,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "000",
+      "words": 112,
+      "tokens": 150,
+      "capped": false,
+      "seconds": 10.369224515000042,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 93,
+      "tokens": 123,
+      "capped": false,
+      "seconds": 7.8249002930000415,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 115,
+      "tokens": 87,
+      "capped": false,
+      "seconds": 6.3545986359999915,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 115,
+      "tokens": 87,
+      "capped": false,
+      "seconds": 6.3545986359999915,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "001",
+      "words": 96,
+      "tokens": 119,
+      "capped": false,
+      "seconds": 7.863781272999972,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "ar",
+      "arm": "control",
+      "rating": "010",
+      "words": 71,
+      "tokens": 96,
+      "capped": false,
+      "seconds": 6.365305140000032,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 94,
+      "tokens": 59,
+      "capped": false,
+      "seconds": 3.875926818000039,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 94,
+      "tokens": 59,
+      "capped": false,
+      "seconds": 3.875926818000039,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "011",
+      "words": 78,
+      "tokens": 100,
+      "capped": false,
+      "seconds": 5.949972580000008,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 70,
+      "tokens": 95,
+      "capped": false,
+      "seconds": 6.189771636999922,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 102,
+      "tokens": 66,
+      "capped": false,
+      "seconds": 4.656120731999977,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 102,
+      "tokens": 66,
+      "capped": false,
+      "seconds": 4.656120731999977,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 72,
+      "tokens": 91,
+      "capped": false,
+      "seconds": 6.03343860199999,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 83,
+      "tokens": 103,
+      "capped": false,
+      "seconds": 6.815694166000014,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 95,
+      "tokens": 59,
+      "capped": false,
+      "seconds": 3.875510104,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 95,
+      "tokens": 59,
+      "capped": false,
+      "seconds": 3.875510104,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "011",
+      "words": 100,
+      "tokens": 130,
+      "capped": false,
+      "seconds": 7.601235395999993,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 66,
+      "tokens": 86,
+      "capped": false,
+      "seconds": 6.014839070999983,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 109,
+      "tokens": 80,
+      "capped": false,
+      "seconds": 4.919239883999921,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 109,
+      "tokens": 80,
+      "capped": false,
+      "seconds": 4.919239883999921,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "110",
+      "words": 78,
+      "tokens": 105,
+      "capped": false,
+      "seconds": 6.942543605000026,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "ar",
+      "arm": "control",
+      "rating": "011",
+      "words": 88,
+      "tokens": 116,
+      "capped": false,
+      "seconds": 7.6707604339999875,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 84,
+      "tokens": 48,
+      "capped": false,
+      "seconds": 3.1667338660000155,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 84,
+      "tokens": 48,
+      "capped": false,
+      "seconds": 3.1667338660000155,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "010",
+      "words": 99,
+      "tokens": 134,
+      "capped": false,
+      "seconds": 8.001389788999973,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 73,
+      "tokens": 98,
+      "capped": false,
+      "seconds": 6.1906765270000506,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 94,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.570460795000031,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 94,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.570460795000031,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "110",
+      "words": 91,
+      "tokens": 114,
+      "capped": false,
+      "seconds": 7.538919054000019,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "ar",
+      "arm": "control",
+      "rating": "010",
+      "words": 92,
+      "tokens": 127,
+      "capped": false,
+      "seconds": 8.40042710900002,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 103,
+      "tokens": 70,
+      "capped": false,
+      "seconds": 4.581611155000019,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 103,
+      "tokens": 70,
+      "capped": false,
+      "seconds": 4.581611155000019,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "000",
+      "words": 127,
+      "tokens": 150,
+      "capped": false,
+      "seconds": 8.502396127999987,
+      "samples": {
+        "original": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "numbers": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 80,
+      "tokens": 102,
+      "capped": false,
+      "seconds": 6.67784051700005,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "111",
+      "words": 102,
+      "tokens": 68,
+      "capped": false,
+      "seconds": 4.5703476090000095,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 102,
+      "tokens": 68,
+      "capped": false,
+      "seconds": 4.5703476090000095,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "001",
+      "words": 113,
+      "tokens": 141,
+      "capped": false,
+      "seconds": 9.30293843600009,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "ar",
+      "arm": "control",
+      "rating": "111",
+      "words": 87,
+      "tokens": 121,
+      "capped": false,
+      "seconds": 7.995915400000058,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 96,
+      "tokens": 64,
+      "capped": false,
+      "seconds": 4.198392370999954,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 96,
+      "tokens": 64,
+      "capped": false,
+      "seconds": 4.198392370999954,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "010",
+      "words": 129,
+      "tokens": 163,
+      "capped": false,
+      "seconds": 9.401928967999993,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 107,
+      "tokens": 140,
+      "capped": false,
+      "seconds": 7.994955189999928,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 100,
+      "tokens": 67,
+      "capped": false,
+      "seconds": 4.492210182000008,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 100,
+      "tokens": 67,
+      "capped": false,
+      "seconds": 4.492210182000008,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "011",
+      "words": 71,
+      "tokens": 101,
+      "capped": false,
+      "seconds": 6.696555240000066,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "ar",
+      "arm": "control",
+      "rating": "010",
+      "words": 82,
+      "tokens": 110,
+      "capped": false,
+      "seconds": 7.281647371999952,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 104,
+      "tokens": 75,
+      "capped": false,
+      "seconds": 4.905980881000005,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 104,
+      "tokens": 75,
+      "capped": false,
+      "seconds": 4.905980881000005,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "111",
+      "words": 91,
+      "tokens": 120,
+      "capped": false,
+      "seconds": 6.856388755000012,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 85,
+      "tokens": 112,
+      "capped": false,
+      "seconds": 6.929791013000113,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "010",
+      "words": 98,
+      "tokens": 67,
+      "capped": false,
+      "seconds": 4.013378869999997,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "010",
+      "words": 98,
+      "tokens": 67,
+      "capped": false,
+      "seconds": 4.013378869999997,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "011",
+      "words": 82,
+      "tokens": 115,
+      "capped": false,
+      "seconds": 7.6098730820000355,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 72,
+      "tokens": 97,
+      "capped": false,
+      "seconds": 6.4264256339999974,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "111",
+      "words": 97,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.130263444999969,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 97,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.130263444999969,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "011",
+      "words": 90,
+      "tokens": 120,
+      "capped": false,
+      "seconds": 7.264888201000076,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "fast",
+      "arm": "control",
+      "rating": "011",
+      "words": 74,
+      "tokens": 95,
+      "capped": false,
+      "seconds": 5.7016572,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 107,
+      "tokens": 72,
+      "capped": false,
+      "seconds": 4.984538208000004,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 107,
+      "tokens": 72,
+      "capped": false,
+      "seconds": 4.984538208000004,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 89,
+      "tokens": 119,
+      "capped": false,
+      "seconds": 7.881349118999992,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 120,
+      "tokens": 150,
+      "capped": false,
+      "seconds": 9.915318931999991,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 102,
+      "tokens": 70,
+      "capped": false,
+      "seconds": 4.626229508000051,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 102,
+      "tokens": 70,
+      "capped": false,
+      "seconds": 4.626229508000051,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "010",
+      "words": 116,
+      "tokens": 156,
+      "capped": false,
+      "seconds": 9.567225837000024,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "fast",
+      "arm": "control",
+      "rating": "000",
+      "words": 149,
+      "tokens": 192,
+      "capped": true,
+      "seconds": 10.655700491000061,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "010",
+      "words": 108,
+      "tokens": 76,
+      "capped": false,
+      "seconds": 4.897928781000019,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "010",
+      "words": 108,
+      "tokens": 76,
+      "capped": false,
+      "seconds": 4.897928781000019,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 84,
+      "tokens": 110,
+      "capped": false,
+      "seconds": 7.279484583999988,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "ar",
+      "arm": "control",
+      "rating": "111",
+      "words": 88,
+      "tokens": 116,
+      "capped": false,
+      "seconds": 7.673403498000084,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "111",
+      "words": 93,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.13408722600002,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 93,
+      "tokens": 63,
+      "capped": false,
+      "seconds": 4.13408722600002,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "110",
+      "words": 95,
+      "tokens": 123,
+      "capped": false,
+      "seconds": 7.34634095499996,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 154,
+      "tokens": 192,
+      "capped": true,
+      "seconds": 11.050439363999885,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "011",
+      "words": 115,
+      "tokens": 86,
+      "capped": false,
+      "seconds": 6.203878053000153,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 115,
+      "tokens": 86,
+      "capped": false,
+      "seconds": 6.203878053000153,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "011",
+      "words": 72,
+      "tokens": 99,
+      "capped": false,
+      "seconds": 6.56105344599996,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 94,
+      "tokens": 118,
+      "capped": false,
+      "seconds": 7.801486457999999,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "011",
+      "words": 105,
+      "tokens": 81,
+      "capped": false,
+      "seconds": 5.290674643999978,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "011",
+      "words": 105,
+      "tokens": 81,
+      "capped": false,
+      "seconds": 5.290674643999978,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "010",
+      "words": 106,
+      "tokens": 148,
+      "capped": false,
+      "seconds": 8.262715973000013,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "fast",
+      "arm": "control",
+      "rating": "010",
+      "words": 103,
+      "tokens": 134,
+      "capped": false,
+      "seconds": 8.335977724000031,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "010",
+      "words": 109,
+      "tokens": 84,
+      "capped": false,
+      "seconds": 5.723866464999901,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "010",
+      "words": 109,
+      "tokens": 84,
+      "capped": false,
+      "seconds": 5.723866464999901,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "011",
+      "words": 85,
+      "tokens": 120,
+      "capped": false,
+      "seconds": 7.93618104799998,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "ar",
+      "arm": "control",
+      "rating": "001",
+      "words": 86,
+      "tokens": 111,
+      "capped": false,
+      "seconds": 7.3494151690000535,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "110",
+      "words": 90,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.006183762999967,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "110",
+      "words": 90,
+      "tokens": 61,
+      "capped": false,
+      "seconds": 4.006183762999967,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "010",
+      "words": 102,
+      "tokens": 134,
+      "capped": false,
+      "seconds": 9.070337559000109,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "fast",
+      "arm": "control",
+      "rating": "110",
+      "words": 143,
+      "tokens": 179,
+      "capped": false,
+      "seconds": 11.0482511780001,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "111",
+      "words": 116,
+      "tokens": 86,
+      "capped": false,
+      "seconds": 6.048230722999961,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 116,
+      "tokens": 86,
+      "capped": false,
+      "seconds": 6.048230722999961,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "ar",
+      "arm": "direct",
+      "rating": "111",
+      "words": 84,
+      "tokens": 111,
+      "capped": false,
+      "seconds": 7.334637123999983,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "ar",
+      "arm": "control",
+      "rating": "111",
+      "words": 91,
+      "tokens": 119,
+      "capped": false,
+      "seconds": 7.8597834659999535,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "ar",
+      "arm": "calc",
+      "rating": "111",
+      "words": 99,
+      "tokens": 66,
+      "capped": false,
+      "seconds": 4.321067934999974,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "ar",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 99,
+      "tokens": 66,
+      "capped": false,
+      "seconds": 4.321067934999974,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "fast",
+      "arm": "direct",
+      "rating": "111",
+      "words": 89,
+      "tokens": 112,
+      "capped": false,
+      "seconds": 7.73623184500002,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "fast",
+      "arm": "control",
+      "rating": "100",
+      "words": 83,
+      "tokens": 107,
+      "capped": false,
+      "seconds": 6.523815179999929,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "fast",
+      "arm": "calc",
+      "rating": "111",
+      "words": 108,
+      "tokens": 77,
+      "capped": false,
+      "seconds": 5.306214341999976,
+      "samples": {
+        "original": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "numbers": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del0": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del1": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del2": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "sub3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "del3": [
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "three_names": [
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "core": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "model": "fast",
+      "arm": "neutral",
+      "rating": "111",
+      "words": 108,
+      "tokens": 77,
+      "capped": false,
+      "seconds": 5.306214341999976,
+      "samples": {
+        "original": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "numbers": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del0": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del1": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del2": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "sub3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "del3": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "three_names": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "core": [
+          "quiet",
+          "quiet",
+          "quiet"
+        ]
+      }
+    }
+  ]
+}

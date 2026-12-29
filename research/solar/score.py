@@ -39,7 +39,7 @@ def transform(text,ids):
     for m,k in reversed(matches):
         if k in ids[:3]:
             blank=blank[:m.start()]+blank[m.end():]
-    yield "del3",blank
+    yield "three_names",blank
 
 
 def label(hit,value):
@@ -104,6 +104,7 @@ def analyze(rows,models):
                     if tag=="original":
                         read["s29"].append((t1-t)/1e6)
                         read["r9b"].append((t2-t1)/1e6)
+                    assert tag not in row["samples"],tag
                     row["samples"][tag]=[label(hit,v)]+[label(scores.decide(alpha),v) for alpha in ALPHAS]
                 data.append(row)
     result=dict(example_ms=stat(speed),read_ms={k:stat(v) for k,v in read.items()})
@@ -126,7 +127,7 @@ def analyze(rows,models):
                 joint[arm]=[s and outcome(r,"original")=="correct" for r,s in zip(subset,strict,strict=True)]
                 groups[arm]=dict(rubric=[sum(int(r["rating"][i]) for r in subset) for i in range(3)],
                     strict=sum(strict),joint=sum(joint[arm]),original=tally("original"),numbers=tally("numbers"),
-                    sub_all=all_good("sub"),del_all=all_good("del"),del3=tally("del3"),core=tally("core"),
+                    sub_all=all_good("sub"),del_all=all_good("del"),del3=tally("three_names"),core=tally("core"),
                     wrong=[(r["i"],tag) for r in subset for tag,vals in r["samples"].items() if vals[j]=="wrong"],
                     false=[(r["i"],tag) for r in subset for tag,vals in r["samples"].items() if vals[j]=="fp"],
                     capped=sum(r["capped"] for r in subset),mean_words=sum(r["words"] for r in subset)/16,

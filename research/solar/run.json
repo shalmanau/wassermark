@@ -1,0 +1,288 @@
+{
+  "experiment": "S31-G",
+  "data": "7a9d4cb5411f75d2206f5d92216a1f2c56aa455875fc64bcce32dba4e8e1fb25",
+  "counts": {
+    "core": 16,
+    "direct": 16,
+    "control": 16
+  },
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "numpy": "2.1.3",
+  "temp": 0.6,
+  "top": 64,
+  "threshold": 0.9,
+  "subblock": 8,
+  "limit": 192,
+  "dtype": "float16",
+  "initial": [
+    {
+      "name": "Tesla T4",
+      "free": 15526068224,
+      "allocated": 0,
+      "peak": 0,
+      "reserved": 0
+    },
+    {
+      "name": "Tesla T4",
+      "free": 15526068224,
+      "allocated": 0,
+      "peak": 0,
+      "reserved": 0
+    }
+  ],
+  "models": {
+    "ar": {
+      "family": "ar",
+      "name": "Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "tensors": 339,
+      "parameters": 7615616512,
+      "kv_bytes_per_token": [
+        24576,
+        32768
+      ],
+      "shards": 4,
+      "context": 32768,
+      "fetch_s": 87.65285268600002,
+      "load_s": 67.05367738299998,
+      "prepared": [
+        {
+          "name": "Tesla T4",
+          "free": 7659651072,
+          "allocated": 7793307136,
+          "peak": 7793317888,
+          "reserved": 7849639936
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7944863744,
+          "allocated": 7483015168,
+          "peak": 7483018752,
+          "reserved": 7564427264
+        }
+      ],
+      "widths": [
+        320,
+        384,
+        384,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        352,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384
+      ],
+      "cache": {
+        "n": 28,
+        "length": 33
+      },
+      "warm_s": 0.6752192270000137,
+      "n": 48,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "free": 7592542208,
+          "allocated": 7802875392,
+          "peak": 7834113536,
+          "reserved": 7904165888
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7896629248,
+          "allocated": 7492583424,
+          "peak": 7524701184,
+          "reserved": 7600078848
+        }
+      ],
+      "forwards": 4705,
+      "peak_kib": 5064212,
+      "cleared": [
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7834113536,
+          "reserved": 7904165888
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7524701184,
+          "reserved": 7600078848
+        }
+      ]
+    },
+    "fast": {
+      "family": "fast",
+      "name": "Fast_dLLM_v2_7B",
+      "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+      "weights": [
+        7773383680,
+        7457849344
+      ],
+      "tensors": 339,
+      "parameters": 7615616512,
+      "kv_bytes_per_token": [
+        24576,
+        32768
+      ],
+      "shards": 4,
+      "context": 32768,
+      "fetch_s": 70.88593080699991,
+      "load_s": 64.485181625,
+      "prepared": [
+        {
+          "name": "Tesla T4",
+          "free": 7626096640,
+          "allocated": 7802875392,
+          "peak": 7802893312,
+          "reserved": 7870611456
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7932280832,
+          "allocated": 7492583424,
+          "peak": 7492587008,
+          "reserved": 7564427264
+        }
+      ],
+      "widths": [
+        320,
+        384,
+        384,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        384,
+        320,
+        384,
+        384,
+        384,
+        352,
+        320,
+        384,
+        384,
+        384,
+        384,
+        320,
+        320,
+        384,
+        384,
+        384,
+        320,
+        384
+      ],
+      "cache": {
+        "n": 28,
+        "length": 32
+      },
+      "warm_s": 0.7683714689999306,
+      "n": 48,
+      "devices": [
+        {
+          "name": "Tesla T4",
+          "free": 7588347904,
+          "allocated": 7802875392,
+          "peak": 7831271936,
+          "reserved": 7906263040
+        },
+        {
+          "name": "Tesla T4",
+          "free": 7892434944,
+          "allocated": 7492583424,
+          "peak": 7521071104,
+          "reserved": 7604273152
+        }
+      ],
+      "forwards": 4109,
+      "peak_kib": 6686400,
+      "cleared": [
+        {
+          "name": "Tesla T4",
+          "free": 15471542272,
+          "allocated": 9568256,
+          "peak": 7831271936,
+          "reserved": 7906263040
+        },
+        {
+          "name": "Tesla T4",
+          "free": 15473639424,
+          "allocated": 9568256,
+          "peak": 7521071104,
+          "reserved": 7604273152
+        }
+      ]
+    }
+  },
+  "elapsed_s": 940.313382971
+}
