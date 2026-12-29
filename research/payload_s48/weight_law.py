@@ -90,7 +90,7 @@ def envelope(coeff, observed, alpha, *, neighbor=False, law=MIX):
 
     observed is repeat × position of the W values, not the symbols themselves.
     need[t,b] is the least raw true sum surviving every public coefficient change.
-    cost[t,b,r] gives the smallest sufficient gap above original rival scores.
+    cost[t,b,r] gives a sufficient gap above original rival scores.
     """
     coeff = np.asarray(coeff)
     if observed.ndim!=2 or len(coeff)!=observed.shape[1]:
