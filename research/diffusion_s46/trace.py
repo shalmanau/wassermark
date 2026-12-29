@@ -92,6 +92,11 @@ def steps(path, answer):
         raise ValueError("mismatch with emitted transcript")
     if not answer["capped"] and chosen.get(len(prefix)) not in (PAD, END):
         raise ValueError("missing terminal")
+    if "forwards" in answer:
+        from research.trace_s49.steps import steps as independent
+        for a,b in zip(trajectory,independent(raw,answer,include_tail=True),strict=True):
+            if (a.slot,a.allowed,a.token)!=(b.slot,b.ready,b.token) or not np.array_equal(a.prob,b.prob):
+                raise ValueError("S49 independent trace validator disagrees")
     return trajectory
 
 
@@ -215,10 +220,12 @@ def compare(x, full, sample):
 
 
 def documents(root):
+    meta = json.loads((root/"run.json").read_bytes())
+    cpu = meta.get("experiment")=="S49-C"
     paths = [root/"answers.jsonl"] if (root/"answers.jsonl").exists() else [root/"ar.jsonl",root/"fast.jsonl"]
     for path in paths:
         rows = [json.loads(s) for s in path.read_bytes().splitlines() if s.strip()]
-        expected = 48 if path.name=="answers.jsonl" else 12
+        expected = 48 if path.name=="answers.jsonl" and not cpu else 12
         if len(rows) != expected or len({r["id"] for r in rows})!=expected:
             raise ValueError("incomplete S49 batch")
         for r in rows:

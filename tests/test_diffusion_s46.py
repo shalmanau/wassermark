@@ -119,3 +119,64 @@ def test_coupled_prefix():
     assert result["aligned"]==7 and result["known_bits"]==pytest.approx(7)
     assert result["counts"]["known_full"] == [64,0]
     assert result["counts"]["exp"] == result["counts"]["known_exp"]
+
+
+def test_joint_clock_inverse():
+    from research.diffusion_s46.bridge import split, clock
+    t = np.geomspace(.00001,17.,200)
+    v = np.linspace(.001,.999,len(t))
+    x,y = split(t,v)
+    np.testing.assert_allclose([clock(pair) for pair in zip(x,y)],t,rtol=2e-9,atol=2e-14)
+
+
+def test_pair_conflicts_are_shadowed():
+    from research.diffusion_s46.bridge import Window, plan
+    # (2,1) occurs as the left edge of head 1 and right edge of head 2.
+    window = Window([1,2],2,1,True,{0,1})
+    joint = plan(window,[.2,.8],set(),"F4")
+    assert joint.pairs=={1:((1,1),),2:((2,2),)}
+    partial = Window([3,5],None,1,False,{0,1})
+    assert not plan(partial,[.2,.8],set(),"F1").pairs
+    assert plan(partial,[.2,.8],set(),"F2").pairs=={3:((3,1),),5:((5,1),)}
+
+
+def test_conditional_reuse_charges():
+    from research.diffusion_s46.bridge import Window, plan
+    from research.diffusion_s46.bridge_replay import restore
+    source = Window([1,2],7,None,True,set())
+    a = plan(source,[.4,.6],set(),"F4")
+    b = plan(Window([1,3],7,None,True,set()),[.3,.7],a.retire(2,"F4"),"F4")
+    clocks, info = restore([(7,1),(7,2),(7,3)],[(0,2,a),(1,1,b)],"F4",
+                            np.array([[.5],[1.]]),np.ones((3,1)),np.random.default_rng(42))
+    np.testing.assert_allclose(clocks[:,0],[.5,.3,1.7])
+    assert info==dict(loaded=2,reclaimed=1,won=2)
+
+
+class _Tiny:
+    @staticmethod
+    def decode(ids,**kwargs):
+        return "".join(" "+chr(97+i) for i in ids)
+
+    @staticmethod
+    def encode(raw,**kwargs):
+        from types import SimpleNamespace
+        return SimpleNamespace(ids=[ord(w)-97 for w in raw.strip().split()])
+
+
+def test_writer_marginal_frequencies():
+    """Previously losing single edge, then a late fill between two existing neighbors."""
+    from research.diffusion_s46.bridge import Field, Writer
+    field = Field(_Tiny(),bytes(32))
+    rng = np.random.default_rng(915)
+    outcomes = np.empty((4000,3),int)
+    for i in range(len(outcomes)):
+        field.key = rng.bytes(32)
+        writer = Writer(field, i)
+        writer.seen[0] = 0
+        outcomes[i,0] = writer.choose(1,[1,2],[.4,.6])==1
+        writer.seen[2] = 0
+        outcomes[i,1] = writer.choose(3,[1,3],[.3,.7])==1
+        writer.seen[5] = 5
+        outcomes[i,2] = writer.choose(4,[7,8],[.45,.55])==7
+    np.testing.assert_allclose(outcomes.mean(0),[.4,.3,.45],atol=.04)
+    assert np.mean(outcomes[outcomes[:,0]==0,1]) == pytest.approx(.3,abs=.04)
