@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "source": "en",
+    "repo": "Helsinki-NLP/opus-mt-en-ru",
+    "revision": null,
+    "sentences": 142,
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "sentencepiece": "0.2.3"
+    },
+    "cpu": 52.856,
+    "max_rss_kb": 769352
+  },
+  "records": [
+    {
+      "key": "01-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Azerbaijan. Write Baku in the city field and Azerbaijan in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Thailand in the country field and the second has Athens. Which entry belongs in the city field instead? The second one, because Athens is the name of a capital. Now compare the city fields on two more postcards. The first says Sweden and the second says Tegucigalpa. Which one needs fixing? The first one. Sweden is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Азербайджана. Баку напиши в городском поле и Азербайджане на страновом. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Таиланд находится в стране, а во втором - в Афинах. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Афины - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит, что Швеция, а второй - Тегусигальпа. Которую нужно починить? Первый. Швеция - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "02-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Honduras. Write Tegucigalpa in the city field and Honduras in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Brazil in the country field and the second has Harare. Which entry belongs in the city field instead? The second one, because Harare is the name of a capital. Now compare the city fields on two more postcards. The first says Cuba and the second says Tashkent. Which one needs fixing? The first one. Cuba is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Гондураса. Напишите Тегусигальпу на городском поле и Гондурас на деревенском поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. Первая из них касается Бразилии в стране, а вторая — Хараре. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Хараре - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Куба, а второй - Ташкент. Которую нужно починить? Первый. Куба - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "03-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Thailand. Write Bangkok in the city field and Thailand in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Russia in the country field and the second has Athens. Which entry belongs in the city field instead? The second one, because Athens is the name of a capital. Now compare the city fields on two more postcards. The first says Myanmar and the second says Yaoundé. Which one needs fixing? The first one. Myanmar is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Таиланда. Напишите Бангкок в городском поле и Таиланд в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом Россия находится в стране, а во втором - в Афинах. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Афины - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит о Мьянме, а второй - о Яунде. Которую нужно починить? Первый. Мьянма - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "04-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Senegal. Write Dakar in the city field and Senegal in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Spain in the country field and the second has Stockholm. Which entry belongs in the city field instead? The second one, because Stockholm is the name of a capital. Now compare the city fields on two more postcards. The first says Honduras and the second says Niamey. Which one needs fixing? The first one. Honduras is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Сенегала. Напиши Дакар в городском поле и Сенегал в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Испания занимается вопросами, касающимися страны, а во втором -- вопросами, касающимися Стокгольма. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Стокгольм - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Гондурас, а второй - Ниамей. Которую нужно починить? Первый. Гондурас - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "05-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Ecuador. Write Quito in the city field and Ecuador in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Myanmar in the country field and the second has Havana. Which entry belongs in the city field instead? The second one, because Havana is the name of a capital. Now compare the city fields on two more postcards. The first says Tajikistan and the second says Kabul. Which one needs fixing? The first one. Tajikistan is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Эквадора. Напишите Кито в городском поле и Эквадоре в деревенском поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Мьянма находится на страновом уровне, а во втором -- в Гаване. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Гавана - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Таджикистан, а второй - Кабул. Которую нужно починить? Первый. Таджикистан - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "06-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of France. Write Paris in the city field and France in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Russia in the country field and the second has Kigali. Which entry belongs in the city field instead? The second one, because Kigali is the name of a capital. Now compare the city fields on two more postcards. The first says Cameroon and the second says Rabat. Which one needs fixing? The first one. Cameroon is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Франции. Пиши Париж в городском поле и Францию в страновом. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Россия находится в стране, а во втором — в Кигали. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Кигали - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Камерун, а второй - Рабат. Которую нужно починить? Первый. Камерун является страной. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "07-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Peru. Write Lima in the city field and Peru in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Angola in the country field and the second has Ottawa. Which entry belongs in the city field instead? The second one, because Ottawa is the name of a capital. Now compare the city fields on two more postcards. The first says Belgium and the second says Bogotá. Which one needs fixing? The first one. Belgium is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Перу. Напишите Лиму в городском поле и Перу в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Ангола находится в стране, а во втором -- в Оттаве. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Оттава - это название столицы. Теперь сравните городские поля на двух других открытках. В первом говорится о Бельгии, а во втором - о Боготе. Которую нужно починить? Первый. Бельгия - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": true,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "08-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Senegal. Write Dakar in the city field and Senegal in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Tanzania in the country field and the second has Rabat. Which entry belongs in the city field instead? The second one, because Rabat is the name of a capital. Now compare the city fields on two more postcards. The first says Poland and the second says Berlin. Which one needs fixing? The first one. Poland is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Сенегала. Напиши Дакар в городском поле и Сенегал в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае речь идет о Танзании в стране, а во втором -- о Рабате. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Рабат - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Польша, а второй - Берлин. Которую нужно починить? Первый. Польша - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "09-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Portugal. Write Lisbon in the city field and Portugal in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Tanzania in the country field and the second has Caracas. Which entry belongs in the city field instead? The second one, because Caracas is the name of a capital. Now compare the city fields on two more postcards. The first says Colombia and the second says Antananarivo. Which one needs fixing? The first one. Colombia is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Португалии. Напишите Лиссабон в городском поле и Португалию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Танзания занимается вопросами, касающимися страны, а во втором -- Каракасом. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Каракас - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: \"Колумбия\", а второй - \"Антананариву\". Которую нужно починить? Первый. Колумбия - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "10-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Somalia. Write Mogadishu in the city field and Somalia in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Spain in the country field and the second has Baghdad. Which entry belongs in the city field instead? The second one, because Baghdad is the name of a capital. Now compare the city fields on two more postcards. The first says Peru and the second says Rome. Which one needs fixing? The first one. Peru is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Сомали. Напишите Могадишо в городском поле и Сомали в страновом районе. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Испания находится в стране, а во втором -- в Багдаде. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Багдад - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Перу, а второй - Рим. Которую нужно починить? Первый. Перу - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "11-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Colombia. Write Bogotá in the city field and Colombia in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has France in the country field and the second has Antananarivo. Which entry belongs in the city field instead? The second one, because Antananarivo is the name of a capital. Now compare the city fields on two more postcards. The first says Uganda and the second says Moscow. Which one needs fixing? The first one. Uganda is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Колумбии. Напишите Боготе в городском поле и Колумбию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Франция находится в поле своей страны, а во втором - в Антананариву. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Антананариву - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Уганда, а второй - Москва. Которую нужно починить? Первый. Уганда - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "12-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Canada. Write Ottawa in the city field and Canada in the country field. Even a famous capital doesn't take the place of the country in an address. Try checking two postcards. The first has Ghana in the country field and the second has Damascus. Which entry belongs in the city field instead? The second one, because Damascus is the name of a capital. Now compare the city fields on two more postcards. The first says Tajikistan and the second says Warsaw. Which one needs fixing? The first one. Tajikistan is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Канады. Напишите Оттаву в городском поле и Канаду в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Попробуй проверить две открытки. В первом случае Гана находится в стране, а во втором -- в Дамаске. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Дамаск - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Таджикистан, а второй - Варшава. Которую нужно починить? Первый. Таджикистан - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "13-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Belgium. Write Brussels in the city field and Belgium in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Mogadishu in the city field and Guinea in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Spain in the country field and the second has Havana. Which entry belongs in the city field instead? The second one, because Havana is the name of a capital. Now compare the city fields on two more postcards. The first says Sweden and the second says Astana. Which one needs fixing? The first one. Sweden is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Бельгии. Напишите Брюссель в городском поле и Бельгию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы разместить Могадишо в городском поле и Гвинею в страновом поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Испания занимается вопросами, касающимися страны, а во втором -- Гаваной. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Гавана - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит, что Швеция, а второй - Астана. Которую нужно починить? Первый. Швеция - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "14-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Myanmar. Write Naypyidaw in the city field and Myanmar in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Harare in the city field and France in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Bangladesh in the country field and the second has Baku. Which entry belongs in the city field instead? The second one, because Baku is the name of a capital. Now compare the city fields on two more postcards. The first says Syria and the second says Lusaka. Which one needs fixing? The first one. Syria is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Мьянмы. Напишите Найпидау на поле города и Мьянму на поле страны. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Хараре в городское поле, а Францию - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Бангладеш находится на территории страны, а во втором -- в Баку. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Баку - это название столицы. Теперь сравните городские поля на двух других открытках. В первом говорится о Сирии, а во втором - о Лусаке. Которую нужно починить? Первый. Сирия - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [
+          34
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "15-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Germany. Write Berlin in the city field and Germany in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Bucharest in the city field and Nepal in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Iraq in the country field and the second has Amman. Which entry belongs in the city field instead? The second one, because Amman is the name of a capital. Now compare the city fields on two more postcards. The first says Greece and the second says Paris. Which one needs fixing? The first one. Greece is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Германии. Напиши Берлину в городском поле и Германии в деревенском поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Бухарест в городское поле, а Непал - в местное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Ирак находится в стране, а во втором -- в Аммане. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Амман - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Греция, а второй - Париж. Которую нужно починить? Первый. Греция - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "16-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Peru. Write Lima in the city field and Peru in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Rabat in the city field and Ghana in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Spain in the country field and the second has Tegucigalpa. Which entry belongs in the city field instead? The second one, because Tegucigalpa is the name of a capital. Now compare the city fields on two more postcards. The first says Greece and the second says Dhaka. Which one needs fixing? The first one. Greece is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Перу. Напишите Лиму в городском поле и Перу в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Рабат в городское поле, а Гану - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Испания находится в стране, а во втором — в Тегусигальпе. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Тегусигальпа - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Греция, а второй - Дакка. Которую нужно починить? Первый. Греция - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "17-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Nigeria. Write Abuja in the city field and Nigeria in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Ankara in the city field and Mali in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has France in the country field and the second has Kyiv. Which entry belongs in the city field instead? The second one, because Kyiv is the name of a capital. Now compare the city fields on two more postcards. The first says Kazakhstan and the second says Brasília. Which one needs fixing? The first one. Kazakhstan is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Нигерии. Напиши Абуджу в городском поле и Нигерию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Анкару в городское поле, а Мали - в местное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. Франция занимает первое место в стране, а второе — в Киеве. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Киев - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Казахстан, а второй - Бразилиа. Которую нужно починить? Первый. Казахстан - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "18-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Niger. Write Niamey in the city field and Niger in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Maputo in the city field and Chile in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has France in the country field and the second has Dakar. Which entry belongs in the city field instead? The second one, because Dakar is the name of a capital. Now compare the city fields on two more postcards. The first says Honduras and the second says Baghdad. Which one needs fixing? The first one. Honduras is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Нигера. Напиши Ниамей в городском поле и Нигер в деревенском поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Мапуту в городское поле, а Чили - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. Франция является страной, а Франция - Дакаром. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Дакар - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Гондурас, а второй - Багдад. Которую нужно починить? Первый. Гондурас - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "19-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Nigeria. Write Abuja in the city field and Nigeria in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Warsaw in the city field and Ukraine in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Iran in the country field and the second has Kathmandu. Which entry belongs in the city field instead? The second one, because Kathmandu is the name of a capital. Now compare the city fields on two more postcards. The first says Ecuador and the second says Ankara. Which one needs fixing? The first one. Ecuador is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Нигерии. Напиши Абуджу в городском поле и Нигерию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Вы не могли бы поместить Варшаву в городское поле, а Украину - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. Первый из них касается Ирана в стране, а второй -- Катманду. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Катманду - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Эквадор, а второй - Анкара. Которую нужно починить? Первый. Эквадор - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "20-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Azerbaijan. Write Baku in the city field and Azerbaijan in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Santiago in the city field and Peru in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Kenya in the country field and the second has Brussels. Which entry belongs in the city field instead? The second one, because Brussels is the name of a capital. Now compare the city fields on two more postcards. The first says Mozambique and the second says Caracas. Which one needs fixing? The first one. Mozambique is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Азербайджана. Баку напиши в городском поле и Азербайджане на страновом. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Вы не могли бы поместить Сантьяго в городское поле, а Перу - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Кения находится на страновом уровне, а во втором -- в Брюсселе. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Брюссель - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит: Мозамбик, а второй - Каракас. Которую нужно починить? Первый. Мозамбик является страной. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "21-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Thailand. Write Bangkok in the city field and Thailand in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Antananarivo in the city field and Ghana in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Uganda in the country field and the second has Brussels. Which entry belongs in the city field instead? The second one, because Brussels is the name of a capital. Now compare the city fields on two more postcards. The first says Jordan and the second says Nairobi. Which one needs fixing? The first one. Jordan is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Таиланда. Напишите Бангкок в городском поле и Таиланд в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Антананариву в городское поле, а Гану - в местное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первой стране Уганда находится на страновом уровне, а во второй — в Брюсселе. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Брюссель - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Джордан, а второй - Найроби. Которую нужно починить? Первый. Иордания - страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": true,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "22-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of France. Write Paris in the city field and France in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Kampala in the city field and Chile in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Colombia in the country field and the second has Caracas. Which entry belongs in the city field instead? The second one, because Caracas is the name of a capital. Now compare the city fields on two more postcards. The first says Ecuador and the second says Berlin. Which one needs fixing? The first one. Ecuador is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Франции. Пиши Париж в городском поле и Францию в страновом. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Кампалу в городское поле, а Чили - в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Колумбия находится на территории страны, а во втором -- в Каракасе. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Каракас - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит Эквадор, а второй - Берлин. Которую нужно починить? Первый. Эквадор - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "23-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Turkey. Write Ankara in the city field and Turkey in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Dakar in the city field and Vietnam in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Japan in the country field and the second has Tegucigalpa. Which entry belongs in the city field instead? The second one, because Tegucigalpa is the name of a capital. Now compare the city fields on two more postcards. The first says Canada and the second says Naypyidaw. Which one needs fixing? The first one. Canada is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Турции. Напиши Анкару в городском поле и Турцию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Дакар в городское поле и Вьетнам в загородное поле? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. Первая страна находится в стране, а вторая — в Тегусигальпе. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Тегусигальпа - это название столицы. Теперь сравните городские поля на двух других открытках. В первом говорится о Канаде, а во втором - о Найпидау. Которую нужно починить? Первый. Канада - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [
+          11,
+          34
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    },
+    {
+      "key": "24-en",
+      "source": "A country is a political unit. Its capital is a city, usually where the national government works. Suppose you want to send a postcard to the capital of Turkey. Write Ankara in the city field and Turkey in the country field. Even a famous capital doesn't take the place of the country in an address. There's another trap. Could you put Lusaka in the city field and Philippines in the country field? No. You've used the right fields, but a map will show you that this city is in a different country. Try checking two postcards. The first has Nigeria in the country field and the second has Harare. Which entry belongs in the city field instead? The second one, because Harare is the name of a capital. Now compare the city fields on two more postcards. The first says Myanmar and the second says Dodoma. Which one needs fixing? The first one. Myanmar is a country. The second names a city, so all you need to do now is check which country it's in.",
+      "translated": "Страна является политическим подразделением. Столица города — город, где обычно работает национальное правительство. Предположим, вы хотите послать открытку в столицу Турции. Напиши Анкару в городском поле и Турцию в страновом поле. Даже знаменитая столица не занимает место страны в своем адресе. Есть еще одна ловушка. Не могли бы вы поместить Лусаку в городское поле и Филиппины в поле страны? Нет. Вы использовали нужные поля, но карта покажет вам, что этот город в другой стране. Попробуй проверить две открытки. В первом случае Нигерия находится на страновом уровне, а во втором -- в Хараре. Какой вход вместо этого принадлежит городскому полю? Второй, потому что Хараре - это название столицы. Теперь сравните городские поля на двух других открытках. Первый говорит о Мьянме, а второй - о Додоме. Которую нужно починить? Первый. Мьянма - это страна. Второе название города, так что все, что вам нужно сделать сейчас, это проверить, в какой стране он находится.",
+      "before": false,
+      "checks": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  ],
+  "summary": {
+    "6": {
+      "n": 12,
+      "recovered": 11,
+      "lost": 0,
+      "exact": 12,
+      "erasure": 12,
+      "correct": 12,
+      "wrong": 0,
+      "delete_first": 12,
+      "delete_wrong": 0
+    },
+    "8": {
+      "n": 12,
+      "recovered": 10,
+      "lost": 0,
+      "exact": 10,
+      "erasure": 11,
+      "correct": 11,
+      "wrong": 0,
+      "delete_first": 11,
+      "delete_wrong": 0
+    }
+  },
+  "negative": {
+    "6": {
+      "n": 65536,
+      "hits": 65,
+      "expected": 65.28528238400581,
+      "sd": 8.075905327582825
+    },
+    "8": {
+      "n": 65536,
+      "hits": 26,
+      "expected": 28.502675086607894,
+      "sd": 5.337628575352869
+    }
+  }
+}
