@@ -114,7 +114,9 @@ class Sampler:
         self.divergence = 0.
 
     def draw(self, probability, ids, prefix):
-        views = self.projection(prefix, ids)
+        return self.compete(probability, ids, self.projection(prefix, ids))
+
+    def compete(self, probability, ids, views):
         if views is None or views[0] in self.finished:
             return int(ids[weighted_choice(probability, self.rng)])
         pos, codes, _, _ = views
