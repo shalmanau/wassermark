@@ -97,3 +97,24 @@ def test_all_22_edits_and_editor():
         assert d['clean']==d['typed']
         assert d['editor']['n']==1 and sum(c['n'] for c in d.values())==23
     assert result['guessed']['forced']['bits']==40
+
+
+def test_r4_independent_recheck():
+    from research.gfusion import cross_extra as extra
+    from research.ordinary_prose import evaluate as r4
+    from wassermark.combined import CombinedReader,CombinedKey
+    text = 'Сравниваем два чтения одного небольшого абзаца в обычной прозе.'
+    tok = Letters()
+    reader = CombinedReader(tok,CombinedKey.demo(3643))
+    row = dict(index=0,arm='8',bits=8,payload=175,key=3643,text=text,seconds=1.,
+               units=len(reader.prose.local.ids(text)))
+    edit = audit.change(text,'небольшого','малого')
+    result = audit.trial(row,'1111',edit,reader.prose)
+    data = extra.normalized(row,('1111',edit))
+    stats = r4.aggregate([data],[r4.results(data,reader)])
+    result['quality'] = {'strict':1}
+    assert extra.concordance(result,stats)==46
+    assert stats['tests']['R5/0.01']['every']['n']==len(text.split())
+    result['levels']['0.01']['clean']['wrong_number'] += 1
+    with pytest.raises(ValueError):
+        extra.concordance(result,stats)
