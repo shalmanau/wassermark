@@ -16,11 +16,11 @@ from .attempts import positive,negative,variant_words,KEYS,LEVELS,HERE
 from .archive import run,triple
 
 
-def check_attempts(out):
+def check_attempts(out,*,factory=Reader):
     rng=np.random.default_rng(634979)
     results=Counter()
     for seed in (634981,634987,634993):
-        r=Reader(None,ExerciseKey.demo(seed))
+        r=factory(None,ExerciseKey.demo(seed))
         for lang,filler in (("ru","так"),("en","well")):
             extra=" ".join([filler]*18)+"."
             assert not any(gv.extract(extra))
@@ -56,7 +56,7 @@ def check_attempts(out):
     out.write_text(json.dumps(results,indent=2)+"\n")
 
 
-def compare(cal,tok,out):
+def compare(cal,tok,out,*,factory=Reader,request=local_request):
     tokens=vocabulary(tok)
     counts={}
     changes=[]
@@ -67,12 +67,12 @@ def compare(cal,tok,out):
         if not support(text):
             return
         c["r10"]+=1
-        if not local_request(text):
+        if not request(text):
             return
-        c["r10b"]+=1
+        c["r10b" if factory is Reader else "r10c"]+=1
         for seed in ids:
             if seed not in old:
-                old[seed]=Reader(tokens,ExerciseKey.demo(seed))
+                old[seed]=factory(tokens,ExerciseKey.demo(seed))
             r=old[seed]
             before=CautiousReader.evaluate(r,text)
             after=r.evaluate(text)

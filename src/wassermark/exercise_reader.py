@@ -119,3 +119,17 @@ def local_request(text):
 class LocalExerciseReader(ExerciseReader):
     """R10b. Read the full document only once, behind a public proximity check."""
     select_grammar=staticmethod(local_request)
+
+
+def complete_request(text):
+    req=gs.public(text,alpha=.01)
+    if req is None:
+        return None
+    if all(len(vals)==1 for vals in req[0]) or close_roles(text):
+        return req
+    return None
+
+
+class CompleteExerciseReader(ExerciseReader):
+    """R10c. Exact seven-role coverage can be dispersed across an explanation."""
+    select_grammar=staticmethod(complete_request)
