@@ -2,8 +2,8 @@
 from types import SimpleNamespace
 import unittest
 
-from .blind import packets
-from .prefix import boundaries, stop_case
+from research.stop_prefix.blind import packets
+from research.stop_prefix.prefix import boundaries, stop_case
 
 
 class TokenPieces:
