@@ -152,6 +152,7 @@ def test_gpu_aggregation_and_report_from_synthetic_grades():
     meta = dict(meta=dict(device="CPU",run=1.,fetch=.2,load=2.,warm=.1,peak=7))
     report = render(z,meta,neg)
     assert "24/24" in report and "1/4096" in report
+    assert "7 из 8 ранее прочитанных" not in report
 
 
 def test_single_id_partition_recomputes_prefix_counts_and_discrete_bounds():
