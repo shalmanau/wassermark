@@ -133,6 +133,7 @@ document.addEventListener('click',e=>{
   if(page==='encode'&&new URL(link.href).searchParams.has('profile'))selectProfile(new URL(link.href).searchParams.get('profile'));
   switchView(page,true,link.hash);
   if(page==='detector'&&link.search==='?example=64')load64();
+  if(page==='detector'&&link.search==='?example=panel')loadTileExample();
   if(page==='detector'&&link.search==='?example=archive')openArchive();
   if(page==='detector'&&link.search==='?example=paper')openPaper();
   if(page==='detector'&&link.search==='?example=numbers')openArchive('payloads');
@@ -201,12 +202,12 @@ function update(){
   if(!running)$('chat-tip').textContent=events?'Вымышленный сюжет создаёт алгоритм. Доступ к детектору позволяет прочитать сообщение.':'Модели могут ошибаться. Не вводите личные данные.';
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
-    events:'Вымышленный учебный сюжет. Связи между именами, городами и покупками несут до 64 бит.',
+    events:'Выберите заказы, панно или маршрут. Сообщение записано в деталях задания.',
     words:'Модель пишет связный ответ. Короткого текста может не хватить для обнаружения метки.',
     semantic:'Модель предложит независимые идеи. Метку несёт их порядок.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
   }[type];
-  $('current-mode').textContent={events:'Заказы',words:'Текст',semantic:'Список',plain:'Без метки'}[type];
+  $('current-mode').textContent={events:$('event-profile').selectedOptions[0].textContent,words:'Текст',semantic:'Список',plain:'Без метки'}[type];
   $('current-model').textContent=events?'Учебный сюжет':initialModels[selected]||'Модель';
   $('model-note').textContent=selected==='fast'?'Для русского запроса используем перевод на английский и обратно. Черновик виден в процессе.':
     selected==='ar'?'Быстрая малая модель. Может ошибаться в фактах и русском языке.':'Локальная генерация. Первый ответ может занять больше времени.';
@@ -296,7 +297,7 @@ function finishRow(msg,out){
   let label='Без метки';
   if(['words','tokens'].includes(out.channel))label=out.number===null?'Метка обнаружена · без данных':'Детектор прочитал '+out.number+' по выбору слов';
   if(out.channel==='semantic')label='Порядок '+out.count+' пунктов'+(out.number===null?' · только метка':' · код '+out.number);
-  if(['events','experiment','studio'].includes(out.channel))
+  if(['events','experiment','studio','tiles'].includes(out.channel))
     label=out.bits?'Детектор прочитал '+out.bits+' бит · '+(out.utf8??out.decimal??out.number):'Метка обнаружена · без данных';
   const a=el('div','status-line '+(out.warning?'warn':out.channel==='plain'?'':'good'));
   a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?out.warning:label);
@@ -312,6 +313,7 @@ function finishRow(msg,out){
     const link=el('a','copy','Как это работает');link.href='/how.html#order';
     acts.append(link);
   }
+  if(out.channel==='tiles')acts.append(tryDrawingEdit(out));
   msg.row.append(acts);scrollFeed();
 }
 let recodeSource='';
@@ -488,7 +490,7 @@ function result(out){
       metric('HEX',out.hex.toUpperCase());
       explain('Формат должен быть известен заранее. Случайный текст тоже может дать значение.');
     }else explain('Для этого формата не удалось извлечь данные.');
-  }else if(['studio','events','experiment','prose','index'].includes(out.channel)){
+  }else if(['studio','events','experiment','prose','index','tiles'].includes(out.channel)){
     extendedResult(out,body,payload,metric,explain);
   }else if(out.channel==='words'||out.channel==='tokens'){
     if(out.detected){

@@ -104,3 +104,17 @@
 .alternative summary+p.small,#agreed select{margin-top:7px}
 #agreed{margin-top:10px}
 #space-actions .alternative .primary{margin-top:5px}
+#event-form .inline-pair{flex-wrap:wrap;gap:7px}
+#event-form select{min-width:0;max-width:100%}
+.show-board{margin:8px 0 15px}
+.show-board>summary,.board-exact>summary{cursor:pointer;color:var(--accent,#096e62);font-size:14px;font-weight:600}
+.reading-board{margin:17px 0 12px;max-width:100%;font-size:14px;color:#294a44}
+.reading-board figcaption{font-size:16px;font-weight:700;margin-bottom:9px}
+.reading-board svg{display:block;width:min(100%,328px);height:auto;margin:10px auto 12px}
+.reading-board .word-fix{margin:6px 0;padding:8px 10px;background:#dff4e9;color:#0c5d53;font-weight:600;border-radius:6px}
+.reading-board .board-tally{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin:6px 0 12px}
+.board-tally strong{color:#006052}
+.board-exact li{margin:3px 0}
+.board-exact ol{padding-left:1.75rem}
+.drawing-edit{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.4;max-width:100%}
+@media(max-width:420px){#event-form .inline-pair{gap:4px}#event-form select{font-size:12px;padding:7px 4px;flex:1 1 74px}}

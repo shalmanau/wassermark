@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/lab/style.css">
 <script defer src="/lab/app.js"></script>
 <link rel="stylesheet" href="/lab/studio.css">
+<script defer src="/lab/tiles.js"></script>
 <script defer src="/lab/studio.js"></script>
 </head>
 <body>
@@ -99,7 +100,7 @@
 <button data-start="Придумай короткую загадку про время, не называя ответ." data-kind="words"><span data-icon="message"></span>Придумать загадку<span data-icon="arrow"></span></button>
 </div>
 <div id="start-events" hidden>
-<p>Придуманные имена, города и покупки кодируют сообщение. Скопируйте рассказ и измените одно слово в детекторе.</p>
+<p id="event-help">Придуманные имена, города и покупки кодируют сообщение. Скопируйте рассказ и измените одно слово в детекторе.</p>
 <a class="link" href="/encode">Другие способы скрыть данные →</a>
 </div>
 </section>
@@ -109,6 +110,7 @@
 <div id="chat-alert" role="alert" hidden></div>
 <form id="event-form" class="composer" hidden autocomplete="off">
 <div class="inline-pair">
+<select id="event-profile" aria-label="Вид задания"><option value="events">Заказы</option><option value="panel">Панно</option><option value="trail">Маршрут</option></select>
 <select id="event-format" aria-label="Формат данных"><option value="utf8">Текст</option><option value="decimal">Число</option><option value="hex">HEX</option><option value="binary">Биты</option></select>
 <select id="event-lang" aria-label="Язык сюжета"><option value="ru">Русский</option><option value="en">English</option></select>
 </div>
@@ -124,7 +126,7 @@
 </section>
 </main>
 <main class="detector" id="encode" hidden>
-<div class="det-title"><h1>Скрыть данные</h1><p>Вставьте текст и укажите сообщение или выберите «Только метка».</p></div>
+<div class="det-title"><h1>Скрыть данные</h1><p id="build-intro">Вставьте текст и укажите сообщение или выберите «Только метка».</p></div>
 <div class="det-grid">
 <form id="builder" class="input-panel stack" autocomplete="off">
 <div><label for="profile" class="label">Способ</label>
@@ -132,6 +134,8 @@
 <option value="prose">Свой текст</option>
 <option value="index">Текст с указателем слов</option>
 <optgroup label="До 64 бит">
+<option value="panel">Панно из фигур</option>
+<option value="trail">Маршрут по клеткам</option>
 <option value="events">Вымышленные заказы</option>
 <option value="edit">Свои варианты фраз</option>
 <option value="picnic">Игра «Пикник» · EN</option>
@@ -158,7 +162,7 @@
 <textarea id="studio-source" rows="9" maxlength="24000" spellcheck="false" placeholder="Вставьте текст на русском языке…"></textarea>
 <p class="small" id="space-note" hidden aria-live="polite"></p>
 <div id="space-actions" class="wrapping" hidden></div></div>
-<label class="check-line" id="demo-row"><input id="demo-key" type="checkbox"> Публичный ключ из отчёта · 2039</label>
+<label class="check-line" id="demo-row"><input id="demo-key" type="checkbox"> Публичный ключ для примера · 2039</label>
 <button class="primary" id="build" type="submit">Создать текст</button>
 <p id="studio-alert" role="alert" hidden></p>
 </form>
@@ -182,7 +186,7 @@
 <option value="auto">Авто · локальный ключ</option>
 <optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
 <option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
-<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="index">Слова из текста</option><option value="prose_known">Чтение без проверки метки</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
+<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="index">Слова из текста</option><option value="prose_known">Чтение без проверки метки</option><option value="tiles">Панно и маршрут · до 64 бит</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
 <optgroup label="Опыты"><option value="archive">Архив · только метка</option><option value="payloads">Архив · 8 и 16 бит</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
 </select>
 <select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>

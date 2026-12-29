@@ -3,6 +3,8 @@
 const definitions={
   index:'Оставим абзац без изменений и добавим видимую строку «Слова из текста». Данные будут только в ней. До двух байтов, двух строчных русских или трёх строчных латинских букв.',
   prose:'Подберём другие формулировки в русском тексте. Предложения останутся на своих местах. Проверьте смысл перед отправкой.',
+  panel:'В задании о панно сообщение задаёт число, цвет и форму фигур на 16 плитках. Детектор восстановит рисунок после замены одного слова.',
+  trail:'Задание о маршруте по клеткам. Данные записаны в длине, цвете и направлении 16 отрезков. Порядок шагов важен.',
   events:'Восемь вымышленных заказов для 64 бит. Важны связи между человеком, городом и покупкой. Сами заказы можно переставлять.',
   edit:'По предложению в строке. Задайте равнозначные варианты в скобках, например [ребята|дети]. Каждая пара даёт один выбор. Нужен запас вариантов для проверки.',
   picnic:'Сопоставьте животных и детали сцены на пикнике. Данные записаны в связях между ними. Задание на английском.',
@@ -15,7 +17,7 @@ const definitions={
   pump:'Условный пример расхода воды. Время и расход определяют объём, числа зависят от сообщения.',
   heater:'Условный пример расхода электроэнергии. Подбираем согласованные числа для мощности, времени и энергии.'
 };
-const wideProfiles=['index','prose','events','edit','picnic','concert'];
+const wideProfiles=['index','prose','events','panel','trail','edit','picnic','concert'];
 const capacity=()=>wideProfiles.includes($('profile').value)?64:16;
 const byteWidth=(format,value,max)=>{
   if(format==='only')return 0;
@@ -47,6 +49,11 @@ function changeFormat(prefix,max){
   meter(prefix,max,format);
 }
 function refreshEvent(){meter('event',64,hasData()?$('event-format').value:'only');}
+$('event-profile').onchange=()=>{
+  const story=$('event-profile');
+  $('event-help').textContent=definitions[story.value];
+  $('current-mode').textContent=story.selectedOptions[0].textContent;
+};
 $('event-format').onchange=()=>changeFormat('event',64);
 $('event-value').oninput=refreshEvent;
 $('event-form').onsubmit=async e=>{
@@ -56,9 +63,10 @@ $('event-form').onsubmit=async e=>{
   btn.disabled=true;
   const format=hasData()?$('event-format').value:'only';
   try{
-    const out=await request('encode',{profile:'events',lang:$('event-lang').value,
+    const profile=$('event-profile').value;
+    const out=await request('encode',{profile,lang:$('event-lang').value,
       format,value:format==='only'?'':$('event-value').value});
-    finishRow(addRow('assistant','Вымышленные заказы'),out);
+    finishRow(addRow('assistant',ruleNames[profile]),out);
     scrollFeed();
   }catch(err){message('chat-alert',human(err));}
   finally{btn.disabled=false;}
@@ -199,6 +207,9 @@ function selectProfile(profile){
   lang.querySelector('[value=de]').disabled=profile!=='daylight';
   lang.querySelector('[value=de]').hidden=profile!=='daylight';
   $('input-source').hidden=!['order','edit','prose','index'].includes(profile);
+  $('build-intro').textContent=$('input-source').hidden?
+    'Укажите сообщение или выберите «Только метка». Мы составим учебное задание.':
+    'Вставьте текст и укажите сообщение или выберите «Только метка».';
   $('language-row').hidden=$('demo-row').hidden=proseMode();
   $('language-row').parentElement.classList.toggle('one',proseMode());
   $('studio-source').placeholder=proseMode()?'Вставьте абзац или несколько абзацев на русском…':
@@ -273,8 +284,15 @@ async function buildStudio(override){
         inspect(out.text,out.reader);
       }),
       button('Копировать','copy','copy',()=>copyText(out.text)));
+    if(out.channel==='tiles')actions.append(tryDrawingEdit(out));
     $('output').replaceChildren(el('div','small',label+' · '+(spec.demo?'ключ 2039':'локальный ключ')),ok,actions,
       el('div','output-text',out.text));
+    if(out.channel==='tiles'){
+      const diagram=el('details','show-board');
+      diagram.append(el('summary','',out.profile==='trail'?'Показать маршрут':'Показать панно'));
+      showDrawing(out,diagram);
+      $('output').insertBefore(diagram,$('output').querySelector('.output-text'));
+    }
     if(out.channel==='index')$('output').append(el('p','small','Метка относится к добавленной строке. Если её удалить или заменить одно из выбранных слов, данные могут потеряться.'));
     if(out.known)$('output').append(el('p','small','Без проверки наличия метки. Для чтения укажите «'+agreedLabel(out.kind)+'».'));
     if(out.channel==='prose'||out.known)addChanges(out);
@@ -287,7 +305,7 @@ async function buildStudio(override){
 };
 
 
-const ruleNames={index:'Слова из текста',examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
+const ruleNames={panel:'Панно из фигур',trail:'Маршрут по клеткам',tiles:'Панно и маршрут',index:'Слова из текста',examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
   game:'Игра с животными',daylight:'Световой день',events:'Вымышленные заказы',order:'Порядок строк',
   editorial:'Выбор фраз',prose:'Свой текст',rim:'Границы слов · S36',s32:'Присутствие · S32',heads:'Начала слов · S38',local:'Фрагменты · P8d'};
 function extendedResult(out,body,payload,metric,explain){
@@ -310,11 +328,18 @@ function extendedResult(out,body,payload,metric,explain){
     explain(out.corrected?'Код исправил одну замену среди распознанных вариантов.':
       out.protected?'Предусмотрено исправление одного выбора при сохранении набора формулировок.':'Изменения фраз могут стереть данные.');
   }
+  if(out.channel==='tiles'&&out.detected){
+    showDrawing(out,body);
+    explain('Исправляется одна ошибка в каждой из трёх последовательностей. Перевод может изменить сразу несколько значений.');
+    if(out.demo)explain('Здесь выбран публичный ключ 2039. Он нужен для демонстрации.');
+  }
   if(out.channel==='events')metric('Записей',out.count);
   if(out.channel==='experiment')metric('Слов',out.count);
   const rules=out.rules?.map(k=>ruleNames[k]||k).join(', ');
   metric('Способ',rules||ruleNames[out.profile||out.channel]||'Учебные задания');
-  if(out.p!=null)metric('p-оценка',displayNumber(out.p));
+  if(out.channel==='tiles'&&out.detected){
+    if(!out.demo)metric('Оценка при случайном ключе',num(Math.ceil(out.p*1e7)/1e7,7));
+  }else if(out.p!=null)metric('p-оценка',displayNumber(out.p));
   if(out.nominal)metric('Порог',displayNumber(out.nominal));
   if(out.fragment)explain('Извлечённый фрагмент — '+out.fragment);
   if(out.certificate){
@@ -362,6 +387,7 @@ function readerSettings(kind){
   archiveLoad++;
   const notes={
     auto:'Авто делит общий порог 1% между проверками. Если знаете способ записи, выберите его заранее.',
+    tiles:'Проверяем 16 наборов признаков. Важен порядок, язык и оформление могут меняться. Порог 0,1%.',
     events:'Заказы и связи между ними. Фиксированный порог 0,1%.',
     index:'Данные несёт отдельная строка «Слова из текста» в конце абзаца.',
     prose_known:'Только если вы заранее знаете формат. Любой подходящий текст может дать сообщение.',
@@ -376,8 +402,8 @@ function readerSettings(kind){
   $('archive-options').hidden=!['archive','payloads'].includes(kind);$('paper-options').hidden=kind!=='paper';
   $('agreed').hidden=kind!=='prose_known';
   $('threshold').hidden=kind==='prose_known';
-  $('threshold').value=['paper','studio','events','demo','prose','index'].includes(kind)?'0.001':'0.01';
-  $('threshold').disabled=['auto','events','prose','index','prose_known'].includes(kind);
+  $('threshold').value=['paper','studio','events','tiles','demo','prose','index'].includes(kind)?'0.001':'0.01';
+  $('threshold').disabled=['auto','events','tiles','prose','index','prose_known'].includes(kind);
 }
 function inspectionRequest(text){
   const kind=$('check-kind').value, q={text,kind};
@@ -509,7 +535,7 @@ $('data-value').dataset.format='utf8';
 selectProfile(params.get('profile')||'prose');changeFormat('event',64);
 if(location.pathname==='/chat'&&params.get('study')==='events')setMode('events');
 if(location.pathname==='/detector'){
-  const load={list:()=>loadExample(true),64:load64,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};
+  const load={list:()=>loadExample(true),64:load64,panel:loadTileExample,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};
   if(Object.hasOwn(load,params.get('example')))load[params.get('example')]();
 }
 
