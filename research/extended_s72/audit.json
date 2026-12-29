@@ -1,0 +1,55 @@
+{
+  "small": 834,
+  "11": {
+    "seed": 72711,
+    "mod": 32749,
+    "table_bytes": 11789640,
+    "size": 2311801440,
+    "limit": 352,
+    "core": 320,
+    "neighbor_tests": 1280,
+    "all_messages": 65537,
+    "vectors": 100,
+    "dp_checked": 200,
+    "protected_extra": 2003,
+    "max_heap_pop": 128,
+    "unprotected_size": 26126,
+    "unprotected_explicit_attack": {
+      "right": 100
+    },
+    "cpu_seconds": {
+      "setup": 0.31562,
+      "all_roundtrips": 7.7384,
+      "public_per_vector": 0.0009934,
+      "write_per_plan": 0.0001487,
+      "decode_per_vector": 0.0016557
+    },
+    "cumulative_rss_kib": 46216
+  },
+  "15": {
+    "seed": 72715,
+    "mod": 65521,
+    "table_bytes": 27256736,
+    "size": 40225345056,
+    "limit": 613,
+    "core": 376,
+    "neighbor_tests": 1504,
+    "all_messages": 65537,
+    "vectors": 100,
+    "dp_checked": 200,
+    "protected_extra": 16526,
+    "max_heap_pop": 382,
+    "unprotected_size": 44817,
+    "unprotected_explicit_attack": {
+      "right": 100
+    },
+    "cpu_seconds": {
+      "setup": 0.53536,
+      "all_roundtrips": 6.9097,
+      "public_per_vector": 0.0018901,
+      "write_per_plan": 0.0003372,
+      "decode_per_vector": 0.0033018
+    },
+    "cumulative_rss_kib": 65008
+  }
+}
