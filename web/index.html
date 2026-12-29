@@ -9,11 +9,13 @@
 <link rel="stylesheet" href="/pages.css">
 <link rel="stylesheet" href="/lab/style.css">
 <script defer src="/lab/app.js"></script>
+<link rel="stylesheet" href="/lab/studio.css">
+<script defer src="/lab/studio.js"></script>
 </head>
 <body>
 <header><div class="top">
 <a class="brand" href="/chat" data-page="chat"><img src="/lab/mark.svg" width="33" height="33" alt="">Wassermark</a>
-<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/detector" data-page="detector">Детектор</a><a href="/how.html" data-page="how">Как это работает</a><a href="/results.html" data-page="results">Результаты</a></nav>
+<nav aria-label="Разделы"><a href="/chat" data-page="chat" class="active">Чат</a><a href="/encode" data-page="encode">Скрыть<span class="nav-long">&nbsp;данные</span></a><a href="/detector" data-page="detector">Детектор</a><a href="/how.html" data-page="how"><span class="nav-long">Как это работает</span><span class="nav-short">Метод</span></a><a href="/results.html" data-page="results"><span class="nav-long">Результаты</span><span class="nav-short">Итоги</span></a></nav>
 <span class="local"><i></i><span id="connection">Подключение</span></span>
 </div></header>
 <div id="service-alert" role="alert" hidden></div>
@@ -27,9 +29,11 @@
 <div class="modes" id="modes">
 <label><input type="radio" name="channel" value="words" checked><span>Текст</span></label>
 <label id="order-mode"><input type="radio" name="channel" value="semantic"><span>Список</span></label>
+<label><input type="radio" name="channel" value="events"><span>64 бита</span></label>
 <label><input type="radio" name="channel" value="plain"><span>Без метки</span></label>
 </div>
 <p class="small" id="mode-note"></p>
+<a class="quiet" href="/encode?profile=order" id="wide-order" hidden>Мой список на 8 или 16 бит →</a>
 </fieldset>
 <fieldset id="payload-fields">
 <legend>Водяной знак</legend>
@@ -39,10 +43,25 @@
 </div>
 <p class="small" id="only-tip">Детектор проверит наличие метки. Число не передаётся.</p>
 </fieldset>
+<div id="presence-fields">
+<label class="label" for="presence-method">Метод</label>
+<select id="presence-method"><option value="words">Обычная метка</option><option value="rim">Проверка одной правки · S36</option><option value="local">Локальная метка · P8d</option></select>
+</div>
 <div id="word-fields" hidden>
+<label class="label" for="width">Сколько бит скрыть</label>
+<select id="width"><option value="1">1 бит</option><option value="8">8 бит · эксперимент</option><option value="16">16 бит · эксперимент</option><option value="64">64 бита · учебный сюжет</option></select>
+<div id="single-bit">
 <label class="label" for="bit">Скрытый бит</label>
 <select id="bit"><option value="1">1</option><option value="0">0</option></select>
 <p class="small">Короткого ответа может не хватить для чтения бита.</p>
+</div>
+<div id="many-bits" hidden>
+<label class="label" id="number-label" for="word-number">Число</label>
+<input id="word-number" inputmode="numeric" autocomplete="off" maxlength="5" value="42">
+<label class="label" for="reader">Как читать</label>
+<select id="reader"><option value="heads">По началу слов · S38</option><option value="local">По фрагментам · P8d</option></select>
+<p class="small">Ответ может не пройти проверку. Сверяем все биты перед показом успеха.</p>
+</div>
 </div>
 <div id="code-fields" hidden>
 <label for="code" class="label">Код из 4 бит</label>
@@ -61,6 +80,7 @@
 <div class="mobile-modes" role="group" aria-label="Режим ответа">
 <button type="button" data-mode="words">Текст</button>
 <button type="button" data-mode="semantic">Список</button>
+<button type="button" data-mode="events">64 бита</button>
 <button type="button" data-mode="plain">Без метки</button>
 </div>
 <div class="mobile-modes mobile-payload" role="group" aria-label="Водяной знак">
@@ -70,18 +90,31 @@
 <div id="feed" class="feed">
 <section id="welcome" class="welcome">
 <svg id="print" viewBox="0 0 154 94" width="154" height="94" fill="none" aria-hidden="true"></svg>
-<h1>Спросите у модели</h1>
+<h1 id="welcome-title">Спросите у модели</h1>
 <p id="welcome-tip">Поставьте метку в обычном ответе<br class="wide"> или в списке независимых идей.</p>
-<div class="starters">
+<div class="starters" id="start-chat">
+<button data-kind="events"><span data-icon="scan"></span>Скрыть «парк» · 64 бита<span data-icon="arrow"></span></button>
 <button data-start="Почему мы видим полярное сияние? Объясни простыми словами." data-kind="words"><span data-icon="spark"></span>Объяснить полярное сияние<span data-icon="arrow"></span></button>
 <button id="story" data-start="Предложи идеи для школьного научного проекта." data-kind="semantic"><span data-icon="list"></span>Спрятать число в списке идей<span data-icon="arrow"></span></button>
 <button data-start="Придумай короткую загадку про время, не называя ответ." data-kind="words"><span data-icon="message"></span>Придумать загадку<span data-icon="arrow"></span></button>
+</div>
+<div id="start-events" hidden>
+<p>Придуманные имена, города и покупки кодируют сообщение. Скопируйте рассказ и измените одно слово в детекторе.</p>
+<a class="link" href="/encode">Другие способы скрыть данные →</a>
 </div>
 </section>
 <div id="messages" role="log" aria-label="Диалог"></div>
 </div>
 <div class="composer-wrap">
 <div id="chat-alert" role="alert" hidden></div>
+<form id="event-form" class="composer" hidden autocomplete="off">
+<div class="inline-pair">
+<select id="event-format" aria-label="Формат данных"><option value="utf8">Текст</option><option value="decimal">Число</option><option value="hex">HEX</option><option value="binary">Биты</option></select>
+<select id="event-lang" aria-label="Язык сюжета"><option value="ru">Русский</option><option value="en">English</option></select>
+</div>
+<input id="event-value" value="парк" aria-label="Скрытое сообщение" maxlength="128" spellcheck="false">
+<div class="composer-foot"><span class="small" id="event-meter" aria-live="polite"></span><button class="primary" id="event-submit" type="submit">Скрыть данные</button></div>
+</form>
 <form id="send-form" class="composer">
 <textarea id="question" rows="2" maxlength="1500" placeholder="Напишите сообщение…" aria-label="Сообщение для модели"></textarea>
 <div class="composer-foot"><button id="summary" type="button" title="Открыть настройки метки"></button><button class="send" id="send" type="submit" title="Отправить" aria-label="Отправить"><span data-icon="send"></span></button></div>
@@ -90,22 +123,80 @@
 </div>
 </section>
 </main>
+<main class="detector" id="encode" hidden>
+<div class="det-title"><h1>Скрыть данные</h1><p>Выберите, в каком тексте передать сообщение. До 8 байтов в обычных словах.</p></div>
+<div class="det-grid">
+<form id="builder" class="input-panel stack" autocomplete="off">
+<div><label for="profile" class="label">Способ</label>
+<select id="profile">
+<optgroup label="До 64 бит">
+<option value="events">Вымышленные заказы</option>
+<option value="edit">Свои варианты фраз</option>
+<option value="picnic">Игра «Пикник» · EN</option>
+<option value="concert">Игра «Концерт» · EN</option>
+</optgroup>
+<optgroup label="До 16 бит">
+<option value="order">Свободный порядок строк</option>
+<option value="grammar">Упражнение по грамматике</option>
+<option value="story">Таблица заказов</option>
+<option value="daylight">Световой день в городах</option>
+<option value="train">Задача про поезд</option>
+<option value="pump">Задача про насос</option>
+<option value="heater">Задача про нагреватель</option>
+</optgroup></select>
+<p class="small" id="profile-note"></p></div>
+<div class="inline-pair">
+<div><label class="label" for="data-format">Что скрыть</label>
+<select id="data-format"><option value="utf8">Текст</option><option value="decimal">Число</option><option value="hex">HEX</option><option value="binary">Биты</option><option value="only">Только метка</option></select></div>
+<div><label class="label" for="language">Язык текста</label>
+<select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option></select></div>
+</div>
+<div id="value-row"><label class="label" for="data-value">Сообщение</label><input id="data-value" value="парк" spellcheck="false" maxlength="128"><p class="small" id="data-meter" aria-live="polite"></p></div>
+<div id="input-source" hidden><div class="panel-top"><label for="studio-source">Исходный текст</label><button class="link" id="fill-source" type="button">Загрузить пример</button></div>
+<textarea id="studio-source" rows="9" maxlength="24000" spellcheck="false"></textarea></div>
+<label class="check-line"><input id="demo-key" type="checkbox"> Публичный ключ из отчёта · 2039</label>
+<button class="primary" id="build" type="submit">Создать текст</button>
+<p id="studio-alert" role="alert" hidden></p>
+</form>
+<section class="result-panel" id="generated" aria-live="polite">
+<div class="panel-top"><h2>Готовый текст</h2><span class="small" id="studio-ms"></span></div>
+<div id="output"></div>
+</section>
+</div>
+<details class="faq"><summary>Что можно передать в 64 битах?</summary>
+<p>В 8 байтах помещаются 4 русские буквы, 8 латинских букв ASCII или целое число от 0 до 18446744073709551615. Для точной передачи начальных нулей используйте HEX или биты. Запись идёт целыми байтами.</p>
+<p>Это стеганография. Любой, у кого есть доступ к этому детектору, может прочесть данные. Не передавайте пароли и личную информацию. <a href="/how.html">О методах и ограничениях</a></p></details>
+</main>
 <main class="detector" id="detector" hidden>
 <div class="det-title"><h1>Проверка текста</h1><p>Достаточно самого ответа. История чата и исходный запрос не нужны.</p></div>
 <div class="det-grid">
 <section class="input-panel">
 <div class="panel-top"><label for="inspect">Ваш текст</label><div class="acts"><button id="paste" class="action"><span data-icon="clipboard"></span>Вставить</button><button id="clear" class="action">Очистить</button></div></div>
-<div class="modes test-mode" id="check-kind" role="group" aria-label="Что проверяем">
-<label><input type="radio" name="check-kind" value="auto" checked><span>Авто</span></label>
-<label><input type="radio" name="check-kind" value="words"><span>Текст</span></label>
-<label><input type="radio" name="check-kind" value="semantic"><span>Список</span></label>
+<div class="reading">
+<select id="check-kind" aria-label="Как проверять">
+<option value="auto">Авто · локальный ключ</option>
+<optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
+<option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
+<optgroup label="Скрыть данные"><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
+<optgroup label="Опыты"><option value="archive">Архив ответов моделей</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
+</select>
+<select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>
 </div>
+<p class="small" id="read-note" hidden></p>
+<div id="archive-options" hidden>
+<select id="archive-choice" aria-label="Ответ из архива"></select>
+<p class="small" id="archive-question"></p>
+<div id="cuts" class="wrapping">
+<button class="chip" data-cut="text">Полный ответ</button><button class="chip" data-cut="stop43">Срез S43</button><button class="chip" data-cut="stop45">Срез S45</button></div>
+<label class="check-line"><input type="checkbox" id="position-map"> Показать устойчивость по словам</label></div>
+<div class="wrapping" id="paper-options" hidden><button class="chip" data-paper="1">Страница 1</button><button class="chip" data-paper="2">Страница 2</button><a class="link" href="/paper/s30-lesson" target="_blank">Открыть PDF ↗</a></div>
 <textarea id="inspect" maxlength="24000" rows="12" placeholder="Вставьте сюда ответ из чата или другой текст…" spellcheck="false"></textarea>
-<div class="input-meta"><span id="meta">0 символов</span><div class="acts"><button id="example" class="link">Пример текста</button><button id="example-list" class="link">Пример списка</button></div></div>
+<div class="input-meta"><span id="meta">0 символов</span><div class="acts"><button id="example-64" class="link">64 бита</button><button id="example" class="link">Текст</button><button id="example-list" class="link">Список</button></div></div>
 <button class="primary" id="verify"><span data-icon="scan"></span>Проверить текст</button>
 <div id="det-alert" role="alert" hidden></div>
 <div class="edits"><h3>Проверить после правок</h3>
-<div id="edits"><button class="chip" data-edit="clean">Оставить только слова</button><button class="chip" data-edit="change">Изменить слово</button><button class="chip" data-edit="drop" hidden>Убрать 3 пункта</button><button class="chip" data-edit="shuffle" hidden>Перемешать</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
+<div id="edits"><button class="chip" data-edit="clean">Оставить только слова</button><button class="chip" data-edit="change">Изменить слово</button><button class="chip" data-edit="drop" hidden>Убрать 3 пункта</button><button class="chip" data-edit="shuffle" hidden>Перемешать</button><button class="chip" data-edit="reverse" hidden>Обратить порядок заказов</button><button class="chip" data-edit="translate">Перевести</button><button class="chip" data-edit="restore">Восстановить</button></div></div>
+<details id="original-view" hidden><summary>Сравнить с исходным текстом</summary><p class="small">Автоматический перевод может менять смысл и факты.</p><div class="output-text" id="original-text"></div></details>
 </section>
 <section class="result-panel" id="panel" aria-live="polite">
 <div class="panel-top"><h2>Результат</h2><span id="milliseconds"></span></div>
@@ -113,9 +204,11 @@
 <div id="plot" hidden></div>
 </section>
 </div>
+<div class="wrapping tool-links"><button class="chip" id="archive-open">Архив · 72 ответа</button><button class="chip" id="paper-open">Печатные задания</button><button class="chip" id="scan-file">Прочитать фото</button><input id="photo" type="file" accept="image/png,image/jpeg" hidden><span class="small" id="photo-note"></span></div>
 <details class="faq"><summary>Что означает результат?</summary>
+<p>В автоопределении порог делится между проверками. Если вы знаете режим, выберите его заранее. Архив и ключ из отчёта доступны отдельно. Результат чтения не гарантирует, что каждое значение восстановлено правильно.</p>
 <p>Проверка обычного текста основана на словах. Регистр букв, лишние пробелы, цифры и пунктуация игнорируются. Замена слов может ослабить метку. Если проверяете список, сохраните по одному пункту в строке и выберите режим «Список».</p>
-<p>Совпадение может быть случайным. Наличие метки не подтверждает авторство, отсутствие метки не доказывает, что текст написал человек. <a href="/how.html">Как это работает</a></p>
+<p>Совпадение может быть случайным. Наличие метки не подтверждает авторство, отсутствие метки не доказывает, что текст написал человек. <a href="/how.html"><span class="nav-long">Как это работает</span><span class="nav-short">Метод</span></a></p>
 </details>
 </main>
 <main id="info" hidden></main>

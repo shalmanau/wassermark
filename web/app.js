@@ -75,7 +75,7 @@ async function request(path,data,signal){
   return path==='chat'?r:r.json();
 }
 function human(err){return err instanceof TypeError?'Нет связи с сервером. Проверьте подключение и повторите запрос.':err.message;}
-const pages={chat:'Чат',detector:'Детектор',how:'Как это работает',results:'Результаты'};
+const pages={chat:'Чат',encode:'Скрыть данные',detector:'Детектор',how:'Как это работает',results:'Результаты'};
 let viewSequence=0;
 function readPage(){
   const name=location.pathname.split('/').pop().split('.')[0];
@@ -83,7 +83,7 @@ function readPage(){
 }
 async function statusPage(page,seq){
   try{
-    const response=await fetch('/'+page+'.html',{cache:'no-store'});
+    const response=await fetch('/lab/'+page+'.html',{cache:'no-store'});
     if(!response.ok)throw new Error('unavailable');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     if(page==='results'){
@@ -108,7 +108,8 @@ function switchView(page,push=true,hash=''){
   const path='/'+page+(['how','results'].includes(page)?'.html':'');
   if(push&&(location.pathname!==path||location.hash!==hash))history.pushState(null,'',path+hash);
   $('chat').hidden=page!=='chat';$('detector').hidden=page!=='detector';
-  $('info').hidden=page==='chat'||page==='detector';
+  $('encode').hidden=page!=='encode';
+  $('info').hidden=!['how','results'].includes(page);
   document.documentElement.dataset.view=page;
   document.title=pages[page]+' · Wassermark';
   for(const a of all('nav a[data-page]')){
@@ -124,11 +125,16 @@ function switchView(page,push=true,hash=''){
 document.addEventListener('click',e=>{
   const link=e.target.closest('a');
   if(!link||e.ctrlKey||e.shiftKey||e.metaKey||e.button||link.target||link.origin!==location.origin)return;
-  const page=link.dataset.page||({'/chat':'chat','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
+  const page=link.dataset.page||({'/chat':'chat','/encode':'encode','/detector':'detector','/how.html':'how','/results.html':'results'})[link.pathname];
   if(!page)return;
   e.preventDefault();
   if(page==='chat'&&link.search==='?study=order'){setMode('semantic');setPayload('data');}
+  if(page==='chat'&&link.search==='?study=events')setMode('events');
+  if(page==='encode'&&new URL(link.href).searchParams.has('profile'))selectProfile(new URL(link.href).searchParams.get('profile'));
   switchView(page,true,link.hash);
+  if(page==='detector'&&link.search==='?example=64')load64();
+  if(page==='detector'&&link.search==='?example=archive')openArchive();
+  if(page==='detector'&&link.search==='?example=paper')openPaper();
   if(page==='detector'&&link.search==='?example=list')loadExample(true);
 });
 setInterval(()=>{if(!document.hidden)statusPage('results',viewSequence);},45000);
@@ -149,11 +155,21 @@ function setPayload(value){
 function settings(){
   const channel=mode();
   if(channel==='plain')return {channel};
+  if(channel==='words'){
+    if(!hasData()&&$('presence-method').value!=='words')
+      return {channel:$('presence-method').value,number:null,bits:0};
+    if(hasData()&&$('width').value!=='1'){
+      const bits=Number($('width').value),v=$('word-number').value;
+      if(!/^[0-9]+$/.test(v)||Number(v)>=2**bits)throw new Error('Введите целое число от 0 до '+(2**bits-1)+'.');
+      return {channel:$('reader').value,number:Number(v),bits};
+    }
+  }
   const number=hasData()?Number($(channel==='words'?'bit':'code').value):null;
   return {channel,number};
 }
 function update(){
   const type=mode();
+  for(const node of all('input[name=channel], [data-mode]'))node.disabled=!!running;
   for(const node of all('[data-mode]'))node.setAttribute('aria-pressed',String(node.dataset.mode===type));
   const data=hasData();
   $('payload-fields').hidden=type==='plain';
@@ -162,35 +178,61 @@ function update(){
   $('only-tip').hidden=data;
   $('word-fields').hidden=type!=='words'||!data;
   $('code-fields').hidden=type!=='semantic'||!data;
-  $('welcome-tip').textContent=type==='plain'?'Обычный ответ без водяного знака.':
-    data?(type==='words'?'Передайте один бит через выбор слов.':'Передайте число от 0 до 15 в порядке идей.'):
+  const events=type==='events',width=$('width').value, many=width!=='1';
+  $('model-group').hidden=events;
+  $('presence-fields').hidden=type!=='words'||data;
+  $('single-bit').hidden=many;$('many-bits').hidden=!many;
+  $('number-label').textContent='Число от 0 до '+(width==='8'?255:65535);
+  $('wide-order').hidden=type!=='semantic';
+  $('send-form').hidden=events;$('event-form').hidden=!events;
+  $('start-chat').hidden=events;$('start-events').hidden=!events;
+  $('event-value').hidden=$('event-format').hidden=!data;
+  $('event-submit').textContent=data?'Скрыть данные':'Поставить метку';
+  if(events&&typeof refreshEvent==='function')refreshEvent();
+  $('welcome-title').textContent=events?(data?'Скрыть до 64 бит':'Только метка'):'Спросите у модели';
+  $('welcome-tip').textContent=events?(data?'Введите до четырёх русских или восьми латинских букв.':'Составим учебный сюжет без скрытого сообщения.'):
+    type==='plain'?'Обычный ответ без водяного знака.':
+    data?(type==='words'?(many?'Пробуем передать '+width+' бит в связном ответе.':'Передайте один бит через выбор слов.'):'Передайте число от 0 до 15 в порядке идей.'):
       (type==='words'?'Метка в обычном ответе без скрытого сообщения.':'Метка в порядке независимых идей без скрытого сообщения.');
+  $('manual').hidden=events;
   $('manual').disabled=type==='plain'||!!running;
+  $('manual').textContent=type==='words'&&(data?many:$('presence-method').value!=='words')?'Свои варианты фраз →':'Пометить свой текст';
+  if(!running)$('chat-tip').textContent=events?'Вымышленный сюжет создаёт алгоритм. Доступ к детектору позволяет прочитать сообщение.':'Модели могут ошибаться. Не вводите личные данные.';
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
+    events:'Вымышленный учебный сюжет. Связи между именами, городами и покупками несут до 64 бит.',
     words:'Модель пишет связный ответ. Короткого текста может не хватить для обнаружения метки.',
     semantic:'Модель предложит независимые идеи. Метку несёт их порядок.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
   }[type];
-  $('current-mode').textContent={words:'Текст',semantic:'Список',plain:'Без метки'}[type];
-  $('current-model').textContent=initialModels[selected]||'Модель';
+  $('current-mode').textContent={events:'Заказы',words:'Текст',semantic:'Список',plain:'Без метки'}[type];
+  $('current-model').textContent=events?'Учебный сюжет':initialModels[selected]||'Модель';
   $('model-note').textContent=selected==='fast'?'Для русского запроса используем перевод на английский и обратно. Черновик виден в процессе.':
     selected==='ar'?'Быстрая малая модель. Может ошибаться в фактах и русском языке.':'Локальная генерация. Первый ответ может занять больше времени.';
   const label=type==='plain'?'Без метки':!data?'Только метка · '+(type==='words'?'текст':'список'):
-    type==='words'?'Бит '+$('bit').value+' в выборе слов':'Код '+$('code').value+' в порядке списка';
+    type==='words'?(many?width+' бит · '+$('word-number').value:'Бит '+$('bit').value+' в выборе слов'):'Код '+$('code').value+' в порядке списка';
   $('summary').replaceChildren(icon(type==='semantic'?'list':type==='plain'?'message':'scan',16),label);
   $('question').placeholder=type==='semantic'?'Задайте тему для 12 независимых пунктов…':'Напишите сообщение…';
   $('send').disabled=!running&&!selected;
 }
-$('payload-mode').onchange=$('modes').onchange=$('code').onchange=$('bit').onchange=update;
-function setMode(m){document.querySelector('input[name=channel][value="'+m+'"]').checked=true;update();}
+$('payload-mode').onchange=$('code').onchange=$('bit').onchange=$('reader').onchange=$('presence-method').onchange=update;
+$('word-number').oninput=update;
+$('width').onchange=()=>{
+  if($('width').value==='64'){$('width').value='1';setMode('events');drawer(false);$('event-value').focus();return;}
+  update();
+};
+$('modes').onchange=()=>{if(mode()==='events')setPayload('data');else update();};
+function setMode(m){
+  document.querySelector('input[name=channel][value="'+m+'"]').checked=true;
+  if(m==='events')setPayload('data');else update();
+}
 all('[data-mode]').forEach(node=>node.onclick=()=>setMode(node.dataset.mode));
 all('[data-payload]').forEach(node=>node.onclick=()=>setPayload(node.dataset.payload));
 $('summary').onclick=()=>{
   if(matchMedia('(max-width:850px)').matches)drawer(true);
   if(mode()==='plain')document.querySelector('input[name=channel]:checked').focus();
   else if(!hasData())document.querySelector('input[name=payload]:checked').focus();
-  else $(mode()==='words'?'bit':'code').focus();
+  else $(mode()==='words'?($('width').value==='1'?'width':'word-number'):'code').focus();
 };
 function renderModels(){
   const root=$('models'); root.replaceChildren();
@@ -222,6 +264,9 @@ function grow(){
 }
 $('question').oninput=grow;
 all('.starters button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.kind==='events'){
+    setMode('events');$('event-format').value='utf8';$('event-value').value='парк';refreshEvent();$('event-value').select();return;
+  }
   if(b.dataset.kind==='semantic'){setMode('semantic');setPayload('data');}else if(mode()==='semantic')setMode('words');$('question').value=b.dataset.start;grow();$('question').focus();
 });
 function scrollFeed(){$('feed').scrollTop=$('feed').scrollHeight;}
@@ -250,6 +295,8 @@ function finishRow(msg,out){
   let label='Без метки';
   if(['words','tokens'].includes(out.channel))label=out.number===null?'Метка обнаружена · без данных':'Детектор прочитал '+out.number+' по выбору слов';
   if(out.channel==='semantic')label='Порядок '+out.count+' пунктов'+(out.number===null?' · только метка':' · код '+out.number);
+  if(['events','experiment','studio'].includes(out.channel))
+    label=out.bits?'Детектор прочитал '+out.bits+' бит · '+(out.utf8??out.decimal??out.number):'Метка обнаружена · без данных';
   const a=el('div','status-line '+(out.warning?'warn':out.channel==='plain'?'':'good'));
   a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?out.warning:label);
   msg.row.append(a);
@@ -258,7 +305,7 @@ function finishRow(msg,out){
   if(out.ms!==undefined&&out.channel!=='plain')metrics.push('метка '+ms(out.ms));
   if(metrics.length)msg.row.append(el('p','stats',metrics.join(' · ')));
   const acts=el('div','msg-actions');
-  acts.append(button('Проверить','scan','chip',()=>inspect(out.text)),button('Копировать','copy','copy',()=>copyText(out.text)));
+  acts.append(button('Проверить','scan','chip',()=>inspect(out.text,out.reader||'auto')),button('Копировать','copy','copy',()=>copyText(out.text)));
   if(out.channel==='semantic'){
     acts.append(button('Сменить число','refresh','copy',()=>changeCode(out)));
     const link=el('a','copy','Как это работает');link.href='/how.html#order';
@@ -292,6 +339,7 @@ $('recode-form').onsubmit=async e=>{
   finally{if(btn)btn.disabled=false;}
 };
 function busy(value){
+  for(const node of all('input[name=channel], [data-mode]'))node.disabled=value;
   $('send').replaceChildren(icon(value?'stop':'send',20));
   $('send').title=value?'Остановить':'Отправить';
   $('send').setAttribute('aria-label',$('send').title);
@@ -302,8 +350,8 @@ function busy(value){
 $('reset').onclick=()=>{
   if(running)return;
   historyRows=[];$('messages').replaceChildren();$('welcome').hidden=false;
-  $('question').value='';
-  message('chat-alert');grow();update();$('question').focus();
+  $('question').value='';$('event-value').value='';
+  message('chat-alert');grow();update();$(mode()==='events'?'event-value':'question').focus();
 };
 $('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!running)$('send-form').requestSubmit();}};
 $('send-form').onsubmit=async e=>{
@@ -361,6 +409,9 @@ $('send-form').onsubmit=async e=>{
 $('manual').onclick=()=>{
   if(running)return;
   drawer(false);
+  if(mode()==='words'&&(hasData()?$('width').value!=='1':$('presence-method').value!=='words')){
+    selectProfile('edit');switchView('encode');return;
+  }
   $('manual-note').textContent=mode()==='semantic'?'Вставьте от 8 до 24 пунктов, по одному в каждой строке. '+$('summary').textContent+'.':
                         (hasData()?'Попробуем передать бит через выбор слов. ':'Поставим метку без дополнительного числа. ')+'Для примера подготовлены редакторские варианты. Для произвольного текста замен может не хватить.';
   message('manual-alert');$('manual-modal').showModal();
@@ -381,8 +432,8 @@ $('manual-form').onsubmit=async e=>{
   }catch(err){message('manual-alert',human(err));}
   finally{if(btn)btn.disabled=false;}
 };
-function inspect(text){
-  switchView('detector');checkKind('auto');setInspection(text,true);verify(true);
+function inspect(text,kind='auto'){
+  switchView('detector');checkKind(kind);setInspection(text,true);verify(true);
 }
 function displayNumber(value){
   if(value<1e-5)return value.toExponential(2).replace('.',',').replace('e-',' × 10⁻').replace(/(?<=⁻)\d+$/,s=>[...s].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join(''));
@@ -423,9 +474,11 @@ function result(out){
   const metrics=el('div','metrics');
   const metric=(k,v)=>{const a=el('div','metric');a.append(el('span','',k),el('span','',v));metrics.append(a);};
   const payload=(title,value)=>{const p=el('div','payload');p.append(el('div','',title),el('strong','',value));body.append(p);};
-  if(out.channel==='words'||out.channel==='tokens'){
+  if(['studio','events','experiment'].includes(out.channel)){
+    extendedResult(out,body,payload,metric,explain);
+  }else if(out.channel==='words'||out.channel==='tokens'){
     if(out.detected){
-      if(out.number!==null)payload(out.number<2?'Прочитанный бит':'Прочитанное число',String(out.number));
+      if(out.ambiguous)explain('Метка обнаружена, значение не подтверждено.');else if(out.number!==null)payload(out.number<2?'Прочитанный бит':'Прочитанное число',String(out.number));
       else explain('Метка без дополнительного числа.');
       explain(out.channel==='words'?'В тексте найдено заданное сочетание слов. Регистр и оформление не влияют на проверку.':
         out.number===null?'Обнаружена статистическая закономерность в выборе слов. Возможны случайные совпадения.':
@@ -434,7 +487,7 @@ function result(out){
       explain(out.count<8?'Для проверки нужно хотя бы восемь слов. В столь коротком ответе недостаточно сигнала.':'В тексте не удалось уверенно обнаружить метку. Это может быть ответ без метки, слишком короткий текст или результат правок.');
     }
     metric('Слов в тексте',out.count);
-    if(out.channel==='tokens'){metric('Фрагментов слов',out.units);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');}
+    if(out.channel==='tokens'){metric('Фрагментов слов',out.units);metric('Общая p-оценка',displayNumber(out.p));metric('Порог',displayNumber(out.alpha));}
     else metric('Способ','Выбор формулировок');
   }else if(out.channel==='semantic'){
     if(out.detected){
@@ -445,10 +498,10 @@ function result(out){
         'Статистическое совпадение. После правок возможно ошибочное чтение числа.');
     }else explain('Сигнал ниже порога. Список мог измениться или быть без метки. Детектор воздержался от чтения числа.');
     metric('Способ','Порядок пунктов · H8');metric('Пунктов',out.count);
-    metric('Проверено вариантов',out.tested);metric('Общая p-оценка',displayNumber(out.p));metric('Порог','0,01');
+    metric('Проверено вариантов',out.tested);metric('Общая p-оценка',displayNumber(out.p));metric('Порог',displayNumber(out.alpha));
     showPlot(out.contributions);
   }else{
-    if(out.reason)explain(out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
+    if(out.reason)explain(out.reason==='conflict'?'Проверки дали разные значения. Чтение отменено.':out.reason);explain('Детектор ищет метки этого приложения. По отсутствию сигнала нельзя установить авторство.');
   }
   if(metrics.childNodes.length)body.append(metrics);
 }
@@ -460,12 +513,15 @@ function updateInspector(){
   for(const b of all('[data-edit]')){
     const name=b.dataset.edit;
     if(name==='drop'||name==='shuffle')b.hidden=n<5;
+    if(name==='reverse')b.hidden=!orderSentences(v).length;
+    if(name==='translate')b.textContent=hasCyrillic(v)?'Перевести на английский':'Перевести на русский';
     b.disabled=name==='restore'?(!originals||v===originals):name==='drop'?n<8:name==='shuffle'?n<2:!v.trim();
   }
 }
 function setInspection(text,original=false){
   clearTimeout(autoTimer);verifyRun++;$('inspect').value=text;
   if(original){originals=text;}
+  showOriginal(text);
   checkedText='';message('det-alert');updateInspector();empty();
 }
 async function verify(move=false){
@@ -474,7 +530,7 @@ async function verify(move=false){
   const id=++verifyRun;
   message('det-alert');$('verify').disabled=true;$('milliseconds').textContent='Проверяем…';
   try{
-    const out=await request('detect',{text,kind:document.querySelector('input[name=check-kind]:checked').value});
+    const out=await request('detect',inspectionRequest(text));
     if(id!==verifyRun||text!==$('inspect').value)return;
     checkedText=text;result(out);
     if(move&&matchMedia('(max-width:850px)').matches)$('panel').scrollIntoView({block:'start',behavior:'smooth'});
@@ -482,11 +538,16 @@ async function verify(move=false){
   finally{if(id===verifyRun)updateInspector();}
 }
 $('verify').onclick=()=>verify(true);
-$('check-kind').onchange=()=>{if($('inspect').value.trim())verify(false);};
+$('check-kind').onchange=()=>{
+  const kind=$('check-kind').value;
+  checkKind(kind);
+  if(kind==='archive'){openArchive();return;}
+  if($('inspect').value.trim())verify(false);
+};
 $('inspect').oninput=e=>{
   const v=$('inspect').value;verifyRun++;clearTimeout(autoTimer);message('det-alert');
   if(!originals||e.inputType==='insertFromPaste'||!v.trim())originals=v;
-  if(checkedText!==v)empty();
+  showOriginal(v);if(checkedText!==v)empty();
   updateInspector();if(v.trim())autoTimer=setTimeout(()=>verify(false),390);
 };
 $('clear').onclick=()=>{checkKind('auto');setInspection('',true);$('inspect').focus();};
@@ -499,7 +560,7 @@ $('paste').onclick=async()=>{
   }catch{$('inspect').focus();message('det-alert','Вставьте текст вручную с помощью Ctrl+V или ⌘V.');}
 };
 function checkKind(value){
-  document.querySelector('input[name=check-kind][value="'+value+'"]').checked=true;
+  $('check-kind').value=value;readerSettings(value);
 }
 async function loadExample(list){
   const btn=list?$('example-list'):$('example');btn.disabled=true;
@@ -515,12 +576,17 @@ $('example-list').onclick=()=>loadExample(true);
 all('[data-edit]').forEach(b=>b.onclick=()=>{
   const how=b.dataset.edit;
   let v=$('inspect').value,lines=v.split(/\r?\n/).filter(s=>s.trim());
-  if(how==='clean'){
+  if(how==='translate'){translateText(v,b);return;}
+  if(how==='reverse'){
+    const parts=orderSentences(v).reverse();
+    v=v.replace(orderPattern,()=>parts.shift());
+  }else if(how==='clean'){
     v=lines.map(line=>(line.toLowerCase().replace(/ё/g,'е').match(/[а-я]+|[a-z]+/gu)||[]).join(' ')).join('\n');
-    if(lines.length>=5&&/^[•*–—-] /m.test($('inspect').value))checkKind('semantic');
+    if($('check-kind').value==='auto'&&lines.length>=5&&/^[•*–—-] /m.test($('inspect').value))checkKind('semantic');
   }else if(how==='change'){
     const before=v;
-    v=v.replace(/(\s)([а-яёa-z]{3,})/iu,(match,prefix,word)=>prefix+(word==='пример'?'опыт':'пример'));
+    if(orderSentences(v).length)v=v.replace(orderPattern,line=>line.replace(/^\p{L}+/u,hasCyrillic(line)?'Клиент':'Someone'));
+    else v=v.replace(/(\s)([а-яёa-z]{3,})/iu,(match,prefix,word)=>prefix+(hasCyrillic(v)?(word==='пример'?'опыт':'пример'):(word==='sample'?'case':'sample')));
     if(v===before)v+=' Пример.';
   }else if(how==='drop'){
     const drop=[.16,.5,.83].map(f=>Math.floor(f*lines.length));
@@ -531,5 +597,3 @@ all('[data-edit]').forEach(b=>b.onclick=()=>{
   }else if(how==='restore')v=originals;
   setInspection(v);verify(false);
 });
-empty();updateInspector();
-if(location.pathname==='/detector'&&location.search==='?example=list')loadExample(true);
