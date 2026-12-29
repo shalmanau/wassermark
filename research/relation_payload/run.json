@@ -1,0 +1,38 @@
+{
+  "data": "fbad87627c87ab34229d46dce2e4cf9a6dc86f5fbea82ee6538ff640b5d438bd",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "fetch_s": 47.82847892699999,
+  "load_s": 8.961189270000034,
+  "elapsed_s": 312.25017097100005,
+  "batches": [
+    {
+      "batch": 0,
+      "rows": 12,
+      "prefix": 417,
+      "suffix": 375,
+      "seconds": 47.17287585500003
+    },
+    {
+      "batch": 1,
+      "rows": 12,
+      "prefix": 295,
+      "suffix": 432,
+      "seconds": 74.49324419000004
+    },
+    {
+      "batch": 2,
+      "rows": 12,
+      "prefix": 407,
+      "suffix": 610,
+      "seconds": 133.686558096
+    }
+  ],
+  "n": 36,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "device": "Tesla T4",
+  "peak": 10562953728,
+  "batch": 12
+}
