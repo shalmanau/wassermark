@@ -72,3 +72,9 @@ def test_decision(tmp_path):
         if job['id']==2 and job['arm']=='pivot':
             q['1']['rows'][tag]['marks']='01111'
     assert not analyze(fake,s,q)['groups']['fast-en']['expand']
+
+
+def test_published():
+    from research.grounded_s60.publish import render,gate
+    assert (HERE/"TABLES.md").read_text()==render()
+    assert not any(v["expand"] for profile in ("ar4","paired") for v in gate(profile).values())

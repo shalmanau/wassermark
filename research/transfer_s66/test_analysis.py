@@ -67,14 +67,21 @@ def test_frozen_corpus_trials():
     check(all_scores,stored["sources"])
 
 
-def test_published_s55_keeps_original_and_edits():
+def verify_published(batch,folder,n,totals):
     root=Path(__file__).parent
-    panel=json.loads((root/"s55.json").read_bytes())
-    assert len(panel["rows"])==32 and panel["totals"]==dict(H=10,mask=11,radial=10)
+    panel=json.loads((root/(batch+".json")).read_bytes())
+    assert len(panel["rows"])==n and panel["totals"]==totals
     for row in panel["rows"]:
         for variants in row["values"].values():
             assert variants["clean"]==variants["retype"]
             assert max(variants.values())==variants["worst"]
-        src=root.parent/"live_trial_s55"/("scores_"+row["label"]+".json")
+        src=root.parent/folder/("scores_"+row["label"]+".json")
         baseline=json.loads(src.read_bytes())[row["tag"]]["measures"]["pivot"]["values"]
         assert row["values"]["H"]==baseline
+
+
+def test_both_published_trials_keep_original_and_edits():
+    from research.transfer_s66.report import HERE,render
+    verify_published("s55","live_trial_s55",32,dict(H=10,mask=11,radial=10))
+    verify_published("s60","grounded_s60",64,dict(H=15,mask=14,radial=15))
+    assert (HERE/"TABLES.md").read_text()==render()
