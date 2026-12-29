@@ -1,0 +1,1371 @@
+{
+  "inputs": {
+    "ar": "29cd38e3cdaaae840334b76e42c4de21fa85d30e2e6e0f690c10c34537f8c65b",
+    "fast": "d438e3581425db645992b9cf3ffdd8c455d0d7cde54bcd93f7a7543d38d6b34c"
+  },
+  "meta": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 1,
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-fPIC",
+      "-shared"
+    ],
+    "random_order": 81743,
+    "author_sha256": "f8a7520c63c30f3c6d826a26269c825d5236ca9753c30f0ed4c7c50f51ffa930",
+    "timing": "single process CPU ms, one call per (sample, method, mode)"
+  },
+  "checked": 18948096,
+  "rows": [
+    {
+      "index": 28,
+      "times_ms": {
+        "16": {
+          "native": 35.192145,
+          "walsh": 4.577647,
+          "constant": 133.172194,
+          "numpy": 129.363837,
+          "author": 193.307635
+        },
+        "8": {
+          "walsh": 2.375072,
+          "numpy": 2.349433,
+          "author": 31.014684,
+          "constant": 13.416993,
+          "native": 1.74021
+        },
+        "joint": {
+          "numpy": 121.35348,
+          "author": 226.851561,
+          "walsh": 5.05845,
+          "native": 44.532344,
+          "constant": 201.934546
+        }
+      }
+    },
+    {
+      "index": 42,
+      "times_ms": {
+        "joint": {
+          "native": 25.753063,
+          "constant": 80.452447,
+          "author": 137.946482,
+          "numpy": 66.355514,
+          "walsh": 7.145956
+        },
+        "8": {
+          "constant": 20.272868,
+          "numpy": 16.664048,
+          "author": 52.861402,
+          "walsh": 2.932257,
+          "native": 6.195045
+        },
+        "16": {
+          "constant": 115.016081,
+          "numpy": 76.891106,
+          "native": 19.681761,
+          "author": 101.20801,
+          "walsh": 3.646817
+        }
+      }
+    },
+    {
+      "index": 46,
+      "times_ms": {
+        "8": {
+          "walsh": 2.392718,
+          "native": 1.984162,
+          "author": 19.488535,
+          "constant": 14.815999,
+          "numpy": 2.73889
+        },
+        "joint": {
+          "author": 210.960189,
+          "numpy": 135.09945,
+          "native": 39.504823,
+          "walsh": 6.055829,
+          "constant": 144.319083
+        },
+        "16": {
+          "native": 38.581068,
+          "walsh": 5.640633,
+          "constant": 208.381149,
+          "numpy": 204.142788,
+          "author": 246.851145
+        }
+      }
+    },
+    {
+      "index": 23,
+      "times_ms": {
+        "16": {
+          "numpy": 78.106188,
+          "native": 26.314296,
+          "walsh": 4.46508,
+          "author": 116.55231,
+          "constant": 88.963475
+        },
+        "joint": {
+          "author": 116.202903,
+          "native": 20.747202,
+          "numpy": 84.483853,
+          "walsh": 5.24738,
+          "constant": 115.223582
+        },
+        "8": {
+          "walsh": 1.293127,
+          "author": 9.865067,
+          "constant": 6.645473,
+          "native": 0.999232,
+          "numpy": 0.833956
+        }
+      }
+    },
+    {
+      "index": 2,
+      "times_ms": {
+        "16": {
+          "author": 97.21828,
+          "native": 20.621034,
+          "walsh": 5.083688,
+          "numpy": 65.567236,
+          "constant": 72.537982
+        },
+        "8": {
+          "numpy": 2.995281,
+          "author": 20.847981,
+          "constant": 9.503851,
+          "native": 1.098359,
+          "walsh": 0.873666
+        },
+        "joint": {
+          "walsh": 3.521351,
+          "author": 94.202023,
+          "native": 23.945094,
+          "numpy": 89.738676,
+          "constant": 91.219828
+        }
+      }
+    },
+    {
+      "index": 21,
+      "times_ms": {
+        "16": {
+          "walsh": 8.942388,
+          "native": 24.717829,
+          "author": 97.171965,
+          "numpy": 67.536845,
+          "constant": 74.469347
+        },
+        "joint": {
+          "numpy": 78.945281,
+          "constant": 108.606651,
+          "walsh": 4.548875,
+          "author": 123.420945,
+          "native": 21.070637
+        },
+        "8": {
+          "walsh": 1.22085,
+          "native": 0.97812,
+          "numpy": 0.935547,
+          "author": 8.711757,
+          "constant": 12.720341
+        }
+      }
+    },
+    {
+      "index": 32,
+      "times_ms": {
+        "joint": {
+          "native": 22.261768,
+          "walsh": 5.062577,
+          "author": 95.196649,
+          "constant": 72.537752,
+          "numpy": 73.274423
+        },
+        "16": {
+          "author": 131.784158,
+          "constant": 89.810667,
+          "walsh": 7.070627,
+          "native": 23.960767,
+          "numpy": 74.327615
+        },
+        "8": {
+          "author": 12.42354,
+          "constant": 11.251582,
+          "native": 1.503319,
+          "numpy": 1.326757,
+          "walsh": 1.347197
+        }
+      }
+    },
+    {
+      "index": 16,
+      "times_ms": {
+        "joint": {
+          "author": 106.122406,
+          "native": 13.227913,
+          "numpy": 89.78891,
+          "walsh": 5.82708,
+          "constant": 71.106729
+        },
+        "8": {
+          "constant": 8.753398,
+          "native": 1.381698,
+          "numpy": 1.269853,
+          "author": 8.311753,
+          "walsh": 1.060242
+        },
+        "16": {
+          "walsh": 3.611325,
+          "numpy": 82.140034,
+          "author": 105.787821,
+          "constant": 52.132407,
+          "native": 15.262389
+        }
+      }
+    },
+    {
+      "index": 10,
+      "times_ms": {
+        "16": {
+          "walsh": 5.581155,
+          "constant": 117.679333,
+          "native": 23.780029,
+          "numpy": 88.772123,
+          "author": 150.184255
+        },
+        "joint": {
+          "walsh": 4.756252,
+          "native": 27.698749,
+          "numpy": 121.451778,
+          "author": 194.620594,
+          "constant": 164.150009
+        },
+        "8": {
+          "native": 1.364101,
+          "walsh": 0.991921,
+          "numpy": 1.090056,
+          "author": 13.275814,
+          "constant": 9.172981
+        }
+      }
+    },
+    {
+      "index": 27,
+      "times_ms": {
+        "16": {
+          "native": 23.773098,
+          "constant": 77.295785,
+          "author": 109.323844,
+          "numpy": 75.852716,
+          "walsh": 3.334494
+        },
+        "joint": {
+          "numpy": 78.159074,
+          "walsh": 5.423371,
+          "author": 144.584043,
+          "native": 23.623988,
+          "constant": 91.148054
+        },
+        "8": {
+          "native": 1.394338,
+          "constant": 11.684456,
+          "walsh": 1.598801,
+          "author": 12.415719,
+          "numpy": 1.567344
+        }
+      }
+    },
+    {
+      "index": 44,
+      "times_ms": {
+        "joint": {
+          "constant": 104.188765,
+          "author": 184.165995,
+          "native": 32.056009,
+          "numpy": 142.984172,
+          "walsh": 5.68556
+        },
+        "8": {
+          "constant": 13.604592,
+          "author": 17.591072,
+          "walsh": 1.478563,
+          "numpy": 1.873127,
+          "native": 1.32168
+        },
+        "16": {
+          "numpy": 130.385491,
+          "constant": 114.807524,
+          "walsh": 4.645628,
+          "native": 30.608945,
+          "author": 198.408288
+        }
+      }
+    },
+    {
+      "index": 13,
+      "times_ms": {
+        "8": {
+          "constant": 12.380637,
+          "native": 1.111638,
+          "numpy": 0.95749,
+          "author": 56.962782,
+          "walsh": 5.34194
+        },
+        "16": {
+          "walsh": 11.391411,
+          "numpy": 122.371219,
+          "author": 108.041943,
+          "constant": 74.412581,
+          "native": 26.422236
+        },
+        "joint": {
+          "author": 133.111993,
+          "native": 36.578485,
+          "constant": 96.577775,
+          "numpy": 62.393791,
+          "walsh": 4.551909
+        }
+      }
+    },
+    {
+      "index": 1,
+      "times_ms": {
+        "16": {
+          "native": 21.910156,
+          "constant": 74.406571,
+          "numpy": 70.204852,
+          "author": 135.165849,
+          "walsh": 5.398945
+        },
+        "joint": {
+          "constant": 110.609989,
+          "native": 47.834523,
+          "numpy": 110.145251,
+          "author": 120.266688,
+          "walsh": 4.387335
+        },
+        "8": {
+          "constant": 10.138123,
+          "numpy": 1.352556,
+          "author": 10.412228,
+          "native": 1.272647,
+          "walsh": 2.62339
+        }
+      }
+    },
+    {
+      "index": 4,
+      "times_ms": {
+        "joint": {
+          "numpy": 65.732882,
+          "native": 21.186313,
+          "author": 98.663657,
+          "constant": 74.827787,
+          "walsh": 4.746117
+        },
+        "8": {
+          "constant": 11.53939,
+          "numpy": 1.928239,
+          "native": 1.252668,
+          "author": 9.902712,
+          "walsh": 1.601495
+        },
+        "16": {
+          "numpy": 64.731866,
+          "author": 85.835868,
+          "constant": 61.153773,
+          "native": 21.927522,
+          "walsh": 10.821775
+        }
+      }
+    },
+    {
+      "index": 33,
+      "times_ms": {
+        "16": {
+          "author": 231.365544,
+          "native": 50.929622,
+          "numpy": 202.253189,
+          "constant": 214.090114,
+          "walsh": 6.572855
+        },
+        "joint": {
+          "constant": 156.517302,
+          "walsh": 7.443035,
+          "numpy": 178.746546,
+          "author": 200.646027,
+          "native": 29.177616
+        },
+        "8": {
+          "constant": 13.299319,
+          "author": 23.458692,
+          "walsh": 2.426488,
+          "numpy": 2.87365,
+          "native": 1.906938
+        }
+      }
+    },
+    {
+      "index": 45,
+      "times_ms": {
+        "8": {
+          "constant": 17.843807,
+          "author": 34.950921,
+          "native": 2.214543,
+          "walsh": 1.29485,
+          "numpy": 1.45023
+        },
+        "16": {
+          "native": 41.92373,
+          "walsh": 5.428859,
+          "constant": 114.612345,
+          "numpy": 116.563739,
+          "author": 170.362335
+        },
+        "joint": {
+          "constant": 191.309579,
+          "numpy": 217.392213,
+          "walsh": 5.863784,
+          "author": 202.82027,
+          "native": 34.965132
+        }
+      }
+    },
+    {
+      "index": 24,
+      "times_ms": {
+        "16": {
+          "numpy": 92.749279,
+          "constant": 101.313918,
+          "native": 25.274254,
+          "author": 137.313615,
+          "walsh": 4.200738
+        },
+        "joint": {
+          "native": 28.71249,
+          "constant": 109.229062,
+          "walsh": 3.982815,
+          "author": 179.485732,
+          "numpy": 85.393333
+        },
+        "8": {
+          "author": 29.368285,
+          "native": 9.426457,
+          "walsh": 2.482781,
+          "constant": 8.472863,
+          "numpy": 1.776534
+        }
+      }
+    },
+    {
+      "index": 9,
+      "times_ms": {
+        "joint": {
+          "numpy": 54.773492,
+          "author": 84.52857,
+          "native": 24.756045,
+          "constant": 72.309404,
+          "walsh": 4.545119
+        },
+        "16": {
+          "constant": 76.426657,
+          "numpy": 65.421129,
+          "native": 25.740895,
+          "walsh": 9.97482,
+          "author": 175.668668
+        },
+        "8": {
+          "walsh": 1.473314,
+          "native": 0.919193,
+          "constant": 7.940023,
+          "numpy": 1.350001,
+          "author": 11.773897
+        }
+      }
+    },
+    {
+      "index": 14,
+      "times_ms": {
+        "8": {
+          "author": 9.512063,
+          "native": 7.686796,
+          "walsh": 2.078962,
+          "constant": 14.089661,
+          "numpy": 1.69954
+        },
+        "16": {
+          "numpy": 97.424942,
+          "author": 126.812695,
+          "native": 33.552868,
+          "walsh": 3.86472,
+          "constant": 80.031792
+        },
+        "joint": {
+          "walsh": 4.469137,
+          "constant": 171.197088,
+          "author": 162.296176,
+          "native": 21.27889,
+          "numpy": 96.930679
+        }
+      }
+    },
+    {
+      "index": 15,
+      "times_ms": {
+        "16": {
+          "native": 23.922439,
+          "author": 145.726999,
+          "numpy": 207.25188,
+          "constant": 115.003994,
+          "walsh": 6.200033
+        },
+        "8": {
+          "native": 2.218649,
+          "author": 12.734592,
+          "numpy": 1.635064,
+          "walsh": 1.136985,
+          "constant": 9.845288
+        },
+        "joint": {
+          "native": 45.595925,
+          "constant": 75.593682,
+          "numpy": 98.632351,
+          "author": 144.315975,
+          "walsh": 4.81575
+        }
+      }
+    },
+    {
+      "index": 3,
+      "times_ms": {
+        "8": {
+          "numpy": 2.297567,
+          "walsh": 1.104728,
+          "constant": 11.775059,
+          "author": 12.562065,
+          "native": 1.247019
+        },
+        "joint": {
+          "numpy": 56.948166,
+          "native": 19.366094,
+          "walsh": 4.266446,
+          "author": 131.554374,
+          "constant": 156.544693
+        },
+        "16": {
+          "author": 80.484263,
+          "constant": 59.308186,
+          "numpy": 83.674033,
+          "native": 19.636636,
+          "walsh": 4.769441
+        }
+      }
+    },
+    {
+      "index": 8,
+      "times_ms": {
+        "8": {
+          "walsh": 1.673091,
+          "numpy": 1.22773,
+          "native": 1.305035,
+          "constant": 7.74247,
+          "author": 21.100918
+        },
+        "16": {
+          "author": 148.610817,
+          "constant": 77.162516,
+          "numpy": 67.619667,
+          "walsh": 3.530966,
+          "native": 19.241068
+        },
+        "joint": {
+          "author": 105.513254,
+          "native": 20.193452,
+          "numpy": 89.295359,
+          "constant": 90.961529,
+          "walsh": 4.137444
+        }
+      }
+    },
+    {
+      "index": 34,
+      "times_ms": {
+        "joint": {
+          "numpy": 70.110572,
+          "walsh": 4.188861,
+          "constant": 80.977464,
+          "native": 20.0782,
+          "author": 141.098185
+        },
+        "16": {
+          "constant": 77.201856,
+          "walsh": 5.01112,
+          "native": 32.498556,
+          "numpy": 109.056637,
+          "author": 95.975753
+        },
+        "8": {
+          "constant": 8.536968,
+          "author": 9.908841,
+          "native": 1.150606,
+          "numpy": 1.392405,
+          "walsh": 1.102986
+        }
+      }
+    },
+    {
+      "index": 30,
+      "times_ms": {
+        "16": {
+          "native": 23.158096,
+          "author": 136.033696,
+          "walsh": 4.030265,
+          "constant": 207.194283,
+          "numpy": 143.920039
+        },
+        "8": {
+          "numpy": 4.000992,
+          "native": 2.455631,
+          "author": 21.21097,
+          "walsh": 3.269648,
+          "constant": 13.63079
+        },
+        "joint": {
+          "constant": 100.326444,
+          "numpy": 107.280334,
+          "author": 148.747731,
+          "walsh": 4.570226,
+          "native": 24.635386
+        }
+      }
+    },
+    {
+      "index": 36,
+      "times_ms": {
+        "8": {
+          "constant": 18.943288,
+          "author": 23.733419,
+          "native": 2.061056,
+          "walsh": 1.651709,
+          "numpy": 2.115787
+        },
+        "16": {
+          "author": 202.672641,
+          "numpy": 148.646878,
+          "native": 46.545742,
+          "constant": 139.406526,
+          "walsh": 3.961724
+        },
+        "joint": {
+          "walsh": 4.468145,
+          "native": 32.266461,
+          "numpy": 111.926983,
+          "constant": 204.991409,
+          "author": 337.200385
+        }
+      }
+    },
+    {
+      "index": 40,
+      "times_ms": {
+        "16": {
+          "walsh": 14.860544,
+          "native": 19.898774,
+          "constant": 69.862434,
+          "author": 97.360275,
+          "numpy": 65.81213
+        },
+        "8": {
+          "author": 10.53497,
+          "walsh": 1.217034,
+          "numpy": 1.381188,
+          "native": 0.749611,
+          "constant": 5.734854
+        },
+        "joint": {
+          "walsh": 3.509944,
+          "numpy": 72.824447,
+          "native": 20.342872,
+          "constant": 97.719909,
+          "author": 202.27025
+        }
+      }
+    },
+    {
+      "index": 17,
+      "times_ms": {
+        "16": {
+          "walsh": 6.561289,
+          "native": 26.09789,
+          "author": 110.254984,
+          "constant": 118.850445,
+          "numpy": 108.204555
+        },
+        "8": {
+          "native": 2.393759,
+          "walsh": 2.235324,
+          "constant": 12.43699,
+          "numpy": 1.910462,
+          "author": 15.712727
+        },
+        "joint": {
+          "author": 142.317716,
+          "constant": 108.737479,
+          "walsh": 5.356272,
+          "native": 27.990021,
+          "numpy": 80.298018
+        }
+      }
+    },
+    {
+      "index": 0,
+      "times_ms": {
+        "joint": {
+          "constant": 187.218089,
+          "author": 288.833391,
+          "numpy": 256.262253,
+          "walsh": 16.114974,
+          "native": 71.699618
+        },
+        "16": {
+          "constant": 193.156983,
+          "native": 30.619441,
+          "numpy": 248.878874,
+          "walsh": 8.028835,
+          "author": 227.858164
+        },
+        "8": {
+          "constant": 9.569599,
+          "native": 1.259718,
+          "numpy": 1.032891,
+          "author": 10.385769,
+          "walsh": 1.528586
+        }
+      }
+    },
+    {
+      "index": 37,
+      "times_ms": {
+        "16": {
+          "constant": 101.166969,
+          "walsh": 4.778556,
+          "author": 252.279943,
+          "numpy": 150.289555,
+          "native": 33.099242
+        },
+        "joint": {
+          "author": 160.213498,
+          "numpy": 94.149234,
+          "constant": 107.056792,
+          "native": 37.934515,
+          "walsh": 6.208185
+        },
+        "8": {
+          "constant": 13.055287,
+          "numpy": 3.042431,
+          "native": 2.803367,
+          "author": 22.451308,
+          "walsh": 2.251349
+        }
+      }
+    },
+    {
+      "index": 26,
+      "times_ms": {
+        "joint": {
+          "native": 38.563517,
+          "walsh": 5.859929,
+          "numpy": 168.336532,
+          "constant": 158.1715,
+          "author": 202.143095
+        },
+        "8": {
+          "native": 1.783234,
+          "constant": 12.545731,
+          "author": 16.507666,
+          "walsh": 1.818556,
+          "numpy": 2.015969
+        },
+        "16": {
+          "author": 187.799907,
+          "constant": 162.899829,
+          "numpy": 165.365035,
+          "walsh": 8.857614,
+          "native": 58.231949
+        }
+      }
+    },
+    {
+      "index": 5,
+      "times_ms": {
+        "8": {
+          "author": 11.690303,
+          "numpy": 1.157776,
+          "native": 1.140802,
+          "constant": 5.880479,
+          "walsh": 1.08583
+        },
+        "joint": {
+          "walsh": 3.242848,
+          "numpy": 51.537915,
+          "native": 45.730695,
+          "constant": 133.658744,
+          "author": 141.691075
+        },
+        "16": {
+          "walsh": 6.336365,
+          "native": 21.802586,
+          "author": 134.569886,
+          "constant": 104.017367,
+          "numpy": 49.096905
+        }
+      }
+    },
+    {
+      "index": 11,
+      "times_ms": {
+        "16": {
+          "native": 23.764816,
+          "constant": 102.735114,
+          "walsh": 6.784118,
+          "author": 146.757537,
+          "numpy": 87.610139
+        },
+        "joint": {
+          "walsh": 4.678997,
+          "author": 113.633333,
+          "numpy": 76.668326,
+          "constant": 87.65138,
+          "native": 19.67413
+        },
+        "8": {
+          "numpy": 1.703295,
+          "native": 1.417692,
+          "author": 12.24791,
+          "walsh": 1.413436,
+          "constant": 9.009829
+        }
+      }
+    },
+    {
+      "index": 29,
+      "times_ms": {
+        "16": {
+          "author": 155.911419,
+          "constant": 149.850894,
+          "numpy": 129.631364,
+          "native": 29.852472,
+          "walsh": 3.694378
+        },
+        "joint": {
+          "native": 28.993919,
+          "numpy": 112.544699,
+          "constant": 139.734899,
+          "author": 241.135951,
+          "walsh": 3.330749
+        },
+        "8": {
+          "native": 1.084468,
+          "author": 23.482588,
+          "numpy": 2.120073,
+          "walsh": 2.72432,
+          "constant": 8.098488
+        }
+      }
+    },
+    {
+      "index": 19,
+      "times_ms": {
+        "16": {
+          "numpy": 64.671599,
+          "author": 85.539514,
+          "constant": 52.068531,
+          "native": 13.212169,
+          "walsh": 7.318861
+        },
+        "joint": {
+          "native": 14.04231,
+          "numpy": 58.556922,
+          "constant": 60.15398,
+          "walsh": 3.893483,
+          "author": 78.498118
+        },
+        "8": {
+          "constant": 6.722758,
+          "numpy": 1.203094,
+          "author": 8.737554,
+          "walsh": 1.51731,
+          "native": 0.897932
+        }
+      }
+    },
+    {
+      "index": 12,
+      "times_ms": {
+        "16": {
+          "native": 19.740309,
+          "walsh": 3.628289,
+          "numpy": 75.233016,
+          "constant": 82.980023,
+          "author": 123.955407
+        },
+        "joint": {
+          "constant": 165.259738,
+          "walsh": 7.907976,
+          "author": 171.971801,
+          "numpy": 85.424919,
+          "native": 24.789505
+        },
+        "8": {
+          "walsh": 1.583658,
+          "author": 15.895588,
+          "numpy": 1.528877,
+          "native": 1.43012,
+          "constant": 10.67608
+        }
+      }
+    },
+    {
+      "index": 18,
+      "times_ms": {
+        "8": {
+          "numpy": 1.563619,
+          "author": 11.805804,
+          "constant": 8.40359,
+          "native": 1.246748,
+          "walsh": 1.337853
+        },
+        "joint": {
+          "native": 18.063598,
+          "numpy": 119.440346,
+          "walsh": 6.71741,
+          "constant": 77.882246,
+          "author": 143.362192
+        },
+        "16": {
+          "walsh": 6.247783,
+          "author": 89.822619,
+          "numpy": 129.160369,
+          "constant": 66.227626,
+          "native": 24.205059
+        }
+      }
+    },
+    {
+      "index": 35,
+      "times_ms": {
+        "8": {
+          "constant": 13.567887,
+          "numpy": 2.14477,
+          "native": 1.398924,
+          "author": 13.649979,
+          "walsh": 1.974307
+        },
+        "16": {
+          "native": 21.943025,
+          "walsh": 5.293178,
+          "numpy": 71.652278,
+          "author": 105.629522,
+          "constant": 158.497428
+        },
+        "joint": {
+          "author": 141.065637,
+          "constant": 110.829616,
+          "walsh": 7.401564,
+          "native": 23.773789,
+          "numpy": 65.699943
+        }
+      }
+    },
+    {
+      "index": 43,
+      "times_ms": {
+        "8": {
+          "walsh": 1.487466,
+          "native": 1.212127,
+          "constant": 10.879732,
+          "numpy": 1.743395,
+          "author": 14.013087
+        },
+        "joint": {
+          "numpy": 74.709753,
+          "constant": 89.663544,
+          "native": 26.91072,
+          "walsh": 4.852214,
+          "author": 130.920956
+        },
+        "16": {
+          "walsh": 4.267007,
+          "constant": 84.301694,
+          "native": 25.584513,
+          "numpy": 84.654135,
+          "author": 111.926133
+        }
+      }
+    },
+    {
+      "index": 22,
+      "times_ms": {
+        "joint": {
+          "author": 82.549035,
+          "native": 21.79835,
+          "numpy": 141.759105,
+          "constant": 109.560692,
+          "walsh": 3.656522
+        },
+        "8": {
+          "native": 1.270825,
+          "numpy": 1.0728,
+          "author": 9.224067,
+          "constant": 6.924438,
+          "walsh": 0.993253
+        },
+        "16": {
+          "walsh": 2.680143,
+          "numpy": 55.943387,
+          "native": 16.322982,
+          "author": 80.758299,
+          "constant": 65.398011
+        }
+      }
+    },
+    {
+      "index": 47,
+      "times_ms": {
+        "joint": {
+          "walsh": 6.655527,
+          "numpy": 159.501047,
+          "author": 216.01449,
+          "constant": 156.270967,
+          "native": 41.36562
+        },
+        "8": {
+          "constant": 19.759458,
+          "walsh": 2.044952,
+          "numpy": 2.937956,
+          "author": 35.097457,
+          "native": 6.211491
+        },
+        "16": {
+          "numpy": 164.436123,
+          "walsh": 4.804134,
+          "constant": 195.416796,
+          "author": 163.759892,
+          "native": 93.249585
+        }
+      }
+    },
+    {
+      "index": 25,
+      "times_ms": {
+        "8": {
+          "walsh": 2.450673,
+          "native": 2.619845,
+          "numpy": 2.682928,
+          "author": 25.293709,
+          "constant": 36.309856
+        },
+        "joint": {
+          "author": 234.437783,
+          "constant": 107.70931,
+          "native": 30.154671,
+          "numpy": 171.544623,
+          "walsh": 6.20519
+        },
+        "16": {
+          "walsh": 5.789134,
+          "native": 36.297878,
+          "constant": 103.586206,
+          "numpy": 90.601955,
+          "author": 151.914991
+        }
+      }
+    },
+    {
+      "index": 41,
+      "times_ms": {
+        "8": {
+          "walsh": 1.162734,
+          "numpy": 0.740738,
+          "native": 0.664115,
+          "author": 6.262094,
+          "constant": 4.982457
+        },
+        "joint": {
+          "constant": 60.968805,
+          "native": 16.643166,
+          "numpy": 94.837605,
+          "author": 141.820896,
+          "walsh": 111.877028
+        },
+        "16": {
+          "author": 131.242501,
+          "numpy": 62.967481,
+          "constant": 66.326652,
+          "native": 29.015632,
+          "walsh": 4.276261
+        }
+      }
+    },
+    {
+      "index": 6,
+      "times_ms": {
+        "16": {
+          "walsh": 4.696713,
+          "native": 20.951135,
+          "constant": 67.159817,
+          "numpy": 68.150687,
+          "author": 108.294848
+        },
+        "joint": {
+          "author": 202.193943,
+          "walsh": 5.398534,
+          "constant": 78.496137,
+          "native": 22.966402,
+          "numpy": 93.483281
+        },
+        "8": {
+          "author": 10.701007,
+          "numpy": 2.236056,
+          "walsh": 1.245016,
+          "constant": 10.866331,
+          "native": 1.916271
+        }
+      }
+    },
+    {
+      "index": 31,
+      "times_ms": {
+        "16": {
+          "native": 33.847174,
+          "constant": 153.478962,
+          "numpy": 131.0723,
+          "author": 157.051719,
+          "walsh": 4.674291
+        },
+        "8": {
+          "constant": 14.697422,
+          "walsh": 1.7668,
+          "author": 17.939489,
+          "native": 1.701593,
+          "numpy": 1.877554
+        },
+        "joint": {
+          "walsh": 4.487243,
+          "constant": 279.523663,
+          "author": 429.636254,
+          "native": 32.354637,
+          "numpy": 154.807107
+        }
+      }
+    },
+    {
+      "index": 20,
+      "times_ms": {
+        "8": {
+          "numpy": 2.695217,
+          "author": 17.899249,
+          "walsh": 1.777486,
+          "native": 1.457441,
+          "constant": 8.321068
+        },
+        "joint": {
+          "author": 141.88362,
+          "walsh": 6.084231,
+          "native": 22.230642,
+          "constant": 88.820534,
+          "numpy": 81.590494
+        },
+        "16": {
+          "constant": 158.228545,
+          "walsh": 2.828033,
+          "native": 14.653237,
+          "numpy": 63.419001,
+          "author": 102.35367
+        }
+      }
+    },
+    {
+      "index": 38,
+      "times_ms": {
+        "8": {
+          "constant": 24.783727,
+          "numpy": 22.725074,
+          "native": 5.831146,
+          "walsh": 4.470288,
+          "author": 25.068369
+        },
+        "16": {
+          "walsh": 5.283354,
+          "author": 173.960691,
+          "native": 40.043742,
+          "constant": 136.767902,
+          "numpy": 126.57322
+        },
+        "joint": {
+          "author": 162.371867,
+          "native": 31.411474,
+          "numpy": 100.773015,
+          "walsh": 5.400688,
+          "constant": 129.664832
+        }
+      }
+    },
+    {
+      "index": 7,
+      "times_ms": {
+        "16": {
+          "walsh": 4.745526,
+          "author": 86.946424,
+          "numpy": 60.013271,
+          "constant": 57.487056,
+          "native": 16.054063
+        },
+        "joint": {
+          "constant": 66.099775,
+          "author": 98.364745,
+          "walsh": 4.486742,
+          "native": 19.794159,
+          "numpy": 60.965372
+        },
+        "8": {
+          "native": 1.866047,
+          "walsh": 1.120632,
+          "numpy": 1.245066,
+          "constant": 8.179047,
+          "author": 10.045435
+        }
+      }
+    },
+    {
+      "index": 39,
+      "times_ms": {
+        "joint": {
+          "walsh": 5.123757,
+          "author": 120.640099,
+          "constant": 105.46381,
+          "numpy": 106.105361,
+          "native": 28.482551
+        },
+        "8": {
+          "author": 12.422598,
+          "walsh": 1.469408,
+          "constant": 9.51627,
+          "native": 1.726079,
+          "numpy": 1.557099
+        },
+        "16": {
+          "author": 209.982499,
+          "walsh": 59.766916,
+          "numpy": 111.796439,
+          "native": 22.052807,
+          "constant": 90.051779
+        }
+      }
+    }
+  ],
+  "groups": {
+    "8": {
+      "methods": {
+        "author": {
+          "median_ms": 13.4628965,
+          "p95_ms": 35.0461694,
+          "total_ms": 851.468436
+        },
+        "constant": {
+          "median_ms": 10.8730315,
+          "p95_ms": 20.093174499999996,
+          "total_ms": 568.941598
+        },
+        "numpy": {
+          "median_ms": 1.7014175,
+          "p95_ms": 3.6654956499999987,
+          "total_ms": 122.020405
+        },
+        "native": {
+          "median_ms": 1.408308,
+          "p95_ms": 6.2057348999999995,
+          "total_ms": 100.272495
+        },
+        "walsh": {
+          "median_ms": 1.556122,
+          "p95_ms": 3.1515611499999996,
+          "total_ms": 87.503052
+        }
+      },
+      "fastest_cert": "native",
+      "ratio": 0.9050113037409663
+    },
+    "16": {
+      "methods": {
+        "author": {
+          "median_ms": 133.177022,
+          "p95_ms": 230.137961,
+          "total_ms": 6723.799241
+        },
+        "constant": {
+          "median_ms": 95.609374,
+          "p95_ms": 203.07216255,
+          "total_ms": 5156.508119
+        },
+        "numpy": {
+          "median_ms": 88.191131,
+          "p95_ms": 203.48142835,
+          "total_ms": 5030.209146
+        },
+        "native": {
+          "median_ms": 24.461444,
+          "p95_ms": 49.395264,
+          "total_ms": 1365.717661
+        },
+        "walsh": {
+          "median_ms": 5.047404,
+          "p95_ms": 11.1920384,
+          "total_ms": 327.958476
+        }
+      },
+      "fastest_cert": "native",
+      "ratio": 4.846341604515906
+    },
+    "joint": {
+      "methods": {
+        "author": {
+          "median_ms": 142.83995399999998,
+          "p95_ms": 272.13928699999997,
+          "total_ms": 7812.492552
+        },
+        "constant": {
+          "median_ms": 107.383051,
+          "p95_ms": 198.21580755,
+          "total_ms": 5643.177094
+        },
+        "numpy": {
+          "median_ms": 91.63609550000001,
+          "p95_ms": 176.22587295,
+          "total_ms": 4969.1568800000005
+        },
+        "native": {
+          "median_ms": 25.271284,
+          "p95_ms": 45.6835255,
+          "total_ms": 1366.757483
+        },
+        "walsh": {
+          "median_ms": 4.955332,
+          "p95_ms": 7.7452466499999995,
+          "total_ms": 363.218811
+        }
+      },
+      "fastest_cert": "native",
+      "ratio": 5.099816520870852
+    }
+  },
+  "gate_fivefold_16": false
+}
