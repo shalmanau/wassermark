@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, permutations, product
-from math import factorial, gcd, prod
+from math import factorial, gcd, inf, nextafter, prod
 import re
 import unicodedata
 
@@ -410,8 +410,8 @@ def mentions(text):
             yield animals,details
 
 
-def extract(text):
-    """Use public nearest-mention rules only. No detector-guided parse."""
+def extract_graph(text):
+    """Public nearest-mention edges before selecting a game size."""
     graph = [set() for _ in ROLES]
     for animals,details in mentions(text):
         if not animals:
@@ -422,6 +422,13 @@ def extract(text):
             choices = {a for dist,a in distances if dist==best}
             if len(choices)==1:
                 graph[j].add((choices.pop(),i))
+
+    return tuple(map(frozenset,graph))
+
+
+def extract(text):
+    """Use public nearest-mention rules only. No detector-guided parse."""
+    graph = extract_graph(text)
     if len(graph[3])>=8:
         n = 10
     elif len(graph[3])<=2:
@@ -430,6 +437,22 @@ def extract(text):
         return 0,()
     return n,tuple(frozenset((i,k) for i,k in col if i<n and k<n)
                    for col in graph[:_profile(n)])
+
+
+def structural_cost(text):
+    """Round up the strict profile's null cost. All inputs precede any key use.
+
+    The positive shell of decode(..., soft=True) requires its own allocation.
+    """
+    n,graph = extract(text)
+    if not n:
+        return 0.
+    volume = 1
+    for col in graph:
+        volume *= len(strict_choices(n,col))
+        if not volume:
+            return 0.
+    return nextafter(count(n)*volume/factorial(n)**len(graph),inf)
 
 
 class _Matching:

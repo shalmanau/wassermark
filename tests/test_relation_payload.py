@@ -157,3 +157,26 @@ def test_one_missing_clue():
         for i in range(len(seq)):
             hit = game.decode(". ".join(seq[:i]+seq[i+1:]))
             assert hit.detected and hit.data==case["data"]
+
+
+def test_structural_cost_is_key_free_and_rounded_up():
+    from fractions import Fraction
+    from math import nextafter
+    import re
+    from wassermark.relation_payload import structural_cost
+    assert structural_cost("A red fox. A brown owl. A green wolf.")==0.
+    assert structural_cost("No matching exercise.")==0.
+    for case in cases():
+        n = case["animals"]
+        graph = case["graph"]
+        game = RelationGame(case["seed"])
+        # Remove every sentence that mentions either of the first two animals.
+        parts = re.split(r"(?<=[.!?])\s+",case["text"])
+        missing = " ".join(s for s in parts if not re.search(r"\b(?:fox|bear)\b",s,re.I))
+        for text,volume in [(case["text"],1),(missing,2**len(graph))]:
+            exact = Fraction(count(n)*volume,factorial(n)**len(graph))
+            charged = structural_cost(text)
+            hit = game.decode(text)
+            assert hit.detected and hit.data==case["data"]
+            assert hit.p<=charged<.001 and charged>=exact
+            assert nextafter(charged,0.)==float(exact)
