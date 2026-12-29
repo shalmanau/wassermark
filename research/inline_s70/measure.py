@@ -74,7 +74,7 @@ def report():
     for mode in ("M5","M6"):
         print(mode,[(x[mode]["lower"],x[mode]["upper"],x[mode]["unpriced"]) for x in results])
     with (HERE/"ledger.csv").open("w",newline="") as out:
-        f=csv.writer(out)
+        f=csv.writer(out,lineterminator="\n")
         f.writerow(["source","mode","n","slots","formal","edits","grade","profile","seed",
                     "target","shifts","modulus","technical_grade"])
         for d in results:
