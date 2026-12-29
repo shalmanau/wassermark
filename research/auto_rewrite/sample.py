@@ -8,7 +8,8 @@ import time
 
 from research.rewriting.generate import Paraphraser
 from wassermark.wordcode import words
-from .drafts import HERE,collect,dump,fingerprint,load
+from .drafts import HERE,collect,dump,fingerprint,load,spans
+from .internal import material
 
 PER_SLOT = 12
 
@@ -23,7 +24,12 @@ def run(stage,model,root,folder):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     folder.mkdir(exist_ok=True,parents=True)
-    examples = collect(root)
+    if root.is_file():
+        examples = material(root)
+        for doc in examples:
+            doc["slots"] = spans(doc["text"])
+    else:
+        examples = collect(root)
     if stage=="rest" and not load(folder/"pilot_summary.json")["continue"]:
         raise ValueError("the first four drafts missed the gate")
     manifest = load(HERE.parent/"rewriting/weights.json")["paws-t5"]
