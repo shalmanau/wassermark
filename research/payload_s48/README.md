@@ -67,3 +67,5 @@ python -m research.payload_s48.trace "$TOK" "$CPU" /tmp/cpu.json
 python -m research.payload_s48.prefix_trace "$TOK" "$CPU" /tmp/cpu_prefix.json
 python -m research.payload_s48.weight_trace "$TOK" "$OPUS" "$CPU" /tmp/cpu_weight.json
 ```
+
+Отдельный [перенос на Fast 1.5B](FAST_CPU.md) показал сильную зависимость от длины. В диапазоне 70–200 слов осталось пять вопросов, что ниже согласованного минимума.

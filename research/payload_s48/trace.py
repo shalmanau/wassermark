@@ -191,11 +191,11 @@ def series(root):
         paths = ["fast.jsonl"]
         manifest = Path(__file__).parents[1]/"trace_s49"/"audit_fastcpu.json"
         files = json.loads(manifest.read_bytes())["files"]
-        if len(files)!=12 or any(hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest
+        if sum(k.endswith(".npz") for k in files)!=12 or any(hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest
                                  for name,digest in files.items()):
             raise ValueError("not the audited S49-D inputs")
     items = [json.loads(row) for f in paths for row in (root/f).read_text().splitlines()]
-    if paths==["fast.jsonl"] and (len(items)!=12 or {r["file"] for r in items}!=set(files)):
+    if paths==["fast.jsonl"] and (len(items)!=12 or {r["file"] for r in items}!={k for k in files if k.endswith(".npz")}):
         raise ValueError("incomplete S49-D archive")
     return items
 
