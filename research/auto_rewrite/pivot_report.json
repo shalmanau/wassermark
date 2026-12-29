@@ -1,0 +1,368 @@
+{
+  "limits": {
+    "de": 0.3278754554140912,
+    "ru": 0.17565182887909328,
+    "sum": 0.5830048913031616,
+    "bound": 0.0023235826069225854
+  },
+  "counts": [
+    347,
+    226
+  ],
+  "quality": false,
+  "reviews": {
+    "same": {
+      "filter": "joint",
+      "n": 3,
+      "same": 3,
+      "natural": 3,
+      "both": 3,
+      "distinct": 3,
+      "counts": {
+        "0": [
+          0,
+          0
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          0,
+          0
+        ],
+        "3": [
+          1,
+          1
+        ],
+        "4": [
+          0,
+          0
+        ],
+        "5": [
+          2,
+          2
+        ]
+      }
+    },
+    "de": {
+      "filter": "joint",
+      "n": 21,
+      "same": 16,
+      "natural": 18,
+      "both": 15,
+      "distinct": 11,
+      "counts": {
+        "0": [
+          3,
+          3
+        ],
+        "1": [
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          3,
+          4
+        ],
+        "4": [
+          2,
+          4
+        ],
+        "5": [
+          4,
+          5
+        ]
+      }
+    },
+    "ru": {
+      "filter": "joint",
+      "n": 24,
+      "same": 17,
+      "natural": 18,
+      "both": 13,
+      "distinct": 11,
+      "counts": {
+        "0": [
+          3,
+          4
+        ],
+        "1": [
+          3,
+          5
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          1,
+          3
+        ],
+        "4": [
+          2,
+          5
+        ],
+        "5": [
+          4,
+          6
+        ]
+      }
+    },
+    "sum": {
+      "filter": "joint",
+      "n": 20,
+      "same": 16,
+      "natural": 17,
+      "both": 15,
+      "distinct": 11,
+      "counts": {
+        "0": [
+          4,
+          4
+        ],
+        "1": [
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          3,
+          3
+        ],
+        "4": [
+          1,
+          3
+        ],
+        "5": [
+          4,
+          5
+        ]
+      }
+    },
+    "bound": {
+      "filter": "joint",
+      "n": 17,
+      "same": 10,
+      "natural": 15,
+      "both": 10,
+      "distinct": 10,
+      "counts": {
+        "0": [
+          3,
+          3
+        ],
+        "1": [
+          3,
+          4
+        ],
+        "2": [
+          1,
+          2
+        ],
+        "3": [
+          0,
+          1
+        ],
+        "4": [
+          2,
+          4
+        ],
+        "5": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "summary": [
+    {
+      "method": "S24",
+      "b": 0,
+      "alpha": 0.001,
+      "model": "ar",
+      "N": 18,
+      "pass_count": 4,
+      "disabled": 0,
+      "key_counts": [
+        1,
+        2,
+        1
+      ],
+      "per_source": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "limited": 0,
+      "substitutions": 1054,
+      "mean_ms": 1.3264033888888358,
+      "lower": 3.720751574950527,
+      "upper": 4.383365631103516,
+      "edit_fraction": 0.0328310502283105,
+      "changed": 5.5,
+      "median_read_ms": 0.1429470000000599
+    },
+    {
+      "method": "S24",
+      "b": 0,
+      "alpha": 0.001,
+      "model": "fast",
+      "N": 18,
+      "pass_count": 13,
+      "disabled": 0,
+      "key_counts": [
+        4,
+        4,
+        5
+      ],
+      "per_source": [
+        3,
+        3,
+        1,
+        3,
+        0,
+        3
+      ],
+      "limited": 0,
+      "substitutions": 4743,
+      "mean_ms": 4.164339111111162,
+      "lower": 12.185007315792804,
+      "upper": 13.032745361328125,
+      "edit_fraction": 0.028254001749470438,
+      "changed": 5.538461538461538,
+      "median_read_ms": 0.15790500000001373
+    },
+    {
+      "method": "S24",
+      "b": 0,
+      "alpha": 0.001,
+      "model": "all",
+      "N": 36,
+      "pass_count": 17,
+      "disabled": 0,
+      "key_counts": [
+        5,
+        6,
+        6
+      ],
+      "per_source": [
+        4,
+        3,
+        1,
+        3,
+        0,
+        6
+      ],
+      "limited": 0,
+      "substitutions": 5797,
+      "mean_ms": 2.7453712499999985,
+      "lower": 15.90575889074333,
+      "upper": 17.41611099243164,
+      "edit_fraction": 0.029330954332726925,
+      "changed": 5.529411764705882,
+      "median_read_ms": 0.15749399999998026
+    },
+    {
+      "method": "S24",
+      "b": 8,
+      "alpha": 0.001,
+      "model": "ar",
+      "N": 18,
+      "pass_count": 1,
+      "disabled": 3,
+      "key_counts": [
+        1,
+        0,
+        0
+      ],
+      "per_source": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "limited": 0,
+      "substitutions": 279,
+      "mean_ms": 1.2644576666666691,
+      "lower": 0.10447989616583926,
+      "upper": 0.10806246101856232,
+      "edit_fraction": 0.045662100456621,
+      "changed": 8.0,
+      "median_read_ms": 0.1476890000000619
+    },
+    {
+      "method": "S24",
+      "b": 8,
+      "alpha": 0.001,
+      "model": "fast",
+      "N": 18,
+      "pass_count": 5,
+      "disabled": 0,
+      "key_counts": [
+        1,
+        2,
+        2
+      ],
+      "per_source": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "limited": 0,
+      "substitutions": 1767,
+      "mean_ms": 3.846102666666752,
+      "lower": 3.1676881428412345,
+      "upper": 4.400897324085236,
+      "edit_fraction": 0.05645786244752987,
+      "changed": 8.6,
+      "median_read_ms": 0.12095899999997606
+    },
+    {
+      "method": "S24",
+      "b": 8,
+      "alpha": 0.001,
+      "model": "all",
+      "N": 36,
+      "pass_count": 6,
+      "disabled": 3,
+      "key_counts": [
+        2,
+        2,
+        2
+      ],
+      "per_source": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "limited": 0,
+      "substitutions": 2046,
+      "mean_ms": 2.5552801666667104,
+      "lower": 3.2721680390070738,
+      "upper": 4.508959785103798,
+      "edit_fraction": 0.054658568782378396,
+      "changed": 8.5,
+      "median_read_ms": 0.13432400000001898
+    }
+  ],
+  "passed": false
+}
