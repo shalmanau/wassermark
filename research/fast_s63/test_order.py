@@ -87,3 +87,10 @@ def test_record_tamper():
     data['logits'][0,0]=np.inf
     with pytest.raises(ValueError,match="nonfinite"):
         verify(item,data)
+
+
+def test_close_fp32_reductions_need_large_slot_margin():
+    from research.fast_s63.verify_order import confidence_ok
+    assert confidence_ok([.6592056,.52517396],.659192)
+    assert not confidence_ok([.6592056,.6592],.659192)
+    assert not confidence_ok([.6592056,.01],.6591)

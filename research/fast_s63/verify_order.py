@@ -30,6 +30,18 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def confidence_ok(priorities, logged):
+    """Compare two FP32 reductions, never change the actual argmax rule."""
+    best, second = sorted(map(float, priorities), reverse=True)[:2]
+    err = abs(best-float(logged))
+    if err <= 2e-5*float(logged)+1e-7:
+        return True
+    # FP32 softmax and exp(max-logsumexp) use different reductions on >150k IDs.
+    # A marginally larger error requires a 100-fold margin over the runner-up.
+    return (err <= 256*np.finfo(np.float32).eps*float(logged)+1e-7
+            and best-second > 100*err)
+
+
 def verify(item, data):
     """Check reveal order and selection, including holes before/after an early EOS."""
     arm=item['arm']
@@ -84,7 +96,7 @@ def verify(item, data):
         mode=int(data['mode'][i])
         chosen=int(data['chosen'][i])
         if arm=='B':
-            require(np.isclose(np.max(priorities),data["confidence"][i],rtol=2e-5,atol=1.e-7),
+            require(confidence_ok(priorities,data["confidence"][i]),
                     "mode confidence mismatch")
             index=min(int(np.searchsorted(np.cumsum(p),rng.random(),side='right')),63)
             require(options[index]==chosen,"wrong seeded sample")
