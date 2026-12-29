@@ -1,0 +1,2791 @@
+{
+ "profile": "S46-T",
+ "repeats": 256,
+ "summary": {
+  "ar-en-existing": {
+   "active": 2881,
+   "aligned": 2778,
+   "bits_active_realized": 2142.6381133751115,
+   "bits_open_projected": 2032.5772839226893,
+   "bits_total": 2361.6928689228794,
+   "decisions": 3537,
+   "end_and_beyond": 6,
+   "invisible": 650,
+   "retokenized_loser": 10,
+   "retokenized_other": 2,
+   "rounded_cells": 0,
+   "winner_over_99": 928,
+   "n": 12,
+   "48": {
+    "words": 576,
+    "aligned": 552,
+    "heads": 552,
+    "known_bits": 376.49092,
+    "rates": {
+     "rim1": [
+      0.522135,
+      0.27474
+     ],
+     "exp": [
+      0.52474,
+      0.276042
+     ],
+     "normal": [
+      0.479492,
+      0.241862
+     ],
+     "skip": [
+      0.530273,
+      0.280599
+     ],
+     "S46-D": [
+      0.532227,
+      0.282878
+     ],
+     "S46-N": [
+      0.499674,
+      0.260742
+     ],
+     "known_exp": [
+      0.52474,
+      0.276042
+     ],
+     "known_normal": [
+      0.95638,
+      0.894857
+     ],
+     "known_full": [
+      1.0,
+      0.916667
+     ]
+    }
+   },
+   "full": {
+    "words": 2814,
+    "aligned": 2778,
+    "heads": 2790,
+    "known_bits": 2112.74799,
+    "rates": {
+     "rim1": [
+      0.916667,
+      0.868815
+     ],
+     "exp": [
+      0.917318,
+      0.871419
+     ],
+     "normal": [
+      0.908529,
+      0.85612
+     ],
+     "skip": [
+      0.917318,
+      0.87207
+     ],
+     "S46-D": [
+      0.917969,
+      0.872396
+     ],
+     "S46-N": [
+      0.911784,
+      0.861003
+     ],
+     "known_exp": [
+      0.917969,
+      0.871745
+     ],
+     "known_normal": [
+      1.0,
+      1.0
+     ],
+     "known_full": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "fast-en-existing": {
+   "active": 2635,
+   "aligned": 2534,
+   "bits_active_realized": 1738.5614282285544,
+   "bits_hidden": 7.730268511940671,
+   "bits_open_projected": 1639.7974799545048,
+   "bits_total": 1943.2153778599716,
+   "decisions": 3229,
+   "end_and_beyond": 8,
+   "hidden": 63,
+   "hidden_nonmodal": 1,
+   "invisible": 523,
+   "no_race": 35,
+   "retokenized_loser": 9,
+   "retokenized_other": 2,
+   "rounded_cells": 0,
+   "winner_over_99": 880,
+   "n": 12,
+   "48": {
+    "words": 576,
+    "aligned": 539,
+    "heads": 552,
+    "known_bits": 333.16256,
+    "rates": {
+     "rim1": [
+      0.433268,
+      0.177083
+     ],
+     "exp": [
+      0.437174,
+      0.177409
+     ],
+     "normal": [
+      0.378906,
+      0.147461
+     ],
+     "skip": [
+      0.439453,
+      0.181641
+     ],
+     "S46-D": [
+      0.438802,
+      0.180339
+     ],
+     "S46-N": [
+      0.391276,
+      0.154948
+     ],
+     "known_exp": [
+      0.440755,
+      0.18457
+     ],
+     "known_normal": [
+      0.935221,
+      0.869466
+     ],
+     "known_full": [
+      1.0,
+      0.916667
+     ]
+    }
+   },
+   "full": {
+    "words": 2604,
+    "aligned": 2534,
+    "heads": 2580,
+    "known_bits": 1717.45954,
+    "rates": {
+     "rim1": [
+      0.88737,
+      0.815104
+     ],
+     "exp": [
+      0.888021,
+      0.816081
+     ],
+     "normal": [
+      0.861654,
+      0.786784
+     ],
+     "skip": [
+      0.884115,
+      0.813802
+     ],
+     "S46-D": [
+      0.883464,
+      0.813151
+     ],
+     "S46-N": [
+      0.863281,
+      0.789062
+     ],
+     "known_exp": [
+      0.895833,
+      0.817057
+     ],
+     "known_normal": [
+      1.0,
+      1.0
+     ],
+     "known_full": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-01-existing.npz",
+   "sha": "dde6024ca197b922ebf7334255fc73121838127bdfd47ca58a7692cc30c5c9e0",
+   "info": {
+    "decisions": 275,
+    "bits_total": 188.923181142012,
+    "bits_open_projected": 166.65526437305107,
+    "active": 245,
+    "bits_active_realized": 155.31550907122903,
+    "invisible": 29,
+    "end_and_beyond": 1,
+    "aligned": 240,
+    "winner_over_99": 87,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 242,
+    "heads": 240,
+    "aligned": 240,
+    "known_bits": 155.3140920745389,
+    "counts": {
+     "rim1": [
+      256,
+      253
+     ],
+     "exp": [
+      256,
+      253
+     ],
+     "normal": [
+      255,
+      251
+     ],
+     "skip": [
+      256,
+      254
+     ],
+     "S46-D": [
+      256,
+      253
+     ],
+     "S46-N": [
+      255,
+      250
+     ],
+     "known_exp": [
+      256,
+      253
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 9.31671094220487,
+    "counts": {
+     "rim1": [
+      11,
+      1
+     ],
+     "exp": [
+      11,
+      1
+     ],
+     "normal": [
+      16,
+      0
+     ],
+     "skip": [
+      13,
+      1
+     ],
+     "S46-D": [
+      14,
+      1
+     ],
+     "S46-N": [
+      16,
+      2
+     ],
+     "known_exp": [
+      11,
+      1
+     ],
+     "known_normal": [
+      125,
+      25
+     ],
+     "known_full": [
+      256,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-02-existing.npz",
+   "sha": "0fa15733bc92490460e4e781d6740c8df17f724639eda9a3a8006687b8e0b1ca",
+   "info": {
+    "decisions": 300,
+    "bits_total": 267.9495328220601,
+    "bits_open_projected": 246.04063983354743,
+    "active": 274,
+    "bits_active_realized": 231.31279974794884,
+    "invisible": 25,
+    "end_and_beyond": 1,
+    "aligned": 267,
+    "winner_over_99": 71,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 269,
+    "heads": 267,
+    "aligned": 267,
+    "known_bits": 231.27751548344278,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 32.17113867162538,
+    "counts": {
+     "rim1": [
+      147,
+      57
+     ],
+     "exp": [
+      148,
+      58
+     ],
+     "normal": [
+      126,
+      48
+     ],
+     "skip": [
+      149,
+      61
+     ],
+     "S46-D": [
+      149,
+      61
+     ],
+     "S46-N": [
+      129,
+      51
+     ],
+     "known_exp": [
+      148,
+      58
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-03-existing.npz",
+   "sha": "d157a763d962ead7195d366bedcf96d3e5354fb5da95bcaa326b530a0ce37f48",
+   "info": {
+    "decisions": 320,
+    "bits_total": 205.12650038729015,
+    "bits_open_projected": 178.15525108813358,
+    "active": 275,
+    "bits_active_realized": 180.3683215990214,
+    "invisible": 45,
+    "aligned": 244,
+    "winner_over_99": 78,
+    "retokenized_loser": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 247,
+    "heads": 245,
+    "aligned": 244,
+    "known_bits": 180.15092195378395,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 24.43126581521608,
+    "counts": {
+     "rim1": [
+      71,
+      18
+     ],
+     "exp": [
+      71,
+      18
+     ],
+     "normal": [
+      77,
+      21
+     ],
+     "skip": [
+      71,
+      18
+     ],
+     "S46-D": [
+      70,
+      17
+     ],
+     "S46-N": [
+      86,
+      23
+     ],
+     "known_exp": [
+      71,
+      18
+     ],
+     "known_normal": [
+      254,
+      239
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-04-existing.npz",
+   "sha": "7a1205e00e92e71df9fbdd5cfe09253e597e436c0e5e4f9e66c313471f1f4262",
+   "info": {
+    "decisions": 303,
+    "bits_total": 200.178378532234,
+    "bits_open_projected": 174.91146563154047,
+    "active": 241,
+    "bits_active_realized": 163.92194416278508,
+    "invisible": 61,
+    "end_and_beyond": 1,
+    "aligned": 230,
+    "winner_over_99": 73,
+    "retokenized_loser": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 234,
+    "heads": 232,
+    "aligned": 230,
+    "known_bits": 155.84306708935162,
+    "counts": {
+     "rim1": [
+      255,
+      252
+     ],
+     "exp": [
+      255,
+      252
+     ],
+     "normal": [
+      254,
+      248
+     ],
+     "skip": [
+      255,
+      251
+     ],
+     "S46-D": [
+      255,
+      251
+     ],
+     "S46-N": [
+      256,
+      249
+     ],
+     "known_exp": [
+      255,
+      252
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 35.64028376733413,
+    "counts": {
+     "rim1": [
+      172,
+      79
+     ],
+     "exp": [
+      174,
+      80
+     ],
+     "normal": [
+      166,
+      83
+     ],
+     "skip": [
+      174,
+      81
+     ],
+     "S46-D": [
+      174,
+      81
+     ],
+     "S46-N": [
+      172,
+      81
+     ],
+     "known_exp": [
+      174,
+      80
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-05-existing.npz",
+   "sha": "b46ba5899855a6c263b28f584e11eaf1f3ad836155e985b1539354361db18a78",
+   "info": {
+    "decisions": 320,
+    "bits_total": 221.43223399061014,
+    "bits_open_projected": 189.91375147080646,
+    "active": 283,
+    "bits_active_realized": 198.82519739114642,
+    "invisible": 37,
+    "aligned": 278,
+    "winner_over_99": 93,
+    "retokenized_other": 1,
+    "retokenized_loser": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 282,
+    "heads": 280,
+    "aligned": 278,
+    "known_bits": 194.23516426336857,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      255
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      255
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 27.55476294417183,
+    "counts": {
+     "rim1": [
+      94,
+      31
+     ],
+     "exp": [
+      93,
+      31
+     ],
+     "normal": [
+      105,
+      38
+     ],
+     "skip": [
+      93,
+      31
+     ],
+     "S46-D": [
+      93,
+      31
+     ],
+     "S46-N": [
+      116,
+      45
+     ],
+     "known_exp": [
+      93,
+      31
+     ],
+     "known_normal": [
+      256,
+      253
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-06-existing.npz",
+   "sha": "fb3e7a423117fb4345c543aed3a3c9f668f21e4bc83ccdca609baee4f68f3b9b",
+   "info": {
+    "decisions": 309,
+    "bits_total": 255.20889900376827,
+    "bits_open_projected": 223.87929570937064,
+    "active": 276,
+    "bits_active_realized": 226.81317387135505,
+    "invisible": 32,
+    "end_and_beyond": 1,
+    "aligned": 271,
+    "winner_over_99": 88,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 273,
+    "heads": 271,
+    "aligned": 271,
+    "known_bits": 226.13894022660958,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 49.2885696109641,
+    "counts": {
+     "rim1": [
+      240,
+      192
+     ],
+     "exp": [
+      240,
+      193
+     ],
+     "normal": [
+      222,
+      167
+     ],
+     "skip": [
+      240,
+      198
+     ],
+     "S46-D": [
+      240,
+      198
+     ],
+     "S46-N": [
+      232,
+      180
+     ],
+     "known_exp": [
+      240,
+      193
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-07-existing.npz",
+   "sha": "76749e4dc75a5d95d0de50d233dc15f859586f77fc8d28f7bbf9c109bd03c3e5",
+   "info": {
+    "decisions": 194,
+    "bits_total": 125.43866642899246,
+    "bits_open_projected": 112.33177571634917,
+    "active": 178,
+    "bits_active_realized": 101.87080927393451,
+    "invisible": 15,
+    "end_and_beyond": 1,
+    "aligned": 175,
+    "winner_over_99": 60,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 177,
+    "heads": 175,
+    "aligned": 175,
+    "known_bits": 101.77634832459304,
+    "counts": {
+     "rim1": [
+      240,
+      206
+     ],
+     "exp": [
+      240,
+      207
+     ],
+     "normal": [
+      234,
+      198
+     ],
+     "skip": [
+      242,
+      208
+     ],
+     "S46-D": [
+      242,
+      208
+     ],
+     "S46-N": [
+      237,
+      200
+     ],
+     "known_exp": [
+      240,
+      207
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 19.347329043186726,
+    "counts": {
+     "rim1": [
+      42,
+      8
+     ],
+     "exp": [
+      44,
+      8
+     ],
+     "normal": [
+      46,
+      14
+     ],
+     "skip": [
+      45,
+      10
+     ],
+     "S46-D": [
+      45,
+      10
+     ],
+     "S46-N": [
+      46,
+      16
+     ],
+     "known_exp": [
+      44,
+      8
+     ],
+     "known_normal": [
+      255,
+      193
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-08-existing.npz",
+   "sha": "f167766fd6d1496810a47f373f07ae71d8fd90123b45ca405e52dde013564d5d",
+   "info": {
+    "decisions": 320,
+    "bits_total": 95.3015557503463,
+    "bits_open_projected": 69.84573675001359,
+    "active": 181,
+    "bits_active_realized": 89.25789311292444,
+    "invisible": 139,
+    "aligned": 177,
+    "winner_over_99": 99,
+    "retokenized_loser": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 181,
+    "heads": 179,
+    "aligned": 177,
+    "known_bits": 82.99074932214651,
+    "counts": {
+     "rim1": [
+      222,
+      153
+     ],
+     "exp": [
+      223,
+      159
+     ],
+     "normal": [
+      202,
+      127
+     ],
+     "skip": [
+      221,
+      160
+     ],
+     "S46-D": [
+      223,
+      160
+     ],
+     "S46-N": [
+      203,
+      140
+     ],
+     "known_exp": [
+      224,
+      159
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 41.39254199443347,
+    "counts": {
+     "rim1": [
+      212,
+      126
+     ],
+     "exp": [
+      212,
+      125
+     ],
+     "normal": [
+      186,
+      105
+     ],
+     "skip": [
+      212,
+      125
+     ],
+     "S46-D": [
+      218,
+      133
+     ],
+     "S46-N": [
+      195,
+      125
+     ],
+     "known_exp": [
+      212,
+      125
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-09-existing.npz",
+   "sha": "2240ed841a3f4313153d995fd1656898d3249c8b2bd22f629bda77c3884973e0",
+   "info": {
+    "decisions": 320,
+    "bits_total": 224.19652344606456,
+    "bits_open_projected": 198.68077014009458,
+    "active": 265,
+    "bits_active_realized": 250.90501490071787,
+    "invisible": 55,
+    "aligned": 257,
+    "winner_over_99": 69,
+    "retokenized_other": 1,
+    "retokenized_loser": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 261,
+    "heads": 259,
+    "aligned": 257,
+    "known_bits": 246.29596983769616,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 37.2950686885027,
+    "counts": {
+     "rim1": [
+      183,
+      100
+     ],
+     "exp": [
+      184,
+      100
+     ],
+     "normal": [
+      140,
+      60
+     ],
+     "skip": [
+      184,
+      100
+     ],
+     "S46-D": [
+      184,
+      100
+     ],
+     "S46-N": [
+      151,
+      64
+     ],
+     "known_exp": [
+      184,
+      100
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-10-existing.npz",
+   "sha": "52a2fcc5734bfad0bc6ea2fef68df78de2da997517b330d167f4b24b1d91177e",
+   "info": {
+    "decisions": 236,
+    "bits_total": 46.56923041449699,
+    "bits_open_projected": 33.061590490170204,
+    "active": 151,
+    "bits_active_realized": 37.15891131099281,
+    "invisible": 84,
+    "end_and_beyond": 1,
+    "aligned": 136,
+    "winner_over_99": 92,
+    "retokenized_loser": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 139,
+    "heads": 137,
+    "aligned": 136,
+    "known_bits": 36.486013857999225,
+    "counts": {
+     "rim1": [
+      51,
+      13
+     ],
+     "exp": [
+      52,
+      14
+     ],
+     "normal": [
+      54,
+      15
+     ],
+     "skip": [
+      52,
+      14
+     ],
+     "S46-D": [
+      52,
+      16
+     ],
+     "S46-N": [
+      58,
+      15
+     ],
+     "known_exp": [
+      53,
+      15
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 21.04198335931812,
+    "counts": {
+     "rim1": [
+      44,
+      7
+     ],
+     "exp": [
+      46,
+      7
+     ],
+     "normal": [
+      47,
+      10
+     ],
+     "skip": [
+      46,
+      7
+     ],
+     "S46-D": [
+      46,
+      7
+     ],
+     "S46-N": [
+      50,
+      13
+     ],
+     "known_exp": [
+      46,
+      7
+     ],
+     "known_normal": [
+      256,
+      247
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-11-existing.npz",
+   "sha": "43ed4310eb441673e0161ec03c83b37c76918bedc90c5cab901fd79e01e6ac8f",
+   "info": {
+    "decisions": 320,
+    "bits_total": 254.90537742860562,
+    "bits_open_projected": 221.37024702649808,
+    "active": 269,
+    "bits_active_realized": 240.9501635498639,
+    "invisible": 51,
+    "aligned": 262,
+    "winner_over_99": 60,
+    "retokenized_loser": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 266,
+    "heads": 264,
+    "aligned": 262,
+    "known_bits": 238.2221477474435,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 45.58730272907536,
+    "counts": {
+     "rim1": [
+      226,
+      155
+     ],
+     "exp": [
+      225,
+      155
+     ],
+     "normal": [
+      215,
+      144
+     ],
+     "skip": [
+      229,
+      157
+     ],
+     "S46-D": [
+      229,
+      157
+     ],
+     "S46-N": [
+      214,
+      149
+     ],
+     "known_exp": [
+      225,
+      155
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "ar-en-existing",
+   "file": "ar-en-12-existing.npz",
+   "sha": "a014a8eacf4af91c9881847520978c58c1ac1aa46da8124deb3df509702500d4",
+   "info": {
+    "decisions": 320,
+    "bits_total": 276.4627895763987,
+    "bits_open_projected": 217.73149569311397,
+    "active": 243,
+    "bits_active_realized": 265.93837538319207,
+    "invisible": 77,
+    "aligned": 241,
+    "winner_over_99": 58,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 243,
+    "heads": 241,
+    "aligned": 241,
+    "known_bits": 264.017057596334,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 33.42395967399099,
+    "counts": {
+     "rim1": [
+      162,
+      70
+     ],
+     "exp": [
+      164,
+      72
+     ],
+     "normal": [
+      127,
+      53
+     ],
+     "skip": [
+      173,
+      73
+     ],
+     "S46-D": [
+      173,
+      73
+     ],
+     "S46-N": [
+      128,
+      52
+     ],
+     "known_exp": [
+      164,
+      72
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-01-existing.npz",
+   "sha": "2c8ab29a32b301606bdf3efed321d37b6163efad53e0bcdfdb99b20ee4abea2c",
+   "info": {
+    "decisions": 149,
+    "bits_total": 74.48386389426189,
+    "bits_open_projected": 62.16544121276756,
+    "active": 128,
+    "bits_active_realized": 67.94953666711986,
+    "hidden": 6,
+    "bits_hidden": 0.5004462236714786,
+    "hidden_nonmodal": 1,
+    "invisible": 14,
+    "end_and_beyond": 1,
+    "no_race": 5,
+    "aligned": 126,
+    "winner_over_99": 59,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 133,
+    "heads": 131,
+    "aligned": 126,
+    "known_bits": 67.90650917162915,
+    "counts": {
+     "rim1": [
+      208,
+      136
+     ],
+     "exp": [
+      209,
+      135
+     ],
+     "normal": [
+      181,
+      104
+     ],
+     "skip": [
+      210,
+      136
+     ],
+     "S46-D": [
+      208,
+      134
+     ],
+     "S46-N": [
+      187,
+      101
+     ],
+     "known_exp": [
+      216,
+      136
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 41,
+    "known_bits": 7.441587294434438,
+    "counts": {
+     "rim1": [
+      6,
+      1
+     ],
+     "exp": [
+      6,
+      1
+     ],
+     "normal": [
+      4,
+      0
+     ],
+     "skip": [
+      8,
+      1
+     ],
+     "S46-D": [
+      6,
+      1
+     ],
+     "S46-N": [
+      3,
+      0
+     ],
+     "known_exp": [
+      8,
+      2
+     ],
+     "known_normal": [
+      64,
+      9
+     ],
+     "known_full": [
+      256,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-02-existing.npz",
+   "sha": "e09f00a62b257337da5d36e722f82a86664f73d2ececeac071d8bf7ed1c499db",
+   "info": {
+    "decisions": 288,
+    "bits_total": 214.11907923336827,
+    "bits_open_projected": 182.7413428405872,
+    "active": 255,
+    "bits_active_realized": 187.82475958851313,
+    "invisible": 31,
+    "hidden": 1,
+    "bits_hidden": 0.18164251626895822,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 246,
+    "winner_over_99": 75,
+    "no_race": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 249,
+    "heads": 247,
+    "aligned": 246,
+    "known_bits": 187.78956255432078,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 31.438231096662484,
+    "counts": {
+     "rim1": [
+      122,
+      42
+     ],
+     "exp": [
+      127,
+      43
+     ],
+     "normal": [
+      113,
+      46
+     ],
+     "skip": [
+      130,
+      44
+     ],
+     "S46-D": [
+      127,
+      42
+     ],
+     "S46-N": [
+      131,
+      50
+     ],
+     "known_exp": [
+      127,
+      43
+     ],
+     "known_normal": [
+      256,
+      255
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-03-existing.npz",
+   "sha": "3d85388427d19d7e1adec91efb131d4e14ca5ea2466de69352edcdac6453bc44",
+   "info": {
+    "decisions": 320,
+    "bits_total": 229.5567797856589,
+    "bits_open_projected": 194.7932733926718,
+    "active": 288,
+    "bits_active_realized": 197.42390253994452,
+    "invisible": 30,
+    "hidden": 2,
+    "bits_hidden": 0.21124224144261897,
+    "hidden_nonmodal": 0,
+    "aligned": 252,
+    "winner_over_99": 69,
+    "retokenized_loser": 1,
+    "retokenized_other": 1,
+    "no_race": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 257,
+    "heads": 255,
+    "aligned": 252,
+    "known_bits": 191.2845277535427,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 35.515820630210456,
+    "counts": {
+     "rim1": [
+      163,
+      65
+     ],
+     "exp": [
+      161,
+      64
+     ],
+     "normal": [
+      157,
+      65
+     ],
+     "skip": [
+      165,
+      65
+     ],
+     "S46-D": [
+      164,
+      67
+     ],
+     "S46-N": [
+      161,
+      75
+     ],
+     "known_exp": [
+      161,
+      64
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-04-existing.npz",
+   "sha": "f42424e15c203728fa7b9e3592fc79d19801164af6465c92e38396b76a5dc021",
+   "info": {
+    "decisions": 257,
+    "bits_total": 155.1044087893791,
+    "bits_open_projected": 134.7255749638262,
+    "active": 229,
+    "bits_active_realized": 140.46593898329886,
+    "invisible": 25,
+    "hidden": 2,
+    "bits_hidden": 0.4414189036568894,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 224,
+    "winner_over_99": 87,
+    "no_race": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 228,
+    "heads": 226,
+    "aligned": 224,
+    "known_bits": 139.74073919116609,
+    "counts": {
+     "rim1": [
+      256,
+      249
+     ],
+     "exp": [
+      256,
+      251
+     ],
+     "normal": [
+      254,
+      243
+     ],
+     "skip": [
+      256,
+      251
+     ],
+     "S46-D": [
+      256,
+      249
+     ],
+     "S46-N": [
+      253,
+      243
+     ],
+     "known_exp": [
+      256,
+      251
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 41.252210927193765,
+    "counts": {
+     "rim1": [
+      215,
+      135
+     ],
+     "exp": [
+      217,
+      137
+     ],
+     "normal": [
+      170,
+      80
+     ],
+     "skip": [
+      221,
+      137
+     ],
+     "S46-D": [
+      219,
+      133
+     ],
+     "S46-N": [
+      170,
+      84
+     ],
+     "known_exp": [
+      217,
+      137
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-05-existing.npz",
+   "sha": "ceb4014f1ed396814bfb19fd902165702b8522a06a34cd103deac9a9c8db54aa",
+   "info": {
+    "decisions": 318,
+    "bits_total": 174.79815120407991,
+    "bits_open_projected": 151.2469775301291,
+    "active": 275,
+    "bits_active_realized": 152.11431011313147,
+    "invisible": 35,
+    "hidden": 7,
+    "bits_hidden": 0.9138924213787828,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 270,
+    "winner_over_99": 90,
+    "no_race": 5,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 277,
+    "heads": 275,
+    "aligned": 270,
+    "known_bits": 152.11039419323166,
+    "counts": {
+     "rim1": [
+      255,
+      246
+     ],
+     "exp": [
+      255,
+      247
+     ],
+     "normal": [
+      254,
+      237
+     ],
+     "skip": [
+      255,
+      247
+     ],
+     "S46-D": [
+      256,
+      247
+     ],
+     "S46-N": [
+      254,
+      242
+     ],
+     "known_exp": [
+      256,
+      245
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 40.14961644409558,
+    "counts": {
+     "rim1": [
+      206,
+      113
+     ],
+     "exp": [
+      207,
+      111
+     ],
+     "normal": [
+      196,
+      107
+     ],
+     "skip": [
+      207,
+      111
+     ],
+     "S46-D": [
+      207,
+      111
+     ],
+     "S46-N": [
+      200,
+      107
+     ],
+     "known_exp": [
+      207,
+      111
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-06-existing.npz",
+   "sha": "787f608f4f80d1285768f949e1af4517452543b74431cb5f088e2137bd3a5893",
+   "info": {
+    "decisions": 256,
+    "bits_total": 156.58473150334237,
+    "bits_open_projected": 132.8388044914962,
+    "active": 229,
+    "bits_active_realized": 153.77735541478242,
+    "hidden": 3,
+    "bits_hidden": 0.42630436984292874,
+    "hidden_nonmodal": 0,
+    "invisible": 23,
+    "end_and_beyond": 1,
+    "aligned": 225,
+    "winner_over_99": 81,
+    "no_race": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 229,
+    "heads": 227,
+    "aligned": 225,
+    "known_bits": 153.12718869244443,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      251
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      253
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 45,
+    "known_bits": 28.640403206812497,
+    "counts": {
+     "rim1": [
+      122,
+      41
+     ],
+     "exp": [
+      123,
+      38
+     ],
+     "normal": [
+      81,
+      24
+     ],
+     "skip": [
+      123,
+      45
+     ],
+     "S46-D": [
+      128,
+      45
+     ],
+     "S46-N": [
+      82,
+      23
+     ],
+     "known_exp": [
+      122,
+      43
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-07-existing.npz",
+   "sha": "7260279389861cfc39f3ef96c650b2868fcf865612ff0d816b5a05ce83910de0",
+   "info": {
+    "decisions": 320,
+    "bits_total": 214.47069512447365,
+    "bits_open_projected": 181.97401575167822,
+    "active": 258,
+    "bits_active_realized": 159.5279075320429,
+    "hidden": 2,
+    "bits_hidden": 0.2388696838312213,
+    "hidden_nonmodal": 0,
+    "invisible": 60,
+    "aligned": 253,
+    "winner_over_99": 76,
+    "no_race": 2,
+    "retokenized_loser": 3,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 260,
+    "heads": 258,
+    "aligned": 253,
+    "known_bits": 157.69384917739043,
+    "counts": {
+     "rim1": [
+      256,
+      253
+     ],
+     "exp": [
+      256,
+      253
+     ],
+     "normal": [
+      256,
+      249
+     ],
+     "skip": [
+      256,
+      253
+     ],
+     "S46-D": [
+      256,
+      254
+     ],
+     "S46-N": [
+      256,
+      252
+     ],
+     "known_exp": [
+      256,
+      253
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 45,
+    "known_bits": 18.130530312956463,
+    "counts": {
+     "rim1": [
+      42,
+      6
+     ],
+     "exp": [
+      42,
+      7
+     ],
+     "normal": [
+      49,
+      13
+     ],
+     "skip": [
+      43,
+      8
+     ],
+     "S46-D": [
+      44,
+      8
+     ],
+     "S46-N": [
+      52,
+      15
+     ],
+     "known_exp": [
+      43,
+      7
+     ],
+     "known_normal": [
+      250,
+      163
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-08-existing.npz",
+   "sha": "2853db84f160976bf5f76660a3e6972abb02720e0396bfd253e47f9dd4cc4de6",
+   "info": {
+    "decisions": 255,
+    "bits_total": 85.98498712325228,
+    "bits_open_projected": 62.08829435233253,
+    "active": 158,
+    "bits_active_realized": 63.20152685832491,
+    "invisible": 85,
+    "hidden": 11,
+    "bits_hidden": 1.126857931263866,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 154,
+    "winner_over_99": 73,
+    "no_race": 6,
+    "retokenized_loser": 2,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 164,
+    "heads": 162,
+    "aligned": 154,
+    "known_bits": 55.33824281808907,
+    "counts": {
+     "rim1": [
+      121,
+      53
+     ],
+     "exp": [
+      121,
+      54
+     ],
+     "normal": [
+      107,
+      40
+     ],
+     "skip": [
+      108,
+      46
+     ],
+     "S46-D": [
+      107,
+      47
+     ],
+     "S46-N": [
+      99,
+      40
+     ],
+     "known_exp": [
+      130,
+      54
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 27.886771823035637,
+    "counts": {
+     "rim1": [
+      104,
+      33
+     ],
+     "exp": [
+      105,
+      34
+     ],
+     "normal": [
+      63,
+      20
+     ],
+     "skip": [
+      99,
+      36
+     ],
+     "S46-D": [
+      99,
+      36
+     ],
+     "S46-N": [
+      68,
+      23
+     ],
+     "known_exp": [
+      105,
+      34
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-09-existing.npz",
+   "sha": "ad197e206d7859c8395ad3c41be3a41166ca756b202f0441e88c979fe5a05f59",
+   "info": {
+    "decisions": 232,
+    "bits_total": 151.588797738581,
+    "bits_open_projected": 128.46796966502663,
+    "active": 201,
+    "bits_active_realized": 152.13262603071533,
+    "invisible": 27,
+    "hidden": 3,
+    "bits_hidden": 0.4429405334584653,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 195,
+    "winner_over_99": 68,
+    "no_race": 3,
+    "retokenized_loser": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 201,
+    "heads": 199,
+    "aligned": 195,
+    "known_bits": 151.3716322731304,
+    "counts": {
+     "rim1": [
+      256,
+      255
+     ],
+     "exp": [
+      256,
+      255
+     ],
+     "normal": [
+      255,
+      252
+     ],
+     "skip": [
+      256,
+      255
+     ],
+     "S46-D": [
+      256,
+      255
+     ],
+     "S46-N": [
+      256,
+      254
+     ],
+     "known_exp": [
+      256,
+      255
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 43,
+    "known_bits": 31.327433260439765,
+    "counts": {
+     "rim1": [
+      128,
+      46
+     ],
+     "exp": [
+      128,
+      48
+     ],
+     "normal": [
+      113,
+      44
+     ],
+     "skip": [
+      128,
+      48
+     ],
+     "S46-D": [
+      128,
+      48
+     ],
+     "S46-N": [
+      121,
+      47
+     ],
+     "known_exp": [
+      139,
+      60
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-10-existing.npz",
+   "sha": "ee412cf78d692f09929276d8167a0bea2d55afbfb3f7ee3d82496a9a529c9ef3",
+   "info": {
+    "decisions": 194,
+    "bits_total": 48.76952899212628,
+    "bits_open_projected": 27.25840748674542,
+    "active": 109,
+    "bits_active_realized": 39.445111377928704,
+    "invisible": 70,
+    "hidden": 14,
+    "bits_hidden": 1.8826312024730287,
+    "hidden_nonmodal": 0,
+    "end_and_beyond": 1,
+    "aligned": 96,
+    "winner_over_99": 52,
+    "no_race": 5,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 103,
+    "heads": 101,
+    "aligned": 96,
+    "known_bits": 39.4067331879862,
+    "counts": {
+     "rim1": [
+      94,
+      32
+     ],
+     "exp": [
+      95,
+      32
+     ],
+     "normal": [
+      60,
+      17
+     ],
+     "skip": [
+      95,
+      32
+     ],
+     "S46-D": [
+      95,
+      32
+     ],
+     "S46-N": [
+      67,
+      15
+     ],
+     "known_exp": [
+      102,
+      36
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 43,
+    "known_bits": 17.41783472820951,
+    "counts": {
+     "rim1": [
+      41,
+      7
+     ],
+     "exp": [
+      44,
+      7
+     ],
+     "normal": [
+      41,
+      9
+     ],
+     "skip": [
+      44,
+      7
+     ],
+     "S46-D": [
+      44,
+      7
+     ],
+     "S46-N": [
+      40,
+      8
+     ],
+     "known_exp": [
+      42,
+      11
+     ],
+     "known_normal": [
+      255,
+      201
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-11-existing.npz",
+   "sha": "97942a2cd3d2dfce4a18a19ff18de9ef153c6d42feeb961e5ac887b720cc4744",
+   "info": {
+    "decisions": 320,
+    "bits_total": 208.85875543019247,
+    "bits_open_projected": 178.72775806539673,
+    "active": 256,
+    "bits_active_realized": 192.57222022549405,
+    "invisible": 59,
+    "hidden": 5,
+    "bits_hidden": 0.5857399116248382,
+    "hidden_nonmodal": 0,
+    "aligned": 246,
+    "winner_over_99": 76,
+    "retokenized_loser": 2,
+    "retokenized_other": 1,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 251,
+    "heads": 249,
+    "aligned": 246,
+    "known_bits": 190.08225408947638,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 26.965548587729366,
+    "counts": {
+     "rim1": [
+      95,
+      28
+     ],
+     "exp": [
+      94,
+      29
+     ],
+     "normal": [
+      88,
+      20
+     ],
+     "skip": [
+      94,
+      29
+     ],
+     "S46-D": [
+      94,
+      29
+     ],
+     "S46-N": [
+      88,
+      23
+     ],
+     "known_exp": [
+      94,
+      29
+     ],
+     "known_normal": [
+      256,
+      255
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  },
+  {
+   "family": "fast-en-existing",
+   "file": "fast-en-12-existing.npz",
+   "sha": "1d69556993b27422ebf6880ea8e906cb8d5d067cf80c236b58ddd973f9eb3651",
+   "info": {
+    "decisions": 320,
+    "bits_total": 228.89559904125548,
+    "bits_open_projected": 202.76962020184706,
+    "active": 249,
+    "bits_active_realized": 232.12623289725818,
+    "invisible": 64,
+    "hidden": 7,
+    "bits_hidden": 0.778282573027595,
+    "hidden_nonmodal": 0,
+    "aligned": 247,
+    "winner_over_99": 74,
+    "no_race": 3,
+    "rounded_cells": 0
+   },
+   "full": {
+    "words": 252,
+    "heads": 250,
+    "aligned": 247,
+    "known_bits": 231.6079044526311,
+    "counts": {
+     "rim1": [
+      256,
+      256
+     ],
+     "exp": [
+      256,
+      256
+     ],
+     "normal": [
+      256,
+      256
+     ],
+     "skip": [
+      256,
+      256
+     ],
+     "S46-D": [
+      256,
+      256
+     ],
+     "S46-N": [
+      256,
+      256
+     ],
+     "known_exp": [
+      256,
+      256
+     ],
+     "known_normal": [
+      256,
+      256
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   },
+   "48": {
+    "words": 48,
+    "heads": 46,
+    "aligned": 46,
+    "known_bits": 26.996574581706632,
+    "counts": {
+     "rim1": [
+      87,
+      27
+     ],
+     "exp": [
+      89,
+      26
+     ],
+     "normal": [
+      89,
+      25
+     ],
+     "skip": [
+      88,
+      27
+     ],
+     "S46-D": [
+      88,
+      27
+     ],
+     "S46-N": [
+      86,
+      21
+     ],
+     "known_exp": [
+      89,
+      26
+     ],
+     "known_normal": [
+      256,
+      252
+     ],
+     "known_full": [
+      256,
+      256
+     ]
+    }
+   }
+  }
+ ]
+}
