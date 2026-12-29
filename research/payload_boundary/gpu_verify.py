@@ -17,6 +17,13 @@ def verify(vocab):
     raw = rows()
     audit = json.loads((HERE/"gpu_audit.json").read_bytes())
     proof = json.loads((HERE/"gpu_single.json").read_bytes())
+    extra = json.loads((HERE/"gpu_extended.json").read_bytes())
+    for i, record in extra.items():
+        if i not in proof or any(x["reason"] != "inconclusive" for x in proof[i]["status"].values()):
+            raise ValueError("additional run must address an unresolved case")
+        if record["check"]["index"] != int(i):
+            raise ValueError("incorrect additional case")
+        proof[i] = record
     cases = {}
     print("BPE",Counter(d["natural_width"] for d in audit))
     for a in map(str,ALPHAS):

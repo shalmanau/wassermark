@@ -14,7 +14,7 @@ from research.payload_boundary.reader import ALPHAS, layout, secret
 from wassermark.prose_generate import vocabulary
 
 
-def run(vocab,dest,limit=None):
+def run(vocab,dest,limit=None,*,index=None):
     tok = vocabulary(vocab)
     v = single.dictionary(tok,"ru")
     w = single.dictionary(tok,"en")
@@ -25,6 +25,8 @@ def run(vocab,dest,limit=None):
     results = {}
     t = time.process_time()
     for i in sorted(range(len(src)),key=lambda i:(-src[i].bits,i)):
+        if index is not None and i != index:
+            continue
         if limit is not None and len(results)>=limit:
             break
         r = src[i]
@@ -43,4 +45,16 @@ def run(vocab,dest,limit=None):
 
 
 if __name__=="__main__":
-    run(*map(Path,sys.argv[1:3]),limit=int(sys.argv[3]) if len(sys.argv)>3 else None)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("vocab", type=Path)
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("limit", nargs="?", type=int)
+    parser.add_argument("--index", type=int, help="One original row of the complete annotated batch")
+    args = parser.parse_args()
+    if args.index is not None:
+        if args.limit is not None:
+            parser.error("Use --index by itself or a positional limit")
+        if not 0 <= args.index < len(rows()):
+            parser.error("Index outside the evaluated payloads")
+    run(args.vocab, args.dest, args.limit, index=args.index)
