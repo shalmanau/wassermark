@@ -1,0 +1,772 @@
+{
+  "arms": {
+    "pivot": {
+      "measures": {
+        "pivot": {
+          "calibrated": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 2
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              }
+            }
+          },
+          "check_ms": 12.331473999999787,
+          "read_ms": 3.426034499999897,
+          "values": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 3
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 4
+              }
+            }
+          }
+        }
+      },
+      "n": 4,
+      "quality": {
+        "agree": {
+          "C": 3,
+          "CF": 4,
+          "CFLER": 4,
+          "E": 4,
+          "F": 4,
+          "L": 4,
+          "LER": 3,
+          "R": 3
+        },
+        "both": {
+          "C": 1,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 2,
+          "F": 0,
+          "L": 1,
+          "LER": 0,
+          "R": 1
+        },
+        "first": {
+          "C": 2,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 2,
+          "F": 0,
+          "L": 1,
+          "LER": 1,
+          "R": 2
+        },
+        "second": {
+          "C": 1,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 2,
+          "F": 0,
+          "L": 1,
+          "LER": 0,
+          "R": 1
+        }
+      },
+      "runtime": {
+        "capped": 2,
+        "decisions": 1046,
+        "forwards": 890,
+        "masked": 19,
+        "max_rss_kib": 2766788,
+        "partial": 0,
+        "race_s": 6.316190656958497,
+        "sampler_s": 10.987377524070325,
+        "seconds": 860.5458687399805,
+        "tokens": 1044,
+        "tokens_per_second": 1.2131834431192317,
+        "words": {
+          "max": 267,
+          "median": 213.5,
+          "min": 108,
+          "sd": 79.22331306713532
+        }
+      }
+    },
+    "plain": {
+      "measures": {
+        "clockmark": {
+          "normalized": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              }
+            }
+          },
+          "read_ms": 1.3434020000007152,
+          "values": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            }
+          }
+        },
+        "kgw": {
+          "normalized": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 1
+              }
+            }
+          },
+          "read_ms": 186.7115665000001,
+          "values": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            }
+          }
+        },
+        "pivot": {
+          "calibrated": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            }
+          },
+          "check_ms": 11.484813500000524,
+          "read_ms": 2.824568499999902,
+          "values": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            }
+          }
+        },
+        "tracks": {
+          "check_ms": 5.257454999999744,
+          "read_ms": 3.079080000000012,
+          "values": {
+            "0.001": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            },
+            "0.01": {
+              "clean": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "delete": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "insert": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "replace": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "retype": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              },
+              "worst": {
+                "CF": 0,
+                "CFLER": 0,
+                "pass": 0
+              }
+            }
+          }
+        }
+      },
+      "n": 4,
+      "quality": {
+        "agree": {
+          "C": 4,
+          "CF": 4,
+          "CFLER": 4,
+          "E": 4,
+          "F": 4,
+          "L": 3,
+          "LER": 3,
+          "R": 4
+        },
+        "both": {
+          "C": 2,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 3,
+          "F": 0,
+          "L": 0,
+          "LER": 0,
+          "R": 2
+        },
+        "first": {
+          "C": 2,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 3,
+          "F": 0,
+          "L": 1,
+          "LER": 1,
+          "R": 2
+        },
+        "second": {
+          "C": 2,
+          "CF": 0,
+          "CFLER": 0,
+          "E": 3,
+          "F": 0,
+          "L": 0,
+          "LER": 0,
+          "R": 2
+        }
+      },
+      "runtime": {
+        "capped": 1,
+        "decisions": 922,
+        "forwards": 772,
+        "masked": 27,
+        "max_rss_kib": 2766788,
+        "partial": 0,
+        "race_s": 0.13722703413804993,
+        "sampler_s": 3.9770386228483403,
+        "seconds": 609.3976495989918,
+        "tokens": 919,
+        "tokens_per_second": 1.5080465121661348,
+        "words": {
+          "max": 247,
+          "median": 165.5,
+          "min": 94,
+          "sd": 85.54530963179688
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "pivot-plain": {
+      "C": {
+        "delta": -0.25,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 1
+      },
+      "CF": {
+        "delta": 0.0,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 0
+      },
+      "CFLER": {
+        "delta": 0.0,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 0
+      },
+      "E": {
+        "delta": -0.25,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 1
+      },
+      "F": {
+        "delta": 0.0,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 0
+      },
+      "L": {
+        "delta": 0.25,
+        "left_only": 1,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 0
+      },
+      "LER": {
+        "delta": 0.0,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 0
+      },
+      "R": {
+        "delta": -0.25,
+        "left_only": 0,
+        "n": 4,
+        "p": 1.0,
+        "right_only": 1
+      }
+    }
+  },
+  "model": "fast",
+  "stages": [
+    "gate"
+  ]
+}
