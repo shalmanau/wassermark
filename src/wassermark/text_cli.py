@@ -1,4 +1,4 @@
-"""One text-only reader, four writing profiles. No model or network on read."""
+"""One text-only reader, five writing profiles. No model or network on read."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,8 @@ import sys
 import time
 
 from .combined import CombinedKey, CombinedReader, write_order
+from .joint_reader import JointKey, JointReader, FORMAT
+from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
 from .prose_cli import result_dict
@@ -65,10 +67,11 @@ def example(domain, lang, steps):
 
 def key_material(args):
     if args.key_file is None:
-        return CombinedKey.demo(args.demo_key)
+        return JointKey.demo(args.demo_key)
     if args.key_file.stat().st_mode & 0o077:
         raise PermissionError("Keep the key file private (chmod 600)")
-    return CombinedKey.from_bytes(args.key_file.read_bytes())
+    raw = args.key_file.read_bytes()
+    return JointKey.from_bytes(raw) if raw.startswith(FORMAT) else CombinedKey.from_bytes(raw)
 
 
 def payload(args):
@@ -99,6 +102,12 @@ def generate(args,key,reader,tok):
         d = next(i for i,s in enumerate(DOMAINS) if s.name == args.domain)
         text = example(DOMAINS[d],args.lang,select(d,key.examples,bits,value))
         stage = "worked example"
+    elif args.action == "story":
+        if not isinstance(key, JointKey):
+            raise ValueError("This legacy key predates stories. Generate a new key in a different file.")
+        facts = entities.select(key.entities,bits,value)
+        text = entities.story(facts,args.lang)
+        stage = "fictional orders"
     elif args.action == "order":
         rows = [s for s in read_text(args.file).splitlines() if s.strip()]
         text = "\n".join(write_order(key,rows,bits=bits,value=value))
@@ -140,10 +149,12 @@ def cli():
     gen.add_argument("path",type=Path)
     read = choices.add_parser("read",help="Inspect a file or standard input")
     ex = choices.add_parser("example",help="Create an illustrative calculation")
+    story = choices.add_parser("story",help="Illustrate a spreadsheet mistake using fictional orders")
+    story.add_argument("--lang",choices=("ru","en"),default="ru")
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
-    for cmd in (read,ex,order,edit,chat):
+    for cmd in (read,ex,story,order,edit,chat):
         key = cmd.add_mutually_exclusive_group(required=True)
         key.add_argument("--demo-key",type=int,help="Public study seed")
         key.add_argument("--key-file",type=Path)
@@ -173,7 +184,7 @@ def main(argv=None):
     try:
         if args.action == "keygen":
             with open(args.path,"xb",opener=lambda name,flags:os.open(name,flags,0o600)) as f:
-                f.write(CombinedKey.fresh().to_bytes())
+                f.write(JointKey.fresh().to_bytes())
             return
         if args.tokenizer is None and args.action=="ask":
             args.tokenizer = args.models/"Qwen3-0.6B/tokenizer.json"
@@ -181,12 +192,14 @@ def main(argv=None):
             raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
         tok = vocabulary(args.tokenizer)
         key = key_material(args)
-        reader = CombinedReader(tok,key,fast_scores=True)
+        factory = JointReader if isinstance(key, JointKey) else CombinedReader
+        reader = factory(tok,key,fast_scores=True)
         if args.action == "read":
             text = read_text(args.file)
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
+            info["reader"] = "R6" if isinstance(key,JointKey) else "R5"
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)
             print(json.dumps(info,ensure_ascii=False))
         else:

@@ -5,6 +5,7 @@ import pytest
 
 from wassermark import text_cli as cli
 from wassermark.combined import CombinedKey
+from wassermark.joint_reader import JointKey
 from wassermark.paired_examples import DOMAINS,key,read,select
 
 class Toy:
@@ -27,7 +28,7 @@ def test_keys_private_and_never_overwrite(tmp_path,capsys):
     path=tmp_path/"test.wmkey"
     cli.main(["keygen",str(path)])
     first=path.read_bytes()
-    assert first==CombinedKey.from_bytes(first).to_bytes()
+    assert first==JointKey.from_bytes(first).to_bytes()
     assert path.stat().st_mode & 0o077==0
     with pytest.raises(SystemExit):
         cli.main(["keygen",str(path)])
@@ -94,3 +95,24 @@ def test_reject_unusable_parts(tmp_path):
         p.write_text(json.dumps(malformed))
         with pytest.raises(ValueError):
             cli.read_parts(p)
+
+def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
+    monkeypatch.setenv("WM_TOKENIZER","dummy")
+    monkeypatch.setattr(cli,"vocabulary",lambda _: Toy())
+    public=["--demo-key","2039"]
+    cli.main(["story","--value","2026",*public])
+    story=capsys.readouterr()
+    assert json.loads(story.err)["confirmed"] and not any(c.isdigit() for c in story.out)
+    path=tmp_path/"retyped.txt"
+    path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
+    cli.main(["read",*public,str(path)])
+    got=json.loads(capsys.readouterr().out)
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R6"
+    path.write_text("Just an ordinary phrase.")
+    old=tmp_path/"old.wmkey"
+    old.write_bytes(CombinedKey.fresh().to_bytes())
+    old.chmod(0o600)
+    cli.main(["read","--key-file",str(old),str(path)])
+    assert json.loads(capsys.readouterr().out)["reader"]=="R5"
+    with pytest.raises(SystemExit):
+        cli.main(["story","--key-file",str(old)])
