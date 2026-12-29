@@ -85,3 +85,30 @@ def test_rank_cutoffs_include_ties():
         limit = rejection_level(refs,a)
         p = np.sort(np.r_[x,limit, np.nextafter(x,1),np.nextafter(x,0)])
         assert np.array_equal(p<=limit,calibrated(p,refs)<=a)
+
+
+def test_conditional_and_per_document_replacement_use_different_diagonals():
+    from .explain import decompose, split
+    x = fixture()
+    n = x.sum(axis=1)
+    take = x.copy()
+    take[:,[0,2,4]] = 0
+    rest = x-take
+    rows = moments(csr_matrix(x))
+    left = split(n,csr_matrix(take))
+    right = split(n,csr_matrix(rest))
+    for row in rows["laws"]:
+        a = row["level"]
+        result = decompose(row,left[a],right[a])
+        assert all(result[f+"_fraction"]>0 for f in ("excluded","retained","mixed"))
+        for visible,values in ((take,left[a]),(rest,right[a])):
+            projection = counterfactual = Fraction(0)
+            for i,k in enumerate(map(int,n)):
+                for j,l in enumerate(map(int,n)):
+                    mu = integer_tail(k,required(k,a))
+                    nu = integer_tail(l,required(l,a))
+                    covariance = joint(k,l,int(visible[i]@visible[j]),a)-mu*nu
+                    projection += covariance
+                    counterfactual += mu*(1-mu) if i==j else covariance
+            assert abs(float(projection)/len(n)**2-values["projection"])<1.e-14
+            assert abs(float(counterfactual)/len(n)**2-values["individual"])<1.e-14

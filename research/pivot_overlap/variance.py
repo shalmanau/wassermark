@@ -11,9 +11,13 @@ ALPHAS = (.01,.001)
 EPS_GRID = 270./(1<<52)
 
 
-def histogram(x, *, chunk=128):
+def histogram(x, *, chunk=128, lengths=None):
     """Count all unordered distinct row pairs by common groups and the two sizes."""
     n = np.diff(x.indptr)
+    if lengths is not None:
+        if lengths.shape!=n.shape or np.any(lengths<n):
+            raise ValueError("original sizes smaller than the visible subset")
+        n = lengths
     total = len(n)
     base = max(int(n.max(initial=0))+1,2)
     if base**3>=1<<63:
