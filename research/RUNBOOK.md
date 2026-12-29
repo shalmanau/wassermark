@@ -221,3 +221,27 @@ python -m research.trace_s49.blind paired "$OUT/paired/profile" "$OUT/rate-paire
 ~~~
 
 В пустые каталоги для оценок попадут перемешанные вопросы и ответы. В соответствии с [рубрикой](trace_s49/BLIND.md) в каждой папке 1 и 2 сохраняются оценки ratings.txt. После этого повторить команду с флагом --join. Проверяющие не должны получать доступ к оценкам друг друга до фиксации своих результатов.
+
+### S55
+
+Для повторения оценок готовой [выборки](live_trial_s55/evidence) без моделей достаточно файлов ответов, ключей опыта и токенизаторов. Для пересчёта сырых значений и задержек нужны также сверенные данные о словаре. Замер времени перезаписывает значения времени. Чтобы сохранить исходную запись, используйте отдельную копию проекта. Команда report работает с зафиксированными входными данными и проверяет отпечаток программы генерации.
+
+~~~bash
+python -m research.live_trial_s55.report ar4 complete
+python -m research.live_trial_s55.report fast gate
+python -m pytest -q research/live_trial_s55
+~~~
+
+Для новых испытаний отдельный каталог OUT, затем два независимых прочтения. Выполнять этапы последовательно, начиная с gate. Модели ar4 и fast заданы [протоколом](live_trial_s55/PLAN.md). Дальнейшие этапы только при выполнении условий плана. Не досоздавать недостающие оценки по идентификатору ключа. Для точной сверки продолжения сохранённого эксперимента заменить OUT в аргументе evaluate на research/live_trial_s55/evidence, пропустить generate и использовать незанятую папку для оценок.
+
+~~~bash
+model=ar4
+stage=gate
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m research.live_trial_s55.generate "$MODEL_ROOT" "$OUT" "$model" "$stage"
+python -m research.live_trial_s55.evaluate "$OUT" "$model" "$stage" --out "$OUT/rating" --models "$MODEL_ROOT" --tokenizer "$WM_TOKENIZER"
+# Заполнить ratings.txt рядом с RULES.md внутри каждой независимой папки
+python -m research.live_trial_s55.evaluate "$OUT" "$model" "$stage" --out "$OUT/rating" --join
+~~~
+
+Для сводного отчёта report читает только соответствующие версии из research/live_trial_s55/evidence, а не OUT. Не смешивать оценки нового прогона с исходными выходами. Условные эксперименты с контролем ложных тревог повторяются отдельно по командам [S62](conditional_pivot_s62/RESULTS.md). Число условных таблиц нельзя трактовать как число реальных генераций.
