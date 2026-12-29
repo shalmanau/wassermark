@@ -28,7 +28,7 @@ class Source:
 
     @property
     def russian(self):
-        return self.channel in ("R4-Qwen","D4d-fixed","D4d-cool")
+        return self.channel in ("R4-Qwen","D4d-fixed","D4d-cool","S38-G")
 
     @property
     def bits(self):
@@ -94,8 +94,10 @@ def compact(d):
 
 
 def collect(source, profile, law):
-    from research.gfusion.scoring import variants as ru
-    from research.paired_prose.evaluate import variants as en
+    if source.russian:
+        from research.gfusion.scoring import variants as fn
+    else:
+        from research.paired_prose.evaluate import variants as fn
 
     b, v = source.bits, source.value
     if b and not (isinstance(v,int) and 0<=v<2**b):
@@ -106,7 +108,6 @@ def collect(source, profile, law):
     views = dict(clean=raw,typed=lexical_text(raw).upper().replace(" ","   "))
     if source.natural is not None:
         views["natural"] = source.natural
-    fn = ru if source.russian else en
     views.update({name:s for name,s in fn(raw,profile.local) if name.startswith("forced_")})
     if sum(name.startswith("forced_") for name in views) != 5:
         raise ValueError("all five BPE changes are required")

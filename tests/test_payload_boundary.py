@@ -91,3 +91,64 @@ def test_rejection_and_wrong_width_are_distinct():
     assert clean["right"]==clean["raw_right"]==clean["strict_right"]==1
     assert edited["wrong_width"]==edited["known_right"]==edited["known_lost"]==1
     assert edited["preserved"]==edited["abstain"]==0 and edited["already"]==1
+
+
+def test_paired_block_test_requires_both_replies_and_tracks_new_errors():
+    from research.payload_boundary.pilot import pair_test
+    def trial(marked):
+        marker = [0,1.,1,150]
+        win, reject = [5,.0001,1,100],[7,1.,1,100]
+        h = [win,reject] if marked=="8" else [reject,win]
+        return [marker,[reject,reject],h,h]
+    rows = [dict(info=dict(question=i,arm=b,truth=5),
+                 obs=dict(clean=trial(b),natural=trial(b)))
+            for i in range(12) for b in ("8","16")]
+    strong = pair_test(rows,"H",.01)
+    assert strong["passed"] and strong["gains"]==24 and strong["p"]==1/4096
+    rows[0]["obs"]["natural"] = trial("16")
+    bad = pair_test(rows,"H",.01)
+    assert bad["gains"]==23 and not bad["passed"] and bad["new_wrong"]==1
+    del rows[0]["obs"]["natural"]
+    missing = pair_test(rows,"H",.01)
+    assert missing["gains"]==23 and missing["new_wrong"]==0
+
+
+def test_paired_negative_key_schedule():
+    from research.payload_boundary.joint import schedule
+    a = schedule("human")
+    assert np.array_equal(a,schedule("chat"))
+    assert not np.array_equal(a,schedule("wiki"))
+    assert len(a)==5956 and set(np.bincount(a))=={496,497}
+
+
+def test_gpu_aggregation_and_report_from_synthetic_grades():
+    from research.payload_boundary.pilot import MODE, analyze
+    from research.payload_boundary.pilot_report import render
+    from research.payload_boundary.reader import MODES,ALPHAS
+    examples, records = [], []
+    for i in range(12):
+        for arm,b in MODE.items():
+            n = 0 if b in ("presence","plain") else int(b)
+            examples.append(dict(arm=arm,seconds=1.,tokens=12,decisions=13,raced=8,aligned=7,
+                                 text="тест "*11,grade="1111",natural="x",capped=False,
+                                 entropy=.5,sampler=.02))
+            r = dict(group="S38-G",ru=True,question=i,arm=b,seed=380501+i,
+                     truth=5 if n else None,strict=True,wc=11,n=17,
+                     signal=dict(heads=10,total=17,sum_head=200,sum_all=310) if n else None)
+            v = [[0,.5 if b!="presence" else .0001,1,17]]
+            for m in MODES:
+                v.append([[5,.0001 if m=="H" and n==j else .5,1,10] for j in (8,16)])
+            known = [z[0] for z in v[1:]]
+            edits = ("clean","natural","forced_10","forced_30","forced_50","forced_70","forced_90")
+            records.append(dict(info=r,obs={kind:v for kind in edits},
+                                known160=dict(clean=known,natural=known)))
+    neg = dict(observations=[
+        dict(alpha=alpha,key=380501+i,method=m,strict_cut=.0009,p216=1.,
+             rule=rule,n=5956,count=0)
+        for i in range(12) for m in MODES for alpha in ALPHAS
+        for rule in ("guard","raw") for _ in range(3)])
+    z = analyze(dict(answers=examples),records,neg)
+    assert z["primary"]["passed"] and all(z["criteria"].values())
+    meta = dict(meta=dict(device="CPU",run=1.,fetch=.2,load=2.,warm=.1,peak=7))
+    report = render(z,meta,neg)
+    assert "24/24" in report and "1/4096" in report
