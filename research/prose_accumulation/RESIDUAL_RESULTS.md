@@ -43,3 +43,5 @@ python -m pytest -q tests/test_residual.py
 python -m research.prose_accumulation.residual_sanity "$D/sanity.json"
 python -m research.prose_accumulation.residual_experiment ../reference/SEFD ../scratch/models/minilm "$D/sanity.json" "$D/response.json"
 ```
+
+[Последующая проверка C3d на шести формулировках одного ответа с переводом](SIX_RESULTS.md) не прошла порог преимущества над Race.
