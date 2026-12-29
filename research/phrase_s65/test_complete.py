@@ -47,3 +47,26 @@ def test_literal():
     rules = train([("после встреч","по окончании встреч")])
     found = transfer("По привычке я пел после встреч с друзьями.",rules)
     assert any("по окончании встреч" in p.forms for p in found)
+
+
+def test_public_summary():
+    from .run import read
+    from .c_summary import grouped
+    from .engine import SEEDS
+    from .c_run import KEYS
+    runs = read("c_results.json")
+    report = grouped(runs,read("c_grades.json"))
+    assert not set(KEYS)&set(SEEDS)
+    assert len(runs)==24
+    for item in runs:
+        record = item["all"]
+        if item["arm"] not in {"B0","C"}:
+            continue
+        full = record["complete"]
+        assert full["count"]==record["formal"]
+        for k in ("one","tenth","bytes","agreed","wide"):
+            assert full["shifts"][k]>=record[k]["shifts"]
+        for obs,ref in zip(full["observed"],record["observed"],strict=True):
+            for k in ("one","tenth","bytes","agreed","wide_regular","wide_letters"):
+                assert obs[k]>=ref[k]
+    assert set(report)=={"C","T","T0","B0"}
