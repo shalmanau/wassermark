@@ -68,3 +68,34 @@ def test_abstain_without_converting_a_short_source_into_a_list():
             tools.capacity(req.model_copy(update=spec))
     with pytest.raises(MarkError):
         tools.encode(req.model_copy(update=dict(demo=True)))
+
+
+def test_agreed_payload_does_not_make_a_detection_claim():
+    body = ".".join(EXAMPLE.split(".")[:5])+"."
+    request = Encode(profile="prose", source=body, format="utf8", value="hu")
+    cap = _tools().capacity(request)
+    assert not cap["fits"] and cap["known"] == "latin2"
+    assert "hex" not in cap and "text" not in cap
+    answer = _tools().encode(request.model_copy(update={"profile":"prose_known"}))
+    assert answer["decoded"] and not answer["detected"] and answer["p"] is None
+    read = _tools().detect(None, Detect(text=answer["text"], kind="prose_known", example="latin2"))
+    assert not read["detected"] and read["decoded"] and read["utf8"] == "hu"
+    with pytest.raises(MarkError):
+        _tools().detect(None, Detect(text=answer["text"], kind="prose_known"))
+
+
+def test_index_requires_a_specific_request_and_is_not_a_prose_claim():
+    pytest.importorskip("pymorphy3")
+    body = ".".join(EXAMPLE.split(".")[:6])+"."
+    request = Encode(profile="prose", source=body, format="utf8", value="hu")
+    info = _tools().capacity(request)
+    assert not info["fits"] and 4 <= info["index_words"] <= 7
+    with pytest.raises(MarkError):
+        _tools().encode(request)
+    answer = _tools().encode(request.model_copy(update={"profile":"index"}))
+    assert answer["text"].startswith(body + "\n\nСлова из текста")
+    assert answer["reader"] == "index"
+    for method in ("auto", "index"):
+        out = _tools().detect(None, Detect(text=answer["text"], kind=method))
+        assert out["detected"] and out["utf8"] == "hu" and out["channel"] == "index"
+    assert not _tools().detect(None, Detect(text=body, kind="index"))["detected"]

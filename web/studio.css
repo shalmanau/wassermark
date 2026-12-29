@@ -98,3 +98,9 @@
 .rewrite-list>div{border-top:1px solid var(--hair);padding:8px 0}
 .rewrite-list del{color:var(--muted)}
 .rewrite-list ins{text-decoration:none;color:var(--green2);font-weight:600}
+.alternative{width:100%;margin:4px 0;padding:10px 12px;border:1px solid var(--hair);border-radius:10px}
+.alternative summary{font-size:14px;cursor:pointer;color:var(--green)}
+.alternative p.small{margin:0 0 6px}
+.alternative summary+p.small,#agreed select{margin-top:7px}
+#agreed{margin-top:10px}
+#space-actions .alternative .primary{margin-top:5px}

@@ -471,13 +471,24 @@ function result(out){
   $('milliseconds').textContent=ms(out.ms);
   const warn=out.ambiguous;
   const h=el('div','result-status '+(warn?'caution':out.detected?'':'missed'));
-  h.append(icon(warn?'warn':out.detected?'checked':'negative',26),out.detected?'Метка обнаружена':'Метка не обнаружена');
+  if(out.known){
+    h.className='result-status caution';
+    h.append(icon('warn',26),'Наличие метки не проверялось');
+  }else if(out.channel==='index'&&out.detected){
+    h.append(icon('checked',26),'Метка в указателе слов');
+  }else h.append(icon(warn?'warn':out.detected?'checked':'negative',26),out.detected?'Метка обнаружена':'Метка не обнаружена');
   body.append(h);
   const explain=text=>body.append(el('p','explanation',text));
   const metrics=el('div','metrics');
   const metric=(k,v)=>{const a=el('div','metric');a.append(el('span','',k),el('span','',v));metrics.append(a);};
   const payload=(title,value)=>{const p=el('div','payload');p.append(el('div','',title),el('strong','',value));body.append(p);};
-  if(['studio','events','experiment','prose'].includes(out.channel)){
+  if(out.known){
+    if(out.decoded){
+      payload('Возможное сообщение',String(out.utf8??out.decimal));
+      metric('HEX',out.hex.toUpperCase());
+      explain('Формат должен быть известен заранее. Случайный текст тоже может дать значение.');
+    }else explain('Для этого формата не удалось извлечь данные.');
+  }else if(['studio','events','experiment','prose','index'].includes(out.channel)){
     extendedResult(out,body,payload,metric,explain);
   }else if(out.channel==='words'||out.channel==='tokens'){
     if(out.detected){

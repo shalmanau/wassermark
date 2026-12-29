@@ -1,6 +1,7 @@
 'use strict';
 // A 64-bit integer is always a string on the wire, including in detector output.
 const definitions={
+  index:'Оставим абзац без изменений и добавим видимую строку «Слова из текста». Данные будут только в ней. До двух байтов, двух строчных русских или трёх строчных латинских букв.',
   prose:'Подберём другие формулировки в русском тексте. Предложения останутся на своих местах. Проверьте смысл перед отправкой.',
   events:'Восемь вымышленных заказов для 64 бит. Важны связи между человеком, городом и покупкой. Сами заказы можно переставлять.',
   edit:'По предложению в строке. Задайте равнозначные варианты в скобках, например [ребята|дети]. Каждая пара даёт один выбор. Нужен запас вариантов для проверки.',
@@ -14,7 +15,7 @@ const definitions={
   pump:'Условный пример расхода воды. Время и расход определяют объём, числа зависят от сообщения.',
   heater:'Условный пример расхода электроэнергии. Подбираем согласованные числа для мощности, времени и энергии.'
 };
-const wideProfiles=['prose','events','edit','picnic','concert'];
+const wideProfiles=['index','prose','events','edit','picnic','concert'];
 const capacity=()=>wideProfiles.includes($('profile').value)?64:16;
 const byteWidth=(format,value,max)=>{
   if(format==='only')return 0;
@@ -65,8 +66,20 @@ $('event-form').onsubmit=async e=>{
 
 let examples,writing=0,spaceRun=0,spaceTimer,spaceController;
 const drafts={}, messageDrafts={};
-const proseMode=()=>$('profile').value==='prose';
+const proseMode=()=>['prose','index'].includes($('profile').value);
+function agreedLabel(kind){
+  const n=kind.slice(-1),code=kind.slice(0,-1);
+  return {latin:'Буквы a–z',russian:'Буквы а–я, включая ё',bytes:'Байты'}[code]+' · '+n;
+}
+for(const label of ['latin','russian','bytes']){
+  for(let n=1;n<=(label==='russian'?4:8);n++){
+    const kind=label+n;
+    $('agreed-alphabet').add(new Option(agreedLabel(kind),kind));
+  }
+}
+$('agreed-alphabet').onchange=()=>{if($('inspect').value.trim())verify(false);};
 function buildLabel(){
+  if($('profile').value==='index')return 'Добавить указатель с меткой';
   return !proseMode()?'Создать текст':$('data-format').value==='only'?'Поставить метку':'Скрыть в тексте';
 }
 function noOutput(){
@@ -98,7 +111,8 @@ function refreshStudio(){
   const id=++spaceRun,info=$('space-note'),actions=$('space-actions');
   clearTimeout(spaceTimer);spaceController?.abort();
   actions.hidden=info.hidden=true;actions.replaceChildren();
-  if(!proseMode()||!$('studio-source').value.trim())return;
+  $('build').hidden=false;
+  if($('profile').value!=='prose'||!$('studio-source').value.trim())return;
   spaceTimer=setTimeout(async()=>{
     const spec=specForStudio();
     spaceController=new AbortController();
@@ -111,11 +125,26 @@ function refreshStudio(){
         if(data.russian)sizes.push('до '+data.russian+' букв а–я, включая ё');
       }
       if(!sizes.length&&data.max_bytes&&spec.format!=='only')sizes.push('до '+data.max_bytes*8+' бит');
-      const note=data.fits?'Сообщение помещается.':data.note;
+      const note=data.fits?'Сообщение помещается.':data.index_words?
+        'Внутри абзаца пока мало подходящих формулировок.':data.note;
+      $('build').hidden=data.fits===false;
       const text=spec.format==='only'&&data.marker?'Можно поставить метку.':note;
       info.textContent=[text,sizes.length?'Можно передать '+sizes.join(' или ')+'.':''].filter(Boolean).join(' ');
       info.hidden=!info.textContent;
       info.classList.toggle('fits',!!data.fits);
+      if(data.index_words){
+        const index=el('div','alternative');
+        index.append(el('p','small','Можно оставить абзац без изменений и добавить строку «Слова из текста». Данные будут только в этой строке.'),
+          button('Добавить строку и записать',null,'primary',()=>buildStudio('index')));
+        actions.append(index);
+      }
+      if(data.known){
+        const agreed=el('details','alternative');
+        agreed.append(el('summary','','Передать без водяного знака'),
+          el('p','small','Получатель должен заранее знать формат «'+agreedLabel(data.known)+'». При чтении случайного текста тоже может получиться значение.'),
+          button('Записать без проверки метки',null,'link',()=>buildStudio('prose_known')));
+        actions.append(agreed);
+      }
       if(data.fits===false&&data.marker&&spec.format!=='only'){
         actions.append(button('Поставить только метку',null,'link',()=>setStudioMessage('only','')));
       }
@@ -141,6 +170,7 @@ function setStudioMessage(format,value){
   refreshStudio();
 }
 async function fillSource(profile,force=false){
+  if(profile==='index')profile='prose';
   if(!['order','edit','prose'].includes(profile))return;
   if(!force){
     $('studio-source').value=drafts[profile]??'';
@@ -149,7 +179,7 @@ async function fillSource(profile,force=false){
   const old=$('studio-source').value;
   try{
     examples??=await request('studio-examples');
-    if($('profile').value!==profile||$('studio-source').value!==old)return;
+    if(($('profile').value!==profile&&!(profile==='prose'&&proseMode()))||$('studio-source').value!==old)return;
     $('studio-source').value=drafts[profile]=examples[profile];
     if(profile==='prose'&&$('data-format').value==='utf8'&&!$('data-value').value)
       setStudioMessage('utf8','ok');
@@ -159,7 +189,7 @@ async function fillSource(profile,force=false){
 function selectProfile(profile){
   if(!Object.hasOwn(definitions,profile))profile='prose';
   const prev=$('profile').dataset.selected;
-  if(prev&&prev!==profile&&!$('input-source').hidden)drafts[prev]=$('studio-source').value;
+  if(prev&&prev!==profile&&!$('input-source').hidden)drafts[prev==='index'?'prose':prev]=$('studio-source').value;
   $('profile').value=profile;$('profile').dataset.selected=profile;
   const lang=$('language'),game=['picnic','concert'].includes(profile);
   $('profile-note').textContent=definitions[profile];
@@ -168,7 +198,7 @@ function selectProfile(profile){
   lang.disabled=game;
   lang.querySelector('[value=de]').disabled=profile!=='daylight';
   lang.querySelector('[value=de]').hidden=profile!=='daylight';
-  $('input-source').hidden=!['order','edit','prose'].includes(profile);
+  $('input-source').hidden=!['order','edit','prose','index'].includes(profile);
   $('language-row').hidden=$('demo-row').hidden=proseMode();
   $('language-row').parentElement.classList.toggle('one',proseMode());
   $('studio-source').placeholder=proseMode()?'Вставьте абзац или несколько абзацев на русском…':
@@ -202,7 +232,7 @@ function useParagraph(){
   notice('Распознан абзац. Сохраним порядок предложений.');
 }
 $('studio-source').oninput=e=>{
-  drafts[$('profile').value]=$('studio-source').value;
+  drafts[proseMode()?'prose':$('profile').value]=$('studio-source').value;
   if(isParagraph()&&(e.inputType!=='insertText'||(e.data?.length??0)>1))useParagraph();else refreshStudio();
 };
 $('fill-source').onclick=()=>fillSource($('profile').value,true);
@@ -220,11 +250,16 @@ function addChanges(out){
   }
   $('output').append(detail);
 }
-$('builder').onsubmit=async e=>{
-  e.preventDefault();message('studio-alert');
+$('builder').onsubmit=e=>{e.preventDefault();buildStudio();};
+async function buildStudio(override){
+  if($('build').disabled||($('build').hidden&&!override))return;
+  message('studio-alert');
   if(isParagraph()){useParagraph();return;}
-  const run=++writing,spec=specForStudio(),label=$('profile').selectedOptions[0].textContent;
+  const run=++writing,spec=specForStudio();
+  if(override)spec.profile=override;
+  const label=spec.profile==='index'?'Указатель слов':spec.profile==='prose_known'?'По договорённости':$('profile').selectedOptions[0].textContent;
   $('build').disabled=true;$('build').textContent='Создаём и проверяем…';
+  for(const node of all('#space-actions button'))node.disabled=true;
   noOutput();
   try{
     const out=await request('encode',spec);
@@ -233,18 +268,26 @@ $('builder').onsubmit=async e=>{
     const ok=el('div','status-line good');
     ok.append(icon('check',16),out.bits?'Восстановлено '+out.bits+' из '+out.bits+' бит':'Подтверждена метка без данных');
     const actions=el('div','msg-actions');
-    actions.append(button('Проверить','scan','chip',()=>inspect(out.text,out.reader)),
+    actions.append(button(out.known?'Извлечь':'Проверить','scan','chip',()=>{
+        if(out.known)$('agreed-alphabet').value=out.kind;
+        inspect(out.text,out.reader);
+      }),
       button('Копировать','copy','copy',()=>copyText(out.text)));
     $('output').replaceChildren(el('div','small',label+' · '+(spec.demo?'ключ 2039':'локальный ключ')),ok,actions,
       el('div','output-text',out.text));
-    if(out.channel==='prose')addChanges(out);
+    if(out.channel==='index')$('output').append(el('p','small','Метка относится к добавленной строке. Если её удалить или заменить одно из выбранных слов, данные могут потеряться.'));
+    if(out.known)$('output').append(el('p','small','Без проверки наличия метки. Для чтения укажите «'+agreedLabel(out.kind)+'».'));
+    if(out.channel==='prose'||out.known)addChanges(out);
     if(matchMedia('(max-width:850px)').matches)$('generated').scrollIntoView({block:'start',behavior:'smooth'});
   }catch(err){if(run===writing)message('studio-alert',human(err));}
-  finally{$('build').disabled=false;$('build').textContent=buildLabel();}
+  finally{
+    $('build').disabled=false;$('build').textContent=buildLabel();
+    for(const node of all('#space-actions button'))node.disabled=false;
+  }
 };
 
 
-const ruleNames={examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
+const ruleNames={index:'Слова из текста',examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
   game:'Игра с животными',daylight:'Световой день',events:'Вымышленные заказы',order:'Порядок строк',
   editorial:'Выбор фраз',prose:'Свой текст',rim:'Границы слов · S36',s32:'Присутствие · S32',heads:'Начала слов · S38',local:'Фрагменты · P8d'};
 function extendedResult(out,body,payload,metric,explain){
@@ -262,6 +305,7 @@ function extendedResult(out,body,payload,metric,explain){
     }else explain('Метка без дополнительного сообщения.');
   }else if(out.reason==='conflict')explain('Проверки дали разные значения. Чтение отменено.');
   else explain('Данных для уверенного чтения не хватило. Проверьте режим и ключ. Правки могут ослабить сигнал.');
+  if(out.channel==='index'&&out.detected)explain('Прочитана только строка «Слова из текста». Это ничего не доказывает об авторстве основного абзаца.');
   if(out.channel==='prose'&&out.detected){
     explain(out.corrected?'Код исправил одну замену среди распознанных вариантов.':
       out.protected?'Предусмотрено исправление одного выбора при сохранении набора формулировок.':'Изменения фраз могут стереть данные.');
@@ -319,6 +363,8 @@ function readerSettings(kind){
   const notes={
     auto:'Авто делит общий порог 1% между проверками. Если знаете способ записи, выберите его заранее.',
     events:'Заказы и связи между ними. Фиксированный порог 0,1%.',
+    index:'Данные несёт отдельная строка «Слова из текста» в конце абзаца.',
+    prose_known:'Только если вы заранее знаете формат. Любой подходящий текст может дать сообщение.',
     prose:'Проверяем выбор слов и порядок слов внутри предложений. Порог 0,1%.',
     demo:'Публичный ключ 2039 для повторения опыта из отчёта.',
     studio:'Проверяем задания на локальном ключе, включая свои варианты фраз и порядок строк.',
@@ -328,12 +374,15 @@ function readerSettings(kind){
   };
   $('read-note').textContent=notes[kind]||'';$('read-note').hidden=!notes[kind];
   $('archive-options').hidden=!['archive','payloads'].includes(kind);$('paper-options').hidden=kind!=='paper';
-  $('threshold').value=['paper','studio','events','demo','prose'].includes(kind)?'0.001':'0.01';
-  $('threshold').disabled=['auto','events','prose'].includes(kind);
+  $('agreed').hidden=kind!=='prose_known';
+  $('threshold').hidden=kind==='prose_known';
+  $('threshold').value=['paper','studio','events','demo','prose','index'].includes(kind)?'0.001':'0.01';
+  $('threshold').disabled=['auto','events','prose','index','prose_known'].includes(kind);
 }
 function inspectionRequest(text){
   const kind=$('check-kind').value, q={text,kind};
   if(!$('threshold').disabled)q.alpha=Number($('threshold').value);
+  if(kind==='prose_known')q.example=$('agreed-alphabet').value;
   if(['archive','payloads'].includes(kind)){
     q.example=$('archive-choice').value;q.detailed=kind==='archive'&&$('position-map').checked;
   }

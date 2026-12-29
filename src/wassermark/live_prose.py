@@ -7,6 +7,7 @@ import re
 from .live_events import pack_payload, payload_fields
 from .live_mark import MarkError
 from .prose_variants import collect
+from .word_index import WordIndex
 
 LEVEL = .001
 EXAMPLE = (
@@ -37,6 +38,18 @@ def _payload(fmt, value):
     return raw
 
 
+def _format_hint(raw):
+    """Offer one format only. Never search candidate formats when reading."""
+    if not raw:
+        raise MarkError("Для передачи по договорённости нужны данные.")
+    if re.fullmatch(b"[a-z]+", raw):
+        return "latin" + str(len(raw))
+    decoded = payload_fields(raw)["utf8"]
+    if decoded and re.fullmatch(r"[а-яё]+", decoded):
+        return "russian" + str(len(decoded))
+    return "bytes" + str(len(raw))
+
+
 def _explain(info):
     if not info["slots"]:
         return ("Пока нет подходящих формулировок. Добавьте ещё один абзац "
@@ -63,6 +76,7 @@ class Paragraph:
         from .prose_codec import ProseCodec
         key = hashlib.blake2b(b"wassermark/paragraph/v1", key=base_key, digest_size=32).digest()
         self.codec = ProseCodec(key, alpha=LEVEL)
+        self.index = WordIndex(base_key)
 
     def estimate(self, source, fmt, value):
         _check(source)
@@ -73,11 +87,34 @@ class Paragraph:
             return dict(info, fits=None, note=_explain(info) if not info["marker"] else "")
         raw = _payload(fmt, value)
         fits = self.codec.can_embed(source, raw)
+        if not fits:
+            if raw is not None:
+                hint = _format_hint(raw)
+                if self.codec.can_embed_known(source, raw, hint):
+                    info["known"] = hint
+            # Do not silently add an index. Offer the explicit operation only
+            # if it works with exactly this text, key and untruncated message.
+            if len(raw or b"") <= 4 and len(source.split()) >= 8:
+                try:
+                    preview = self.index.write(source, raw)
+                except MarkError:
+                    pass
+                else:
+                    info["index_words"] = len(preview["selected"])
         return dict(info, fits=fits, note="" if fits else _explain(info))
 
-    def encode(self, source, fmt, value):
+    def encode(self, source, fmt, value, *, profile="prose"):
         _check(source)
         raw = _payload(fmt, value)
+        if profile == "index":
+            return self.index.write(source, raw)
+        if profile == "prose_known":
+            answer = self.codec.write_known(source, raw, _format_hint(raw))
+            if len(answer["text"]) > 24_000:
+                raise MarkError("После замены текст длиннее 24 000 символов. Сократите исходник.")
+            return dict(answer, changes=_adjustments(source, answer["text"]))
+        if profile != "prose":
+            raise MarkError("Неизвестный способ записи.")
         if not self.codec.can_embed(source, raw):
             raise MarkError(_explain(self.codec.capacity(source)))
         answer = self.codec.write(source, raw)

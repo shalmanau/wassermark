@@ -130,6 +130,7 @@
 <div><label for="profile" class="label">Способ</label>
 <select id="profile">
 <option value="prose">Свой текст</option>
+<option value="index">Текст с указателем слов</option>
 <optgroup label="До 64 бит">
 <option value="events">Вымышленные заказы</option>
 <option value="edit">Свои варианты фраз</option>
@@ -181,12 +182,14 @@
 <option value="auto">Авто · локальный ключ</option>
 <optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
 <option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
-<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
+<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="index">Слова из текста</option><option value="prose_known">Чтение без проверки метки</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
 <optgroup label="Опыты"><option value="archive">Архив · только метка</option><option value="payloads">Архив · 8 и 16 бит</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
 </select>
 <select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>
 </div>
 <p class="small" id="read-note" hidden></p>
+<div id="agreed" hidden><label class="label" for="agreed-alphabet">Согласованный формат</label>
+<select id="agreed-alphabet"></select></div>
 <div id="archive-options" hidden>
 <select id="archive-choice" aria-label="Ответ из архива"></select>
 <p class="small" id="archive-question"></p>
