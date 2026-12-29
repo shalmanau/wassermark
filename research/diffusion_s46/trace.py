@@ -156,7 +156,7 @@ def conditional(rng, trial, tokens, count, include_all=False):
     return out
 
 
-def draw(x, used, rng, count):
+def draw(x, used, rng, count, *, aux=None):
     """Keep the original conditional draws even when final retokenization changes IDs."""
     byrow = {}
     for j,(a,t) in enumerate(x.cells):
@@ -184,6 +184,8 @@ def draw(x, used, rng, count):
             logmass[i] = -math.log(p)
             # Avoid cancellation when a single class has probability close to 1.
             others = [j for j in trial.probs if j!=t]
+            if aux is not None:
+                aux[a] = e[max(others,key=trial.probs.get)]
             rest = sum(trial.probs[j] for j in others)
             variance[i] = rest**2+sum(trial.probs[j]**2 for j in others)
             residual[i] = rest*ndtri_exp(-e[t])

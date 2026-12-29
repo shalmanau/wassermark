@@ -180,3 +180,36 @@ def test_writer_marginal_frequencies():
         outcomes[i,2] = writer.choose(4,[7,8],[.45,.55])==7
     np.testing.assert_allclose(outcomes.mean(0),[.4,.3,.45],atol=.04)
     assert np.mean(outcomes[outcomes[:,0]==0,1]) == pytest.approx(.3,abs=.04)
+
+
+def test_loser_mixture_quantile():
+    from scipy.integrate import quad
+    from scipy.special import gammaln
+    from research.diffusion_s46.loser import cutoff, survival
+    for s in (.05,2.,4.,8.,16.):
+        assert survival(1,1,.5,s) == pytest.approx(2*exp(-s)-exp(-2*s),abs=1e-14)
+    n,k,eta = 7,3,.125
+    for alpha in (.01,.001):
+        c = cutoff(n,k,eta,alpha)
+        # One-dimensional integration over the original exponential sum.
+        expected = gammaincc(n,c) + quad(lambda u:
+            np.exp(-u-gammaln(n))*u**(n-1)*gammaincc(k,(c-u)/eta),0.,c)[0]
+        assert expected==pytest.approx(alpha,abs=1e-12)
+
+
+def test_loser_lower_bound():
+    from research.diffusion_s46.loser import lower_bound
+    assert lower_bound([],30.)==0.
+    assert lower_bound([.1,.1,.1],3.)==pytest.approx(-.3*np.log1p(-np.exp(-1.)))
+    assert lower_bound([.25],300.)==pytest.approx(.25*np.exp(-300.),rel=1e-8,abs=1e-200)
+
+
+def test_loser_contrast_never_aliases_mirror():
+    from types import SimpleNamespace
+    from research.diffusion_s46.loser import choices
+    # The forecast points to the other row's target. Context still differs.
+    x = SimpleNamespace(n=2,cells=[((1,0,0),2),((2,0,0),1),((1,0,0),1),((2,0,0),2)])
+    assert choices(x)=={(1,0,0):2,(2,0,0):3}
+    x.cells[-1] = x.cells[0]
+    with pytest.raises(ValueError):
+        choices(x)
