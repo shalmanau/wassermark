@@ -39,18 +39,30 @@ def cues():
     return words(_CUES)-excluded
 
 
-def daylight(text):
+def _request(text,*,reserve=False):
     if not isinstance(text,str):
         raise TypeError("Provide plain text")
     vocabulary=words(text)
-    if len(cues() & vocabulary)<2:
+    count=len(cues() & vocabulary)
+    if count<2:
         return None
     lookup=c.vocabulary()[1]
     places=frozenset(lookup[s] for s in vocabulary if s in lookup)
     req=c.public(places)
     if req is not None and math.nextafter(req[2],math.inf)<=LIMIT:
         return places,req[2]
+    if reserve and count>=8 and places:
+        return places,0.
     return None
+
+
+def daylight(text):
+    return _request(text)
+
+
+def reserve_request(text):
+    """A zero fee means a public abstention, never a request for another method."""
+    return _request(text,reserve=True)
 
 
 @dataclass(frozen=True)
@@ -101,9 +113,18 @@ class DaylightReader(UniversalReader):
         super().__init__(tokenizer,key,fast_scores=fast_scores)
         self.cities=c.CityReader(key.cities)
 
+    select=staticmethod(daylight)
+
     def evaluate(self,text):
-        request=daylight(text)
+        request=self.select(text)
         if request is None:
             return super().evaluate(text)
         places,cost=request
+        if not cost:
+            return structured(JointCosts(0.,0.,0.,0.))
         return structured(DaylightCosts(0.,0.,0.,0.,cost),self.cities.read(places,alpha=cost),"daylight")
+
+
+class CautiousReader(DaylightReader):
+    """R9b. Keep evidence for one replacement, abstain on some larger losses."""
+    select=staticmethod(reserve_request)

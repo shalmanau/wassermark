@@ -67,3 +67,27 @@ def test_unmarked_eligible_input_cannot_fall_back():
          for options in (range(10),range(11,21),range(48,58),range(60,70))]
     text=cities.render(ids,"ru")
     assert daylight(text) and not r.detect(text).detected
+
+
+def test_reserve_three_lost_cities_and_cues():
+    from wassermark.daylight_reader import CautiousReader,reserve_request
+    r=CautiousReader(None,DaylightKey.demo(634617))
+    for lang in cities.LANGS:
+        t=r.cities.write(16,56000,lang=lang)
+        ids=r.cities.encode(16,56000)
+        for i in ids[:3]:
+            t=t.replace(cities.vocabulary()[0][i]['names'][cities.LANGS.index(lang)],'town')
+        assert daylight(t) is None
+        assert reserve_request(t)==(frozenset(ids[-1:]),0.)
+        assert not r.detect(t,alpha=.01).detected
+        assert reserve_request("daylight hours "+cities.vocabulary()[0][ids[-1]]['names'][0]) is None
+
+
+def test_reserve_does_not_change_successful_reading():
+    from wassermark.daylight_reader import CautiousReader
+    key=DaylightKey.demo(634617)
+    basic=DaylightReader(None,key)
+    strict=CautiousReader(None,key)
+    for t in (strict.cities.write(),strict.cities.write(16,56000),strict.events.write(b"eight!!!")):
+        assert strict.detect(t)==basic.detect(t)
+        assert strict.detect(t).detected

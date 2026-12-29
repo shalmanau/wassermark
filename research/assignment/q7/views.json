@@ -1,0 +1,214 @@
+{
+  "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+  "inputs": {
+    "ar.jsonl": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+    "fast.jsonl": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de"
+  },
+  "generation": {
+    "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question.",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "threads": 2,
+    "transformers": "4.57.6",
+    "devices": [
+      "cuda:0",
+      "cuda:1"
+    ],
+    "split": "pilot",
+    "scale": "7B",
+    "batch": 8,
+    "temperature": 0,
+    "subblock": 8,
+    "block": 32,
+    "threshold": 0.9,
+    "max_new_tokens": 48,
+    "families": {
+      "ar": {
+        "family": "ar",
+        "name": "Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "weights": [
+          7773383680,
+          7457849344
+        ],
+        "tensors": 339,
+        "parameters": 7615616512,
+        "kv_bytes_per_token": [
+          24576,
+          32768
+        ],
+        "shards": 4,
+        "context": 32768,
+        "fetch_s": 76.651371566,
+        "load_s": 74.45894137300002,
+        "prepared": [
+          {
+            "name": "Tesla T4",
+            "free": 7659651072,
+            "allocated": 7793307136,
+            "peak": 7793317888,
+            "reserved": 7849639936
+          },
+          {
+            "name": "Tesla T4",
+            "free": 7944863744,
+            "allocated": 7483015168,
+            "peak": 7483018752,
+            "reserved": 7564427264
+          }
+        ],
+        "cache": {
+          "n": 28,
+          "length": 33
+        },
+        "n": 384,
+        "nonempty": 1.0,
+        "contains": 0.5911458333333334,
+        "repeat3": 0.013020833333333334,
+        "limit": 0.0026041666666666665,
+        "mean_tokens": 17.713541666666668,
+        "seconds": 121.37378455900006,
+        "visible_tokens_per_second": 56.041755843029954,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 7393312768,
+            "allocated": 7802875392,
+            "peak": 7898272768,
+            "reserved": 8101298176
+          },
+          {
+            "name": "Tesla T4",
+            "free": 7680622592,
+            "allocated": 7492583424,
+            "peak": 7589348352,
+            "reserved": 7816085504
+          }
+        ],
+        "sample_sha256": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+        "forwards": 1462,
+        "peak_rss_process_kib": 5057292
+      },
+      "fast": {
+        "family": "fast",
+        "name": "Fast_dLLM_v2_7B",
+        "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+        "weights": [
+          7773383680,
+          7457849344
+        ],
+        "tensors": 339,
+        "parameters": 7615616512,
+        "kv_bytes_per_token": [
+          24576,
+          32768
+        ],
+        "shards": 4,
+        "context": 32768,
+        "fetch_s": 80.78270313600001,
+        "load_s": 62.955777962999946,
+        "prepared": [
+          {
+            "name": "Tesla T4",
+            "free": 7623999488,
+            "allocated": 7802875392,
+            "peak": 7802893312,
+            "reserved": 7870611456
+          },
+          {
+            "name": "Tesla T4",
+            "free": 7932280832,
+            "allocated": 7492583424,
+            "peak": 7492587008,
+            "reserved": 7564427264
+          }
+        ],
+        "cache": {
+          "n": 28,
+          "length": 32
+        },
+        "n": 384,
+        "nonempty": 1.0,
+        "contains": 0.5651041666666666,
+        "repeat3": 0.0625,
+        "limit": 0.16927083333333334,
+        "mean_tokens": 28.893229166666668,
+        "seconds": 481.3093318180006,
+        "visible_tokens_per_second": 23.051703481609195,
+        "devices": [
+          {
+            "name": "Tesla T4",
+            "free": 7447838720,
+            "allocated": 7802875392,
+            "peak": 7928136192,
+            "reserved": 8046772224
+          },
+          {
+            "name": "Tesla T4",
+            "free": 7806451712,
+            "allocated": 7492583424,
+            "peak": 7578866176,
+            "reserved": 7690256384
+          }
+        ],
+        "sample_sha256": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de",
+        "forwards": 2506,
+        "peak_rss_process_kib": 6715180
+      }
+    }
+  },
+  "experiment": "q7",
+  "environment": {
+    "experiment": "q7",
+    "batch": 24,
+    "packages": {
+      "transformers": "4.57.6",
+      "numpy": "2.3.5",
+      "sentencepiece": "0.2.3",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.22.2",
+      "sacremoses": "0.1.1"
+    },
+    "torch": "2.8.0+cpu",
+    "threads": 1,
+    "input": {
+      "ar.jsonl": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+      "fast.jsonl": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de"
+    },
+    "source": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4"
+  },
+  "mt": {
+    "de": {
+      "seconds": 553.3715800530044,
+      "unique": 1414,
+      "rows": 1536,
+      "empty": 0,
+      "model": [
+        "Helsinki-NLP/opus-mt-en-de",
+        "6183067f769a302e3861815543b9f312c71b0ca4"
+      ]
+    },
+    "ru": {
+      "seconds": 626.3077438510154,
+      "unique": 1414,
+      "rows": 1536,
+      "empty": 0,
+      "model": [
+        "Helsinki-NLP/opus-mt-en-ru",
+        "bb09c99d180016eac6819df3dae68edb1690fdee"
+      ]
+    }
+  },
+  "outputs": {
+    "questions.npy": "ebd225dc4dc96f845735f660169862049dbc90c6bbb5974088e9d646d9772309",
+    "ar-completion.npz": "2e341d664c930fdc17d614712e863d03f8a5af5a0e27e2b27a4efd6f2eb5ea70",
+    "ar-text.npz": "11428346bf2d7ee89cd0b653f1e374a2f44b12406338fc73adddef44e69317c0",
+    "fast-completion.npz": "fbaf40be9fc40f9852d9e2ab861845e4c29840a62524ce1df151aca9d13a4d20",
+    "fast-text.npz": "94240b497da6762e26a765b03434f0c1c7e244411716353fd0efc7a372e424bf"
+  },
+  "embedding": {
+    "seconds": 123.30693340301514,
+    "unique": 4510,
+    "rows": 4992
+  }
+}

@@ -1,0 +1,992 @@
+{
+  "experiment": "q7",
+  "timing": {
+    "ar-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4604825,
+          0.5350590499999998
+        ],
+        "read_cpu_ms": [
+          0.6224575,
+          0.7626270999999999
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.46698700000000004,
+          0.7609271499999996
+        ],
+        "read_cpu_ms": [
+          0.6875145,
+          1.0556204999999999
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.3898075,
+          0.5647769999999999
+        ],
+        "read_cpu_ms": [
+          0.347881,
+          0.6762926
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.1182405,
+          0.19131404999999999
+        ],
+        "read_cpu_ms": [
+          0.07476050000000001,
+          0.14966199999999988
+        ]
+      }
+    },
+    "ar-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4541385,
+          0.5154761999999999
+        ],
+        "read_cpu_ms": [
+          0.6149169999999999,
+          0.69592975
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.46539549999999996,
+          0.553731
+        ],
+        "read_cpu_ms": [
+          0.6811,
+          0.7903236499999996
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.3811455,
+          0.46139455
+        ],
+        "read_cpu_ms": [
+          0.340675,
+          0.40931455
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.113859,
+          0.18611224999999992
+        ],
+        "read_cpu_ms": [
+          0.0725075,
+          0.10343429999999994
+        ]
+      }
+    },
+    "fast-completion": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4709235,
+          0.6574442499999993
+        ],
+        "read_cpu_ms": [
+          0.6362135,
+          0.8037600499999996
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4829615,
+          0.65384415
+        ],
+        "read_cpu_ms": [
+          0.6995325,
+          0.9481143499999996
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.4138535,
+          0.8622512999999996
+        ],
+        "read_cpu_ms": [
+          0.362147,
+          0.7664888499999993
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.119367,
+          0.2719741499999999
+        ],
+        "read_cpu_ms": [
+          0.07419,
+          0.126443
+        ]
+      }
+    },
+    "fast-text": {
+      "W_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.352302,
+          0.5115076
+        ],
+        "read_cpu_ms": [
+          0.487453,
+          0.5680213999999997
+        ]
+      },
+      "M_dp": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.413293,
+          0.5172302499999998
+        ],
+        "read_cpu_ms": [
+          0.6203095000000001,
+          0.77198605
+        ]
+      },
+      "U_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.380409,
+          0.46403069999999996
+        ],
+        "read_cpu_ms": [
+          0.3296285,
+          0.41391264999999994
+        ]
+      },
+      "R_linear6": {
+        "rounds": 5,
+        "lists": 32,
+        "place_cpu_ms": [
+          0.12282699999999999,
+          0.1795433499999998
+        ],
+        "read_cpu_ms": [
+          0.07729,
+          0.1086438999999999
+        ]
+      }
+    }
+  },
+  "counts": {
+    "ar": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            30,
+            0,
+            0
+          ],
+          "en_swap": [
+            24,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            2,
+            0
+          ],
+          "de_delete": [
+            20,
+            0,
+            0
+          ],
+          "de_swap": [
+            14,
+            1,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            20,
+            0,
+            0
+          ],
+          "ru_swap": [
+            14,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            1,
+            0
+          ],
+          "en_delete": [
+            31,
+            1,
+            0
+          ],
+          "en_swap": [
+            31,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            24,
+            1,
+            0
+          ],
+          "de_swap": [
+            25,
+            0,
+            0
+          ],
+          "ru": [
+            30,
+            0,
+            0
+          ],
+          "ru_delete": [
+            17,
+            0,
+            0
+          ],
+          "ru_swap": [
+            25,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            27,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            23,
+            0,
+            0
+          ],
+          "de_swap": [
+            31,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            20,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            24,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            20,
+            0,
+            0
+          ],
+          "de_swap": [
+            30,
+            0,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            20,
+            0,
+            0
+          ],
+          "ru_swap": [
+            27,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            19,
+            0,
+            0
+          ],
+          "en_swap": [
+            27,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            12,
+            0,
+            0
+          ],
+          "de_swap": [
+            23,
+            0,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            7,
+            0,
+            0
+          ],
+          "ru_swap": [
+            21,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "fast": {
+      "W_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            29,
+            0,
+            0
+          ],
+          "en_swap": [
+            26,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            1,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            24,
+            1,
+            0
+          ],
+          "de_swap": [
+            14,
+            0,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            22,
+            0,
+            0
+          ],
+          "ru_swap": [
+            18,
+            0,
+            0
+          ]
+        }
+      },
+      "M_dp": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            1,
+            0
+          ],
+          "en_delete": [
+            31,
+            0,
+            0
+          ],
+          "en_swap": [
+            30,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            1,
+            0
+          ],
+          "de_delete": [
+            22,
+            1,
+            0
+          ],
+          "de_swap": [
+            25,
+            0,
+            0
+          ],
+          "ru": [
+            30,
+            0,
+            0
+          ],
+          "ru_delete": [
+            21,
+            0,
+            0
+          ],
+          "ru_swap": [
+            24,
+            0,
+            0
+          ]
+        }
+      },
+      "U_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            27,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            31,
+            0,
+            0
+          ],
+          "de_delete": [
+            22,
+            0,
+            0
+          ],
+          "de_swap": [
+            28,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            22,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "R_linear6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            27,
+            0,
+            0
+          ],
+          "en_swap": [
+            32,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            1,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            24,
+            0,
+            0
+          ],
+          "de_swap": [
+            32,
+            0,
+            0
+          ],
+          "ru": [
+            32,
+            0,
+            0
+          ],
+          "ru_delete": [
+            20,
+            0,
+            0
+          ],
+          "ru_swap": [
+            28,
+            0,
+            0
+          ]
+        }
+      },
+      "U_step6": {
+        "signal_pass": true,
+        "deletion_goal": true,
+        "tp_fp_skip": {
+          "en": [
+            32,
+            0,
+            0
+          ],
+          "en_delete": [
+            16,
+            0,
+            0
+          ],
+          "en_swap": [
+            24,
+            0,
+            0
+          ],
+          "en_shuffle": [
+            0,
+            0,
+            0
+          ],
+          "de": [
+            32,
+            0,
+            0
+          ],
+          "de_delete": [
+            10,
+            0,
+            0
+          ],
+          "de_swap": [
+            22,
+            0,
+            0
+          ],
+          "ru": [
+            31,
+            0,
+            0
+          ],
+          "ru_delete": [
+            8,
+            0,
+            0
+          ],
+          "ru_swap": [
+            19,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "inputs": {
+    "ar-completion.npz": "2e341d664c930fdc17d614712e863d03f8a5af5a0e27e2b27a4efd6f2eb5ea70",
+    "ar-text.npz": "11428346bf2d7ee89cd0b653f1e374a2f44b12406338fc73adddef44e69317c0",
+    "fast-completion.npz": "fbaf40be9fc40f9852d9e2ab861845e4c29840a62524ce1df151aca9d13a4d20",
+    "fast-text.npz": "94240b497da6762e26a765b03434f0c1c7e244411716353fd0efc7a372e424bf"
+  },
+  "paired_order_checks": 0,
+  "runtime": {
+    "pilot_sha256": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4",
+    "inputs": {
+      "ar.jsonl": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+      "fast.jsonl": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de"
+    },
+    "generation": {
+      "system": "Answer the science question in one complete, self-contained English sentence. Do not repeat the question.",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "threads": 2,
+      "transformers": "4.57.6",
+      "devices": [
+        "cuda:0",
+        "cuda:1"
+      ],
+      "split": "pilot",
+      "scale": "7B",
+      "batch": 8,
+      "temperature": 0,
+      "subblock": 8,
+      "block": 32,
+      "threshold": 0.9,
+      "max_new_tokens": 48,
+      "families": {
+        "ar": {
+          "family": "ar",
+          "name": "Qwen2.5-7B-Instruct",
+          "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 76.651371566,
+          "load_s": 74.45894137300002,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7659651072,
+              "allocated": 7793307136,
+              "peak": 7793317888,
+              "reserved": 7849639936
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7944863744,
+              "allocated": 7483015168,
+              "peak": 7483018752,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 33
+          },
+          "n": 384,
+          "nonempty": 1.0,
+          "contains": 0.5911458333333334,
+          "repeat3": 0.013020833333333334,
+          "limit": 0.0026041666666666665,
+          "mean_tokens": 17.713541666666668,
+          "seconds": 121.37378455900006,
+          "visible_tokens_per_second": 56.041755843029954,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7393312768,
+              "allocated": 7802875392,
+              "peak": 7898272768,
+              "reserved": 8101298176
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7680622592,
+              "allocated": 7492583424,
+              "peak": 7589348352,
+              "reserved": 7816085504
+            }
+          ],
+          "sample_sha256": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+          "forwards": 1462,
+          "peak_rss_process_kib": 5057292
+        },
+        "fast": {
+          "family": "fast",
+          "name": "Fast_dLLM_v2_7B",
+          "revision": "0661abf5f9f0ee338970d091052a26c8efa51974",
+          "weights": [
+            7773383680,
+            7457849344
+          ],
+          "tensors": 339,
+          "parameters": 7615616512,
+          "kv_bytes_per_token": [
+            24576,
+            32768
+          ],
+          "shards": 4,
+          "context": 32768,
+          "fetch_s": 80.78270313600001,
+          "load_s": 62.955777962999946,
+          "prepared": [
+            {
+              "name": "Tesla T4",
+              "free": 7623999488,
+              "allocated": 7802875392,
+              "peak": 7802893312,
+              "reserved": 7870611456
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7932280832,
+              "allocated": 7492583424,
+              "peak": 7492587008,
+              "reserved": 7564427264
+            }
+          ],
+          "cache": {
+            "n": 28,
+            "length": 32
+          },
+          "n": 384,
+          "nonempty": 1.0,
+          "contains": 0.5651041666666666,
+          "repeat3": 0.0625,
+          "limit": 0.16927083333333334,
+          "mean_tokens": 28.893229166666668,
+          "seconds": 481.3093318180006,
+          "visible_tokens_per_second": 23.051703481609195,
+          "devices": [
+            {
+              "name": "Tesla T4",
+              "free": 7447838720,
+              "allocated": 7802875392,
+              "peak": 7928136192,
+              "reserved": 8046772224
+            },
+            {
+              "name": "Tesla T4",
+              "free": 7806451712,
+              "allocated": 7492583424,
+              "peak": 7578866176,
+              "reserved": 7690256384
+            }
+          ],
+          "sample_sha256": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de",
+          "forwards": 2506,
+          "peak_rss_process_kib": 6715180
+        }
+      }
+    },
+    "experiment": "q7",
+    "environment": {
+      "experiment": "q7",
+      "batch": 24,
+      "packages": {
+        "transformers": "4.57.6",
+        "numpy": "2.3.5",
+        "sentencepiece": "0.2.3",
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2",
+        "sacremoses": "0.1.1"
+      },
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "input": {
+        "ar.jsonl": "3ea8fa261a60c5db231bcabb351d827dbb0c07a823ba1f993ca47d355f3074e4",
+        "fast.jsonl": "35d4a7d06ff4020a3496eb9849e1fe04e6293d7ae3cf63dd81f639bba48910de"
+      },
+      "source": "50348521d165ccace99919d17155ac9e037137142af267ef19d303d9180aede4"
+    },
+    "mt": {
+      "de": {
+        "seconds": 553.3715800530044,
+        "unique": 1414,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-de",
+          "6183067f769a302e3861815543b9f312c71b0ca4"
+        ]
+      },
+      "ru": {
+        "seconds": 626.3077438510154,
+        "unique": 1414,
+        "rows": 1536,
+        "empty": 0,
+        "model": [
+          "Helsinki-NLP/opus-mt-en-ru",
+          "bb09c99d180016eac6819df3dae68edb1690fdee"
+        ]
+      }
+    },
+    "outputs": {
+      "questions.npy": "ebd225dc4dc96f845735f660169862049dbc90c6bbb5974088e9d646d9772309",
+      "ar-completion.npz": "2e341d664c930fdc17d614712e863d03f8a5af5a0e27e2b27a4efd6f2eb5ea70",
+      "ar-text.npz": "11428346bf2d7ee89cd0b653f1e374a2f44b12406338fc73adddef44e69317c0",
+      "fast-completion.npz": "fbaf40be9fc40f9852d9e2ab861845e4c29840a62524ce1df151aca9d13a4d20",
+      "fast-text.npz": "94240b497da6762e26a765b03434f0c1c7e244411716353fd0efc7a372e424bf"
+    },
+    "embedding": {
+      "seconds": 123.30693340301514,
+      "unique": 4510,
+      "rows": 4992
+    }
+  }
+}
