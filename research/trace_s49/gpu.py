@@ -183,7 +183,7 @@ def paired(jobs, models, out, meta):
     from research.grounded_prose import generate as driver
     jobs=[j for j in jobs if j['lang']=='en' and j['style']=='existing']
     for j in jobs:
-        j['arm']='plain'
+        j['arm']=j['channel']='plain'
     driver.ARMS=('plain',)
     def collect(net,r,prompt,classes,limit,temp):
         rec = Recorder(r['seed'])
