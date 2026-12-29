@@ -76,3 +76,42 @@ def test_invalid_choice_and_nonoverlapping_names():
                     [-1] * len(slots), [True] * len(slots), [1.0] * len(slots)]:
         with pytest.raises(VariantError):
             apply(text, invalid)
+
+
+@pytest.mark.parametrize("short,full",[
+    ("В пятнадцать лет","В возрасте пятнадцати лет"),
+    ("В семь лет","В возрасте семи лет"),
+    ("В три года","В возрасте трёх лет"),
+    ("В двенадцать лет","В возрасте двенадцати лет"),
+    ("В восемьдесят лет","В возрасте восьмидесяти лет"),
+    ("В 11 лет","В возрасте 11 лет"),
+    ("В 21 год","В возрасте 21 года"),
+    ("В 24 года","В возрасте 24 лет"),
+])
+def test_age_declension(short, full):
+    suffix=" он впервые прошёл на байдарке по реке."
+    assert assert_cycle(short+suffix, [1])==full+suffix
+    assert assert_cycle(full+suffix, [0])==short+suffix
+    # When a time phrase and subject are reordered, its case must still
+    # depend only on whether the noun «возраст» is present.
+    original=short+" он уехал домой."
+    forms=collect(original)[0].variants
+    assert full+" он" in forms
+    assert "Он "+full.lower() in forms
+    for i in range(len(forms)):
+        assert_cycle(original,[i])
+
+
+def test_invalid_age_not_used():
+    for age in ("В 22 лет", "В возрасте пятнадцать лет", "В возрасте 21 год",
+                "В возрасте две недели", "В 113 лет", "В 14 года"):
+        assert not collect(age+" он впервые прошёл на байдарке по реке.")
+
+
+@pytest.mark.parametrize("age",["трёх", "четырёх"])
+def test_age_retyped_e(age):
+    text=f"В возрасте {age} лет он впервые прошёл на байдарке по реке."
+    typed=text.replace("ё","е")
+    assert read(text)==read(typed)==[(1,2)]
+    assert apply(typed,[1])==typed
+    assert apply(text,[0]).replace("ё","е")==apply(typed,[0])

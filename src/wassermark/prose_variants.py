@@ -47,6 +47,13 @@ def _lower(text):
 def _slot(text, start, end, forms, family):
     variants = tuple(forms)
     original = text[start:end]
+    if original not in variants and family in {"when", "when_subject"}:
+        # A retyped age may lose the dots on ё. Never make that distinction
+        # an additional radix or change the submitted spelling on a no-op.
+        for value in variants:
+            if value.replace("ё", "е") == original and "возрасте " in value:
+                original = value
+                break
     if len(variants) < 2 or original not in variants:
         return None
     if len(set(map(_visible, variants))) != len(variants):
@@ -191,9 +198,44 @@ for duration in ("год", "два года", "три года", "четыре �
 MONTHS = "января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря"
 _YEAR = r"(?:1[0-9]{3}|20[0-9]{2})"
 _M = "(?:" + MONTHS + ")"
+# The plain form takes the accusative, while «в возрасте» requires the
+# genitive, including the counted noun. Map both surface forms back to
+# the identical ordered pair to keep the reader and writer synchronized.
+_AGES = {}
+def _record_age(short, full):
+    pair = ("в " + short, "в возрасте " + full)
+    for variant in pair:
+        _AGES[variant] = pair
+        _AGES[variant.replace("ё", "е")] = pair
+
+
+for number in range(1, 100):
+    last = number % 10 if number // 10 != 1 else 0
+    direct = "год" if last == 1 else "года" if 2 <= last <= 4 else "лет"
+    genitive = "года" if last == 1 else "лет"
+    _record_age(f"{number} {direct}", f"{number} {genitive}")
+
+_record_age("один год", "одного года")
+for direct, genitive in (("два", "двух"), ("три", "трёх"), ("четыре", "четырёх")):
+    _record_age(direct + " года", genitive + " лет")
+for direct, genitive in (
+    ("пять", "пяти"), ("шесть", "шести"), ("семь", "семи"),
+    ("восемь", "восьми"), ("девять", "девяти"), ("десять", "десяти"),
+    ("одиннадцать", "одиннадцати"), ("двенадцать", "двенадцати"),
+    ("тринадцать", "тринадцати"), ("четырнадцать", "четырнадцати"),
+    ("пятнадцать", "пятнадцати"), ("шестнадцать", "шестнадцати"),
+    ("семнадцать", "семнадцати"), ("восемнадцать", "восемнадцати"),
+    ("девятнадцать", "девятнадцати"), ("двадцать", "двадцати"),
+    ("тридцать", "тридцати"), ("сорок", "сорока"), ("пятьдесят", "пятидесяти"),
+    ("шестьдесят", "шестидесяти"), ("семьдесят", "семидесяти"),
+    ("восемьдесят", "восьмидесяти"), ("девяносто", "девяноста"),
+):
+    _record_age(direct + " лет", genitive + " лет")
+
+
 _TEMP = re.compile(
     r"(?P<period>(?:в течение|на протяжении) (?P<span>(?:[1-9]\d?|двух|трёх|четырёх|пяти|шести|семи|восьми|девяти|десяти) (?:лет|года|месяцев|месяца)))"
-    r"|(?:в возрасте |в )(?P<age>(?:[1-9]\d?|семь|восемь|девять|десять|двенадцать|пятнадцать|шестнадцать|восемнадцать|двадцать) (?:лет|года|год))"
+    r"|(?P<age>" + "|".join(sorted(_AGES, key=lambda x: -len(x))) + r")"
     r"|(?P<simple>в " + _YEAR + r" году|с " + _YEAR + r" года|"
     r"(?:весной|зимой|осенью|летом) " + _YEAR + r" года|"
     r"\d{1,2} " + _M + r" " + _YEAR + r" года|"
@@ -226,14 +268,14 @@ def _time(s):
     if not m or not _boundary(s, m.end()):
         return None
     if age := m.group("age"):
-        terms = ("в " + age, "в возрасте " + age)
+        terms = _AGES[age]
     elif span := m.group("span"):
         terms = ("в течение " + span, "на протяжении " + span)
     elif m.group("fixed"):
         terms = _TIME[m["fixed"]]
     else:
         terms = (m.group(),)
-    if s[:m.end()] not in terms and s[:m.end()] not in tuple(map(_upper, terms)):
+    if not age and s[:m.end()] not in terms and s[:m.end()] not in tuple(map(_upper, terms)):
         return None
     return m.end(), terms
 
@@ -391,7 +433,8 @@ def apply(text: str, choices: Iterable[int]) -> str:
             raise VariantError("Номер варианта должен быть целым") from e
         if isinstance(raw, bool) or not 0 <= digit < len(slot.variants):
             raise VariantError("Нет такого варианта формулировки")
-        buf.extend((text[end:slot.start], slot.variants[digit]))
+        chosen = text[slot.start:slot.end] if digit == slot.current else slot.variants[digit]
+        buf.extend((text[end:slot.start], chosen))
         end = slot.end
     buf.append(text[end:])
     ans = ''.join(buf)
