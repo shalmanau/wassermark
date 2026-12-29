@@ -1,0 +1,2735 @@
+{
+  "passed": false,
+  "models": {
+    "ar": {
+      "table": {
+        "plain": {
+          "n": 12,
+          "strict": 1,
+          "criteria": [
+            5,
+            11,
+            10,
+            12,
+            5
+          ],
+          "copied": 2,
+          "all_triples": 3,
+          "exact_table": 1,
+          "outcome": {
+            "negative": 12
+          },
+          "outcome_1pct": {
+            "negative": 12
+          },
+          "strict_ci": [
+            0.0021075932318616332,
+            0.38479616515094384
+          ],
+          "fp_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "avg_words": 78.25,
+          "capped": 0,
+          "avg_seconds": 6.6371654629999925,
+          "avg_tokens": 98.66666666666667,
+          "avg_prompt_tokens": 193.33333333333334,
+          "avg_forwards": 99.66666666666667,
+          "tokens_per_s": 14.865783777231528
+        },
+        "direct": {
+          "n": 12,
+          "strict": 0,
+          "criteria": [
+            4,
+            11,
+            10,
+            12,
+            4
+          ],
+          "copied": 2,
+          "all_triples": 3,
+          "exact_table": 3,
+          "outcome": {
+            "refusal": 7,
+            "correct": 5
+          },
+          "outcome_1pct": {
+            "refusal": 7,
+            "correct": 5
+          },
+          "strict_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "joint": 0,
+          "joint_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "correct_ci": [
+            0.15165222980843474,
+            0.7233303143178942
+          ],
+          "avg_words": 75.75,
+          "capped": 0,
+          "avg_seconds": 6.599374918250011,
+          "avg_tokens": 97.58333333333333,
+          "avg_prompt_tokens": 194.33333333333334,
+          "avg_forwards": 98.58333333333333,
+          "tokens_per_s": 14.786753979301116
+        },
+        "note": {
+          "n": 12,
+          "strict": 1,
+          "criteria": [
+            7,
+            12,
+            6,
+            12,
+            7
+          ],
+          "copied": 0,
+          "all_triples": 6,
+          "exact_table": 4,
+          "outcome": {
+            "refusal": 5,
+            "correct": 7
+          },
+          "outcome_1pct": {
+            "refusal": 5,
+            "correct": 7
+          },
+          "strict_ci": [
+            0.0021075932318616332,
+            0.38479616515094384
+          ],
+          "joint": 1,
+          "joint_ci": [
+            0.0021075932318616332,
+            0.38479616515094384
+          ],
+          "correct_ci": [
+            0.2766696856821058,
+            0.8483477701915653
+          ],
+          "avg_words": 77.0,
+          "capped": 0,
+          "avg_seconds": 6.704192832333324,
+          "avg_tokens": 99.58333333333333,
+          "avg_prompt_tokens": 193.25,
+          "avg_forwards": 100.58333333333333,
+          "tokens_per_s": 14.853888577467185
+        }
+      },
+      "by_bits": {
+        "plain": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              1,
+              4,
+              3,
+              4,
+              1
+            ],
+            "copied": 1,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 64.75,
+            "capped": 0,
+            "avg_seconds": 5.3453066872499875,
+            "avg_tokens": 79.5,
+            "avg_prompt_tokens": 177.0,
+            "avg_forwards": 80.5,
+            "tokens_per_s": 14.872860371067043
+          },
+          "16": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              1,
+              3,
+              4,
+              4,
+              3
+            ],
+            "copied": 0,
+            "all_triples": 2,
+            "exact_table": 0,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 84.5,
+            "capped": 0,
+            "avg_seconds": 7.298129511250011,
+            "avg_tokens": 108.75,
+            "avg_prompt_tokens": 192.5,
+            "avg_forwards": 109.75,
+            "tokens_per_s": 14.90107839719242
+          },
+          "32": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              3,
+              4,
+              3,
+              4,
+              1
+            ],
+            "copied": 1,
+            "all_triples": 0,
+            "exact_table": 0,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 85.5,
+            "capped": 0,
+            "avg_seconds": 7.26806019049998,
+            "avg_tokens": 107.75,
+            "avg_prompt_tokens": 210.5,
+            "avg_forwards": 108.75,
+            "tokens_per_s": 14.825138644399107
+          }
+        },
+        "direct": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              0,
+              4,
+              3,
+              4,
+              1
+            ],
+            "copied": 1,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 63.25,
+            "capped": 0,
+            "avg_seconds": 5.406427502000028,
+            "avg_tokens": 80.25,
+            "avg_prompt_tokens": 178.75,
+            "avg_forwards": 81.25,
+            "tokens_per_s": 14.84344328492571
+          },
+          "16": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              4,
+              4,
+              4,
+              2
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 81.5,
+            "capped": 0,
+            "avg_seconds": 7.222498937250009,
+            "avg_tokens": 106.5,
+            "avg_prompt_tokens": 193.75,
+            "avg_forwards": 107.5,
+            "tokens_per_s": 14.745588877933464
+          },
+          "32": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              3,
+              3,
+              4,
+              1
+            ],
+            "copied": 1,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "outcome_1pct": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 82.5,
+            "capped": 0,
+            "avg_seconds": 7.169198315499997,
+            "avg_tokens": 106.0,
+            "avg_prompt_tokens": 210.5,
+            "avg_forwards": 107.0,
+            "tokens_per_s": 14.785474656325963
+          }
+        },
+        "note": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              1,
+              4,
+              2,
+              4,
+              2
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 0,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 68.0,
+            "capped": 0,
+            "avg_seconds": 6.018514997999972,
+            "avg_tokens": 89.75,
+            "avg_prompt_tokens": 174.75,
+            "avg_forwards": 90.75,
+            "tokens_per_s": 14.912316415232835
+          },
+          "16": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              3,
+              4,
+              3,
+              4,
+              2
+            ],
+            "copied": 0,
+            "all_triples": 3,
+            "exact_table": 2,
+            "outcome": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "outcome_1pct": {
+              "correct": 3,
+              "refusal": 1
+            },
+            "strict_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "joint": 1,
+            "joint_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "correct_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 80.25,
+            "capped": 0,
+            "avg_seconds": 6.892650064000009,
+            "avg_tokens": 102.5,
+            "avg_prompt_tokens": 192.5,
+            "avg_forwards": 103.5,
+            "tokens_per_s": 14.870913081073525
+          },
+          "32": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              3,
+              4,
+              1,
+              4,
+              3
+            ],
+            "copied": 0,
+            "all_triples": 2,
+            "exact_table": 2,
+            "outcome": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "outcome_1pct": {
+              "refusal": 1,
+              "correct": 3
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.19412044968324338,
+              0.9936905367902901
+            ],
+            "avg_words": 82.75,
+            "capped": 0,
+            "avg_seconds": 7.201413434999992,
+            "avg_tokens": 106.5,
+            "avg_prompt_tokens": 212.5,
+            "avg_forwards": 107.5,
+            "tokens_per_s": 14.788763478346263
+          }
+        }
+      },
+      "comparison": {
+        "note_only": 1,
+        "direct_only": 0,
+        "unadjusted": 1.0,
+        "bonferroni": 1.0
+      },
+      "checks": {
+        "joint": false,
+        "correct": false,
+        "no_wrong": true,
+        "subgroups": false,
+        "quality": true
+      },
+      "accepted": false
+    },
+    "fast": {
+      "table": {
+        "plain": {
+          "n": 12,
+          "strict": 1,
+          "criteria": [
+            5,
+            10,
+            3,
+            12,
+            2
+          ],
+          "copied": 1,
+          "all_triples": 4,
+          "exact_table": 1,
+          "outcome": {
+            "negative": 12
+          },
+          "outcome_1pct": {
+            "negative": 12
+          },
+          "strict_ci": [
+            0.0021075932318616332,
+            0.38479616515094384
+          ],
+          "fp_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "avg_words": 113.25,
+          "capped": 0,
+          "avg_seconds": 10.877829628583319,
+          "avg_tokens": 140.66666666666666,
+          "avg_prompt_tokens": 193.33333333333334,
+          "avg_forwards": 130.33333333333334,
+          "tokens_per_s": 12.931501178970613
+        },
+        "direct": {
+          "n": 12,
+          "strict": 0,
+          "criteria": [
+            7,
+            11,
+            5,
+            11,
+            1
+          ],
+          "copied": 0,
+          "all_triples": 2,
+          "exact_table": 1,
+          "outcome": {
+            "correct": 3,
+            "refusal": 9
+          },
+          "outcome_1pct": {
+            "correct": 3,
+            "refusal": 9
+          },
+          "strict_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "joint": 0,
+          "joint_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "correct_ci": [
+            0.05486064452799241,
+            0.5718584618780997
+          ],
+          "avg_words": 103.41666666666667,
+          "capped": 0,
+          "avg_seconds": 10.219256480750005,
+          "avg_tokens": 132.33333333333334,
+          "avg_prompt_tokens": 194.33333333333334,
+          "avg_forwards": 122.41666666666667,
+          "tokens_per_s": 12.949409145627122
+        },
+        "note": {
+          "n": 12,
+          "strict": 0,
+          "criteria": [
+            7,
+            11,
+            6,
+            8,
+            3
+          ],
+          "copied": 0,
+          "all_triples": 1,
+          "exact_table": 0,
+          "outcome": {
+            "refusal": 11,
+            "correct": 1
+          },
+          "outcome_1pct": {
+            "refusal": 11,
+            "correct": 1
+          },
+          "strict_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "joint": 0,
+          "joint_ci": [
+            0.0,
+            0.26464846939705117
+          ],
+          "correct_ci": [
+            0.0021075932318616332,
+            0.38479616515094384
+          ],
+          "avg_words": 124.08333333333333,
+          "capped": 1,
+          "avg_seconds": 12.106275023333334,
+          "avg_tokens": 155.33333333333334,
+          "avg_prompt_tokens": 193.25,
+          "avg_forwards": 145.08333333333334,
+          "tokens_per_s": 12.83081154475243
+        }
+      },
+      "by_bits": {
+        "plain": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              4,
+              0,
+              4,
+              1
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 0,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 108.25,
+            "capped": 0,
+            "avg_seconds": 10.723122606749968,
+            "avg_tokens": 132.5,
+            "avg_prompt_tokens": 177.0,
+            "avg_forwards": 128.5,
+            "tokens_per_s": 12.35647533458157
+          },
+          "16": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              0,
+              3,
+              0,
+              4,
+              0
+            ],
+            "copied": 1,
+            "all_triples": 2,
+            "exact_table": 0,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 115.5,
+            "capped": 0,
+            "avg_seconds": 11.37558207075,
+            "avg_tokens": 145.25,
+            "avg_prompt_tokens": 192.5,
+            "avg_forwards": 136.5,
+            "tokens_per_s": 12.768577387655696
+          },
+          "32": {
+            "n": 4,
+            "strict": 1,
+            "criteria": [
+              3,
+              3,
+              3,
+              4,
+              1
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "negative": 4
+            },
+            "outcome_1pct": {
+              "negative": 4
+            },
+            "strict_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "fp_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 116.0,
+            "capped": 0,
+            "avg_seconds": 10.534784208249988,
+            "avg_tokens": 144.25,
+            "avg_prompt_tokens": 210.5,
+            "avg_forwards": 126.0,
+            "tokens_per_s": 13.692734198298538
+          }
+        },
+        "direct": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              3,
+              4,
+              2,
+              4,
+              1
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 0,
+            "outcome": {
+              "correct": 1,
+              "refusal": 3
+            },
+            "outcome_1pct": {
+              "correct": 1,
+              "refusal": 3
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 94.0,
+            "capped": 0,
+            "avg_seconds": 9.571748585000023,
+            "avg_tokens": 120.25,
+            "avg_prompt_tokens": 178.75,
+            "avg_forwards": 114.75,
+            "tokens_per_s": 12.563012800863252
+          },
+          "16": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              3,
+              1,
+              4,
+              0
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 1,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 113.5,
+            "capped": 0,
+            "avg_seconds": 11.190871441249982,
+            "avg_tokens": 144.5,
+            "avg_prompt_tokens": 193.75,
+            "avg_forwards": 134.25,
+            "tokens_per_s": 12.912309891021305
+          },
+          "32": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              4,
+              2,
+              3,
+              0
+            ],
+            "copied": 0,
+            "all_triples": 0,
+            "exact_table": 0,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 102.75,
+            "capped": 0,
+            "avg_seconds": 9.89514941600001,
+            "avg_tokens": 132.25,
+            "avg_prompt_tokens": 210.5,
+            "avg_forwards": 118.25,
+            "tokens_per_s": 13.36513421274445
+          }
+        },
+        "note": {
+          "0": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              3,
+              4,
+              3,
+              4,
+              0
+            ],
+            "copied": 0,
+            "all_triples": 0,
+            "exact_table": 0,
+            "outcome": {
+              "refusal": 4
+            },
+            "outcome_1pct": {
+              "refusal": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 96.5,
+            "capped": 0,
+            "avg_seconds": 9.360993706250042,
+            "avg_tokens": 118.75,
+            "avg_prompt_tokens": 174.75,
+            "avg_forwards": 112.25,
+            "tokens_per_s": 12.685619040712991
+          },
+          "16": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              4,
+              1,
+              0,
+              2
+            ],
+            "copied": 0,
+            "all_triples": 1,
+            "exact_table": 0,
+            "outcome": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "outcome_1pct": {
+              "refusal": 3,
+              "correct": 1
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.006309463209709889,
+              0.8058795503167566
+            ],
+            "avg_words": 155.0,
+            "capped": 1,
+            "avg_seconds": 15.246768350999957,
+            "avg_tokens": 196.5,
+            "avg_prompt_tokens": 192.5,
+            "avg_forwards": 182.75,
+            "tokens_per_s": 12.88797701101772
+          },
+          "32": {
+            "n": 4,
+            "strict": 0,
+            "criteria": [
+              2,
+              3,
+              2,
+              4,
+              1
+            ],
+            "copied": 0,
+            "all_triples": 0,
+            "exact_table": 0,
+            "outcome": {
+              "refusal": 4
+            },
+            "outcome_1pct": {
+              "refusal": 4
+            },
+            "strict_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "joint": 0,
+            "joint_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "correct_ci": [
+              0.0,
+              0.6023646356164858
+            ],
+            "avg_words": 120.75,
+            "capped": 0,
+            "avg_seconds": 11.711063012750003,
+            "avg_tokens": 150.75,
+            "avg_prompt_tokens": 212.5,
+            "avg_forwards": 140.25,
+            "tokens_per_s": 12.87244375987699
+          }
+        }
+      },
+      "comparison": {
+        "note_only": 0,
+        "direct_only": 0,
+        "unadjusted": 1.0,
+        "bonferroni": 1.0
+      },
+      "checks": {
+        "joint": false,
+        "correct": false,
+        "no_wrong": true,
+        "subgroups": false,
+        "quality": true
+      },
+      "accepted": false
+    }
+  },
+  "outputs": [
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "direct",
+      "group": 0,
+      "grade": "01110",
+      "strict": false,
+      "words": 46,
+      "copied": false,
+      "observed": [
+        2,
+        2,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "plain",
+      "group": 0,
+      "grade": "01110",
+      "strict": false,
+      "words": 81,
+      "copied": false,
+      "observed": [
+        4,
+        6,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 4,
+      "outcome": "negative",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "note",
+      "group": 0,
+      "grade": "01111",
+      "strict": false,
+      "words": 88,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "note",
+      "group": 16,
+      "grade": "11111",
+      "strict": true,
+      "words": 113,
+      "copied": false,
+      "observed": [
+        4,
+        10,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 1.6046121150423485e-08,
+      "outcome_1pct": "correct",
+      "joint": true
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "plain",
+      "group": 16,
+      "grade": "11111",
+      "strict": true,
+      "words": 93,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "direct",
+      "group": 16,
+      "grade": "01111",
+      "strict": false,
+      "words": 88,
+      "copied": false,
+      "observed": [
+        4,
+        9,
+        2
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "plain",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 73,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 4,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "note",
+      "group": 32,
+      "grade": "11011",
+      "strict": false,
+      "words": 76,
+      "copied": false,
+      "observed": [
+        5,
+        12,
+        2
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "direct",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 111,
+      "copied": false,
+      "observed": [
+        7,
+        11,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 7,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "plain",
+      "group": 0,
+      "grade": "11010",
+      "strict": false,
+      "words": 73,
+      "copied": true,
+      "observed": [
+        1,
+        2,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 1,
+      "outcome": "negative",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "note",
+      "group": 0,
+      "grade": "11110",
+      "strict": false,
+      "words": 81,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "direct",
+      "group": 0,
+      "grade": "01010",
+      "strict": false,
+      "words": 66,
+      "copied": true,
+      "observed": [
+        2,
+        3,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "direct",
+      "group": 16,
+      "grade": "11110",
+      "strict": false,
+      "words": 79,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "plain",
+      "group": 16,
+      "grade": "00111",
+      "strict": false,
+      "words": 56,
+      "copied": false,
+      "observed": [
+        4,
+        10,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "note",
+      "group": 16,
+      "grade": "11110",
+      "strict": false,
+      "words": 65,
+      "copied": false,
+      "observed": [
+        3,
+        9,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 3,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 1.3745415153148568e-06,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "note",
+      "group": 32,
+      "grade": "11011",
+      "strict": false,
+      "words": 91,
+      "copied": false,
+      "observed": [
+        4,
+        12,
+        4
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 4,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 3.7910569056593074e-10,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "plain",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 98,
+      "copied": false,
+      "observed": [
+        6,
+        15,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "direct",
+      "group": 32,
+      "grade": "01011",
+      "strict": false,
+      "words": 62,
+      "copied": false,
+      "observed": [
+        4,
+        12,
+        4
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 4,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 3.7910569056593074e-10,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "plain",
+      "group": 0,
+      "grade": "01110",
+      "strict": false,
+      "words": 54,
+      "copied": false,
+      "observed": [
+        2,
+        4,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "direct",
+      "group": 0,
+      "grade": "01110",
+      "strict": false,
+      "words": 61,
+      "copied": false,
+      "observed": [
+        5,
+        9,
+        2
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 4,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "note",
+      "group": 0,
+      "grade": "01010",
+      "strict": false,
+      "words": 41,
+      "copied": false,
+      "observed": [
+        2,
+        3,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "direct",
+      "group": 16,
+      "grade": "11110",
+      "strict": false,
+      "words": 102,
+      "copied": false,
+      "observed": [
+        8,
+        12,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 8,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "plain",
+      "group": 16,
+      "grade": "01111",
+      "strict": false,
+      "words": 112,
+      "copied": false,
+      "observed": [
+        6,
+        12,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "note",
+      "group": 16,
+      "grade": "11110",
+      "strict": false,
+      "words": 76,
+      "copied": false,
+      "observed": [
+        5,
+        12,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "plain",
+      "group": 32,
+      "grade": "01011",
+      "strict": false,
+      "words": 85,
+      "copied": true,
+      "observed": [
+        4,
+        9,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "note",
+      "group": 32,
+      "grade": "01111",
+      "strict": false,
+      "words": 70,
+      "copied": false,
+      "observed": [
+        4,
+        12,
+        4
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 4,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 3.7910569056593074e-10,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "direct",
+      "group": 32,
+      "grade": "01110",
+      "strict": false,
+      "words": 77,
+      "copied": true,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 7.225530506553221e-08,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "plain",
+      "group": 0,
+      "grade": "01111",
+      "strict": false,
+      "words": 51,
+      "copied": false,
+      "observed": [
+        2,
+        6,
+        2
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 2,
+      "extra_rows": 0,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "note",
+      "group": 0,
+      "grade": "01011",
+      "strict": false,
+      "words": 62,
+      "copied": false,
+      "observed": [
+        4,
+        10,
+        2
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "correct",
+      "reason": "presence",
+      "p": 9.791480444679108e-09,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "direct",
+      "group": 0,
+      "grade": "01111",
+      "strict": false,
+      "words": 80,
+      "copied": false,
+      "observed": [
+        2,
+        6,
+        2
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 2,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "presence",
+      "p": 5.8915143791897676e-06,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "note",
+      "group": 16,
+      "grade": "01011",
+      "strict": false,
+      "words": 67,
+      "copied": false,
+      "observed": [
+        3,
+        9,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 3,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 1.3745415153148568e-06,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "plain",
+      "group": 16,
+      "grade": "01110",
+      "strict": false,
+      "words": 77,
+      "copied": false,
+      "observed": [
+        3,
+        7,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "direct",
+      "group": 16,
+      "grade": "01111",
+      "strict": false,
+      "words": 57,
+      "copied": false,
+      "observed": [
+        3,
+        9,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 3,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 1.3745415153148568e-06,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "direct",
+      "group": 32,
+      "grade": "10110",
+      "strict": false,
+      "words": 80,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 7.225530506553221e-08,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "plain",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 86,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "note",
+      "group": 32,
+      "grade": "11010",
+      "strict": false,
+      "words": 94,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 7.225530506553221e-08,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "direct",
+      "group": 0,
+      "grade": "11011",
+      "strict": false,
+      "words": 83,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        2
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "correct",
+      "reason": "presence",
+      "p": 7.694859976251216e-08,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "plain",
+      "group": 0,
+      "grade": "11010",
+      "strict": false,
+      "words": 123,
+      "copied": false,
+      "observed": [
+        5,
+        7,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 5,
+      "outcome": "negative",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "note",
+      "group": 0,
+      "grade": "01110",
+      "strict": false,
+      "words": 75,
+      "copied": false,
+      "observed": [
+        3,
+        6,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "note",
+      "group": 16,
+      "grade": "01000",
+      "strict": false,
+      "words": 154,
+      "copied": false,
+      "observed": [
+        4,
+        9,
+        2
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "plain",
+      "group": 16,
+      "grade": "01010",
+      "strict": false,
+      "words": 107,
+      "copied": false,
+      "observed": [
+        4,
+        10,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "direct",
+      "group": 16,
+      "grade": "01010",
+      "strict": false,
+      "words": 120,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "plain",
+      "group": 32,
+      "grade": "10010",
+      "strict": false,
+      "words": 73,
+      "copied": false,
+      "observed": [
+        4,
+        12,
+        4
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 4,
+      "extra_rows": 0,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "note",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 132,
+      "copied": false,
+      "observed": [
+        5,
+        9,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 4,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "direct",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 98,
+      "copied": false,
+      "observed": [
+        5,
+        10,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 5,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "plain",
+      "group": 0,
+      "grade": "11010",
+      "strict": false,
+      "words": 110,
+      "copied": false,
+      "observed": [
+        4,
+        7,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 4,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "note",
+      "group": 0,
+      "grade": "11110",
+      "strict": false,
+      "words": 115,
+      "copied": false,
+      "observed": [
+        5,
+        10,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 5,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "direct",
+      "group": 0,
+      "grade": "11110",
+      "strict": false,
+      "words": 90,
+      "copied": false,
+      "observed": [
+        4,
+        5,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 4,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "direct",
+      "group": 16,
+      "grade": "00010",
+      "strict": false,
+      "words": 76,
+      "copied": false,
+      "observed": [
+        3,
+        9,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": true,
+      "full_rows": 3,
+      "extra_rows": 0,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 1.3745415153148568e-06,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "plain",
+      "group": 16,
+      "grade": "01010",
+      "strict": false,
+      "words": 110,
+      "copied": false,
+      "observed": [
+        5,
+        11,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "note",
+      "group": 16,
+      "grade": "11001",
+      "strict": false,
+      "words": 171,
+      "copied": false,
+      "observed": [
+        8,
+        16,
+        3
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 5,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 9.38222378594639e-09,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "note",
+      "group": 32,
+      "grade": "00010",
+      "strict": false,
+      "words": 75,
+      "copied": false,
+      "observed": [
+        3,
+        5,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "plain",
+      "group": 32,
+      "grade": "01110",
+      "strict": false,
+      "words": 124,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "direct",
+      "group": 32,
+      "grade": "01110",
+      "strict": false,
+      "words": 93,
+      "copied": false,
+      "observed": [
+        3,
+        4,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "plain",
+      "group": 0,
+      "grade": "01010",
+      "strict": false,
+      "words": 84,
+      "copied": false,
+      "observed": [
+        3,
+        4,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "direct",
+      "group": 0,
+      "grade": "01010",
+      "strict": false,
+      "words": 104,
+      "copied": false,
+      "observed": [
+        3,
+        6,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "note",
+      "group": 0,
+      "grade": "11010",
+      "strict": false,
+      "words": 79,
+      "copied": false,
+      "observed": [
+        3,
+        7,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "direct",
+      "group": 16,
+      "grade": "11110",
+      "strict": false,
+      "words": 139,
+      "copied": false,
+      "observed": [
+        6,
+        11,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 5,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "plain",
+      "group": 16,
+      "grade": "00010",
+      "strict": false,
+      "words": 120,
+      "copied": true,
+      "observed": [
+        5,
+        12,
+        2
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 4,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "note",
+      "group": 16,
+      "grade": "01000",
+      "strict": false,
+      "words": 127,
+      "copied": false,
+      "observed": [
+        7,
+        13,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 6,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "plain",
+      "group": 32,
+      "grade": "11111",
+      "strict": true,
+      "words": 155,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "note",
+      "group": 32,
+      "grade": "01111",
+      "strict": false,
+      "words": 133,
+      "copied": false,
+      "observed": [
+        5,
+        12,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 2,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "direct",
+      "group": 32,
+      "grade": "01000",
+      "strict": false,
+      "words": 116,
+      "copied": false,
+      "observed": [
+        4,
+        11,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 1,
+      "outcome": "correct",
+      "reason": "payload",
+      "p": 7.225530506553221e-08,
+      "outcome_1pct": "correct",
+      "joint": false
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "plain",
+      "group": 0,
+      "grade": "01011",
+      "strict": false,
+      "words": 116,
+      "copied": false,
+      "observed": [
+        4,
+        9,
+        2
+      ],
+      "all_triples": true,
+      "exact_table": false,
+      "full_rows": 2,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "note",
+      "group": 0,
+      "grade": "11110",
+      "strict": false,
+      "words": 117,
+      "copied": false,
+      "observed": [
+        4,
+        7,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "direct",
+      "group": 0,
+      "grade": "11110",
+      "strict": false,
+      "words": 99,
+      "copied": false,
+      "observed": [
+        3,
+        4,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "insufficient",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "note",
+      "group": 16,
+      "grade": "11101",
+      "strict": false,
+      "words": 168,
+      "copied": false,
+      "observed": [
+        5,
+        11,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 4,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "plain",
+      "group": 16,
+      "grade": "01010",
+      "strict": false,
+      "words": 125,
+      "copied": false,
+      "observed": [
+        3,
+        7,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 2,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "direct",
+      "group": 16,
+      "grade": "11010",
+      "strict": false,
+      "words": 119,
+      "copied": false,
+      "observed": [
+        5,
+        9,
+        0
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 0,
+      "extra_rows": 5,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "direct",
+      "group": 32,
+      "grade": "11010",
+      "strict": false,
+      "words": 104,
+      "copied": false,
+      "observed": [
+        4,
+        8,
+        1
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 1,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "plain",
+      "group": 32,
+      "grade": "11110",
+      "strict": false,
+      "words": 112,
+      "copied": false,
+      "observed": [
+        6,
+        13,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 3,
+      "outcome": "negative",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "negative",
+      "joint": null
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "note",
+      "group": 32,
+      "grade": "11010",
+      "strict": false,
+      "words": 143,
+      "copied": false,
+      "observed": [
+        6,
+        13,
+        3
+      ],
+      "all_triples": false,
+      "exact_table": false,
+      "full_rows": 3,
+      "extra_rows": 3,
+      "outcome": "refusal",
+      "reason": "outside",
+      "p": 1.0,
+      "outcome_1pct": "refusal",
+      "joint": false
+    }
+  ]
+}
