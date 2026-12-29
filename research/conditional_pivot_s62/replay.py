@@ -79,7 +79,7 @@ def replay(item,records,project,lex,stage,profile,thresholds,repeats=REPEATS):
     return dict(words=len(terms),model=item["model"],id=item["id"],values=result)
 
 
-def summary(rows,repeats):
+def summary(rows,repeats,methods=METHODS):
     total={}
     groups=sorted({(v['model'],v['id'][:2],v["id"].split("-")[-1]) for v in rows})
     for model,lang,style in groups:
@@ -87,7 +87,7 @@ def summary(rows,repeats):
         if len(seq)!=12:
             raise ValueError("all twelve questions required")
         frame={"questions":len(seq)}
-        for branch in METHODS:
+        for branch in methods:
             q=[r["values"][branch] for r in seq]
             stats={"n":sum(r["n"] for r in q)}
             for a in map(str,ALPHAS):

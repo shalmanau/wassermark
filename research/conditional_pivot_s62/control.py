@@ -51,7 +51,6 @@ def score_many(table,x):
 
 def frequent_projection(profile,x,n,targets,random):
     """E[alert rate | common table]. Shared rare groups affect variance, not this mean."""
-    by={str(a):{} for a in ALPHAS}
     sums=[[],[]]
     sizes=n-np.diff(x.indptr)
     for start in range(0,random.shape[1],32):
@@ -60,6 +59,11 @@ def frequent_projection(profile,x,n,targets,random):
             value=np.stack([sf(sizes[:,None],req[:,None]-s).mean(axis=0) for req in targets])
             sums[method].append(value)
     old,new=(np.column_stack(group) for group in sums)
+    return projection_summary(old,new)
+
+
+def projection_summary(old,new):
+    by={}
     rng=np.random.default_rng(620319)
     # Paired resampling across independent key tables, not across documents.
     r=rng.integers(0,old.shape[1],size=(4096,old.shape[1]))
@@ -77,11 +81,11 @@ def pvalues(size,score):
     return np.array([[tail(int(count),int(v)) for v in group] for count,group in zip(size,score,strict=True)])
 
 
-def controls(frames,lang):
+def controls(frames,lang,rules=RULES):
     fourth=HALF[lang]//2
     checks=[]
     levels={}
-    for rule in RULES:
+    for rule in rules:
         levels[rule]={}
         for j,key in enumerate(KEYS[lang]):
             refs=[v[rule][:fourth,j] for v in frames.values()]
