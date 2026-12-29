@@ -1,0 +1,7 @@
+SELECT ?country ?country_en ?country_ru ?iso ?capital ?capital_en ?capital_ru WHERE {
+?country wdt:P463 wd:Q1065; wdt:P297 ?iso; wdt:P36 ?capital .
+?country rdfs:label ?country_en . FILTER (lang(?country_en) = "en")
+?country rdfs:label ?country_ru . FILTER (lang(?country_ru) = "ru")
+?capital rdfs:label ?capital_en . FILTER (lang(?capital_en) = "en")
+?capital rdfs:label ?capital_ru . FILTER (lang(?capital_ru) = "ru")
+} ORDER BY ?iso
