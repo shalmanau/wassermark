@@ -6,7 +6,7 @@ from collections import Counter
 from itertools import product, permutations
 from pathlib import Path
 
-from . import audit, align, ordered, role_enum
+from . import align, ordered, role_enum
 
 
 def choices(table,pattern,kind):
@@ -61,6 +61,7 @@ def check():
 
 
 if __name__=="__main__":
+    from . import audit
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()

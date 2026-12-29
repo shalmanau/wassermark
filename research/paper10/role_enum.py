@@ -4,7 +4,7 @@ import itertools
 from pathlib import Path
 import argparse
 
-from . import audit,ordered,align,flex
+from . import ordered,align,flex
 from wassermark import grammar_verb as gv
 
 
@@ -79,6 +79,7 @@ def check():
 
 
 if __name__=="__main__":
+    from . import audit
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
     data=check()
