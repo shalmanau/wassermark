@@ -152,3 +152,41 @@ def test_gpu_aggregation_and_report_from_synthetic_grades():
     meta = dict(meta=dict(device="CPU",run=1.,fetch=.2,load=2.,warm=.1,peak=7))
     report = render(z,meta,neg)
     assert "24/24" in report and "1/4096" in report
+
+
+def test_single_id_partition_recomputes_prefix_counts_and_discrete_bounds():
+    from research.payload_boundary.single import marker
+    from research.payload_boundary.certificate import fixed_bounds, materials
+    from wassermark.walsh_clock import tail
+    terms = "a b cv b tea bb h b b".split()
+    tok = ByteToy()
+    reader = BoundaryPayload(tok, secret(3643))
+    observed_shift = False
+    for k in (0,1,3,5,7,8):
+        def changed(w):
+            return " ".join(terms[:k]+[w]+terms[k+1:])
+        x = layout(tok,changed("x"))
+        start, = np.flatnonzero(x.head.cumsum()==k)
+        suffix = {i for _,i in x.events[start+1:]}
+        def retained(z):
+            return [e for j,(flag,e) in enumerate(zip(z.head,z.events,strict=True))
+                    if flag and j not in (start,start+1)]
+        keep = retained(x)
+        h = len(terms)-1
+        z = fixed_bounds(reader,8,2,h,keep)
+        for word in ("b","c","h","x","y"):
+            body = changed(word)
+            y = layout(tok,body)
+            t = y.events[start][1]
+            if t in suffix:
+                observed_shift |= keep!=retained(y)
+                continue
+            assert keep==retained(y)
+            panel = reader.candidates(body)
+            assert panel[0].p==marker(reader,x,int(start),[t])[0]
+            assert panel[16].p+1e-30>=z["competing"]
+            cells = [e for flag,e in zip(y.head,y.events,strict=True) if flag]
+            v = materials(reader,cells,8)
+            assert min(1.,256*tail(h,int(v[2])))<=z["p"]
+            assert v[2]-max(np.delete(v,2))>=z["margin"]
+    assert observed_shift
