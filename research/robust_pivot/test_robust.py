@@ -69,3 +69,30 @@ def test_integer_recurrence():
                 target = sum(freq)**n*Fraction(str(alpha))
                 assert sum(brute[crit:])<=target < sum(brute[crit-1:])
             brute = np.convolve(brute,np.array(freq,dtype=object))
+
+
+def test_unknown_edge_bounds_match_full_s50():
+    import os
+    from wassermark.lexical_pivot import Lexicon, WEIGHTS
+    from wassermark.prose_generate import vocabulary
+    from wassermark.word_tracks import cutoffs
+    from research.word_pivots.batch import Matrix, required
+    from research.word_pivots.replay import all_edges
+    from . import evaluate as ev
+    if not os.environ.get("WM_TOKENIZER"):
+        pytest.skip("Set WM_TOKENIZER")
+    lex = Lexicon(vocabulary(os.environ["WM_TOKENIZER"]))
+    rng = np.random.default_rng(520193)
+    for count in (0,1,7,8,9,10,20,38):
+        for size in (1,3,7):
+            pool = ["я","лёд","лес","лесной","лесам","язык","the"][:size]
+            text = " ".join(rng.choice(pool,size=count).tolist())
+            terms,edges = lex.edges(text)
+            values = {e:rng.integers(1<<52,size=64) for edge in all_edges(edges) for e in edge.features()}
+            out = Matrix(terms,edges,WEIGHTS["H"],values.__getitem__).evaluate(64)
+            fields = {e.group:values[e.features()[0]] for e in edges}
+            where,changes = ev.ranges(edges)
+            u = np.asarray([fields[g] for g in where],dtype=np.int64).reshape(-1,64)
+            z = np.searchsorted(cutoffs(3),u,side="right")
+            fast = ev.test_scores(z,changes,count,required)
+            assert np.array_equal(fast,out[:,[0,-1]])
