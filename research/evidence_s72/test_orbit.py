@@ -60,3 +60,14 @@ def test_counts_levels_and_interface():
         assert isinstance(x,tuple) and len(x)==17 and x==o.book(seed)
         assert all(isinstance(a,frozenset) and len(a)==6 and a<=set(range(40)) for a in x)
         assert all(len(a&b)<=3 for i,a in enumerate(x) for b in x[i+1:])
+
+
+def test_priority_error_after_one_release():
+    t = frozenset(range(6))
+    protected = {t} | {t-{old}|{new} for old in t for new in range(6,40)}
+    assert len(protected)==205
+    for overlap, size in enumerate((205,205,205,196,128,0,0)):
+        x = frozenset(range(overlap)) | frozenset(range(6,12-overlap))
+        assert len(t & x) == overlap and len(x)==6
+        assert sum(len(y & x)<=3 for y in protected)==size
+        assert o.rival_bound(size)==Fraction(size,239360)
