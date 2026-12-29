@@ -80,6 +80,7 @@ class Occurrences:
                 select.append((a, h) in common)
                 before = i
             counts.append(len(pairs))
+        self.terms = ["", "#", *vocabulary]
         self.n = len(documents)
         self.row = np.repeat(np.arange(self.n, dtype=np.int32), np.diff(counts))
         self.group = np.array(pairs, np.int64) << 21
