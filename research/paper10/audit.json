@@ -1,0 +1,2641 @@
+{
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "alpha": 0.001,
+  "summary": {
+    "demo": {
+      "correct": 8
+    },
+    "edited": {
+      "correct": 8
+    },
+    "typed": {
+      "correct": 4
+    },
+    "typed_edited": {
+      "correct": 4
+    },
+    "full": {
+      "correct": 2,
+      "miss": 2
+    },
+    "control": {
+      "negative": 8
+    },
+    "holdout": {
+      "correct": 92,
+      "no_passage": 4
+    }
+  },
+  "holdout_by_condition": {
+    "1_ru_150": {
+      "correct": 11,
+      "no_passage": 1
+    },
+    "1_ru_300": {
+      "correct": 11,
+      "no_passage": 1
+    },
+    "1_en_150": {
+      "correct": 11,
+      "no_passage": 1
+    },
+    "1_en_300": {
+      "correct": 11,
+      "no_passage": 1
+    },
+    "2_ru_150": {
+      "correct": 12
+    },
+    "2_ru_300": {
+      "correct": 12
+    },
+    "2_en_150": {
+      "correct": 12
+    },
+    "2_en_300": {
+      "correct": 12
+    }
+  },
+  "rows": [
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "07ea",
+      "group": "demo",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "07ea",
+      "group": "edited",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": null,
+      "expected": "07ea",
+      "group": "typed",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": null,
+      "expected": "07ea",
+      "group": "typed_edited",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "07ea",
+      "group": "demo",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "07ea",
+      "group": "edited",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": null,
+      "expected": "07ea",
+      "group": "typed",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": null,
+      "expected": "07ea",
+      "group": "typed_edited",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "full",
+      "dpi": 150,
+      "expected": "07ea",
+      "group": "full",
+      "words": 100,
+      "after": 100,
+      "distance": 3,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 4.450289628747738e-06,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "07ea",
+      "group": "demo",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "07ea",
+      "group": "edited",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "07ea",
+      "group": "demo",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "07ea",
+      "group": "edited",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 1,
+      "lang": "full",
+      "dpi": 300,
+      "expected": "07ea",
+      "group": "full",
+      "words": 100,
+      "after": 100,
+      "distance": 2,
+      "detected": true,
+      "bits": 16,
+      "hex": "07ea",
+      "p": 4.450289628747738e-06,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "demo",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "edited",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": null,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "typed",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": null,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "typed_edited",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "demo",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "edited",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": null,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "typed",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": null,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "typed_edited",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "full",
+      "dpi": 150,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "full",
+      "words": 249,
+      "after": 249,
+      "distance": 2,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "miss"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "demo",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "edited",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "demo",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.0001342664932013269,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "edited",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bfd0b0d180d0ba",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "demo",
+      "page": 2,
+      "lang": "full",
+      "dpi": 300,
+      "expected": "d0bfd0b0d180d0ba",
+      "group": "full",
+      "words": 249,
+      "after": 249,
+      "distance": 2,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "miss"
+    },
+    {
+      "label": "control",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": null,
+      "group": "control",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": null,
+      "group": "control",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": null,
+      "group": "control",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": null,
+      "group": "control",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": null,
+      "group": "control",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": null,
+      "group": "control",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": null,
+      "group": "control",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "control",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": null,
+      "group": "control",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": false,
+      "bits": 0,
+      "hex": null,
+      "p": 1.0,
+      "channels": [],
+      "reason": "outside",
+      "status": "negative"
+    },
+    {
+      "label": "h00",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "bcd6",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "bcd6",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "bcd6",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "bcd6",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "bcd6",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "bcd6",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "bcd6",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "bcd6",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0bcd0bed180d0b5",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bcd0bed180d0b5",
+      "p": 2.8771391400287522e-05,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0bcd0bed180d0b5",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bcd0bed180d0b5",
+      "p": 2.8771391400287522e-05,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0bcd0bed180d0b5",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bcd0bed180d0b5",
+      "p": 2.8771391400287522e-05,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h00",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0bcd0bed180d0b5",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bcd0bed180d0b5",
+      "p": 2.8771391400287522e-05,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "a453",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "a453",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "a453",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "a453",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "a453",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "a453",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "a453",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "a453",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0b2d0b0d0b7d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0b2d0b0d0b7d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0b2d0b0d0b7d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0b2d0b0d0b7d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0b2d0b0d0b7d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0b2d0b0d0b7d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h01",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0b2d0b0d0b7d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0b2d0b0d0b7d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h02",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "af8e",
+      "failure": "no_passage",
+      "group": "holdout",
+      "status": "no_passage"
+    },
+    {
+      "label": "h02",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "af8e",
+      "failure": "no_passage",
+      "group": "holdout",
+      "status": "no_passage"
+    },
+    {
+      "label": "h02",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "af8e",
+      "failure": "no_passage",
+      "group": "holdout",
+      "status": "no_passage"
+    },
+    {
+      "label": "h02",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "af8e",
+      "failure": "no_passage",
+      "group": "holdout",
+      "status": "no_passage"
+    },
+    {
+      "label": "h02",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d180d0b5d0bad0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d0b5d0bad0b0",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h02",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d180d0b5d0bad0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d0b5d0bad0b0",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h02",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d180d0b5d0bad0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d0b5d0bad0b0",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h02",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d180d0b5d0bad0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d0b5d0bad0b0",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "599c",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "599c",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "599c",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "599c",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "599c",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "599c",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "599c",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "599c",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0bbd183d0bdd0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bbd183d0bdd0b0",
+      "p": 0.0002960576175089209,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0bbd183d0bdd0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bbd183d0bdd0b0",
+      "p": 0.0002960576175089209,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0bbd183d0bdd0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bbd183d0bdd0b0",
+      "p": 0.0002960576175089209,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h03",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0bbd183d0bdd0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bbd183d0bdd0b0",
+      "p": 0.0002960576175089209,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "5793",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5793",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "5793",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5793",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "5793",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5793",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "5793",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5793",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d0bdd0bed182d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bdd0bed182d0b0",
+      "p": 0.00011278385428911523,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d0bdd0bed182d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bdd0bed182d0b0",
+      "p": 0.00011278385428911523,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d0bdd0bed182d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bdd0bed182d0b0",
+      "p": 0.00011278385428911523,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h04",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d0bdd0bed182d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d0bdd0bed182d0b0",
+      "p": 0.00011278385428911523,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "ff00",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "ff00",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "ff00",
+      "group": "holdout",
+      "words": 12,
+      "after": 12,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "ff00",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "ff00",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "ff00",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "ff00",
+      "group": "holdout",
+      "words": 12,
+      "after": 12,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "ff00",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "d180d18bd0b1d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d18bd0b1d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "d180d18bd0b1d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d18bd0b1d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "d180d18bd0b1d0b0",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d18bd0b1d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h05",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "d180d18bd0b1d0b0",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "d180d18bd0b1d0b0",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "548f",
+      "group": "holdout",
+      "words": 11,
+      "after": 11,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "548f",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "548f",
+      "group": "holdout",
+      "words": 16,
+      "after": 16,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "548f",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "548f",
+      "group": "holdout",
+      "words": 11,
+      "after": 11,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "548f",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "548f",
+      "group": "holdout",
+      "words": 16,
+      "after": 16,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "548f",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "73756e7368696e65",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "73756e7368696e65",
+      "p": 0.000375946180963708,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "73756e7368696e65",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "73756e7368696e65",
+      "p": 0.000375946180963708,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "73756e7368696e65",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "73756e7368696e65",
+      "p": 0.000375946180963708,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h06",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "73756e7368696e65",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "73756e7368696e65",
+      "p": 0.000375946180963708,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "9712",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "9712",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "9712",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "9712",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "9712",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "9712",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "9712",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "9712",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "6e6f7465626f6f6b",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6e6f7465626f6f6b",
+      "p": 0.0003947434900118932,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "6e6f7465626f6f6b",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6e6f7465626f6f6b",
+      "p": 0.0003947434900118932,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "6e6f7465626f6f6b",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6e6f7465626f6f6b",
+      "p": 0.0003947434900118932,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h07",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "6e6f7465626f6f6b",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6e6f7465626f6f6b",
+      "p": 0.0003947434900118932,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "984b",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "984b",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "984b",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "984b",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "984b",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "984b",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "984b",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "984b",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "616972706c616e65",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "616972706c616e65",
+      "p": 0.00014097981786139306,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "616972706c616e65",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "616972706c616e65",
+      "p": 0.00014097981786139306,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "616972706c616e65",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "616972706c616e65",
+      "p": 0.00014097981786139306,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h08",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "616972706c616e65",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "616972706c616e65",
+      "p": 0.00014097981786139306,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "21f5",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "21f5",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "21f5",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "21f5",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "21f5",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "21f5",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "21f5",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "21f5",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "6b6579626f617264",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6b6579626f617264",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "6b6579626f617264",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6b6579626f617264",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "6b6579626f617264",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6b6579626f617264",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h09",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "6b6579626f617264",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6b6579626f617264",
+      "p": 0.00028195963572278206,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "5308",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5308",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "5308",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5308",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "5308",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5308",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "5308",
+      "group": "holdout",
+      "words": 13,
+      "after": 13,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "5308",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "656c657068616e74",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "656c657068616e74",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "656c657068616e74",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "656c657068616e74",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "656c657068616e74",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "656c657068616e74",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h10",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "656c657068616e74",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "656c657068616e74",
+      "p": 0.0002013997398019883,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "c9b1",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "c9b1",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 1,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "c9b1",
+      "group": "holdout",
+      "words": 12,
+      "after": 12,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "c9b1",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 1,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "c9b1",
+      "group": "holdout",
+      "words": 9,
+      "after": 9,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "c9b1",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 1,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "c9b1",
+      "group": "holdout",
+      "words": 12,
+      "after": 12,
+      "distance": 0,
+      "detected": true,
+      "bits": 16,
+      "hex": "c9b1",
+      "p": 0.000883382491306426,
+      "channels": [
+        "grammar"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 150,
+      "expected": "6275696c64696e67",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6275696c64696e67",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 2,
+      "lang": "en",
+      "dpi": 150,
+      "expected": "6275696c64696e67",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6275696c64696e67",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 2,
+      "lang": "ru",
+      "dpi": 300,
+      "expected": "6275696c64696e67",
+      "group": "holdout",
+      "words": 65,
+      "after": 65,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6275696c64696e67",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    },
+    {
+      "label": "h11",
+      "page": 2,
+      "lang": "en",
+      "dpi": 300,
+      "expected": "6275696c64696e67",
+      "group": "holdout",
+      "words": 88,
+      "after": 88,
+      "distance": 0,
+      "detected": true,
+      "bits": 64,
+      "hex": "6275696c64696e67",
+      "p": 0.00010069986990099619,
+      "channels": [
+        "events"
+      ],
+      "reason": "payload",
+      "status": "correct"
+    }
+  ]
+}
