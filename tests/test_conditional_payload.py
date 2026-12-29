@@ -128,3 +128,12 @@ def test_shortlists_and_repeatable_predictions(k):
         b = reader.detect(TEXT.lower(),alternatives=h[:count])
         assert a==b
         assert not reader.detect("abc").detected
+
+
+def test_conditional_counterexample():
+    from research.conditional_payload.counterexample import lower_bound
+    bound=lower_bound()
+    assert bound["p"]==Fraction(1295705,32**8)
+    assert bound["wrong_direct"]>Fraction(9113,10000)
+    assert bound["wrong_conditional"]>Fraction(9598,10000)
+    assert bound["joint"]<Fraction(48,100000)
