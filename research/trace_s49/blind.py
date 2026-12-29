@@ -9,6 +9,8 @@ import random
 
 HERE = Path(__file__).parent
 FILES = {'ar4': ('answers',), 'paired': ('ar','fast')}
+ORDERS = {**FILES, 'cpu': ('answers',), 'fastcpu': ('fast',)}
+SIZES = {'ar4':48,'paired':24,'cpu':12,'fastcpu':12}
 
 
 def read(path):
@@ -17,9 +19,9 @@ def read(path):
 
 def packet(root: Path, stage, ix):
     jobs = {j['id']: j for j in read(HERE / 'questions.jsonl')}
-    rows = [r for f in FILES[stage] for r in read(root / (f+'.jsonl'))]
+    rows = [r for f in ORDERS[stage] for r in read(root / (f+'.jsonl'))]
     rows.sort(key=lambda r:(r['model'],r['id']))
-    if len({(r['model'],r['id']) for r in rows}) != (48 if stage=='ar4' else 24):
+    if len({(r['model'],r['id']) for r in rows}) != SIZES[stage]:
         raise ValueError('incomplete packet')
     random.Random(490357+ix*300+len(rows)).shuffle(rows)
     for i, row in enumerate(rows,1):
@@ -58,7 +60,7 @@ def results(root, stage, path, ix):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage', choices=FILES)
+    cli.add_argument('stage', choices=ORDERS)
     cli.add_argument('root', type=Path)
     cli.add_argument('out', type=Path)
     cli.add_argument('--join', action='store_true')

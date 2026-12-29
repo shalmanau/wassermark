@@ -191,3 +191,33 @@ python -m research.payload_boundary.gpu_verify "$WM_TOKENIZER"
 ~~~
 
 В [S44](editor_words/RESULTS.md) нельзя считать зависимые правки независимыми ответами. [S45-B](stop_prefix/RESULTS.md) повторяет только путь написания на имеющихся траекториях. На следующем этапе нужен новый поток вопросов с заранее определённой проверкой завершённости. Сравнить фактическую задержку онлайн на одной и той же модели с затратами на просмотр следующего токена или блока, сохранив полный контроль без метки. Детектор проверяет только полученный текст один раз. В [S38-GA](payload_boundary/GPU_AUDIT.md) проверяется конкретный класс однотокенных подстановок, для них сохранены контрпримеры.
+
+## Продолжение 29 декабря, после 10:00 UTC
+
+- Новые ветки агентов — [S46](diffusion_s46/README.md), [S47](semantic_s47/), [S48](payload_s48/PLAN.md), [S51](fact_grouping/PLAN.md), [S53](pivot_overlap/). Для каждого исследования сначала читать план и проверять, какой результат был основным и какие данные использовались повторно.
+- Сохранённые траектории [S49](trace_s49/PLAN.md) позволяют сравнить авторов, сохраняющих исходные вероятности после усреднения по ключам. Внутренние 256 повторов **не увеличивают число независимых ответов**. Для живой генерации и других температур нужен новый проход модели.
+- В MODEL_ROOT находятся сверенные по SHA-256 подпапки токенизаторов Qwen3-4B-Instruct-2507, Qwen2.5-7B-Instruct, Fast_dLLM_v2_7B и Fast_dLLM_v2_1.5B. Для S49-C рядом лежит GGUF Qwen3-4B-Instruct-2507-Q4_K_M.gguf из манифеста live_ar. Для S49-D в последней подпапке нужен model.safetensors из qwen25.json. Для оценки готовых траекторий нужно только значение WM_TOKENIZER из начальных разделов и сохранённые массивы.
+- Свежие локальные генерации по одному потоку. OUT — отдельная папка вне Git. Обе команды предполагают, что конечной папки ещё нет. Для перепроверки сохранённых массивов в существующей папке добавить флаг --check. Файлы с данными ключей, системной информацией и серверные журналы остаются вне Git.
+
+~~~bash
+python -m research.trace_s49.cpu "$MODEL_ROOT" "$OUT/cpu"
+python -m research.trace_s49.fast_cpu "$MODEL_ROOT" "$OUT/fastcpu"
+python -m research.word_pivots.null "$WM_TOKENIZER"
+python -m research.word_pivots.replay cpu "$OUT/cpu" "$WM_TOKENIZER"
+python -m research.word_pivots.replay fastcpu "$OUT/fastcpu" "$WM_TOKENIZER"
+python -m research.robust_pivot.evaluate cpu "$OUT/cpu" "$WM_TOKENIZER" --fit
+python -m research.word_pivots.controls ru . . --analyze
+python -m research.word_pivots.controls en . . --analyze
+python -m pytest -q tests/test_lexical_pivot.py research/word_pivots/test_replay.py research/robust_pivot/test_robust.py
+~~~
+
+Проверять решение по допуску [S52](robust_pivot/PLAN.md) до переноса на новые модели. Для парных 7B и AR4 использовать соответствующий этап paired или ar4, архивы 7B обязательно содержат обе архитектуры. Пакеты приватных ноутбуков собраны через scripts/pack_kernel.py из [настроек](trace_s49/) с параметрами --data questions.jsonl research/trace_s49/questions.jsonl. Проверка не требует запускать новые платные или облачные задания.
+
+~~~bash
+python -m research.trace_s49.audit ar4 "$OUT/ar4/profile" "$MODEL_ROOT"
+python -m research.trace_s49.audit paired "$OUT/paired/profile" "$MODEL_ROOT"
+python -m research.trace_s49.blind ar4 "$OUT/ar4/profile" "$OUT/rate-ar4"
+python -m research.trace_s49.blind paired "$OUT/paired/profile" "$OUT/rate-paired"
+~~~
+
+В пустые каталоги для оценок попадут перемешанные вопросы и ответы. В соответствии с [рубрикой](trace_s49/BLIND.md) в каждой папке 1 и 2 сохраняются оценки ratings.txt. После этого повторить команду с флагом --join. Проверяющие не должны получать доступ к оценкам друг друга до фиксации своих результатов.
