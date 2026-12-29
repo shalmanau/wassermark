@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from research.payload_boundary.boundary import BoundaryPayload
 from research.payload_boundary.reader import Double, known, layout, read, secret, vectors
 from wassermark.prose_payload import ProsePayload
 from wassermark.walsh_clock import WEIGHTS, scores
@@ -44,6 +45,7 @@ def test_layout_preserves_counts_and_original_reader(text):
     assert sum(x.head) == max(x.wc-1,0)
     out, _ = read(profile, x, Double())
     assert out["A"] == profile.candidates(text)
+    assert out["H"] == BoundaryPayload(tok, secret(3643)).candidates(text)
     if x.wc < 8:
         assert all(known(s)==1. for choices in out.values() for s in choices.values())
         return
