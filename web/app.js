@@ -197,7 +197,7 @@ function update(){
       (type==='words'?'Метка в обычном ответе без скрытого сообщения.':'Метка в порядке независимых идей без скрытого сообщения.');
   $('manual').hidden=events;
   $('manual').disabled=type==='plain'||!!running;
-  $('manual').textContent=type==='words'&&(data?many:$('presence-method').value!=='words')?'Свои варианты фраз →':'Пометить свой текст';
+  $('manual').textContent='Пометить свой текст';
   if(!running)$('chat-tip').textContent=events?'Вымышленный сюжет создаёт алгоритм. Доступ к детектору позволяет прочитать сообщение.':'Модели могут ошибаться. Не вводите личные данные.';
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
@@ -410,8 +410,10 @@ $('send-form').onsubmit=async e=>{
 $('manual').onclick=()=>{
   if(running)return;
   drawer(false);
-  if(mode()==='words'&&(hasData()?$('width').value!=='1':$('presence-method').value!=='words')){
-    selectProfile('edit');switchView('encode');return;
+  if(mode()==='words'&&(!hasData()||$('width').value!=='1')){
+    selectProfile('prose');
+    setStudioMessage(hasData()?'decimal':'only',hasData()?$('word-number').value:'');
+    switchView('encode');return;
   }
   $('manual-note').textContent=mode()==='semantic'?'Вставьте от 8 до 24 пунктов, по одному в каждой строке. '+$('summary').textContent+'.':
                         (hasData()?'Попробуем передать бит через выбор слов. ':'Поставим метку без дополнительного числа. ')+'Для примера подготовлены редакторские варианты. Для произвольного текста замен может не хватить.';
@@ -475,7 +477,7 @@ function result(out){
   const metrics=el('div','metrics');
   const metric=(k,v)=>{const a=el('div','metric');a.append(el('span','',k),el('span','',v));metrics.append(a);};
   const payload=(title,value)=>{const p=el('div','payload');p.append(el('div','',title),el('strong','',value));body.append(p);};
-  if(['studio','events','experiment'].includes(out.channel)){
+  if(['studio','events','experiment','prose'].includes(out.channel)){
     extendedResult(out,body,payload,metric,explain);
   }else if(out.channel==='words'||out.channel==='tokens'){
     if(out.detected){

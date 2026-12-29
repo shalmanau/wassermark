@@ -13,6 +13,7 @@ from .live_payload_archive import PayloadArchive
 from .live_events import EventChannel, pack_payload
 from .live_experimental import Experimental
 from .live_mark import MarkError, parse_lines
+from .live_prose import Paragraph
 from .live_studio import Studio
 from .wordcode import words
 from .robust_words import ALPHA as EDIT_ALPHA
@@ -23,7 +24,7 @@ class Params(BaseModel):
 
 
 class Encode(Params):
-    profile: Literal['events', 'train', 'pump', 'heater', 'grammar', 'story',
+    profile: Literal['prose', 'events', 'train', 'pump', 'heater', 'grammar', 'story',
                      'daylight', 'edit', 'order', 'picnic', 'concert']
     format: Literal['only', 'decimal', 'hex', 'binary', 'utf8']
     value: str = Field(default='', max_length=128)
@@ -34,7 +35,7 @@ class Encode(Params):
 
 class Detect(Params):
     text: str = Field(min_length=1, max_length=24000)
-    kind: Literal['auto', 'words', 'semantic', 'events', 'studio', 'demo', 'archive', 'payloads',
+    kind: Literal['auto', 'prose', 'words', 'semantic', 'events', 'studio', 'demo', 'archive', 'payloads',
                   'paper', 'rim', 's32', 'local', 'heads'] = 'auto'
     example: str = Field(default='', max_length=64)
     alpha: Literal[.01, .001] | None = None
@@ -63,6 +64,7 @@ def limit(result, budget):
 class LiveTools:
     def __init__(self, tok, private):
         self.events = EventChannel(private)
+        self.paragraph = Paragraph(self.events.key.prose)
         self.studio = Studio(tok, self.events.key)
         self.public = Studio(tok, ExerciseKey.demo(2039), demo=True)
         self.experiment = Experimental(tok, self.events.key.prose)
@@ -71,7 +73,11 @@ class LiveTools:
 
     def encode(self, request):
         start = time.perf_counter()
-        if request.profile == 'events' and not request.demo:
+        if request.profile == 'prose':
+            if request.demo:
+                raise MarkError('Для своего текста используется локальный ключ.')
+            result = self.paragraph.encode(request.source, request.format, request.value)
+        elif request.profile == 'events' and not request.demo:
             if request.source:
                 raise MarkError('Режим заказов сам составляет вымышленный сюжет.')
             result = self.events.create(request.format, request.value, request.lang)
@@ -82,6 +88,11 @@ class LiveTools:
             result = studio.create(request.profile, raw, lang=request.lang, source=request.source)
         kind = 'demo' if request.demo else result['channel']
         return timed(dict(result, profile=request.profile, reader=kind), start)
+
+    def capacity(self, request):
+        if request.profile != 'prose' or request.demo:
+            raise MarkError('Оценка доступна для своего текста на локальном ключе.')
+        return self.paragraph.estimate(request.source, request.format, request.value)
 
     def detect(self, service, params):
         if not params.text.strip():
@@ -95,6 +106,18 @@ class LiveTools:
         budget = params.alpha or .01
         if kind == 'auto' and budget != .01:
             raise MarkError('Для уровня 0,1% выберите конкретный метод проверки.')
+        if kind == 'prose':
+            return self.paragraph.detect(text)
+        if kind == 'auto':
+            # Public capacity determines the price before any secret decision.
+            # It is reserved even on a miss. Events and studio each use
+            # at most .001 when routed exclusively by the public frame.
+            cost = self.paragraph.cost(text)
+            if cost:
+                budget -= cost
+                rewritten = self.paragraph.detect(text)
+                if rewritten['detected']:
+                    return rewritten
         bullets = len(re.findall(r"(?m)^\s*(?:[-*•–—]|\d{1,2}[).:])\s+", text)) >= 5
         if kind == 'events' or (kind == 'auto' and not bullets and self.events.matches(text)):
             return self.events.detect(text)

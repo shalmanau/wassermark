@@ -86,3 +86,15 @@
 #isolated-change,#expected-box{margin-top:11px;font-size:14px}
 #expected-box summary{color:var(--green)}
 #expected-box .small{margin-top:3px}
+.inline-pair.one{grid-template-columns:1fr}
+#space-note{margin-top:8px}
+#space-note.fits{color:var(--green2)}
+#space-actions{margin-top:8px;gap:6px 16px}
+#space-actions .link{font-size:14px;text-align:left}
+#data-meter:empty{display:none}
+#output .small{margin-top:10px}
+.rewrite-list{font-size:14px;line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
+.rewrite-list summary{cursor:pointer;color:var(--green)}
+.rewrite-list>div{border-top:1px solid var(--hair);padding:8px 0}
+.rewrite-list del{color:var(--muted)}
+.rewrite-list ins{text-decoration:none;color:var(--green2);font-weight:600}

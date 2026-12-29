@@ -338,8 +338,13 @@ def app_for(service, docs, *, warm=False):
 
     @app.get('/api/studio-examples')
     def examples():
+        from .live_prose import EXAMPLE
         source = root / 'research' / 'payload_wide' / 'example.txt'
-        return dict(order=source.read_text(encoding='utf-8'), edit=edit_example())
+        return dict(order=source.read_text(encoding='utf-8'), edit=edit_example(), prose=EXAMPLE)
+
+    @app.post('/api/capacity')
+    def capacity(data: Encode):
+        return service.tools.capacity(data)
 
     @app.post('/api/encode')
     def encode(data: Encode):

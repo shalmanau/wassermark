@@ -1,6 +1,7 @@
 'use strict';
 // A 64-bit integer is always a string on the wire, including in detector output.
 const definitions={
+  prose:'Подберём другие формулировки в русском тексте. Предложения останутся на своих местах. Проверьте смысл перед отправкой.',
   events:'Восемь вымышленных заказов для 64 бит. Важны связи между человеком, городом и покупкой. Сами заказы можно переставлять.',
   edit:'По предложению в строке. Задайте равнозначные варианты в скобках, например [ребята|дети]. Каждая пара даёт один выбор. Нужен запас вариантов для проверки.',
   picnic:'Сопоставьте животных и детали сцены на пикнике. Данные записаны в связях между ними. Задание на английском.',
@@ -13,7 +14,7 @@ const definitions={
   pump:'Условный пример расхода воды. Время и расход определяют объём, числа зависят от сообщения.',
   heater:'Условный пример расхода электроэнергии. Подбираем согласованные числа для мощности, времени и энергии.'
 };
-const wideProfiles=['events','edit','picnic','concert'];
+const wideProfiles=['prose','events','edit','picnic','concert'];
 const capacity=()=>wideProfiles.includes($('profile').value)?64:16;
 const byteWidth=(format,value,max)=>{
   if(format==='only')return 0;
@@ -62,56 +63,167 @@ $('event-form').onsubmit=async e=>{
   finally{btn.disabled=false;}
 };
 
-let examples,writing=0;
-const drafts={};
+let examples,writing=0,spaceRun=0,spaceTimer,spaceController;
+const drafts={}, messageDrafts={};
+const proseMode=()=>$('profile').value==='prose';
+function buildLabel(){
+  return !proseMode()?'Создать текст':$('data-format').value==='only'?'Поставить метку':'Скрыть в тексте';
+}
 function noOutput(){
   $('studio-ms').textContent='';
   const blank=el('div','empty');
-  blank.append(icon('scan',36),el('strong','','Здесь появится текст'),el('p','','После записи детектор прочтёт текст заново и сверит все биты.'));
+  blank.append(icon('scan',36),el('strong','','Здесь появится текст'),
+    el('p','',proseMode()?'Вы сможете сравнить правки и проверить сообщение по готовому тексту.':'После записи детектор прочтёт текст заново и сверит все биты.'));
   $('output').replaceChildren(blank);
 }
+function specForStudio(){
+  const profile=$('profile').value,format=$('data-format').value;
+  return {profile,format,lang:proseMode()?'ru':$('language').value,demo:!proseMode()&&$('demo-key').checked,
+    value:format==='only'?'':$('data-value').value,source:$('input-source').hidden?'':$('studio-source').value};
+}
+function refreshStudio(){
+  const max=capacity(),format=$('data-format').value;
+  $('value-row').hidden=format==='only';
+  meter('data',max,format);
+  if(!$('build').disabled)$('build').textContent=buildLabel();
+  if(proseMode()&&format!=='only'){
+    const field=$('data-value'),v=field.value;
+    field.placeholder={utf8:'Короткое сообщение',decimal:'Например, 42',hex:'Например, 2A',binary:'Например, 00101010'}[format];
+    let bits=byteWidth(format,v,max);
+    if(format==='decimal'&&/^[0-9]+$/.test(v))bits=8*Math.max(1,Math.ceil(BigInt(v).toString(2).length/8));
+    $('data-meter').textContent=v?bits+' бит'+(format==='utf8'?' · UTF-8':'')+(bits>64?' · максимум 64 бита':''):'';
+    $('data-meter').classList.toggle('over',bits>64);
+  }
+  message('studio-alert');
+  const id=++spaceRun,info=$('space-note'),actions=$('space-actions');
+  clearTimeout(spaceTimer);spaceController?.abort();
+  actions.hidden=info.hidden=true;actions.replaceChildren();
+  if(!proseMode()||!$('studio-source').value.trim())return;
+  spaceTimer=setTimeout(async()=>{
+    const spec=specForStudio();
+    spaceController=new AbortController();
+    try{
+      const data=await request('capacity',spec,spaceController.signal);
+      if(id!==spaceRun)return;
+      const sizes=[];
+      if(spec.format==='utf8'){
+        if(data.latin)sizes.push('до '+data.latin+' букв a–z');
+        if(data.russian)sizes.push('до '+data.russian+' букв а–я, включая ё');
+      }
+      if(!sizes.length&&data.max_bytes&&spec.format!=='only')sizes.push('до '+data.max_bytes*8+' бит');
+      const note=data.fits?'Сообщение помещается.':data.note;
+      const text=spec.format==='only'&&data.marker?'Можно поставить метку.':note;
+      info.textContent=[text,sizes.length?'Можно передать '+sizes.join(' или ')+'.':''].filter(Boolean).join(' ');
+      info.hidden=!info.textContent;
+      info.classList.toggle('fits',!!data.fits);
+      if(data.fits===false&&data.marker&&spec.format!=='only'){
+        actions.append(button('Поставить только метку',null,'link',()=>setStudioMessage('only','')));
+      }
+      if(data.fits===false){
+        actions.append(button('Указать свои варианты фраз',null,'link',()=>{
+          drafts.edit=spec.source;
+          selectProfile('edit');
+          $('studio-source').focus();
+        }));
+      }
+      actions.hidden=!actions.childNodes.length;
+    }catch(err){
+      if(err.name==='AbortError'||id!==spaceRun)return;
+      info.textContent=human(err);info.classList.remove('fits');info.hidden=false;
+    }
+  },300);
+}
+function setStudioMessage(format,value){
+  const field=$('data-value'),prev=field.dataset.format;
+  if(prev&&prev!=='only')messageDrafts[prev]=field.value;
+  $('data-format').value=format;
+  field.dataset.format=format;field.value=value;
+  refreshStudio();
+}
 async function fillSource(profile,force=false){
-  if(!['order','edit'].includes(profile))return;
-  if(!force&&Object.hasOwn(drafts,profile)){$('studio-source').value=drafts[profile];return;}
-  $('studio-source').value='';
+  if(!['order','edit','prose'].includes(profile))return;
+  if(!force){
+    $('studio-source').value=drafts[profile]??'';
+    if(profile==='prose'||Object.hasOwn(drafts,profile))return;
+  }
+  const old=$('studio-source').value;
   try{
     examples??=await request('studio-examples');
-    if($('profile').value===profile&&!$('studio-source').value)
-      $('studio-source').value=drafts[profile]=examples[profile];
+    if($('profile').value!==profile||$('studio-source').value!==old)return;
+    $('studio-source').value=drafts[profile]=examples[profile];
+    if(profile==='prose'&&$('data-format').value==='utf8'&&!$('data-value').value)
+      setStudioMessage('utf8','ok');
+    else refreshStudio();
   }catch(e){message('studio-alert',human(e));}
 }
 function selectProfile(profile){
-  if(!Object.hasOwn(definitions,profile))return;
-  $('profile').value=profile;
+  if(!Object.hasOwn(definitions,profile))profile='prose';
+  const prev=$('profile').dataset.selected;
+  if(prev&&prev!==profile&&!$('input-source').hidden)drafts[prev]=$('studio-source').value;
+  $('profile').value=profile;$('profile').dataset.selected=profile;
   const lang=$('language'),game=['picnic','concert'].includes(profile);
-  const prevMax=Number($('profile').dataset.capacity||64);
-  const max=capacity();
-  $('profile').dataset.capacity=max;
   $('profile-note').textContent=definitions[profile];
   if(game)lang.value='en';
   else if(lang.disabled||(lang.value==='de'&&profile!=='daylight'))lang.value='ru';
   lang.disabled=game;
   lang.querySelector('[value=de]').disabled=profile!=='daylight';
   lang.querySelector('[value=de]').hidden=profile!=='daylight';
-  $('input-source').hidden=!['order','edit'].includes(profile);
+  $('input-source').hidden=!['order','edit','prose'].includes(profile);
+  $('language-row').hidden=$('demo-row').hidden=proseMode();
+  $('language-row').parentElement.classList.toggle('one',proseMode());
+  $('studio-source').placeholder=proseMode()?'Вставьте абзац или несколько абзацев на русском…':
+    profile==='order'?'По одному независимому пункту в строке':'Например, [город|посёлок]';
+  if(!proseMode()&&$('data-format').value!=='only'&&
+    (!$('data-value').value||$('data-value').dataset.sample===$('data-value').value)){
+    const demo=exampleValue($('data-format').value,capacity());
+    $('data-value').value=$('data-value').dataset.sample=demo;
+  }else if(proseMode()&&$('data-value').dataset.sample===$('data-value').value)$('data-value').value='';
+  if(!prev||prev!==profile){writing++;noOutput();}
   fillSource(profile);
-  message('studio-alert');
-  if(prevMax!==max)changeFormat('data',max);
-  meter('data',max,$('data-format').value);
+  refreshStudio();
 }
 $('profile').onchange=()=>selectProfile($('profile').value);
 $('data-format').onchange=()=>{
-  $('value-row').hidden=$('data-format').value==='only';changeFormat('data',capacity());
+  const format=$('data-format').value;
+  setStudioMessage(format,messageDrafts[format]??(proseMode()?'':exampleValue(format,capacity())));
 };
-$('data-value').oninput=()=>meter('data',capacity(),$('data-format').value);
-$('studio-source').oninput=()=>{drafts[$('profile').value]=$('studio-source').value;};
+$('data-value').oninput=()=>{delete $('data-value').dataset.sample;refreshStudio();};
+function isParagraph(){
+  const s=$('studio-source').value.trim();
+  const lines=s.split(/\n+/).filter(line=>line.trim());
+  return $('profile').value==='order'&&hasCyrillic(s)&&lines.length<5&&
+    !/^\s*(?:[-*•]|\d+[.)])\s+/m.test(s)&&(lines.length===1?s.split(/\s+/).length>=8:
+      lines.some(line=>line.trim().split(/\s+/).length>=14));
+}
+function useParagraph(){
+  drafts.prose=$('studio-source').value;
+  delete $('data-value').dataset.sample;
+  selectProfile('prose');
+  notice('Распознан абзац. Сохраним порядок предложений.');
+}
+$('studio-source').oninput=e=>{
+  drafts[$('profile').value]=$('studio-source').value;
+  if(isParagraph()&&(e.inputType!=='insertText'||(e.data?.length??0)>1))useParagraph();else refreshStudio();
+};
 $('fill-source').onclick=()=>fillSource($('profile').value,true);
+function addChanges(out){
+  $('output').append(el('p','small',out.protected?
+    'Можно заменить одну из найденных фраз её допустимым вариантом, если остальные позиции сохранятся.':
+    'Повторный ввод тех же слов подходит. Изменение формулировок может стереть сообщение.'));
+  if(!out.changes?.length)return;
+  const detail=el('details','rewrite-list');
+  detail.append(el('summary','','Посмотреть правки · '+out.changes.length));
+  for(const item of out.changes){
+    const row=el('div');
+    row.append(el('del','',item.from),' → ',el('ins','',item.to));
+    detail.append(row);
+  }
+  $('output').append(detail);
+}
 $('builder').onsubmit=async e=>{
-  e.preventDefault();message('studio-alert');const run=++writing;
-  const format=$('data-format').value,profile=$('profile').value;
-  const spec={profile,format,lang:$('language').value,demo:$('demo-key').checked,
-    value:format==='only'?'':$('data-value').value,source:$('input-source').hidden?'':$('studio-source').value};
-  const label=$('profile').selectedOptions[0].textContent;
+  e.preventDefault();message('studio-alert');
+  if(isParagraph()){useParagraph();return;}
+  const run=++writing,spec=specForStudio(),label=$('profile').selectedOptions[0].textContent;
   $('build').disabled=true;$('build').textContent='Создаём и проверяем…';
   noOutput();
   try{
@@ -125,14 +237,16 @@ $('builder').onsubmit=async e=>{
       button('Копировать','copy','copy',()=>copyText(out.text)));
     $('output').replaceChildren(el('div','small',label+' · '+(spec.demo?'ключ 2039':'локальный ключ')),ok,actions,
       el('div','output-text',out.text));
+    if(out.channel==='prose')addChanges(out);
     if(matchMedia('(max-width:850px)').matches)$('generated').scrollIntoView({block:'start',behavior:'smooth'});
-  }catch(err){message('studio-alert',human(err));}
-  finally{$('build').disabled=false;$('build').textContent='Создать текст';}
+  }catch(err){if(run===writing)message('studio-alert',human(err));}
+  finally{$('build').disabled=false;$('build').textContent=buildLabel();}
 };
+
 
 const ruleNames={examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
   game:'Игра с животными',daylight:'Световой день',events:'Вымышленные заказы',order:'Порядок строк',
-  editorial:'Выбор фраз',prose:'Свободный ответ',rim:'Границы слов · S36',s32:'Присутствие · S32',heads:'Начала слов · S38',local:'Фрагменты · P8d'};
+  editorial:'Выбор фраз',prose:'Свой текст',rim:'Границы слов · S36',s32:'Присутствие · S32',heads:'Начала слов · S38',local:'Фрагменты · P8d'};
 function extendedResult(out,body,payload,metric,explain){
   if(out.detected){
     if(out.profile==='s32')explain('Подтверждено присутствие метки. Данные в этом режиме не проверяются.');
@@ -148,6 +262,10 @@ function extendedResult(out,body,payload,metric,explain){
     }else explain('Метка без дополнительного сообщения.');
   }else if(out.reason==='conflict')explain('Проверки дали разные значения. Чтение отменено.');
   else explain('Данных для уверенного чтения не хватило. Проверьте режим и ключ. Правки могут ослабить сигнал.');
+  if(out.channel==='prose'&&out.detected){
+    explain(out.corrected?'Код исправил одну замену среди распознанных вариантов.':
+      out.protected?'Предусмотрено исправление одного выбора при сохранении набора формулировок.':'Изменения фраз могут стереть данные.');
+  }
   if(out.channel==='events')metric('Записей',out.count);
   if(out.channel==='experiment')metric('Слов',out.count);
   const rules=out.rules?.map(k=>ruleNames[k]||k).join(', ');
@@ -201,6 +319,7 @@ function readerSettings(kind){
   const notes={
     auto:'Авто делит общий порог 1% между проверками. Если знаете способ записи, выберите его заранее.',
     events:'Заказы и связи между ними. Фиксированный порог 0,1%.',
+    prose:'Проверяем выбор слов и порядок слов внутри предложений. Порог 0,1%.',
     demo:'Публичный ключ 2039 для повторения опыта из отчёта.',
     studio:'Проверяем задания на локальном ключе, включая свои варианты фраз и порядок строк.',
     payloads:'Qwen3 4B · 12 вопросов, 4 режима. Детектор получает текст и открытый ключ опыта. В ответах возможны фактические ошибки.',
@@ -209,8 +328,8 @@ function readerSettings(kind){
   };
   $('read-note').textContent=notes[kind]||'';$('read-note').hidden=!notes[kind];
   $('archive-options').hidden=!['archive','payloads'].includes(kind);$('paper-options').hidden=kind!=='paper';
-  $('threshold').value=['paper','studio','events','demo'].includes(kind)?'0.001':'0.01';
-  $('threshold').disabled=['auto','events'].includes(kind);
+  $('threshold').value=['paper','studio','events','demo','prose'].includes(kind)?'0.001':'0.01';
+  $('threshold').disabled=['auto','events','prose'].includes(kind);
 }
 function inspectionRequest(text){
   const kind=$('check-kind').value, q={text,kind};
@@ -337,7 +456,8 @@ $('photo').onchange=async()=>{
 
 noOutput();checkKind('auto');empty();updateInspector();
 const params=new URLSearchParams(location.search);
-selectProfile(params.get('profile')||'events');changeFormat('event',64);changeFormat('data',capacity());
+$('data-value').dataset.format='utf8';
+selectProfile(params.get('profile')||'prose');changeFormat('event',64);
 if(location.pathname==='/chat'&&params.get('study')==='events')setMode('events');
 if(location.pathname==='/detector'){
   const load={list:()=>loadExample(true),64:load64,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};

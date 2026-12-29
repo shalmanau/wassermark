@@ -83,10 +83,11 @@ def test_public_example_requires_explicit_demo_reader(tools, profile, monkeypatc
     assert not tools.public.mock_calls and not tools.archive.mock_calls
 
 
-def _route(*, experimental=None, conflict=False):
+def _route(*, experimental=None, conflict=False, prose_cost=0.):
     """Supply controlled scores to the actual automatic decision rule."""
     tools = LiveTools.__new__(LiveTools)
     tools.events = SimpleNamespace(matches=lambda _: False)
+    tools.paragraph = SimpleNamespace(cost=lambda _: prose_cost, detect=lambda _: dict(detected=False))
     trial = dict(detected=False, channel="studio", cost=.0006,
                  reason="conflict" if conflict else "outside")
     tools.studio = SimpleNamespace(matches=lambda _: False, structural=lambda _: trial)
@@ -115,6 +116,12 @@ def test_missed_structural_and_editor_tests_are_charged_before_split():
     assert out["alpha"] == pytest.approx(remaining / 2)
     assert levels == pytest.approx(dict(rim=remaining/4, heads=remaining/8, local=remaining/8))
     assert out["alpha"] + sum(levels.values()) + .0006 + EDIT_ALPHA == pytest.approx(.01)
+
+
+def test_missed_paragraph_is_also_charged_before_split():
+    out, levels = _route(prose_cost=.001)
+    assert not out["detected"]
+    assert out["alpha"] + sum(levels.values()) + .0016 + EDIT_ALPHA == pytest.approx(.01)
 
 
 def test_structure_conflict_stops_before_other_readers():

@@ -124,11 +124,12 @@
 </section>
 </main>
 <main class="detector" id="encode" hidden>
-<div class="det-title"><h1>Скрыть данные</h1><p>Выберите, в каком тексте передать сообщение. До 8 байтов в обычных словах.</p></div>
+<div class="det-title"><h1>Скрыть данные</h1><p>Вставьте текст и укажите сообщение или выберите «Только метка».</p></div>
 <div class="det-grid">
 <form id="builder" class="input-panel stack" autocomplete="off">
 <div><label for="profile" class="label">Способ</label>
 <select id="profile">
+<option value="prose">Свой текст</option>
 <optgroup label="До 64 бит">
 <option value="events">Вымышленные заказы</option>
 <option value="edit">Свои варианты фраз</option>
@@ -136,7 +137,7 @@
 <option value="concert">Игра «Концерт» · EN</option>
 </optgroup>
 <optgroup label="До 16 бит">
-<option value="order">Свободный порядок строк</option>
+<option value="order">Список · переставить независимые пункты</option>
 <option value="grammar">Упражнение по грамматике</option>
 <option value="story">Таблица заказов</option>
 <option value="daylight">Световой день в городах</option>
@@ -148,13 +149,15 @@
 <div class="inline-pair">
 <div><label class="label" for="data-format">Что скрыть</label>
 <select id="data-format"><option value="utf8">Текст</option><option value="decimal">Число</option><option value="hex">HEX</option><option value="binary">Биты</option><option value="only">Только метка</option></select></div>
-<div><label class="label" for="language">Язык текста</label>
+<div id="language-row"><label class="label" for="language">Язык текста</label>
 <select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option></select></div>
 </div>
-<div id="value-row"><label class="label" for="data-value">Сообщение</label><input id="data-value" value="парк" spellcheck="false" maxlength="128"><p class="small" id="data-meter" aria-live="polite"></p></div>
+<div id="value-row"><label class="label" for="data-value">Сообщение</label><input id="data-value" value="" spellcheck="false" maxlength="128"><p class="small" id="data-meter" aria-live="polite"></p></div>
 <div id="input-source" hidden><div class="panel-top"><label for="studio-source">Исходный текст</label><button class="link" id="fill-source" type="button">Загрузить пример</button></div>
-<textarea id="studio-source" rows="9" maxlength="24000" spellcheck="false"></textarea></div>
-<label class="check-line"><input id="demo-key" type="checkbox"> Публичный ключ из отчёта · 2039</label>
+<textarea id="studio-source" rows="9" maxlength="24000" spellcheck="false" placeholder="Вставьте текст на русском языке…"></textarea>
+<p class="small" id="space-note" hidden aria-live="polite"></p>
+<div id="space-actions" class="wrapping" hidden></div></div>
+<label class="check-line" id="demo-row"><input id="demo-key" type="checkbox"> Публичный ключ из отчёта · 2039</label>
 <button class="primary" id="build" type="submit">Создать текст</button>
 <p id="studio-alert" role="alert" hidden></p>
 </form>
@@ -164,6 +167,7 @@
 </section>
 </div>
 <details class="faq"><summary>Что можно передать в 64 битах?</summary>
+<p>Вместимость своего текста зависит от того, сколько в нём можно поменять формулировок. Для готовых учебных заданий она указана в меню «Способ».</p>
 <p>В 8 байтах помещаются 4 русские буквы, 8 латинских букв ASCII или целое число от 0 до 18446744073709551615. Для точной передачи начальных нулей используйте HEX или биты. Запись идёт целыми байтами.</p>
 <p>Это стеганография. Любой, у кого есть доступ к этому детектору, может прочесть данные. Не передавайте пароли и личную информацию. <a href="/how.html">О методах и ограничениях</a></p></details>
 </main>
@@ -177,7 +181,7 @@
 <option value="auto">Авто · локальный ключ</option>
 <optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
 <option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
-<optgroup label="Скрыть данные"><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
+<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
 <optgroup label="Опыты"><option value="archive">Архив · только метка</option><option value="payloads">Архив · 8 и 16 бит</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
 </select>
 <select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>
