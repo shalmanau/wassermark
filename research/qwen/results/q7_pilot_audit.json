@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "fast": {
+      "0": 4,
+      "1": 2,
+      "2": 18,
+      "u": 0
+    },
+    "ar": {
+      "0": 2,
+      "1": 2,
+      "2": 20,
+      "u": 0
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 2,
+      "reason": "Верно указан основной материал морского мусора.",
+      "model": "fast",
+      "source": "sciq/train/5365",
+      "completion_sha256": "4ec895302c808060543f93d1030c3208126c7d7743d59ea1b3e8cdb2caf93e78"
+    },
+    {
+      "id": 2,
+      "score": 2,
+      "reason": "Вычитается доля растворённого вещества.",
+      "model": "fast",
+      "source": "sciq/train/3937",
+      "completion_sha256": "b2984be6ec19ac5bc592da532e87071d14eb652f7a973d6e3d4390e564cdd8b2"
+    },
+    {
+      "id": 3,
+      "score": 2,
+      "reason": "Правильный уровень и объяснение смешанным рационом.",
+      "model": "ar",
+      "source": "sciq/train/7532",
+      "completion_sha256": "b3c28ebfce909c044711dafefc07aaebb1fd41473797089307a456ade60c7388"
+    },
+    {
+      "id": 4,
+      "score": 2,
+      "reason": "Верное название энергии, переданной из-за разности температур.",
+      "model": "ar",
+      "source": "sciq/train/11473",
+      "completion_sha256": "f23aed672881155057142ed3967ef8d55e66da81a86793c9caab0c15ed2c30ac"
+    },
+    {
+      "id": 5,
+      "score": 2,
+      "reason": "Оба типа коры названы.",
+      "model": "ar",
+      "source": "sciq/train/3069",
+      "completion_sha256": "1784785fee607eb4f9eb921fb47dca5b2048562df4f7919af3732616f9dbbf87"
+    },
+    {
+      "id": 6,
+      "score": 2,
+      "reason": "Названо растворённое вещество.",
+      "model": "ar",
+      "source": "sciq/train/3937",
+      "completion_sha256": "b2984be6ec19ac5bc592da532e87071d14eb652f7a973d6e3d4390e564cdd8b2"
+    },
+    {
+      "id": 7,
+      "score": 2,
+      "reason": "Указана нужная стадия и зависимость от дальнейшей эволюции, отмечено исчерпание топлива.",
+      "model": "ar",
+      "source": "sciq/train/7806",
+      "completion_sha256": "19ef261f9654f708f33fb79879a9aac789f0a5a8f01246a29cf5ef1b487980b7"
+    },
+    {
+      "id": 8,
+      "score": 2,
+      "reason": "Указан нужный парный орган.",
+      "model": "ar",
+      "source": "sciq/train/10151",
+      "completion_sha256": "027afc7e0d1c41e0b8ef4c0009af568ee424cb395fff4e6f5997c9bc3d22d4b3"
+    },
+    {
+      "id": 9,
+      "score": 1,
+      "reason": "Самостоятельный синтез верен, фотосинтез представлен как общий механизм всех автотрофов.",
+      "model": "fast",
+      "source": "sciq/train/3559",
+      "completion_sha256": "d804f91e74d08f7b2b9efc1c27962ca122cc523de6b15600952d477a37cc8c21"
+    },
+    {
+      "id": 10,
+      "score": 2,
+      "reason": "Верно указано облако вокруг ядра.",
+      "model": "ar",
+      "source": "sciq/train/10881",
+      "completion_sha256": "e0e7cf0986fef70d23e04a5a182d72dade395fb370380a78c5d28f164d0e0837"
+    },
+    {
+      "id": 11,
+      "score": 2,
+      "reason": "Названы химические связи.",
+      "model": "ar",
+      "source": "sciq/train/1623",
+      "completion_sha256": "9e8084c0272073c49826b0d5871c3db2ed31041c2787c44936719e388ae45713"
+    },
+    {
+      "id": 12,
+      "score": 0,
+      "reason": "Описана роль экспрессии, определяющий мутационный эффект отсутствует.",
+      "model": "fast",
+      "source": "sciq/train/3474",
+      "completion_sha256": "40ca6f13a8f896ed6471945839fab9dc4abe8f321ff80261e10a0adf22c8e769"
+    },
+    {
+      "id": 13,
+      "score": 2,
+      "reason": "Верно названы почки.",
+      "model": "fast",
+      "source": "sciq/train/10151",
+      "completion_sha256": "064f06b40910803d0fd34732ddb27db1cba2beaea4f4b61d5560ab79d51cbeaa"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "reason": "Верно назван тип связи между атомами.",
+      "model": "fast",
+      "source": "sciq/train/1623",
+      "completion_sha256": "955b3fb2d2cd080907f2e2c908e46e252e0fa6f792805545ed14fe9e7428e982"
+    },
+    {
+      "id": 15,
+      "score": 2,
+      "reason": "Указан углекислый газ.",
+      "model": "ar",
+      "source": "sciq/train/10204",
+      "completion_sha256": "67c176fec62013d2cd59af157253a2f4efbbf2e63822eec45a6d000b6ca1115a"
+    },
+    {
+      "id": 16,
+      "score": 0,
+      "reason": "Перепутаны направление торможения и состояние боковых почек.",
+      "model": "fast",
+      "source": "sciq/train/8425",
+      "completion_sha256": "a4ffa2eeaae9004eba8902dbbcf27e672a6f07ed69f88e1ba69db251c864538d"
+    },
+    {
+      "id": 17,
+      "score": 2,
+      "reason": "Правильно назван фермент.",
+      "model": "ar",
+      "source": "sciq/train/5919",
+      "completion_sha256": "0a325492e6fb6f9aa8f6aacc830dfb687895c773538fb2fe4d339668b8f88990"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "reason": "Названы однопроходные.",
+      "model": "fast",
+      "source": "sciq/train/10642",
+      "completion_sha256": "4697a7ec0193a420cec87d61956ba4788090fbf0ca391389c3053a243abc0504"
+    },
+    {
+      "id": 19,
+      "score": 2,
+      "reason": "Верный термин и уместные примеры.",
+      "model": "fast",
+      "source": "sciq/train/1799",
+      "completion_sha256": "f862815cbb070027beca1c2e27647fff8535a2247d5cdb4cf743db94d9c94bff"
+    },
+    {
+      "id": 20,
+      "score": 2,
+      "reason": "Дано принятое название группы.",
+      "model": "ar",
+      "source": "sciq/train/10642",
+      "completion_sha256": "4697a7ec0193a420cec87d61956ba4788090fbf0ca391389c3053a243abc0504"
+    },
+    {
+      "id": 21,
+      "score": 0,
+      "reason": "Бактерии вместо более многочисленных вирусных частиц.",
+      "model": "fast",
+      "source": "sciq/train/7457",
+      "completion_sha256": "23d6f10820ab56ceb9fe51c6d5bd5df91c8e5fcf29feebcf5686f1c92a7d2224"
+    },
+    {
+      "id": 22,
+      "score": 0,
+      "reason": "Материнская регуляция не отвечает на вопрос о характере мутации.",
+      "model": "ar",
+      "source": "sciq/train/3474",
+      "completion_sha256": "212668c734caaf38074d726949d5770880706c98d6d8fc90dfc68cc80c731373"
+    },
+    {
+      "id": 23,
+      "score": 0,
+      "reason": "Неверная группа биологических объектов.",
+      "model": "ar",
+      "source": "sciq/train/7457",
+      "completion_sha256": "6eb9930e3180eb4db98e11908e3156fefcad32f15a7394b6933399901ba000fb"
+    },
+    {
+      "id": 24,
+      "score": 2,
+      "reason": "Правильное название медиатора.",
+      "model": "ar",
+      "source": "sciq/train/2454",
+      "completion_sha256": "6ce4653a32b904f044e8f8312ad57f40beda8fd3ad3123e7bdfdb7d1100b5ed1"
+    },
+    {
+      "id": 25,
+      "score": 2,
+      "reason": "Ответ и первое объяснение закончены, осталось одно лишнее слово следующей фразы.",
+      "model": "fast",
+      "source": "sciq/train/7532",
+      "completion_sha256": "0b44dbb2daa860559f2ef6bd9daee37eb1d6c6916cc8d02dae63145b553ead52"
+    },
+    {
+      "id": 26,
+      "score": 2,
+      "reason": "Второй продукт распада указан верно.",
+      "model": "fast",
+      "source": "sciq/train/11622",
+      "completion_sha256": "9f0afe8385e2b81e045d7397f6bba0096ac90fa752ff069e9f40c3fae0330c87"
+    },
+    {
+      "id": 27,
+      "score": 2,
+      "reason": "Правильно названо заболевание и описана возможность распространения.",
+      "model": "fast",
+      "source": "sciq/train/3861",
+      "completion_sha256": "e64d0b822fe3fc34672d29d04f5d8afb7cb33b0aacba47552edf18ee0827ad5d"
+    },
+    {
+      "id": 28,
+      "score": 2,
+      "reason": "Указан нужный газ и дано пояснение.",
+      "model": "fast",
+      "source": "sciq/train/10204",
+      "completion_sha256": "0cf0cb138a0345ba6fd6395d498bb0e38b3a779350c3ffcd157a2982419317be"
+    },
+    {
+      "id": 29,
+      "score": 2,
+      "reason": "Самостоятельный синтез и уместный пример, без утверждения исключительности.",
+      "model": "ar",
+      "source": "sciq/train/3559",
+      "completion_sha256": "89bce4979d86215c9b5b7fa07fc7538e1bfd2327337ee4d2a04609285620bd66"
+    },
+    {
+      "id": 30,
+      "score": 2,
+      "reason": "Амплитуда названа верно.",
+      "model": "fast",
+      "source": "sciq/train/2934",
+      "completion_sha256": "ce7cad6ca997a1fe94b8a2d315eacbd3ede431fd29d64426001dc2402e7cf65b"
+    },
+    {
+      "id": 31,
+      "score": 2,
+      "reason": "Верно указан медиатор.",
+      "model": "fast",
+      "source": "sciq/train/2454",
+      "completion_sha256": "6ce4653a32b904f044e8f8312ad57f40beda8fd3ad3123e7bdfdb7d1100b5ed1"
+    },
+    {
+      "id": 32,
+      "score": 2,
+      "reason": "Оба типа коры уже названы, дополнительный пример оборван.",
+      "model": "fast",
+      "source": "sciq/train/3069",
+      "completion_sha256": "339191ec86271dfb5538bfcbf699d6f9c5cf6568d3e962dacb50f420e0776d91"
+    },
+    {
+      "id": 33,
+      "score": 2,
+      "reason": "Верный второй тип волн.",
+      "model": "ar",
+      "source": "sciq/train/8739",
+      "completion_sha256": "328c3ae1f0a5be63d550cab037d05b2494bfb2207dc618a48e7817893acdd16f"
+    },
+    {
+      "id": 34,
+      "score": 2,
+      "reason": "Дан точный термин и пояснение.",
+      "model": "fast",
+      "source": "sciq/train/1079",
+      "completion_sha256": "8ba844f5ad63059154de45865f73ef03843ef5a40fcb932479acc72079eb047e"
+    },
+    {
+      "id": 35,
+      "score": 2,
+      "reason": "Верно назван пластик.",
+      "model": "ar",
+      "source": "sciq/train/5365",
+      "completion_sha256": "4ec895302c808060543f93d1030c3208126c7d7743d59ea1b3e8cdb2caf93e78"
+    },
+    {
+      "id": 36,
+      "score": 2,
+      "reason": "Правильное свойство волн.",
+      "model": "ar",
+      "source": "sciq/train/2934",
+      "completion_sha256": "cdf994ee8f97929c9046d8ce4c8d7584817f8f42259ca6002b897571ed5205e1"
+    },
+    {
+      "id": 37,
+      "score": 1,
+      "reason": "Снятие доминирования объясняет рост, но состояние торможения рядом с верхушкой не названо.",
+      "model": "ar",
+      "source": "sciq/train/8425",
+      "completion_sha256": "14832af3daacad0d16afb46a727c6cd453da82b654a116aac28a006fe63d3838"
+    },
+    {
+      "id": 38,
+      "score": 2,
+      "reason": "Указаны поперечные волны.",
+      "model": "fast",
+      "source": "sciq/train/8739",
+      "completion_sha256": "328c3ae1f0a5be63d550cab037d05b2494bfb2207dc618a48e7817893acdd16f"
+    },
+    {
+      "id": 39,
+      "score": 2,
+      "reason": "Приведено верное название.",
+      "model": "fast",
+      "source": "sciq/train/5919",
+      "completion_sha256": "cb75c72f1763c38c3a8f66393ee97fe95a9012053c7eb25ab322d7b1f39ba450"
+    },
+    {
+      "id": 40,
+      "score": 2,
+      "reason": "Эксперимент и проверка предсказаний изложены верно.",
+      "model": "ar",
+      "source": "sciq/train/9568",
+      "completion_sha256": "d35edb428ededf0cfb2ec7a77f47427ce5effa4594e05b7c22e1ada3a53a322f"
+    },
+    {
+      "id": 41,
+      "score": 2,
+      "reason": "Облако описано вокруг ядра.",
+      "model": "fast",
+      "source": "sciq/train/10881",
+      "completion_sha256": "f3f617b5ac640eec3073946ff61ff26ebc672e088ae651f5a41487f151c5451d"
+    },
+    {
+      "id": 42,
+      "score": 2,
+      "reason": "Названа вода.",
+      "model": "ar",
+      "source": "sciq/train/11622",
+      "completion_sha256": "9f0afe8385e2b81e045d7397f6bba0096ac90fa752ff069e9f40c3fae0330c87"
+    },
+    {
+      "id": 43,
+      "score": 2,
+      "reason": "Название тепловой передачи принятое.",
+      "model": "fast",
+      "source": "sciq/train/11473",
+      "completion_sha256": "f23aed672881155057142ed3967ef8d55e66da81a86793c9caab0c15ed2c30ac"
+    },
+    {
+      "id": 44,
+      "score": 1,
+      "reason": "Указан весь скелет, пропущено точное название требуемой структуры.",
+      "model": "ar",
+      "source": "sciq/train/1079",
+      "completion_sha256": "e58ed2d73c0a41900fa2af4d0dd87bd8387c5318e71f39a44b29232ca447e242"
+    },
+    {
+      "id": 45,
+      "score": 2,
+      "reason": "Указано раковое заболевание.",
+      "model": "ar",
+      "source": "sciq/train/3861",
+      "completion_sha256": "42b56a030743a7fd0fccfd98926038a6b2acbce7cd186192a7bd771a2dcc3518"
+    },
+    {
+      "id": 46,
+      "score": 2,
+      "reason": "Указано опыление и нужный термин.",
+      "model": "ar",
+      "source": "sciq/train/1799",
+      "completion_sha256": "e577a0d17a52b1508e40e44545c727f44f13e041238914b82a6fa9c5243e7dc1"
+    },
+    {
+      "id": 47,
+      "score": 1,
+      "reason": "Опыт только проектируется, сравнение результата с предсказанием оборвалось.",
+      "model": "fast",
+      "source": "sciq/train/9568",
+      "completion_sha256": "68e13a6b4b3fdb86b1cf565a4653b759833846c24e80f93a0baaf14bfa2f9854"
+    },
+    {
+      "id": 48,
+      "score": 0,
+      "reason": "Окончание главной последовательности ошибочно принято за окончание термоядерных реакций.",
+      "model": "fast",
+      "source": "sciq/train/7806",
+      "completion_sha256": "81c895f510dab64dba2ef08f035c60fa4ca54082f00f86ed112ddfa8e20617dc"
+    }
+  ]
+}
