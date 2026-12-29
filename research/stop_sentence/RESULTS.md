@@ -57,3 +57,21 @@ python -m pytest -q tests/test_stop_sentence.py
 ~~~
 
 Файл results.json хранит длину сохранённого префикса в символах Python, число исключённых слов, оценки и p до и после для всех 48 входов. Воспроизведение по цифрам прежней разметки не заменяет нового слепого аудита людьми.
+
+### Повтор из чистой копии
+
+Проверено на ревизии c18778c4aa2a412e6cde04b56f9604f7aa525841. В пустой каталог распакованы только перечисленные ниже отслеживаемые файлы. Использованы то же окружение Python и проверенный токенизатор Qwen3. Все 12 пакетов и 3 рубрики побайтово совпали с входами, переданными на слепое чтение. Восстановленный results.json имеет SHA-256 d68fc3d3b65f90810790e10a8f9e5da6cc0a6152ceac8509b054dfbb7c6925e0, как в репозитории. Четыре теста прошли. Новая оценка людьми и повторный запуск генерации в эту проверку не входят.
+
+~~~bash
+archive=$(mktemp -d)
+export WM_TOKENIZER="$(realpath "$WM_TOKENIZER")"
+git archive c18778c src/wassermark research/stop_sentence research/word_boundary_en/workload.py research/word_boundary_en/BLIND.md research/word_boundary_en/answers.json research/word_boundary_en/results.json tests/test_stop_sentence.py pyproject.toml | tar -xf - -C "$archive"
+(
+  cd "$archive"
+  export PYTHONPATH="$archive/src:$archive"
+  python -m research.stop_sentence.blind "$archive/mask"
+  python -m research.stop_sentence.score --tokenizer "$WM_TOKENIZER" --out "$archive/replay.json"
+  cmp "$archive/replay.json" research/stop_sentence/results.json
+  python -m pytest -q tests/test_stop_sentence.py
+)
+~~~
