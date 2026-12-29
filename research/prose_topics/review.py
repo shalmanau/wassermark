@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import random
 
-from wassermark.prose_topics import topics, _occurrences, _fold
+from wassermark.prose_topics import _fold
+from .legacy import _occurrences, topics
 
 HERE = Path(__file__).parent
 RUBRIC = """# Проверка указателя

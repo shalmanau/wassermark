@@ -37,3 +37,20 @@ def test_yo_normalization_and_seen_forms():
     assert "саженец" not in words
     assert len(set(t.replace('ё','е') for t in words)) == len(words)
     assert len(words) <= 64
+
+
+def test_conservative_homographs_and_prepositions():
+    text = "Он позвал механика для ремонта старого аппарата. В качестве примера взяли телескоп."
+    assert {"механика", "старое", "качество"} <= set(topics(text, legacy=True))
+    current = set(topics(text))
+    assert {"аппарат", "ремонт", "телескоп"} <= current
+    assert {"механика", "старое", "качество"}.isdisjoint(current)
+    # This is not a blanket ban on a content noun outside the preposition.
+    assert "качество" in topics("Качество воды повысилось после очистки.")
+
+
+def test_no_fabricated_terms_on_ambiguity():
+    s = "С помощью друзей художник сделал эскиз. На протяжении года эскиз хранился у друга."
+    assert {"помощь", "протяжение"}.isdisjoint(topics(s))
+    assert "эскиз" in topics(s)
+    assert set(topics(s)) <= set(topics(s, legacy=True))

@@ -15,7 +15,8 @@ from time import process_time
 import unicodedata
 import zipfile
 
-from wassermark.prose_topics import topics, _occurrences, _fold
+from wassermark.prose_topics import _fold
+from .legacy import _occurrences, topics
 from .review import HERE, save
 
 FILES = {

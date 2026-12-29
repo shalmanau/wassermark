@@ -6,7 +6,8 @@ from math import log2, sqrt
 from unicodedata import normalize
 
 from wassermark.prose_topics import (_HIDE, _LETTERS, _TOKEN, _BOUNDARY,
-                                      _PROPER, _fold, _morph, _occurrences, topics)
+                                      _PROPER, _fold, _morph)
+from .legacy import _occurrences, topics
 
 
 def _forms(text):
