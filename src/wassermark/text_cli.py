@@ -1,4 +1,4 @@
-"""One text-only reader, eight writing profiles and a separate one-word audit. No model or network on read."""
+"""One text-only reader, nine writing profiles and a separate one-word audit. No model or network on read."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,7 @@ from .joint_reader import JointKey, FORMAT
 from .relation_reader import ThemedReader
 from .event_reader import UniversalKey, UniversalReader, FORMAT as EVENT_FORMAT
 from .daylight_reader import CautiousReader, DaylightKey, FORMAT as DAYLIGHT_FORMAT
+from .exercise_reader import CompleteExerciseReader, ExerciseKey, FORMAT as EXERCISE_FORMAT
 from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
@@ -70,10 +71,12 @@ def example(domain, lang, steps):
 
 def key_material(args):
     if args.key_file is None:
-        return DaylightKey.demo(args.demo_key)
+        return ExerciseKey.demo(args.demo_key)
     if args.key_file.stat().st_mode & 0o077:
         raise PermissionError("Keep the key file private (chmod 600)")
     raw = args.key_file.read_bytes()
+    if raw.startswith(EXERCISE_FORMAT):
+        return ExerciseKey.from_bytes(raw)
     if raw.startswith(DAYLIGHT_FORMAT):
         return DaylightKey.from_bytes(raw)
     if raw.startswith(EVENT_FORMAT):
@@ -116,9 +119,20 @@ def generate(args,key,reader,tok):
         facts = entities.select(key.entities,bits,value)
         text = entities.story(facts,args.lang)
         stage = "fictional orders"
+    elif args.action == "grammar":
+        if not isinstance(key, ExerciseKey):
+            raise ValueError("Grammar requires an R10 key. Keep the old file and generate a new one.")
+        rng = None
+        if args.key_file is None:
+            import numpy as np
+            rng = np.random.default_rng([634963, args.demo_key, bits, value or 0])
+        text = reader.grammar.write(bits,value,lang=args.lang,rng=rng)
+        if text is None:
+            raise ValueError("No compatible sentence for this key and payload. Nothing was marked.")
+        stage = "fictional grammar exercise"
     elif args.action == "daylight":
         if not isinstance(key, DaylightKey):
-            raise ValueError("Daylight requires an R9 key. Keep the old file and generate a new one.")
+            raise ValueError("Daylight requires an R9 or newer key. Keep the old file and generate a new one.")
         text = reader.cities.write(bits,value,lang=args.lang)
         stage = "daylight examples"
     elif args.action == "events":
@@ -174,6 +188,8 @@ def cli():
     gen.add_argument("path",type=Path)
     read = choices.add_parser("read",help="Inspect a file or standard input")
     audit = choices.add_parser("certify",help="Audit a P8d presence-only text for one word edit (S32)")
+    grammar = choices.add_parser("grammar",help="Write a fictional sentence for a grammar exercise, up to 2 bytes")
+    grammar.add_argument("--lang",choices=("ru","en"),default="ru")
     daylight = choices.add_parser("daylight",help="Illustrate seasons with four real places, up to 2 bytes")
     daylight.add_argument("--lang",choices=("ru","en","de"),default="ru")
     ex = choices.add_parser("example",help="Create an illustrative calculation")
@@ -186,7 +202,7 @@ def cli():
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
-    for cmd in (read,audit,ex,story,events,daylight,game,order,edit,chat):
+    for cmd in (read,audit,ex,story,events,daylight,grammar,game,order,edit,chat):
         key = cmd.add_mutually_exclusive_group(required=True)
         key.add_argument("--demo-key",type=int,help="Public study seed")
         key.add_argument("--key-file",type=Path)
@@ -216,12 +232,12 @@ def main(argv=None):
     try:
         if args.action == "keygen":
             with open(args.path,"xb",opener=lambda name,flags:os.open(name,flags,0o600)) as f:
-                f.write(DaylightKey.fresh().to_bytes())
+                f.write(ExerciseKey.fresh().to_bytes())
             return
         if args.tokenizer is None and args.action=="ask":
             args.tokenizer = args.models/"Qwen3-0.6B/tokenizer.json"
         key = key_material(args)
-        if args.tokenizer is None and (not isinstance(key,UniversalKey) or args.action not in ("events","read","game","story","daylight")):
+        if args.tokenizer is None and (not isinstance(key,UniversalKey) or args.action not in ("events","read","game","story","daylight","grammar")):
             raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
         tok = vocabulary(args.tokenizer) if args.tokenizer is not None else None
         if args.action == "certify":
@@ -237,7 +253,8 @@ def main(argv=None):
                                   worst=cert.worst,**asdict(cert),
                                   read_ms=round((time.perf_counter()-t)*1000,3))))
             return
-        factory = (CautiousReader if isinstance(key,DaylightKey) else
+        factory = (CompleteExerciseReader if isinstance(key,ExerciseKey) else
+                   CautiousReader if isinstance(key,DaylightKey) else
                    UniversalReader if isinstance(key,UniversalKey) else
                    ThemedReader if isinstance(key,JointKey) else CombinedReader)
         reader = factory(tok,key,fast_scores=True)
@@ -246,7 +263,8 @@ def main(argv=None):
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
-            info["reader"] = ("R9b" if isinstance(key,DaylightKey) else
+            info["reader"] = ("R10c" if isinstance(key,ExerciseKey) else
+                              "R9b" if isinstance(key,DaylightKey) else
                               "R8" if isinstance(key,UniversalKey) else
                               "R7c" if isinstance(key,JointKey) else "R5")
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)

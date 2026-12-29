@@ -8,6 +8,7 @@ from wassermark.combined import CombinedKey
 from wassermark.joint_reader import JointKey
 from wassermark.event_reader import UniversalKey
 from wassermark.daylight_reader import DaylightKey
+from wassermark.exercise_reader import ExerciseKey
 from wassermark.paired_examples import DOMAINS,key,read,select
 
 class Toy:
@@ -30,7 +31,7 @@ def test_keys_private_and_never_overwrite(tmp_path,capsys):
     path=tmp_path/"test.wmkey"
     cli.main(["keygen",str(path)])
     first=path.read_bytes()
-    assert first==DaylightKey.from_bytes(first).to_bytes()
+    assert first==ExerciseKey.from_bytes(first).to_bytes()
     assert path.stat().st_mode & 0o077==0
     with pytest.raises(SystemExit):
         cli.main(["keygen",str(path)])
@@ -109,7 +110,7 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
     cli.main(["read",*public,str(path)])
     got=json.loads(capsys.readouterr().out)
-    assert got["detected"] and got["value"]==2026 and got["reader"]=="R9b"
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R10c"
     path.write_text("Just an ordinary phrase.")
     old=tmp_path/"old.wmkey"
     old.write_bytes(CombinedKey.fresh().to_bytes())
@@ -155,7 +156,7 @@ def test_daylight_accepts_an_edited_name_without_tokenizer(tmp_path,capsys,monke
             file.write_text(src.out.replace(name,"unknown",1).lower())
             cli.main(["read",*key,str(file)])
             out=json.loads(capsys.readouterr().out)
-            assert out["detected"] and out["channels"]==["daylight"] and out["reader"]=="R9b"
+            assert out["detected"] and out["channels"]==["daylight"] and out["reader"]=="R10c"
             assert (out["bits"],out["value"])==(bits,n)
 
 
@@ -173,3 +174,41 @@ def test_legacy_r8_cli(tmp_path,capsys,monkeypatch):
     assert received["reader"]=="R8" and received["as_utf8"]=="proof"
     with pytest.raises(SystemExit):
         cli.main(["daylight",*key])
+
+
+def test_grammar_word_edit_and_erasures(tmp_path,capsys,monkeypatch):
+    monkeypatch.delenv("WM_TOKENIZER",raising=False)
+    args=["--demo-key","2039"]
+    file=tmp_path/"words.txt"
+    for extra,bits,value in [(["--value","2026"],16,2026),([],0,None),
+                             (["--lang","en","--message","OK"],16,20299),(["--value","0"],8,0)]:
+        cli.main(["grammar",*args,*extra])
+        letter=capsys.readouterr()
+        assert json.loads(letter.err)["confirmed"]
+        texts=[letter.out]
+        if value==2026:
+            assert letter.out.strip()=="После бури рассеянный фермер нёс лёгкую коробку мимо площадки."
+            texts.extend([letter.out.replace("лёгкую","тяжёлую"),
+                          "после бури фермер нес коробку мимо площадки"])
+        for t in texts:
+            file.write_text(t)
+            cli.main(["read",*args,str(file)])
+            out=json.loads(capsys.readouterr().out)
+            assert out["detected"] and out["channels"]==["grammar"] and out["reader"]=="R10c"
+            assert (out["bits"],out["value"])==(bits,value)
+
+
+def test_cli_prior_daylight_key(tmp_path,capsys,monkeypatch):
+    monkeypatch.delenv("WM_TOKENIZER",raising=False)
+    old=tmp_path/"prior.wmkey"
+    old.write_bytes(DaylightKey.fresh().to_bytes())
+    old.chmod(0o600)
+    key=["--key-file",str(old)]
+    cli.main(["daylight",*key,"--value","17"])
+    file=tmp_path/"season.txt"
+    file.write_text(capsys.readouterr().out)
+    cli.main(["read",*key,str(file)])
+    received=json.loads(capsys.readouterr().out)
+    assert received["reader"]=="R9b" and received["value"]==17
+    with pytest.raises(SystemExit):
+        cli.main(["grammar",*key])

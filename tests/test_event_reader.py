@@ -40,7 +40,7 @@ def test_unknown_width_with_zero(tmp_path,monkeypatch,capsys,bits):
     path.write_text("Мария. "+sent.out.lower().replace("ё","е"))
     cli.main(["read",*k,str(path)])
     received=json.loads(capsys.readouterr().out)
-    assert received['reader']=='R9b' and received["channels"]==["events"]
+    assert received['reader']=='R10c' and received["channels"]==["events"]
     assert received['detected'] and received['bits']==bits
     if bits:
         assert received["hex"]=="00"*(bits//8)
