@@ -1,0 +1,281 @@
+{
+  "single": [
+    {
+      "north": 5,
+      "south": 2,
+      "words": 1,
+      "tested": 20
+    },
+    {
+      "north": 9,
+      "south": 3,
+      "words": 3,
+      "tested": 135
+    },
+    {
+      "north": 9,
+      "south": 4,
+      "words": 6,
+      "tested": 300
+    },
+    {
+      "north": 13,
+      "south": 5,
+      "words": 10,
+      "tested": 750
+    },
+    {
+      "north": 13,
+      "south": 6,
+      "words": 15,
+      "tested": 1200
+    }
+  ],
+  "erasure": [
+    {
+      "north": 3,
+      "south": 3,
+      "words": 3,
+      "tested": 15
+    },
+    {
+      "north": 4,
+      "south": 3,
+      "words": 6,
+      "tested": 30
+    },
+    {
+      "north": 5,
+      "south": 3,
+      "words": 6,
+      "tested": 30
+    },
+    {
+      "north": 4,
+      "south": 4,
+      "words": 12,
+      "tested": 60
+    },
+    {
+      "north": 5,
+      "south": 4,
+      "words": 12,
+      "tested": 60
+    },
+    {
+      "north": 6,
+      "south": 4,
+      "words": 18,
+      "tested": 90
+    },
+    {
+      "north": 5,
+      "south": 5,
+      "words": 20,
+      "tested": 100
+    },
+    {
+      "north": 6,
+      "south": 5,
+      "words": 30,
+      "tested": 150
+    },
+    {
+      "north": 7,
+      "south": 5,
+      "words": 30,
+      "tested": 150
+    },
+    {
+      "north": 6,
+      "south": 6,
+      "words": 45,
+      "tested": 225
+    },
+    {
+      "north": 7,
+      "south": 6,
+      "words": 45,
+      "tested": 225
+    },
+    {
+      "north": 8,
+      "south": 6,
+      "words": 60,
+      "tested": 300
+    },
+    {
+      "north": 7,
+      "south": 7,
+      "words": 63,
+      "tested": 315
+    },
+    {
+      "north": 8,
+      "south": 7,
+      "words": 84,
+      "tested": 420
+    },
+    {
+      "north": 9,
+      "south": 7,
+      "words": 84,
+      "tested": 420
+    }
+  ],
+  "tables": [
+    {
+      "N": 48,
+      "S": 24,
+      "M": 1,
+      "used_south": 2,
+      "prime": 3,
+      "distinct_pairs": 6,
+      "capacity": {
+        "exact": 311328,
+        "erase": 6624,
+        "replace": 276
+      },
+      "charged_limits": {
+        "exact": 311,
+        "erase": 6,
+        "replace": 2
+      },
+      "maximum_s": 3,
+      "maximum_p": 5,
+      "prime_field_intervals": 121,
+      "prices": {
+        "22": {
+          "exact": "137/311328",
+          "value": 0.00044005036488847777
+        },
+        "12": {
+          "exact": "1/6624",
+          "value": 0.00015096618357487922
+        },
+        "21": {
+          "exact": "1/13536",
+          "value": 7.387706855791962e-05
+        },
+        "13": {
+          "exact": "1/2208",
+          "value": 0.0004528985507246377
+        },
+        "31": {
+          "exact": "1/4512",
+          "value": 0.00022163120567375886
+        },
+        "23": {
+          "exact": "1/103776",
+          "value": 9.63613937711995e-06
+        },
+        "32": {
+          "exact": "1/103776",
+          "value": 9.63613937711995e-06
+        }
+      }
+    },
+    {
+      "N": 460,
+      "S": 140,
+      "M": 256,
+      "used_south": 24,
+      "prime": 29,
+      "distinct_pairs": 1536,
+      "capacity": {
+        "exact": 1027196100,
+        "erase": 2237900,
+        "replace": 9730
+      },
+      "charged_limits": {
+        "exact": 1027196,
+        "erase": 2237,
+        "replace": 745
+      },
+      "maximum_s": 40,
+      "maximum_p": 41,
+      "prime_field_intervals": 4489,
+      "prices": {
+        "22": {
+          "exact": "76352/256799025",
+          "value": 0.000297322001125199
+        },
+        "12": {
+          "exact": "64/559475",
+          "value": 0.0001143929576835426
+        },
+        "21": {
+          "exact": "64/1847475",
+          "value": 3.464187607410114e-05
+        },
+        "13": {
+          "exact": "192/559475",
+          "value": 0.0003431788730506278
+        },
+        "31": {
+          "exact": "64/615825",
+          "value": 0.00010392562822230342
+        },
+        "23": {
+          "exact": "64/85599675",
+          "value": 7.476663900885138e-07
+        },
+        "32": {
+          "exact": "64/85599675",
+          "value": 7.476663900885138e-07
+        }
+      }
+    },
+    {
+      "N": 2800,
+      "S": 660,
+      "M": 65536,
+      "used_south": 363,
+      "prime": 367,
+      "distinct_pairs": 393216,
+      "capacity": {
+        "exact": 852177942000,
+        "erase": 304458000,
+        "replace": 217470
+      },
+      "charged_limits": {
+        "exact": 852177942,
+        "erase": 304458,
+        "replace": 101486
+      },
+      "maximum_s": 452,
+      "maximum_p": 457,
+      "prime_field_intervals": 100489,
+      "prices": {
+        "22": {
+          "exact": "28315648/53261121375",
+          "value": 0.0005316382244496068
+        },
+        "12": {
+          "exact": "4096/19028625",
+          "value": 0.00021525464924554454
+        },
+        "21": {
+          "exact": "4096/80821125",
+          "value": 5.067981916856515e-05
+        },
+        "13": {
+          "exact": "4096/6342875",
+          "value": 0.0006457639477366336
+        },
+        "31": {
+          "exact": "4096/26940375",
+          "value": 0.00015203945750569544
+        },
+        "23": {
+          "exact": "4096/17753707125",
+          "value": 2.3071237861258794e-07
+        },
+        "32": {
+          "exact": "4096/17753707125",
+          "value": 2.3071237861258794e-07
+        }
+      }
+    }
+  ]
+}
