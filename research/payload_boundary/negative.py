@@ -35,12 +35,12 @@ def read_group(path, group):
     return rows
 
 
-def compute(tok, src, cache):
-    profiles = [ProsePayload(tok, secret(k)) for k in KEYS]
+def compute(tok, src, cache, keys=KEYS):
+    profiles = [ProsePayload(tok, secret(k)) for k in keys]
     law = Double()
     cache.mkdir(parents=True, exist_ok=True)
     spec = dict(script=sha(HERE/"reader.py"),inputs=REFERENCE,groups=list(GROUPS),
-                keys=list(KEYS),modes=list(MODES),limit=LIMIT)
+                keys=list(keys),modes=list(MODES),limit=LIMIT)
     cfg = cache/"params.json"
     if cfg.exists() and json.loads(cfg.read_bytes()) != spec:
         raise RuntimeError("select an unused cache directory")
@@ -53,7 +53,7 @@ def compute(tok, src, cache):
                 p, size = z["p"], z["size"]
                 start, elapsed = int(z["start"]), float(z["elapsed"])
         else:
-            p = np.full((2*N,len(KEYS),len(MODES)), np.nan)
+            p = np.full((2*N,len(keys),len(MODES)), np.nan)
             size = np.zeros((2*N,2),dtype=np.int32)
             start, elapsed = 0, 0.
         tic = time.perf_counter()
@@ -79,7 +79,7 @@ def calibrated(p, first):
         (1+np.searchsorted(a,p,side="right"))/(len(a)+1) for a in first])
 
 
-def report(cache):
+def report(cache, keys=KEYS, multiple=54):
     raw = {}
     files = {}
     for group in GROUPS:
@@ -94,7 +94,7 @@ def report(cache):
                                 max_bpe=int(z["size"][:,1].max()),
                                 sha256=hashlib.sha256(p.astype("<f8").tobytes()).hexdigest())
     out, first = [], {}
-    for j,key in enumerate(KEYS):
+    for j,key in enumerate(keys):
         for k,m in enumerate(MODES):
             samples = [np.sort(raw[g][:N,j,k]) for g in GROUPS]
             first[key,m] = samples
@@ -109,11 +109,11 @@ def report(cache):
                         out.append(dict(key=key,method=m,group=group,rule=mode,
                                         alpha=alpha,n=N,count=count,ci=[ci.low,ci.high],
                                         p=float(test.pvalue),
-                                        p54=float(min(1.,54*test.pvalue)),
+                                        **{f"p{multiple}":float(min(1.,multiple*test.pvalue))},
                                         calibration_count=int((raw[group][:N,j,k]<=alpha).sum()),
                                         strict_cut=float(min(s[int(alpha*(N+1))-1]
                                                              for s in samples))))
-    return dict(shape=[2*N,len(KEYS),len(MODES)],files=files,observations=out), first
+    return dict(shape=[2*N,len(keys),len(MODES)],files=files,observations=out), first
 
 
 def main():
