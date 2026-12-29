@@ -1,6 +1,6 @@
 """One fixed readout for real generations, no empirical threshold fitting.
 
-C1 reads first samples from the original four-way runs. Q2/Q3 read prepared
+C1 reads first samples from the original four-way runs. Q2/Q3/Q7 read prepared
 vectors and keep prompt-only and cross-input controls separate.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ from .heldout import number
 
 N=12
 C1_SHA='83facfd82296818ef46efed7eb978a5581c40bb9bd695805b0eda939a2481dd3'
-FAMILIES={'c1':('distilgpt2','mdlm'),'q2':('ar','fast'),'q3':('ar','mdlm')}
+FAMILIES={'c1':('distilgpt2','mdlm'),'q2':('ar','fast'),'q7':('ar','fast'),'q3':('ar','mdlm')}
 FOCUS=('W_dp','M_dp','U_linear6','R_linear6','U_step6')
 
 
@@ -182,9 +182,9 @@ def c1_sources(prompts,raw):
 
 
 def nonempty_count(info,experiment):
-    """Q2 stores a fraction, Q3 stores a count. Reject inconsistent metadata."""
+    """Q2 and Q7 store fractions, Q3 stores a count. Reject inconsistent metadata."""
     n=info['n']
-    raw=info['nonempty']*n if experiment=='q2' else info['nonempty']
+    raw=info['nonempty']*n if experiment in ('q2','q7') else info['nonempty']
     if not 0<=raw<=n or abs(raw-round(raw))>1.e-7:
         raise ValueError('bad nonempty count')
     return int(round(raw))

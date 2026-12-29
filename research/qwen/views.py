@@ -1,4 +1,4 @@
-"""Private, restartable answer -> translations -> fixed MiniLM views for Q2/Q3.
+"""Private, restartable answer -> translations -> fixed MiniLM views for Q2/Q3/Q7.
 
 Saves aggregate statistics, input checksums and timings in views.json. Process
 the identical item IDs from the preregistered pilot, with no answer filtering.
@@ -198,7 +198,7 @@ def run(experiment,raw,source,models,out):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('experiment',choices=('q2','q3'))
+    p.add_argument('experiment',choices=('q2','q3','q7'))
     for arg in ('raw','source','models','out'):
         p.add_argument(arg,type=Path)
     run(**vars(p.parse_args()))

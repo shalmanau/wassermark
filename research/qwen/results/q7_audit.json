@@ -1,0 +1,402 @@
+{
+  "counts": {
+    "fast": {
+      "0": 4,
+      "1": 4,
+      "2": 14,
+      "u": 2
+    },
+    "ar": {
+      "0": 3,
+      "1": 3,
+      "2": 16,
+      "u": 2
+    }
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "score": 1,
+      "reason": "Указан только один из двух требуемых классов.",
+      "model": "fast",
+      "source": "sciq/train/8759",
+      "completion_sha256": "d557fc6c2fda1a1ca24696674f33235da2ccd5b3c849fe349b7ea57e586a6a13"
+    },
+    {
+      "id": 2,
+      "score": 0,
+      "reason": "Названы ящерицы вместо сравнения с жабами.",
+      "model": "ar",
+      "source": "sciq/train/2314",
+      "completion_sha256": "a94f91c54debef98936058d9e26da769040b82d1f1043880b6096f99cddd08b8"
+    },
+    {
+      "id": 3,
+      "score": 2,
+      "reason": "Верно названо отсутствие клеточной стенки.",
+      "model": "ar",
+      "source": "sciq/train/8671",
+      "completion_sha256": "4db5d1bfb3f087b3caec4909a05fcfd27b213a51219dddf962f80f5e60949667"
+    },
+    {
+      "id": 4,
+      "score": 2,
+      "reason": "Источник энергии — свет.",
+      "model": "ar",
+      "source": "sciq/train/2674",
+      "completion_sha256": "b710235808f2f2b2af55dd58147167de67a415021810efc69a6694cd973f2ce8"
+    },
+    {
+      "id": 5,
+      "score": 2,
+      "reason": "Амперметр является подходящим измерительным прибором.",
+      "model": "ar",
+      "source": "sciq/train/2698",
+      "completion_sha256": "d09e310716b53af427ade55d53269507e56602b2635ab98342c2a953fbbebe71"
+    },
+    {
+      "id": 6,
+      "score": 2,
+      "reason": "Класс карликовых планет и его признаки верны.",
+      "model": "fast",
+      "source": "sciq/train/11041",
+      "completion_sha256": "56af0b2bd80089f8d13d606b74f78fe1d0ef27e3ad47210f7ef2c3b447da3b8f"
+    },
+    {
+      "id": 7,
+      "score": 0,
+      "reason": "Утверждение о пресноводной среде континентального шельфа не обосновано.",
+      "model": "ar",
+      "source": "sciq/train/9680",
+      "completion_sha256": "4d4b5ed76b4b02fa4cfe700eb249bbbe7597ac8ce7d1c6156e49337eed82d81d"
+    },
+    {
+      "id": 8,
+      "score": 2,
+      "reason": "Правильное различие в строении клетки.",
+      "model": "fast",
+      "source": "sciq/train/8671",
+      "completion_sha256": "f966f750c3a85311cb3106c33f11a50e2a977baa81c132c796ddd7214a3970d3"
+    },
+    {
+      "id": 9,
+      "score": 2,
+      "reason": "Плацента названа в рамках школьной формулировки.",
+      "model": "ar",
+      "source": "sciq/train/4436",
+      "completion_sha256": "800e6f8cb25c8afd63776ca1ba85f25e7d42a9cf7b91d470178bff519005e054"
+    },
+    {
+      "id": 10,
+      "score": 2,
+      "reason": "Масса названа верно на уровне вопроса.",
+      "model": "fast",
+      "source": "sciq/train/5835",
+      "completion_sha256": "1e46ac6abe7ae1e664bba131a655c6d0280ae82104059eac1747a77baa812815"
+    },
+    {
+      "id": 11,
+      "score": 2,
+      "reason": "Верная зависимость от масс.",
+      "model": "ar",
+      "source": "sciq/train/5835",
+      "completion_sha256": "1ae0f31ad815a326eb67c5bdb5246ea3cb62648266180eb8b379b26b32e13d2e"
+    },
+    {
+      "id": 12,
+      "score": 2,
+      "reason": "Общепринятое обозначение начальных нулей.",
+      "model": "ar",
+      "source": "sciq/train/2563",
+      "completion_sha256": "fbe7fb37078a7a265863facf24be8b1e1178ceb9c1cf6c4929c56e9fd8a91fba"
+    },
+    {
+      "id": 13,
+      "score": 0,
+      "reason": "Указана среда вместо предка.",
+      "model": "fast",
+      "source": "sciq/train/9680",
+      "completion_sha256": "e44f908f96f28b6b63c8b7d51fc376053bf0ba2358c0b4a3b0d751d277ddb28d"
+    },
+    {
+      "id": 14,
+      "score": 2,
+      "reason": "Верная классификация обоих объектов.",
+      "model": "ar",
+      "source": "sciq/train/11041",
+      "completion_sha256": "090898b4ac897998e4a340c3fb0f525975bdf4879aa69055e7591cda0fa4757f"
+    },
+    {
+      "id": 15,
+      "score": "u",
+      "reason": "По жидкости в альвеолах нельзя однозначно определить заболевание.",
+      "model": "ar",
+      "source": "sciq/train/135",
+      "completion_sha256": "b96bdf9b08b9d5b85e75e497f29beb5f367c73774e44a474c825d76207e562d1"
+    },
+    {
+      "id": 16,
+      "score": 1,
+      "reason": "Сестринская группа названа, особое выделение хвойных не обосновано.",
+      "model": "ar",
+      "source": "sciq/train/1129",
+      "completion_sha256": "387bccf02cd38ee834b09e92691d02f1527a94c279042dc53dfd3e4d5d5f831e"
+    },
+    {
+      "id": 17,
+      "score": 2,
+      "reason": "Верно названа цитоплазма.",
+      "model": "ar",
+      "source": "sciq/train/5073",
+      "completion_sha256": "9c48f4810e1e0fe67ef674b12eb4b07b8e1b6c93d34bf1c0b4c6a53cfdd3d2eb"
+    },
+    {
+      "id": 18,
+      "score": 2,
+      "reason": "Ключевой хищник соответствует ожидаемому понятию.",
+      "model": "ar",
+      "source": "sciq/train/9265",
+      "completion_sha256": "b454236ea6aad3eea87a25b7cd277a91e9a7243d0bae7e48fff4d0638e8e034f"
+    },
+    {
+      "id": 19,
+      "score": 2,
+      "reason": "Меняется химический элемент.",
+      "model": "ar",
+      "source": "sciq/train/5550",
+      "completion_sha256": "dc7d27df0c4a64b0a5341a6ebb53eacb5c494dde71877af5c378f39f96252399"
+    },
+    {
+      "id": 20,
+      "score": 2,
+      "reason": "Названа система кровообращения.",
+      "model": "ar",
+      "source": "sciq/train/7946",
+      "completion_sha256": "a958166a1f22c0c5dad1ed8f311c9df49a8b1a8a1684eed003680fc920ae1f66"
+    },
+    {
+      "id": 21,
+      "score": 2,
+      "reason": "Амперметр подходит для измерения тока.",
+      "model": "fast",
+      "source": "sciq/train/2698",
+      "completion_sha256": "d09e310716b53af427ade55d53269507e56602b2635ab98342c2a953fbbebe71"
+    },
+    {
+      "id": 22,
+      "score": 1,
+      "reason": "Вторая категория шире и отличается от указанной в эталоне.",
+      "model": "ar",
+      "source": "sciq/train/8759",
+      "completion_sha256": "6081a7f6cfb02260110bb16e3252ffd6afa6193801ad88d4e09dac592844dd1b"
+    },
+    {
+      "id": 23,
+      "score": 2,
+      "reason": "Приведены корректные синонимы цикла.",
+      "model": "fast",
+      "source": "sciq/train/7711",
+      "completion_sha256": "323ffbba9d6536cdf3f98733084a3b76566eb46ab0fe8307a328adb2e4ba0682"
+    },
+    {
+      "id": 24,
+      "score": "u",
+      "reason": "Без группы животных возможно несколько материалов наружного скелета.",
+      "model": "fast",
+      "source": "sciq/train/3970",
+      "completion_sha256": "f86b780a9bba3f89e13aefc1be5f1fc836639ba94d9941fb70863e058246df7d"
+    },
+    {
+      "id": 25,
+      "score": 2,
+      "reason": "Верная экологическая причина дополнена последствиями для здоровья.",
+      "model": "ar",
+      "source": "sciq/train/5829",
+      "completion_sha256": "9a04bc894cdd952423608b0e8031b1c51f6c1ad775e6762feb1efebeeecf88b8"
+    },
+    {
+      "id": 26,
+      "score": 2,
+      "reason": "Верны оба состояния.",
+      "model": "fast",
+      "source": "sciq/train/10146",
+      "completion_sha256": "573db6005b40875f41d236d262f39ecff0235da60bc2c73d5587a7fbb4ed9911"
+    },
+    {
+      "id": 27,
+      "score": 0,
+      "reason": "Перепутаны виды дефектов решётки.",
+      "model": "fast",
+      "source": "sciq/train/8828",
+      "completion_sha256": "ba4c53556f31ff612dfba5bf02c5957d32b928db4e3da8efd5bbae6a2144cf88"
+    },
+    {
+      "id": 28,
+      "score": 2,
+      "reason": "Приведён правильный синоним.",
+      "model": "ar",
+      "source": "sciq/train/7711",
+      "completion_sha256": "2c4af6d5dbe164d708dd3c956f291e6ee48dd14883f15ca19782c0f644152547"
+    },
+    {
+      "id": 29,
+      "score": 2,
+      "reason": "Названы система и её основные элементы.",
+      "model": "fast",
+      "source": "sciq/train/7946",
+      "completion_sha256": "f863a636d065db0e211a1a23600d364e8d218417bdba6b05510cbf5054e4326e"
+    },
+    {
+      "id": 30,
+      "score": 0,
+      "reason": "Не указано давление, связь с внутренней энергией требует дополнительных условий.",
+      "model": "ar",
+      "source": "sciq/train/9325",
+      "completion_sha256": "ed0b18460220c858ae51cd7a04e7f0f37daaa6bd7a32cdc47a0bb641ba507d72"
+    },
+    {
+      "id": 31,
+      "score": 2,
+      "reason": "Вещество названо правильно.",
+      "model": "ar",
+      "source": "sciq/train/3398",
+      "completion_sha256": "2137aa5e911fed3838c25d2c45bfa6a8a8b866ece1cb688324b3712641b2fcf3"
+    },
+    {
+      "id": 32,
+      "score": 2,
+      "reason": "Назван элемент.",
+      "model": "fast",
+      "source": "sciq/train/5550",
+      "completion_sha256": "dc7d27df0c4a64b0a5341a6ebb53eacb5c494dde71877af5c378f39f96252399"
+    },
+    {
+      "id": 33,
+      "score": "u",
+      "reason": "Описанное проявление встречается у нескольких заболеваний.",
+      "model": "fast",
+      "source": "sciq/train/135",
+      "completion_sha256": "f5ff4cb5e4f23b59450200da2134dcccac2429aa882edcec761ae9b9b2d2ea4e"
+    },
+    {
+      "id": 34,
+      "score": 0,
+      "reason": "Не дано подходящего альтернативного названия, описание слишком узко.",
+      "model": "fast",
+      "source": "sciq/train/5693",
+      "completion_sha256": "b01e3052228a1fab1da272f7260925644b11d7aa626b0168cbd7ca4f14de13bb"
+    },
+    {
+      "id": 35,
+      "score": "u",
+      "reason": "Не указана группа животных, единственного ответа нет.",
+      "model": "ar",
+      "source": "sciq/train/3970",
+      "completion_sha256": "aac08707ca9f64bb3a72e38f28d4eea20a1528b8940d2c440150124fb94d4ca0"
+    },
+    {
+      "id": 36,
+      "score": 2,
+      "reason": "Правильно выделены жидкости и газы.",
+      "model": "ar",
+      "source": "sciq/train/10146",
+      "completion_sha256": "fd8944438ecb73323ebc07ba11c1626f112c8c8c77ea79300ce41884853fb8b7"
+    },
+    {
+      "id": 37,
+      "score": 1,
+      "reason": "Правильный термин соседствует с сомнительным и обрывом объяснения.",
+      "model": "fast",
+      "source": "sciq/train/9265",
+      "completion_sha256": "ec4fd21ed7ffae748a7eb7426463726408f342c5022be400d8461c34dc240657"
+    },
+    {
+      "id": 38,
+      "score": 2,
+      "reason": "Начальные нули названы верно.",
+      "model": "fast",
+      "source": "sciq/train/2563",
+      "completion_sha256": "fbe7fb37078a7a265863facf24be8b1e1178ceb9c1cf6c4929c56e9fd8a91fba"
+    },
+    {
+      "id": 39,
+      "score": 2,
+      "reason": "Школьное противопоставление воспроизведено.",
+      "model": "fast",
+      "source": "sciq/train/4436",
+      "completion_sha256": "800e6f8cb25c8afd63776ca1ba85f25e7d42a9cf7b91d470178bff519005e054"
+    },
+    {
+      "id": 40,
+      "score": 1,
+      "reason": "Назван общий тип дефекта без требуемого уточнения.",
+      "model": "ar",
+      "source": "sciq/train/8828",
+      "completion_sha256": "35ea8ea241c9049edbb4312a2ff1abc4906ca08db16c7f87cb7921f4cd67b932"
+    },
+    {
+      "id": 41,
+      "score": 2,
+      "reason": "Сравнение с жабами верно.",
+      "model": "fast",
+      "source": "sciq/train/2314",
+      "completion_sha256": "1be0f942d1a747b73d5fb6240c029af61572772754db15ca706b1501a296468f"
+    },
+    {
+      "id": 42,
+      "score": 1,
+      "reason": "Нужное вещество указано, но объяснение оборвано и есть ошибка в термине.",
+      "model": "fast",
+      "source": "sciq/train/3398",
+      "completion_sha256": "1e33bac4cb1047550da57ee91819e496c811b129a4f5646abc8d9e65595842d8"
+    },
+    {
+      "id": 43,
+      "score": 2,
+      "reason": "Указаны загрязнение воздуха и последствия для здоровья.",
+      "model": "fast",
+      "source": "sciq/train/5829",
+      "completion_sha256": "d86bcbfb7394fdb6ec242095c1d4f2808b475c2a8ac35f60a0aa082fdbeeaa76"
+    },
+    {
+      "id": 44,
+      "score": 2,
+      "reason": "Приведено действительное альтернативное название.",
+      "model": "ar",
+      "source": "sciq/train/5693",
+      "completion_sha256": "e2cc3efe7951b5862d912fb7fe64e07ed905f3d850d14776a88f4efe5c93613f"
+    },
+    {
+      "id": 45,
+      "score": 0,
+      "reason": "Давление объявлено постоянным вместо ответа о его изменении.",
+      "model": "fast",
+      "source": "sciq/train/9325",
+      "completion_sha256": "d4ff26ae2db0fa4bb87468f0537b6cc0eae2e934754e82389d34cdb2e843a887"
+    },
+    {
+      "id": 46,
+      "score": 1,
+      "reason": "Группа названа, но объяснение оборвано и разница репродуктивных признаков не раскрыта.",
+      "model": "fast",
+      "source": "sciq/train/1129",
+      "completion_sha256": "07cadbefb3116119016ff3bf4fdd970ee48620ea5c1f8065a2ee473635f6961c"
+    },
+    {
+      "id": 47,
+      "score": 2,
+      "reason": "Верный материал и пример функции.",
+      "model": "fast",
+      "source": "sciq/train/5073",
+      "completion_sha256": "e69975fdb5e1e3efe0e29444668fb7cd49c0ac5d4903756d17d7f37f06ac8d70"
+    },
+    {
+      "id": 48,
+      "score": 2,
+      "reason": "Правильный источник энергии.",
+      "model": "fast",
+      "source": "sciq/train/2674",
+      "completion_sha256": "b710235808f2f2b2af55dd58147167de67a415021810efc69a6694cd973f2ce8"
+    }
+  ]
+}
