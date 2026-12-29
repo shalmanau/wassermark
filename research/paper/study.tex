@@ -1,0 +1,63 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[paper=a4paper,top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=15pt,headsep=14pt,footskip=27pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,tabularx,fancyhdr,ragged2e,enumitem}
+\usepackage[unicode,bookmarksopen=true]{hyperref}
+\usepackage{bookmark}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=.87]
+\definecolor{ink}{HTML}{192E45}
+\definecolor{teal}{HTML}{006F63}
+\definecolor{gray}{HTML}{52657A}
+\definecolor{line}{HTML}{C8D6DB}
+\definecolor{paper}{HTML}{EFF6F4}
+\definecolor{rust}{HTML}{A63E1C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Wassermark},
+pdftitle={Что сохраняется после правки текста? Семантические водяные знаки и передача данных},
+pdfsubject={Исследовательский отчёт. Авторегрессионные и диффузионные языковые модели}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{teal}WASSERMARK}
+\fancyhead[R]{\sffamily\fontsize{8.8}{10}\selectfont\color{gray}ИССЛЕДОВАНИЕ \enspace / \enspace 29 ДЕКАБРЯ 2026}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{gray}\href{https://github.com/shalmanau/wassermark}{github.com/shalmanau/wassermark}\enspace / \enspace Протоколы, код и результаты}
+\fancyfoot[R]{\sffamily\bfseries\fontsize{10.5}{12}\selectfont\color{teal}\thepage}
+\renewcommand{\headrule}{\color{line}\hrule height .45pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist{nosep,leftmargin=1.5em,itemsep=3pt}
+\newcommand{\body}{\fontsize{10.55}{14.85}\selectfont}
+\newcommand{\mini}{\sffamily\fontsize{9.05}{12.35}\selectfont}
+\newcommand{\lead}[1]{\par{\sffamily\fontsize{12}{16.3}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sect}[3]{\clearpage\pdfbookmark[1]{#2}{pg#1}%
+{\sffamily\bfseries\color{teal}\fontsize{9.6}{12}\selectfont #1\quad #3\par}\vspace{3pt}%
+{\bfseries\fontsize{21.4}{26}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\heading}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\fontsize{12.2}{14.3}\selectfont #1\par}\nobreak\vspace{0pt}}
+\newcommand{\note}[1]{\par{\mini\color{gray}#1\par}}
+\newcommand{\boxnote}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.45}{14.7}\selectfont\color{ink}\raggedright#1}}\par\endgroup\vspace{2pt}}
+\newcommand{\source}[2]{\href{https://github.com/shalmanau/wassermark/blob/main/research/#1}{#2}}
+\newcommand{\rootlink}[2]{\href{https://github.com/shalmanau/wassermark/blob/main/#1}{#2}}
+\newcommand{\proofs}[1]{\vfill\noindent{\color{line}\rule{\linewidth}{.45pt}}\par\nobreak\vspace{-2pt}{\mini\color{gray}#1\par}}
+\newcommand{\tbl}{\mini\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{4pt}\arrayrulecolor{line}}
+\newcommand{\wmstrong}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\danger}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/fig_#1.pdf}\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\st}[1]{\textsf{#1}}
+\newcommand{\pc}{\,\%}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\color{ink}\body\raggedright
+\input{opening.tex}
+\input{messages.tex}
+\input{limits.tex}
+\input{generators.tex}
+\input{closing.tex}
+\end{document}
