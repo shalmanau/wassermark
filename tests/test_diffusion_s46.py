@@ -213,3 +213,60 @@ def test_loser_contrast_never_aliases_mirror():
     x.cells[-1] = x.cells[0]
     with pytest.raises(ValueError):
         choices(x)
+
+
+def test_terminal_policy():
+    from research.diffusion_s46.joint_replay import required
+    for a in range(10):
+        for m in range(a+1):
+            for k in range(15):
+                clean, robust = required(a,m,k)
+                assert min(clean,robust)<=0
+                for z in range(17):
+                    assert (clean>=0 and z>=clean) == (a+z>=k)
+                    assert (robust>=0 and z>=robust) == (a+z-max(m,z)>=k)
+
+
+def test_conditional_s15_counterexample():
+    from fractions import Fraction
+    from research.diffusion_s46.joint import exact_plan, previous
+    q = np.array([.6,.4])
+    old = previous(q,.5)
+    plan = exact_plan([3,2],Fraction(1,2))
+    new = np.array(list(map(float,plan.success)))
+    base = 1.-.5**(1./q)
+    assert old[1]/q[1] == pytest.approx(.8125)
+    assert old[1]/q[1] < base[1] < new[1]/q[1]
+    assert np.all(new/q >= base-1.e-14)
+    assert old.sum()==pytest.approx(.75) and sum(plan.success)==Fraction(3,4)
+    head = exact_plan([3,2],Fraction(1,2),[False,True])
+    assert head.success==(0,Fraction(2,5))
+
+
+def test_joint_sparse_support():
+    from fractions import Fraction
+    from research.diffusion_s46.joint import exact_plan,success
+    for beta in (0,1,Fraction(1,2**52),1-Fraction(1,2**52),Fraction(3,7)):
+        for mask in ([True]*4,[True,False,True,True],[False]*4):
+            q = [1000,0,1,1]
+            plan = exact_plan(q,beta,mask)
+            plan.audit()
+            np.testing.assert_allclose(success(q,float(beta),mask),list(map(float,plan.success)),atol=1.e-13)
+    with pytest.raises(ValueError):
+        exact_plan([0,0],.5)
+
+
+def test_joint_writer_private_gate():
+    from random import Random
+    from research.diffusion_s46.joint_writer import controlled
+    from types import SimpleNamespace
+    rng = Random(21)
+    # No valid competing class. A caller may still retry the row.
+    used = set()
+    j=controlled([0.,.5,.5],[None,7,7],(13,1,0),None,used,4,rng,heads_only=True)
+    assert j in (1,2) and not used
+    race = SimpleNamespace(starts=lambda x:True,uniform=lambda a,x:.95 if x==7 else .1)
+    j=controlled([.6,.2,.2],[5,7,7],(13,1,0),race,used,5,rng,heads_only=True)
+    assert j in (0,1,2) and (13,1,0) in used
+    with pytest.raises(ValueError):
+        controlled([.6,.2,.2],[5,7,7],(13,1,0),race,used,5,rng,heads_only=True)
