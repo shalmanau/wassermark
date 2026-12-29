@@ -1,0 +1,238 @@
+{
+  "construction": {
+    "N": {
+      "47": 2732,
+      "46": 58,
+      "0": 10
+    },
+    "S": {
+      "199": 590,
+      "198": 69,
+      "0": 1
+    },
+    "pairs": 393216,
+    "rows": 65536,
+    "digest": "40617916e0d25167a898a086aa8bc16ffa92ae91b8f4fa0b87b47290539702b9",
+    "types": {
+      "(46, 46, 199, 199)": 17,
+      "(46, 47, 199, 199)": 1317,
+      "(47, 46, 199, 199)": 1317,
+      "(47, 47, 198, 199)": 13662,
+      "(47, 47, 199, 199)": 49223
+    }
+  },
+  "swaps": [
+    {
+      "swaps": 5022,
+      "probes": 7764
+    },
+    {
+      "swaps": 5592,
+      "probes": 10439
+    }
+  ],
+  "shuffled_peak": {
+    "numerator": 1066487461,
+    "denominator": 1651496534016,
+    "proportion": 0.0006457703295365606
+  },
+  "bounds": {
+    "N_above_47": {
+      "numerator": 1,
+      "denominator": 1533,
+      "proportion": 0.0006523157208088715
+    },
+    "S_above_199": {
+      "numerator": 65278,
+      "denominator": 100799349,
+      "proportion": 0.0006476033887877589
+    },
+    "both_bounded": {
+      "numerator": 21698,
+      "denominator": 33599783,
+      "proportion": 0.0006457779801732648
+    }
+  },
+  "profiles": {
+    "1,2": {
+      "masks": 12,
+      "degrees": [
+        47,
+        47,
+        198,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 21698,
+        "denominator": 100799349,
+        "proportion": 0.0002152593267244216
+      },
+      "shuffled": {
+        "numerator": 1066487461,
+        "denominator": 4954489602048,
+        "proportion": 0.00021525677651218687
+      }
+    },
+    "2,1": {
+      "masks": 12,
+      "degrees": [
+        46,
+        46,
+        199,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 9321,
+        "denominator": 183911141,
+        "proportion": 5.068208456169602e-05
+      },
+      "shuffled": {
+        "numerator": 4275905819,
+        "denominator": 84369603756032,
+        "proportion": 5.068064360435371e-05
+      }
+    },
+    "1,3": {
+      "masks": 12,
+      "degrees": [
+        47,
+        47,
+        198,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 21698,
+        "denominator": 33599783,
+        "proportion": 0.0006457779801732648
+      },
+      "shuffled": {
+        "numerator": 1066487461,
+        "denominator": 1651496534016,
+        "proportion": 0.0006457703295365606
+      }
+    },
+    "2,2": {
+      "masks": 16,
+      "degrees": [
+        46,
+        46,
+        199,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 21413107,
+        "denominator": 40276539879,
+        "proportion": 0.0005316520998161685
+      },
+      "shuffled": {
+        "numerator": 9797032867,
+        "denominator": 18427802416128,
+        "proportion": 0.0005316441236870243
+      }
+    },
+    "3,1": {
+      "masks": 12,
+      "degrees": [
+        46,
+        46,
+        199,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 27963,
+        "denominator": 183911141,
+        "proportion": 0.00015204625368508807
+      },
+      "shuffled": {
+        "numerator": 12827717457,
+        "denominator": 84369603756032,
+        "proportion": 0.00015204193081306113
+      }
+    },
+    "2,3": {
+      "masks": 16,
+      "degrees": [
+        46,
+        46,
+        199,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 21683,
+        "denominator": 93978593051,
+        "proportion": 2.3072275606672617e-07
+      },
+      "shuffled": {
+        "numerator": 2131468261,
+        "denominator": 9238471611285504,
+        "proportion": 2.3071654605684423e-07
+      }
+    },
+    "3,2": {
+      "masks": 16,
+      "degrees": [
+        46,
+        46,
+        199,
+        199
+      ],
+      "visible": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "risk": {
+        "numerator": 21683,
+        "denominator": 93978593051,
+        "proportion": 2.3072275606672617e-07
+      },
+      "shuffled": {
+        "numerator": 2131468261,
+        "denominator": 9238471611285504,
+        "proportion": 2.3071654605684423e-07
+      }
+    }
+  },
+  "optimum": {
+    "numerator": 21698,
+    "denominator": 33599783,
+    "proportion": 0.0006457779801732648
+  }
+}
