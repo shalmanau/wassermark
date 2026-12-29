@@ -17,3 +17,13 @@ PYTHONPATH=src python -m pytest -q tests/test_certmark{,_split,_audit}.py
 python scripts/pack_kernel.py "$OUT" "$OWNER" certmark-split \
   research/certmark/generate_split.json --data questions.jsonl ../scratch/edits-v1/r2/r3.jsonl
 ```
+
+### Открытие слепого пакета
+
+По каждому из шести вопросов в отдельном файле четыре строки ответов в смешанном порядке. В `ratings.txt` шесть строк по четыре оценки из трёх цифр, как в R2Q. Полноценный контроль 8-битных групп и R3 повторно не оценивается экспертами. Для автоматических решений все 72 текста этих шести групп на двух моделях прогоняются заново с двойной проверкой 2×8 вместо цельной 16-битной. Первоначальные 48 строк CertMark прошли обратную проверку соответствия сохранённым сводным данным, прежние слепые пакеты совпали. После добавления чтения двух частей прошли 18 модульных тестов.
+
+```bash
+python -m research.certmark.blind "$TOK" "$DATA" "$SPLIT_DIR" "$BALLOTS" --two-bytes
+python -m research.certmark.split_evaluate "$TOK" "$DATA" "$SPLIT_DIR" "$BALLOTS/ratings.txt" \
+  "$CERT_ORIGINAL" "$R3_RUN" split_active.json
+```

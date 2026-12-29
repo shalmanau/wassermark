@@ -88,3 +88,48 @@ def test_tiny_control_active(family):
         assert record['arm']==arm and record['forwards']>0
         assert record['chunk_bits']==8 and record['bits']==16
         assert record['payload']==q['payload'] and record['source']=='warmup'
+
+
+def test_blinded_split_assignment(tmp_path):
+    import json
+    from research.certmark import blind
+    keys = [k for group in blind.permutations(two_bytes=True) for k in group]
+    assert len(set(keys))==len(keys)==24
+    assert {k[1] for k in keys}=={'raw16','words16'}
+    rows = {k:dict(text='anonymous '+str(j)) for j,k in enumerate(keys)}
+    sources = [dict(prompt='neutral',support='fixed',answer='ok')]*6
+    blind.packet(sources,rows,tmp_path,two_bytes=True)
+    blind.packet(sources,rows,tmp_path,two_bytes=True,check_only=True)
+    p = tmp_path/'ratings.txt'
+    p.write_text(('112 012 220 222\n')*6)
+    assert set(blind.ratings(p,two_bytes=True))==set(rows)
+    with pytest.raises(ValueError):
+        blind.ratings(p)
+    assert (tmp_path/'06.txt').read_text().splitlines()[-1]=='4 anonymous 23'
+
+
+def test_three_way_byte_readout(engine):
+    from types import SimpleNamespace
+    from research.certmark import channel, evaluate as audit
+    from research.certmark.split_evaluate import TwoByte
+    from research.walsh_clock.r2s import secret
+    from wassermark.local_race import LocalRace
+
+    class Letters:
+        def encode(self,text,**kwargs):
+            return SimpleNamespace(ids=[ord(t) for t in text])
+
+    text = 'One small reader checks the whole ordinary passage here.'
+    tok,key = Letters(),3461
+    d = LocalRace(tok,secret(key))
+    readers = {8:channel.Reader(channel.domain(key,8),8),
+               16:TwoByte(channel.domain(key,16),engine)}
+    row = dict(text=text,ids=tok.encode(text).ids,channel='raw',arm='raw16',
+               bits=16,payload=217)
+    trial = audit.assess(row,'220',d,readers)
+    assert trial['strict']
+    out = trial['scores']
+    assert out['native_known']==out['display_known']
+    assert out['joint']['0.001']['forced']['n']==5
+    assert out['joint']['0.01']['clean']==out['joint']['0.01']['typed']
+    assert out['bits']['1.0']['forced']['bits']==80
