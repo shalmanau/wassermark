@@ -1,0 +1,2360 @@
+{
+  "fast15": {
+    "overview": {
+      "adjacencies": 367,
+      "all_calls": 2860,
+      "double": 1,
+      "slots": 690,
+      "studied_calls": 271,
+      "tokens": 3264,
+      "triples": 80
+    },
+    "policies": {
+      "0.001": {
+        "adaptive": {
+          "after_gap": 13.510425872346492,
+          "calls": 27.67694098418836,
+          "closed": 12.509163042606843,
+          "delayed": 27.684935751308377,
+          "loss": 0.04956947538092142,
+          "observed_delayed": 28,
+          "risk": 0.021884539629613044,
+          "touched": 1
+        },
+        "confidence": {
+          "after_gap": 7.0,
+          "calls": 223.0,
+          "closed": 7.0,
+          "delayed": 300.0,
+          "loss": 0.300501589651886,
+          "observed_delayed": 300,
+          "risk": 0.0005015896518857495,
+          "touched": 1
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 26.680301555907214,
+          "closed": 0.0,
+          "delayed": 31.421349099773273,
+          "loss": 0.057752863061662316,
+          "observed_delayed": 32,
+          "risk": 0.026331513961889045,
+          "touched": 1
+        },
+        "floor": {
+          "after_gap": 7.0,
+          "calls": 13.0,
+          "closed": 6.0,
+          "delayed": 14.0,
+          "loss": 0.14575712305343252,
+          "observed_delayed": 14,
+          "risk": 0.1317571230534326,
+          "touched": 1
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 28.0,
+          "calls": 45.0,
+          "closed": 24.0,
+          "delayed": 47.0,
+          "loss": 0.06864237987529034,
+          "observed_delayed": 47,
+          "risk": 0.021642379875290375,
+          "touched": 1
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 43.0,
+          "closed": 0.0,
+          "delayed": 52.0,
+          "loss": 0.08243757745058697,
+          "observed_delayed": 52,
+          "risk": 0.030437577450586967,
+          "touched": 1
+        },
+        "product": {
+          "after_gap": 11.0,
+          "calls": 44.0,
+          "closed": 10.0,
+          "delayed": 46.0,
+          "loss": 0.07208488903876628,
+          "observed_delayed": 46,
+          "risk": 0.02608488903876631,
+          "touched": 1
+        },
+        "separate": {
+          "after_gap": 97.0,
+          "calls": 240.0,
+          "closed": 86.0,
+          "delayed": 280.0,
+          "loss": 0.2800000000000002,
+          "observed_delayed": 280,
+          "risk": 0.0,
+          "touched": 1
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 26.680276820855045,
+          "closed": 0.0,
+          "delayed": 31.421253127512788,
+          "loss": 0.057752896726404095,
+          "observed_delayed": 32,
+          "risk": 0.026331643598891303,
+          "touched": 1
+        },
+        "threshold": {
+          "after_gap": 8.62311410575087,
+          "calls": 27.65272323638249,
+          "closed": 7.622779976642923,
+          "delayed": 27.660717942326432,
+          "loss": 0.050239899521418045,
+          "observed_delayed": 28,
+          "risk": 0.02257918157909162,
+          "touched": 1
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 27.65272323638249,
+          "closed": 0.0,
+          "delayed": 36.28383204807728,
+          "loss": 0.05824673587717757,
+          "observed_delayed": 37,
+          "risk": 0.021962903829100267,
+          "touched": 1
+        }
+      },
+      "0.01": {
+        "adaptive": {
+          "after_gap": 3.178828160964423,
+          "calls": 4.268072051023278,
+          "closed": 3.177678789838106,
+          "delayed": 4.275882145495184,
+          "loss": 0.13033539590973078,
+          "observed_delayed": 4,
+          "risk": 0.08757657445477897,
+          "touched": 1
+        },
+        "confidence": {
+          "after_gap": 7.0,
+          "calls": 223.0,
+          "closed": 7.0,
+          "delayed": 300.0,
+          "loss": 3.0005015896518787,
+          "observed_delayed": 300,
+          "risk": 0.0005015896518857495,
+          "touched": 1
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 3.261099545168698,
+          "closed": 0.0,
+          "delayed": 3.4573954818751678,
+          "loss": 0.14037933018851229,
+          "observed_delayed": 3,
+          "risk": 0.10580537536976065,
+          "touched": 1
+        },
+        "floor": {
+          "after_gap": 1.0,
+          "calls": 6.0,
+          "closed": 1.0,
+          "delayed": 6.0,
+          "loss": 0.24599591133996312,
+          "observed_delayed": 6,
+          "risk": 0.18599591133996302,
+          "touched": 1
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 4.0,
+          "calls": 8.0,
+          "closed": 4.0,
+          "delayed": 8.0,
+          "loss": 0.23492683880091858,
+          "observed_delayed": 8,
+          "risk": 0.1549268388009185,
+          "touched": 1
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 7.0,
+          "closed": 0.0,
+          "delayed": 8.0,
+          "loss": 0.2543057018505008,
+          "observed_delayed": 8,
+          "risk": 0.1743057018505007,
+          "touched": 1
+        },
+        "product": {
+          "after_gap": 3.0000000000000004,
+          "calls": 8.0,
+          "closed": 3.0000000000000004,
+          "delayed": 8.0,
+          "loss": 0.243586675354175,
+          "observed_delayed": 8,
+          "risk": 0.16358667535417493,
+          "touched": 1
+        },
+        "separate": {
+          "after_gap": 97.0,
+          "calls": 240.0,
+          "closed": 86.0,
+          "delayed": 280.0,
+          "loss": 2.79999999999999,
+          "observed_delayed": 280,
+          "risk": 0.0,
+          "touched": 1
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 3.261057337166637,
+          "closed": 0.0,
+          "delayed": 3.457311065858365,
+          "loss": 0.14037936870082504,
+          "observed_delayed": 3,
+          "risk": 0.10580625804224146,
+          "touched": 1
+        },
+        "threshold": {
+          "after_gap": 2.187346303513405,
+          "calls": 4.259916514241883,
+          "closed": 2.186196932387088,
+          "delayed": 4.267726493467251,
+          "loss": 0.13782379037842907,
+          "observed_delayed": 4,
+          "risk": 0.09514652544375658,
+          "touched": 1
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 4.259916514241883,
+          "closed": 0.0,
+          "delayed": 6.455072796980658,
+          "loss": 0.15908140520239902,
+          "observed_delayed": 6,
+          "risk": 0.09453067723259247,
+          "touched": 1
+        }
+      },
+      "0.1": {
+        "adaptive": {
+          "after_gap": 0.19625290418984012,
+          "calls": 0.34004766684242793,
+          "closed": 0.19510454328640847,
+          "delayed": 0.34004783943339,
+          "loss": 0.18803667149021408,
+          "observed_delayed": 0,
+          "risk": 0.154031887546875,
+          "touched": 0
+        },
+        "confidence": {
+          "after_gap": 7.0,
+          "calls": 223.0,
+          "closed": 7.0,
+          "delayed": 300.0,
+          "loss": 30.000501589651922,
+          "observed_delayed": 300,
+          "risk": 0.0005015896518857495,
+          "touched": 1
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 0.34004766684242793,
+          "closed": 0.0,
+          "delayed": 0.5363007436232304,
+          "loss": 0.20750982930719863,
+          "observed_delayed": 0,
+          "risk": 0.1538797549448756,
+          "touched": 0
+        },
+        "floor": {
+          "after_gap": 1.0,
+          "calls": 1.0,
+          "closed": 1.0,
+          "delayed": 1.0,
+          "loss": 0.4253914215578467,
+          "observed_delayed": 1,
+          "risk": 0.32539142155784667,
+          "touched": 0
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 1.0,
+          "calls": 1.0,
+          "closed": 1.0,
+          "delayed": 1.0,
+          "loss": 0.4253914215578467,
+          "observed_delayed": 1,
+          "risk": 0.32539142155784667,
+          "touched": 0
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 0.48631047077196643,
+          "observed_delayed": 0,
+          "risk": 0.48631047077196643,
+          "touched": 0
+        },
+        "product": {
+          "after_gap": 1.0,
+          "calls": 1.0,
+          "closed": 1.0,
+          "delayed": 1.0,
+          "loss": 0.4253914215578467,
+          "observed_delayed": 1,
+          "risk": 0.32539142155784667,
+          "touched": 0
+        },
+        "separate": {
+          "after_gap": 97.0,
+          "calls": 240.0,
+          "closed": 86.0,
+          "delayed": 280.0,
+          "loss": 28.000000000000085,
+          "observed_delayed": 280,
+          "risk": 0.0,
+          "touched": 1
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 0.34004766684242793,
+          "closed": 0.0,
+          "delayed": 0.5363007436232304,
+          "loss": 0.20750982930719863,
+          "observed_delayed": 0,
+          "risk": 0.1538797549448756,
+          "touched": 0
+        },
+        "threshold": {
+          "after_gap": 0.19625290418984012,
+          "calls": 0.34004766684242793,
+          "closed": 0.19510454328640847,
+          "delayed": 0.34004783943339,
+          "loss": 0.18803667149021408,
+          "observed_delayed": 0,
+          "risk": 0.154031887546875,
+          "touched": 0
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 0.34004766684242793,
+          "closed": 0.0,
+          "delayed": 0.5363007436232304,
+          "loss": 0.20750982930719863,
+          "observed_delayed": 0,
+          "risk": 0.1538797549448756,
+          "touched": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "en-01-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0,
+            "calls": 0.03758820580767965,
+            "closed": 0.0,
+            "delayed": 0.03758820580767965,
+            "loss": 0.004473537003269997,
+            "observed_delayed": 0,
+            "risk": 0.004097654945193201,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.03758820580767965,
+            "closed": 0.0,
+            "delayed": 0.03758820580767965,
+            "loss": 0.004473537003269997,
+            "observed_delayed": 0,
+            "risk": 0.004097654945193201,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.040247285508246335,
+            "observed_delayed": 0,
+            "risk": 0.040247285508246335,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0,
+            "calls": 0.03758820580767965,
+            "closed": 0.0,
+            "delayed": 0.03758820580767965,
+            "loss": 0.004473537003269997,
+            "observed_delayed": 0,
+            "risk": 0.004097654945193201,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.03758820580767965,
+            "closed": 0.0,
+            "delayed": 0.03758820580767965,
+            "loss": 0.004473537003269997,
+            "observed_delayed": 0,
+            "risk": 0.004097654945193201,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 26,
+          "all_calls": 289,
+          "double": 0,
+          "slots": 59,
+          "studied_calls": 27,
+          "tokens": 320,
+          "triples": 5
+        }
+      },
+      {
+        "id": "en-02-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 2.7836343512965636e-08,
+            "calls": 0.004883192410291838,
+            "closed": 2.7836343512965636e-08,
+            "delayed": 0.004883192410291838,
+            "loss": 0.0037851268574405727,
+            "observed_delayed": 0,
+            "risk": 0.0037362949333376552,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.004883192410291838,
+            "closed": 0.0,
+            "delayed": 0.004883220246635351,
+            "loss": 0.0037851271358040083,
+            "observed_delayed": 0,
+            "risk": 0.0037362949333376552,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.008075365787505165,
+            "observed_delayed": 0,
+            "risk": 0.008075365787505165,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 2.7836343512965636e-08,
+            "calls": 0.004883192410291838,
+            "closed": 2.7836343512965636e-08,
+            "delayed": 0.004883192410291838,
+            "loss": 0.0037851268574405727,
+            "observed_delayed": 0,
+            "risk": 0.0037362949333376552,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.004883192410291838,
+            "closed": 0.0,
+            "delayed": 0.004883220246635351,
+            "loss": 0.0037851271358040083,
+            "observed_delayed": 0,
+            "risk": 0.0037362949333376552,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 19,
+          "all_calls": 224,
+          "double": 0,
+          "slots": 40,
+          "studied_calls": 19,
+          "tokens": 243,
+          "triples": 2
+        }
+      },
+      {
+        "id": "en-03-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 4.648439191336311e-09,
+            "calls": 0.01925769064772146,
+            "closed": 4.648439191336311e-09,
+            "delayed": 0.01925769064772146,
+            "loss": 0.009025177403066222,
+            "observed_delayed": 0,
+            "risk": 0.008832600496589006,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.01925769064772146,
+            "closed": 0.0,
+            "delayed": 0.01925769529616065,
+            "loss": 0.009025177449550613,
+            "observed_delayed": 0,
+            "risk": 0.008832600496589006,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.027703275550383082,
+            "observed_delayed": 0,
+            "risk": 0.027703275550383082,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 4.648439191336311e-09,
+            "calls": 0.01925769064772146,
+            "closed": 4.648439191336311e-09,
+            "delayed": 0.01925769064772146,
+            "loss": 0.009025177403066222,
+            "observed_delayed": 0,
+            "risk": 0.008832600496589006,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.01925769064772146,
+            "closed": 0.0,
+            "delayed": 0.01925769529616065,
+            "loss": 0.009025177449550613,
+            "observed_delayed": 0,
+            "risk": 0.008832600496589006,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 32,
+          "all_calls": 205,
+          "double": 0,
+          "slots": 59,
+          "studied_calls": 24,
+          "tokens": 238,
+          "triples": 7
+        }
+      },
+      {
+        "id": "en-04-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 1.3857301720050767e-05,
+            "calls": 1.0077735703958288,
+            "closed": 1.3857301720050767e-05,
+            "delayed": 1.0077735703958288,
+            "loss": 0.014892765163415304,
+            "observed_delayed": 1,
+            "risk": 0.004815029459457013,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0077735703958288,
+            "closed": 0.0,
+            "delayed": 1.007787427697549,
+            "loss": 0.014892903736432506,
+            "observed_delayed": 1,
+            "risk": 0.004815029459457013,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.028960120927036155,
+            "observed_delayed": 0,
+            "risk": 0.028960120927036155,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 1.3857301720050767e-05,
+            "calls": 1.0077735703958288,
+            "closed": 1.3857301720050767e-05,
+            "delayed": 1.0077735703958288,
+            "loss": 0.014892765163415304,
+            "observed_delayed": 1,
+            "risk": 0.004815029459457013,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0077735703958288,
+            "closed": 0.0,
+            "delayed": 1.007787427697549,
+            "loss": 0.014892903736432506,
+            "observed_delayed": 1,
+            "risk": 0.004815029459457013,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 18,
+          "all_calls": 293,
+          "double": 0,
+          "slots": 50,
+          "studied_calls": 23,
+          "tokens": 320,
+          "triples": 4
+        }
+      },
+      {
+        "id": "en-05-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 3.140535632620313e-08,
+            "calls": 0.0055935951299001686,
+            "closed": 3.140535632620313e-08,
+            "delayed": 0.0055935951299001686,
+            "loss": 0.002875226766236479,
+            "observed_delayed": 0,
+            "risk": 0.002819290814937477,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.0055935951299001686,
+            "closed": 0.0,
+            "delayed": 0.0055936265352564945,
+            "loss": 0.002875227080290042,
+            "observed_delayed": 0,
+            "risk": 0.002819290814937477,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.008319772611406793,
+            "observed_delayed": 0,
+            "risk": 0.008319772611406793,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 3.140535632620313e-08,
+            "calls": 0.0055935951299001686,
+            "closed": 3.140535632620313e-08,
+            "delayed": 0.0055935951299001686,
+            "loss": 0.002875226766236479,
+            "observed_delayed": 0,
+            "risk": 0.002819290814937477,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.0055935951299001686,
+            "closed": 0.0,
+            "delayed": 0.0055936265352564945,
+            "loss": 0.002875227080290042,
+            "observed_delayed": 0,
+            "risk": 0.002819290814937477,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 10,
+          "all_calls": 311,
+          "double": 0,
+          "slots": 19,
+          "studied_calls": 9,
+          "tokens": 320,
+          "triples": 1
+        }
+      },
+      {
+        "id": "en-06-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0,
+            "calls": 0.9361100820693113,
+            "closed": 0.0,
+            "delayed": 0.9361100820693113,
+            "loss": 0.009701705297184966,
+            "observed_delayed": 1,
+            "risk": 0.00034060447649185204,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.9361100820693113,
+            "closed": 0.0,
+            "delayed": 0.9361100820693113,
+            "loss": 0.009701705297184966,
+            "observed_delayed": 1,
+            "risk": 0.00034060447649185204,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.01202289812284819,
+            "observed_delayed": 0,
+            "risk": 0.01202289812284819,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0,
+            "calls": 0.9361100820693113,
+            "closed": 0.0,
+            "delayed": 0.9361100820693113,
+            "loss": 0.009701705297184966,
+            "observed_delayed": 1,
+            "risk": 0.00034060447649185204,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.9361100820693113,
+            "closed": 0.0,
+            "delayed": 0.9361100820693113,
+            "loss": 0.009701705297184966,
+            "observed_delayed": 1,
+            "risk": 0.00034060447649185204,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 4,
+          "all_calls": 75,
+          "double": 0,
+          "slots": 10,
+          "studied_calls": 5,
+          "tokens": 78,
+          "triples": 0
+        }
+      },
+      {
+        "id": "en-07-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0,
+            "calls": 0.00034616120593702876,
+            "closed": 0.0,
+            "delayed": 0.00034616120593702876,
+            "loss": 0.0012535343525151726,
+            "observed_delayed": 0,
+            "risk": 0.0012500727404558024,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.00034616120593702876,
+            "closed": 0.0,
+            "delayed": 0.00034616120593702876,
+            "loss": 0.0012535343525151726,
+            "observed_delayed": 0,
+            "risk": 0.0012500727404558024,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.0015949138065482356,
+            "observed_delayed": 0,
+            "risk": 0.0015949138065482356,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0,
+            "calls": 0.00034616120593702876,
+            "closed": 0.0,
+            "delayed": 0.00034616120593702876,
+            "loss": 0.0012535343525151726,
+            "observed_delayed": 0,
+            "risk": 0.0012500727404558024,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.00034616120593702876,
+            "closed": 0.0,
+            "delayed": 0.00034616120593702876,
+            "loss": 0.0012535343525151726,
+            "observed_delayed": 0,
+            "risk": 0.0012500727404558024,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 12,
+          "all_calls": 243,
+          "double": 0,
+          "slots": 32,
+          "studied_calls": 16,
+          "tokens": 257,
+          "triples": 0
+        }
+      },
+      {
+        "id": "en-08-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 1.0131728102349673,
+            "calls": 1.0289727119320242,
+            "closed": 1.013161942084982,
+            "delayed": 1.036180673752084,
+            "loss": 0.03051377007745054,
+            "observed_delayed": 1,
+            "risk": 0.020151963339929697,
+            "touched": 1
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0208161649277436,
+            "closed": 0.0,
+            "delayed": 1.049713954062329,
+            "loss": 0.03821844732206829,
+            "observed_delayed": 1,
+            "risk": 0.027721307781445003,
+            "touched": 1
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.0857200399989521,
+            "observed_delayed": 0,
+            "risk": 0.0857200399989521,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.021690952783949346,
+            "calls": 1.020817175150629,
+            "closed": 0.021680084633964033,
+            "delayed": 1.0280250217241507,
+            "loss": 0.03800216454614882,
+            "observed_delayed": 1,
+            "risk": 0.027721914328907308,
+            "touched": 1
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0208171751506292,
+            "closed": 0.0,
+            "delayed": 1.0497159745081002,
+            "loss": 0.03821845095977583,
+            "observed_delayed": 1,
+            "risk": 0.02772129121469483,
+            "touched": 1
+          }
+        },
+        "overview": {
+          "adjacencies": 76,
+          "all_calls": 127,
+          "double": 1,
+          "slots": 121,
+          "studied_calls": 38,
+          "tokens": 208,
+          "triples": 16
+        }
+      },
+      {
+        "id": "en-09-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 4.2208014741803725e-05,
+            "calls": 0.052964549257845404,
+            "closed": 4.2208014741803725e-05,
+            "delayed": 0.052964549257845404,
+            "loss": 0.010979533682318035,
+            "observed_delayed": 0,
+            "risk": 0.010449888189739583,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.052964549257845404,
+            "closed": 0.0,
+            "delayed": 0.05300675727258721,
+            "loss": 0.010979955762465455,
+            "observed_delayed": 0,
+            "risk": 0.010449888189739583,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.06221095009691628,
+            "observed_delayed": 0,
+            "risk": 0.06221095009691628,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 4.2208014741803725e-05,
+            "calls": 0.052964549257845404,
+            "closed": 4.2208014741803725e-05,
+            "delayed": 0.052964549257845404,
+            "loss": 0.010979533682318035,
+            "observed_delayed": 0,
+            "risk": 0.010449888189739583,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.052964549257845404,
+            "closed": 0.0,
+            "delayed": 0.05300675727258721,
+            "loss": 0.010979955762465455,
+            "observed_delayed": 0,
+            "risk": 0.010449888189739583,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 28,
+          "all_calls": 289,
+          "double": 0,
+          "slots": 56,
+          "studied_calls": 25,
+          "tokens": 320,
+          "triples": 6
+        }
+      },
+      {
+        "id": "en-10-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 2.1640074696866374,
+            "calls": 1.1660769260647765,
+            "closed": 2.163927227339039,
+            "delayed": 1.1666790587166234,
+            "loss": 0.0323844880207936,
+            "observed_delayed": 1,
+            "risk": 0.020717697433627363,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.16726096721447634,
+            "closed": 0.0,
+            "delayed": 0.3330112337435395,
+            "loss": 0.03470726625034929,
+            "observed_delayed": 0,
+            "risk": 0.03137715391291389,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.19265353716755818,
+            "observed_delayed": 0,
+            "risk": 0.19265353716755818,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 2.1640074696866374,
+            "calls": 1.1660769260647765,
+            "closed": 2.163927227339039,
+            "delayed": 1.1666790587166234,
+            "loss": 0.0323844880207936,
+            "observed_delayed": 1,
+            "risk": 0.020717697433627363,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.1660769260647768,
+            "closed": 0.0,
+            "delayed": 3.3306865284032607,
+            "loss": 0.05340933762652852,
+            "observed_delayed": 3,
+            "risk": 0.0201024723424959,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 90,
+          "all_calls": 220,
+          "double": 0,
+          "slots": 147,
+          "studied_calls": 46,
+          "tokens": 320,
+          "triples": 25
+        }
+      },
+      {
+        "id": "en-11-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0015915839571967931,
+            "calls": 0.006652367965010645,
+            "closed": 0.0005333233284631001,
+            "delayed": 0.006652367965010646,
+            "loss": 0.00876105587393864,
+            "observed_delayed": 0,
+            "risk": 0.008694532194288535,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.006652367965010646,
+            "closed": 0.0,
+            "delayed": 0.008243951922207438,
+            "loss": 0.008776971707690463,
+            "observed_delayed": 0,
+            "risk": 0.00869453218846839,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.015296803593001068,
+            "observed_delayed": 0,
+            "risk": 0.015296803593001068,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0015915839571967931,
+            "calls": 0.006652367965010645,
+            "closed": 0.0005333233284631001,
+            "delayed": 0.006652367965010646,
+            "loss": 0.00876105587393864,
+            "observed_delayed": 0,
+            "risk": 0.008694532194288535,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.006652367965010646,
+            "closed": 0.0,
+            "delayed": 0.008243951922207438,
+            "loss": 0.008776971707690463,
+            "observed_delayed": 0,
+            "risk": 0.00869453218846839,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 36,
+          "all_calls": 281,
+          "double": 0,
+          "slots": 67,
+          "studied_calls": 27,
+          "tokens": 320,
+          "triples": 9
+        }
+      },
+      {
+        "id": "en-12-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 1.6787902121769754e-07,
+            "calls": 0.0018529981369529093,
+            "closed": 1.6787902121769754e-07,
+            "delayed": 0.0018529981369529093,
+            "loss": 0.0016894754121012908,
+            "observed_delayed": 0,
+            "risk": 0.001670945430731762,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.0018529981369529093,
+            "closed": 0.0,
+            "delayed": 0.001853166015974127,
+            "loss": 0.001689477090891503,
+            "observed_delayed": 0,
+            "risk": 0.001670945430731762,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.0035055076015647296,
+            "observed_delayed": 0,
+            "risk": 0.0035055076015647296,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 1.6787902121769754e-07,
+            "calls": 0.0018529981369529093,
+            "closed": 1.6787902121769754e-07,
+            "delayed": 0.0018529981369529093,
+            "loss": 0.0016894754121012908,
+            "observed_delayed": 0,
+            "risk": 0.001670945430731762,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.0018529981369529093,
+            "closed": 0.0,
+            "delayed": 0.001853166015974127,
+            "loss": 0.001689477090891503,
+            "observed_delayed": 0,
+            "risk": 0.001670945430731762,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 16,
+          "all_calls": 303,
+          "double": 0,
+          "slots": 30,
+          "studied_calls": 12,
+          "tokens": 320,
+          "triples": 5
+        }
+      }
+    ]
+  },
+  "fast7": {
+    "overview": {
+      "adjacencies": 568,
+      "all_calls": 2600,
+      "double": 4,
+      "slots": 1035,
+      "studied_calls": 399,
+      "tokens": 3221,
+      "triples": 135
+    },
+    "policies": {
+      "0.001": {
+        "adaptive": {
+          "after_gap": 36.451358279860365,
+          "calls": 68.14219259063196,
+          "closed": 30.18871668504484,
+          "delayed": 71.11872596854995,
+          "loss": 0.10158158235002686,
+          "observed_delayed": 73,
+          "risk": 0.03046285638147681,
+          "touched": 4
+        },
+        "confidence": {
+          "after_gap": 11.0,
+          "calls": 332.0,
+          "closed": 11.0,
+          "delayed": 443.0,
+          "loss": 0.44921941496635254,
+          "observed_delayed": 443,
+          "risk": 0.006219414966352221,
+          "touched": 4
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 65.02315320175225,
+          "closed": 0.0,
+          "delayed": 85.43900411270644,
+          "loss": 0.12488735023590812,
+          "observed_delayed": 87,
+          "risk": 0.03944834612320161,
+          "touched": 4
+        },
+        "floor": {
+          "after_gap": 14.0,
+          "calls": 39.0,
+          "closed": 10.0,
+          "delayed": 40.0,
+          "loss": 0.2945230880846743,
+          "observed_delayed": 40,
+          "risk": 0.25452308808467433,
+          "touched": 3
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 2.0,
+          "closed": 0.0,
+          "delayed": 2.0,
+          "loss": 0.944370927020366,
+          "observed_delayed": 2,
+          "risk": 0.942370927020366,
+          "touched": 2
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 2.710406241528169,
+          "observed_delayed": 0,
+          "risk": 2.710406241528169,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 57.0,
+          "calls": 91.0,
+          "closed": 47.0,
+          "delayed": 95.0,
+          "loss": 0.13642442674924118,
+          "observed_delayed": 95,
+          "risk": 0.04142442674924106,
+          "touched": 4
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 87.0,
+          "closed": 0.0,
+          "delayed": 112.0,
+          "loss": 0.16483070225169488,
+          "observed_delayed": 112,
+          "risk": 0.0528307022516947,
+          "touched": 4
+        },
+        "product": {
+          "after_gap": 27.0,
+          "calls": 89.0,
+          "closed": 20.0,
+          "delayed": 92.0,
+          "loss": 0.14120525225755298,
+          "observed_delayed": 92,
+          "risk": 0.04920525225755292,
+          "touched": 4
+        },
+        "separate": {
+          "after_gap": 167.0,
+          "calls": 366.0,
+          "closed": 140.0,
+          "delayed": 426.0,
+          "loss": 0.4260000000000003,
+          "observed_delayed": 426,
+          "risk": 0.0,
+          "touched": 4
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 64.9927034645003,
+          "closed": 0.0,
+          "delayed": 79.41598883042654,
+          "loss": 0.12826426442147115,
+          "observed_delayed": 81,
+          "risk": 0.04884827559104453,
+          "touched": 4
+        },
+        "threshold": {
+          "after_gap": 23.454163375931763,
+          "calls": 67.10599378096431,
+          "closed": 18.190928005361904,
+          "delayed": 69.09256917466347,
+          "loss": 0.10448798005358786,
+          "observed_delayed": 71,
+          "risk": 0.035395410878924276,
+          "touched": 4
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 67.10599378096431,
+          "closed": 0.0,
+          "delayed": 92.54673255059522,
+          "loss": 0.12686134161321724,
+          "observed_delayed": 93,
+          "risk": 0.03431460906262191,
+          "touched": 4
+        }
+      },
+      "0.01": {
+        "adaptive": {
+          "after_gap": 8.329917951764932,
+          "calls": 15.008178529541608,
+          "closed": 6.13586863407496,
+          "delayed": 15.011323301298052,
+          "loss": 0.360316301582642,
+          "observed_delayed": 16,
+          "risk": 0.2102030685696617,
+          "touched": 3
+        },
+        "confidence": {
+          "after_gap": 11.0,
+          "calls": 332.0,
+          "closed": 11.0,
+          "delayed": 443.0,
+          "loss": 4.4362194149663265,
+          "observed_delayed": 443,
+          "risk": 0.006219414966352221,
+          "touched": 4
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 12.422347381227166,
+          "closed": 0.0,
+          "delayed": 12.618331818905085,
+          "loss": 0.379778046177887,
+          "observed_delayed": 15,
+          "risk": 0.25359472798883603,
+          "touched": 3
+        },
+        "floor": {
+          "after_gap": 2.0,
+          "calls": 10.0,
+          "closed": 2.0,
+          "delayed": 10.0,
+          "loss": 0.6086431873859638,
+          "observed_delayed": 10,
+          "risk": 0.5086431873859638,
+          "touched": 2
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 2.0,
+          "closed": 0.0,
+          "delayed": 2.0,
+          "loss": 0.962370927020366,
+          "observed_delayed": 2,
+          "risk": 0.942370927020366,
+          "touched": 2
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 2.710406241528169,
+          "observed_delayed": 0,
+          "risk": 2.710406241528169,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 17.0,
+          "calls": 25.0,
+          "closed": 16.0,
+          "delayed": 25.0,
+          "loss": 0.5204686379075386,
+          "observed_delayed": 25,
+          "risk": 0.27046863790753783,
+          "touched": 2
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 22.0,
+          "closed": 0.0,
+          "delayed": 24.0,
+          "loss": 0.5621566562066489,
+          "observed_delayed": 24,
+          "risk": 0.3221566562066482,
+          "touched": 2
+        },
+        "product": {
+          "after_gap": 4.000000000000001,
+          "calls": 23.0,
+          "closed": 4.000000000000001,
+          "delayed": 23.0,
+          "loss": 0.5314303994847589,
+          "observed_delayed": 23,
+          "risk": 0.30143039948475825,
+          "touched": 2
+        },
+        "separate": {
+          "after_gap": 167.0,
+          "calls": 366.0,
+          "closed": 140.0,
+          "delayed": 426.0,
+          "loss": 4.259999999999967,
+          "observed_delayed": 426,
+          "risk": 0.0,
+          "touched": 4
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 12.422347367070802,
+          "closed": 0.0,
+          "delayed": 12.618331790592354,
+          "loss": 0.37977804617799654,
+          "observed_delayed": 15,
+          "risk": 0.25359472827207286,
+          "touched": 3
+        },
+        "threshold": {
+          "after_gap": 3.368912187423729,
+          "calls": 14.011255337901593,
+          "closed": 2.1742534210497646,
+          "delayed": 14.014400109599599,
+          "loss": 0.36622827380382306,
+          "observed_delayed": 15,
+          "risk": 0.22608427270782727,
+          "touched": 3
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 14.011255337901593,
+          "closed": 0.0,
+          "delayed": 17.383312297023316,
+          "loss": 0.39990135809391414,
+          "observed_delayed": 18,
+          "risk": 0.2260682351236809,
+          "touched": 3
+        }
+      },
+      "0.1": {
+        "adaptive": {
+          "after_gap": 0.19598394811492076,
+          "calls": 2.353857293217503,
+          "closed": 0.19134828367045706,
+          "delayed": 2.3538576943454506,
+          "loss": 0.6295482083089224,
+          "observed_delayed": 3,
+          "risk": 0.3941624388743772,
+          "touched": 3
+        },
+        "confidence": {
+          "after_gap": 11.0,
+          "calls": 332.0,
+          "closed": 11.0,
+          "delayed": 443.0,
+          "loss": 44.30621941496655,
+          "observed_delayed": 443,
+          "risk": 0.006219414966352221,
+          "touched": 4
+        },
+        "dynamic_prefix": {
+          "after_gap": 0.0,
+          "calls": 2.3538572931265427,
+          "closed": 0.0,
+          "delayed": 2.5498416360810214,
+          "loss": 0.6491444362943717,
+          "observed_delayed": 4,
+          "risk": 0.39416027268626924,
+          "touched": 3
+        },
+        "floor": {
+          "after_gap": 1.0,
+          "calls": 3.0,
+          "closed": 1.0,
+          "delayed": 3.0,
+          "loss": 1.1001695662567035,
+          "observed_delayed": 3,
+          "risk": 0.8001695662567038,
+          "touched": 2
+        },
+        "modes": {
+          "after_gap": 0.0,
+          "calls": 2.0,
+          "closed": 0.0,
+          "delayed": 2.0,
+          "loss": 1.142370927020366,
+          "observed_delayed": 2,
+          "risk": 0.942370927020366,
+          "touched": 2
+        },
+        "none": {
+          "after_gap": 0.0,
+          "calls": 0.0,
+          "closed": 0.0,
+          "delayed": 0.0,
+          "loss": 2.710406241528169,
+          "observed_delayed": 0,
+          "risk": 2.710406241528169,
+          "touched": 0
+        },
+        "oracle": {
+          "after_gap": 2.0000000000000004,
+          "calls": 4.0,
+          "closed": 2.0000000000000004,
+          "delayed": 4.0,
+          "loss": 1.0835457590259372,
+          "observed_delayed": 4,
+          "risk": 0.6835457590259378,
+          "touched": 2
+        },
+        "oracle_prefix": {
+          "after_gap": 0.0,
+          "calls": 3.0,
+          "closed": 0.0,
+          "delayed": 3.0,
+          "loss": 1.1258638296974883,
+          "observed_delayed": 3,
+          "risk": 0.8258638296974883,
+          "touched": 2
+        },
+        "product": {
+          "after_gap": 1.0,
+          "calls": 4.0,
+          "closed": 1.0,
+          "delayed": 4.0,
+          "loss": 1.0836624689338263,
+          "observed_delayed": 4,
+          "risk": 0.6836624689338269,
+          "touched": 2
+        },
+        "separate": {
+          "after_gap": 167.0,
+          "calls": 366.0,
+          "closed": 140.0,
+          "delayed": 426.0,
+          "loss": 42.600000000000236,
+          "observed_delayed": 426,
+          "risk": 0.0,
+          "touched": 4
+        },
+        "tail_price": {
+          "after_gap": 0.0,
+          "calls": 2.3538572931265427,
+          "closed": 0.0,
+          "delayed": 2.5498416360810214,
+          "loss": 0.6491444362943717,
+          "observed_delayed": 4,
+          "risk": 0.39416027268626924,
+          "touched": 3
+        },
+        "threshold": {
+          "after_gap": 0.1959839418265324,
+          "calls": 2.3538572931265427,
+          "closed": 0.1913482773820687,
+          "delayed": 2.3538576942544904,
+          "loss": 0.6295482083222584,
+          "observed_delayed": 3,
+          "risk": 0.3941624388968092,
+          "touched": 3
+        },
+        "threshold_prefix": {
+          "after_gap": 0.0,
+          "calls": 2.3538572931265427,
+          "closed": 0.0,
+          "delayed": 2.5498416360810214,
+          "loss": 0.6491444362943717,
+          "observed_delayed": 4,
+          "risk": 0.39416027268626924,
+          "touched": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "en-01-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.999544603992297,
+            "calls": 1.0555120186867475,
+            "closed": 4.321161349754667e-07,
+            "delayed": 1.055512018688574,
+            "loss": 0.022470022859746922,
+            "observed_delayed": 2,
+            "risk": 0.01191490267286117,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0534225551325291,
+            "closed": 0.0,
+            "delayed": 1.0535766078106419,
+            "loss": 0.022571790887402115,
+            "observed_delayed": 2,
+            "risk": 0.012036024809295689,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.02531074210350804,
+            "observed_delayed": 0,
+            "risk": 0.02531074210350804,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.00015405267628614894,
+            "calls": 1.0534225551325291,
+            "closed": 4.321161349754667e-07,
+            "delayed": 1.0534225551343557,
+            "loss": 0.022570250372497876,
+            "observed_delayed": 2,
+            "risk": 0.012036024821154309,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0534225551325291,
+            "closed": 0.0,
+            "delayed": 1.0535766078106419,
+            "loss": 0.022571790887402115,
+            "observed_delayed": 2,
+            "risk": 0.012036024809295689,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 29,
+          "all_calls": 115,
+          "double": 1,
+          "slots": 58,
+          "studied_calls": 23,
+          "tokens": 148,
+          "triples": 9
+        }
+      },
+      {
+        "id": "en-02-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.023452638432932098,
+            "calls": 0.0391254352522577,
+            "closed": 0.023452638432932098,
+            "delayed": 0.0391254352522577,
+            "loss": 0.020871263225161647,
+            "observed_delayed": 0,
+            "risk": 0.02048000887263907,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.03912500030926881,
+            "closed": 0.0,
+            "delayed": 0.06257720379900569,
+            "loss": 0.021105787709470882,
+            "observed_delayed": 0,
+            "risk": 0.020480015671480823,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.059421556918689306,
+            "observed_delayed": 0,
+            "risk": 0.059421556918689306,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.023452638432932098,
+            "calls": 0.0391254352522577,
+            "closed": 0.023452638432932098,
+            "delayed": 0.0391254352522577,
+            "loss": 0.020871263225161647,
+            "observed_delayed": 0,
+            "risk": 0.02048000887263907,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.0391254352522577,
+            "closed": 0.0,
+            "delayed": 0.06257807368518979,
+            "loss": 0.02110578960949097,
+            "observed_delayed": 0,
+            "risk": 0.02048000887263907,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 29,
+          "all_calls": 259,
+          "double": 0,
+          "slots": 52,
+          "studied_calls": 22,
+          "tokens": 287,
+          "triples": 7
+        }
+      },
+      {
+        "id": "en-03-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.14656137658894247,
+            "calls": 0.4143036610802435,
+            "closed": 0.14656137658894247,
+            "delayed": 0.4143036610802435,
+            "loss": 0.017775498153167358,
+            "observed_delayed": 0,
+            "risk": 0.013632461542364924,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.4143036610802435,
+            "closed": 0.0,
+            "delayed": 0.560865037669186,
+            "loss": 0.019241111919056784,
+            "observed_delayed": 0,
+            "risk": 0.013632461542364924,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.3639271545385237,
+            "observed_delayed": 0,
+            "risk": 0.3639271545385237,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.14656137658894247,
+            "calls": 0.4143036610802435,
+            "closed": 0.14656137658894247,
+            "delayed": 0.4143036610802435,
+            "loss": 0.017775498153167358,
+            "observed_delayed": 0,
+            "risk": 0.013632461542364924,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.4143036610802435,
+            "closed": 0.0,
+            "delayed": 0.560865037669186,
+            "loss": 0.019241111919056784,
+            "observed_delayed": 0,
+            "risk": 0.013632461542364924,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 44,
+          "all_calls": 275,
+          "double": 0,
+          "slots": 75,
+          "studied_calls": 29,
+          "tokens": 320,
+          "triples": 9
+        }
+      },
+      {
+        "id": "en-04-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.9758808874091158,
+            "calls": 1.9834840971828804,
+            "closed": 0.9758808874091158,
+            "delayed": 1.9834840972790948,
+            "loss": 0.05040720368363415,
+            "observed_delayed": 2,
+            "risk": 0.030572362710843203,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0090637925456316,
+            "closed": 0.0,
+            "delayed": 1.0105243206952912,
+            "loss": 0.052256885720611684,
+            "observed_delayed": 1,
+            "risk": 0.042151642513658764,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.07002173742089711,
+            "observed_delayed": 0,
+            "risk": 0.07002173742089711,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0014612576748546104,
+            "calls": 1.009064471071225,
+            "closed": 0.0014612576748546104,
+            "delayed": 1.0090644711674392,
+            "loss": 0.05224228051457604,
+            "observed_delayed": 1,
+            "risk": 0.042151635802901655,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.009064471071225,
+            "closed": 0.0,
+            "delayed": 1.0105257288422933,
+            "loss": 0.05225689199931922,
+            "observed_delayed": 1,
+            "risk": 0.042151634710896266,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 46,
+          "all_calls": 207,
+          "double": 0,
+          "slots": 83,
+          "studied_calls": 34,
+          "tokens": 256,
+          "triples": 10
+        }
+      },
+      {
+        "id": "en-05-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 2.968472306971968,
+            "calls": 2.001400683236764,
+            "closed": 2.968472306971968,
+            "delayed": 2.004545204053575,
+            "loss": 0.03480967637618637,
+            "observed_delayed": 2,
+            "risk": 0.014764224335650616,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0079693246554369,
+            "closed": 0.0,
+            "delayed": 1.0104462436627293,
+            "loss": 0.04584278674181109,
+            "observed_delayed": 1,
+            "risk": 0.03573832430518379,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.08264801534289601,
+            "observed_delayed": 0,
+            "risk": 0.08264801534289601,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 1.9773773702578188,
+            "calls": 1.9938802481190745,
+            "closed": 1.9773773702578188,
+            "delayed": 1.9970247688794707,
+            "loss": 0.03500585327015055,
+            "observed_delayed": 2,
+            "risk": 0.015035605581355842,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.9938802481190745,
+            "closed": 0.0,
+            "delayed": 3.9744021391372892,
+            "loss": 0.05476509140728237,
+            "observed_delayed": 4,
+            "risk": 0.015021070015909466,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 58,
+          "all_calls": 253,
+          "double": 0,
+          "slots": 108,
+          "studied_calls": 42,
+          "tokens": 317,
+          "triples": 15
+        }
+      },
+      {
+        "id": "en-06-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0003601461346267364,
+            "calls": 2.821853469861495,
+            "closed": 0.0003601080316938512,
+            "delayed": 2.821853469861495,
+            "loss": 0.0494314885495482,
+            "observed_delayed": 3,
+            "risk": 0.02121295385093326,
+            "touched": 1
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.821852994783286,
+            "closed": 0.0,
+            "delayed": 2.822149948454874,
+            "loss": 0.04943446584914728,
+            "observed_delayed": 3,
+            "risk": 0.021212966364598546,
+            "touched": 1
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.8714869036753011,
+            "observed_delayed": 0,
+            "risk": 0.8714869036753011,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.00029695367158814965,
+            "calls": 2.821852994783286,
+            "closed": 0.00029691556865526445,
+            "delayed": 2.821852994783286,
+            "loss": 0.0494314963124314,
+            "observed_delayed": 3,
+            "risk": 0.021212966364598546,
+            "touched": 1
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.821852994783286,
+            "closed": 0.0,
+            "delayed": 2.822149948454874,
+            "loss": 0.04943446584914728,
+            "observed_delayed": 3,
+            "risk": 0.021212966364598546,
+            "touched": 1
+          }
+        },
+        "overview": {
+          "adjacencies": 43,
+          "all_calls": 209,
+          "double": 1,
+          "slots": 87,
+          "studied_calls": 39,
+          "tokens": 255,
+          "triples": 9
+        }
+      },
+      {
+        "id": "en-07-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.9975768709953736,
+            "calls": 2.0359988974814374,
+            "closed": 0.9962612782150869,
+            "delayed": 2.0359989035882866,
+            "loss": 0.041470508569914334,
+            "observed_delayed": 2,
+            "risk": 0.021110519534031473,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.024850114321381,
+            "closed": 0.0,
+            "delayed": 2.026449405227581,
+            "loss": 0.044905698056075694,
+            "observed_delayed": 2,
+            "risk": 0.02464120400379989,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.07147453457065021,
+            "observed_delayed": 0,
+            "risk": 0.07147453457065021,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0015992847993509434,
+            "calls": 2.024850114321381,
+            "closed": 0.00028369201906419287,
+            "delayed": 2.0248501204282303,
+            "loss": 0.04488977784383432,
+            "observed_delayed": 2,
+            "risk": 0.024641276639552026,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.024850114321381,
+            "closed": 0.0,
+            "delayed": 2.026449405227581,
+            "loss": 0.044905698056075694,
+            "observed_delayed": 2,
+            "risk": 0.02464120400379989,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 34,
+          "all_calls": 285,
+          "double": 0,
+          "slots": 61,
+          "studied_calls": 25,
+          "tokens": 320,
+          "triples": 6
+        }
+      },
+      {
+        "id": "en-08-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0006548688850379192,
+            "calls": 2.023156791563227,
+            "closed": 0.000640194758102427,
+            "delayed": 2.0231569502817996,
+            "loss": 0.02822646284803086,
+            "observed_delayed": 2,
+            "risk": 0.007994893345212865,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.023156124620879,
+            "closed": 0.0,
+            "delayed": 2.0238080203109106,
+            "loss": 0.028232983167824282,
+            "observed_delayed": 2,
+            "risk": 0.007994902964715177,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.06988314583313429,
+            "observed_delayed": 0,
+            "risk": 0.06988314583313429,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0006548688850379192,
+            "calls": 2.023156791563227,
+            "closed": 0.000640194758102427,
+            "delayed": 2.0231569502817996,
+            "loss": 0.02822646284803086,
+            "observed_delayed": 2,
+            "risk": 0.007994893345212865,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 2.023156791563227,
+            "closed": 0.0,
+            "delayed": 2.0238118191668373,
+            "loss": 0.0282330114961436,
+            "observed_delayed": 2,
+            "risk": 0.007994893304475226,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 80,
+          "all_calls": 164,
+          "double": 0,
+          "slots": 140,
+          "studied_calls": 48,
+          "tokens": 254,
+          "triples": 20
+        }
+      },
+      {
+        "id": "en-09-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.001168381248622733,
+            "calls": 0.007812304303974195,
+            "closed": 0.001168381248622733,
+            "delayed": 0.0078123048354114995,
+            "loss": 0.016582846958956232,
+            "observed_delayed": 0,
+            "risk": 0.016504723910602113,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.007805922663157896,
+            "closed": 0.0,
+            "delayed": 0.008967922790384001,
+            "loss": 0.016594406602555414,
+            "observed_delayed": 0,
+            "risk": 0.016504727374651574,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.024075565620986727,
+            "observed_delayed": 0,
+            "risk": 0.024075565620986727,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0011619997410297895,
+            "calls": 0.007805922806373492,
+            "closed": 0.0011619997410297895,
+            "delayed": 0.0078059233357857345,
+            "loss": 0.01658284776788934,
+            "observed_delayed": 0,
+            "risk": 0.016504788534531478,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.007805922806373492,
+            "closed": 0.0,
+            "delayed": 0.008967923076815522,
+            "loss": 0.016594406603965196,
+            "observed_delayed": 0,
+            "risk": 0.016504727373197036,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 36,
+          "all_calls": 190,
+          "double": 0,
+          "slots": 71,
+          "studied_calls": 31,
+          "tokens": 231,
+          "triples": 5
+        }
+      },
+      {
+        "id": "en-10-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.017644566980583965,
+            "calls": 0.013754889194786039,
+            "closed": 0.014905114638307525,
+            "delayed": 0.013754972961682937,
+            "loss": 0.013747593285500825,
+            "observed_delayed": 1,
+            "risk": 0.013610043555883999,
+            "touched": 1
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.013684203700172582,
+            "closed": 0.0,
+            "delayed": 0.031258097580690765,
+            "loss": 0.013922276969700288,
+            "observed_delayed": 2,
+            "risk": 0.013609695993893386,
+            "touched": 1
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.027085623930360292,
+            "observed_delayed": 0,
+            "risk": 0.027085623930360292,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.017574392718498016,
+            "calls": 0.013684736840508355,
+            "closed": 0.014834940376221576,
+            "delayed": 0.013684820607405253,
+            "loss": 0.013747865985769082,
+            "observed_delayed": 1,
+            "risk": 0.013611017779695036,
+            "touched": 1
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.013684736840508352,
+            "closed": 0.0,
+            "delayed": 0.031259213325903264,
+            "loss": 0.013922280324416775,
+            "observed_delayed": 2,
+            "risk": 0.013609688191157746,
+            "touched": 1
+          }
+        },
+        "overview": {
+          "adjacencies": 78,
+          "all_calls": 102,
+          "double": 1,
+          "slots": 131,
+          "studied_calls": 38,
+          "tokens": 193,
+          "triples": 22
+        }
+      },
+      {
+        "id": "en-11-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 2.1980035327139738,
+            "calls": 1.6240304819237041,
+            "closed": 1.0079803521363577,
+            "delayed": 1.6240304819237041,
+            "loss": 0.023680973521977792,
+            "observed_delayed": 1,
+            "risk": 0.007440668702740748,
+            "touched": 0
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.0193679240179596,
+            "closed": 0.0,
+            "delayed": 1.01936798926834,
+            "loss": 0.024821144348861575,
+            "observed_delayed": 1,
+            "risk": 0.014627464456178173,
+            "touched": 0
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.04969774580437185,
+            "observed_delayed": 0,
+            "risk": 0.04969774580437185,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 1.1980227354569977,
+            "calls": 1.6223626435342637,
+            "closed": 0.007999554879381497,
+            "delayed": 1.6223626435342637,
+            "loss": 0.02404191222581097,
+            "observed_delayed": 1,
+            "risk": 0.007818285790468327,
+            "touched": 0
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 1.6223626435342637,
+            "closed": 0.0,
+            "delayed": 2.820385378991262,
+            "loss": 0.0360221117362442,
+            "observed_delayed": 1,
+            "risk": 0.007818257946331583,
+            "touched": 0
+          }
+        },
+        "overview": {
+          "adjacencies": 41,
+          "all_calls": 276,
+          "double": 0,
+          "slots": 78,
+          "studied_calls": 33,
+          "tokens": 320,
+          "triples": 10
+        }
+      },
+      {
+        "id": "en-12-existing",
+        "main": {
+          "adaptive": {
+            "after_gap": 0.0005977714114582682,
+            "calls": 0.987745799774084,
+            "closed": 0.000185563527693814,
+            "delayed": 0.9877458014919223,
+            "loss": 0.040842763550817354,
+            "observed_delayed": 1,
+            "risk": 0.030965305535898137,
+            "touched": 1
+          },
+          "dynamic_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.9877457633972152,
+            "closed": 0.0,
+            "delayed": 0.988341021635446,
+            "loss": 0.040848708205369816,
+            "observed_delayed": 1,
+            "risk": 0.030965297989015362,
+            "touched": 1
+          },
+          "none": {
+            "after_gap": 0.0,
+            "calls": 0.0,
+            "closed": 0.0,
+            "delayed": 0.0,
+            "loss": 0.9953735157688511,
+            "observed_delayed": 0,
+            "risk": 0.9953735157688511,
+            "touched": 0
+          },
+          "threshold": {
+            "after_gap": 0.0005952565203925883,
+            "calls": 0.9877457633972152,
+            "closed": 0.00018304863662813424,
+            "delayed": 0.9877457651150534,
+            "loss": 0.0408427652845036,
+            "observed_delayed": 1,
+            "risk": 0.030965307633353072,
+            "touched": 1
+          },
+          "threshold_prefix": {
+            "after_gap": 0.0,
+            "calls": 0.9877457633972152,
+            "closed": 0.0,
+            "delayed": 0.988341021635446,
+            "loss": 0.040848708205369816,
+            "observed_delayed": 1,
+            "risk": 0.030965297989015362,
+            "touched": 1
+          }
+        },
+        "overview": {
+          "adjacencies": 50,
+          "all_calls": 265,
+          "double": 1,
+          "slots": 91,
+          "studied_calls": 35,
+          "tokens": 320,
+          "triples": 13
+        }
+      }
+    ]
+  }
+}
