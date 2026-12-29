@@ -60,7 +60,7 @@ def blind(folder):
         dump(folder/(author+".json"), [key for key, _ in data])
 
 
-def translate(models, path, lang):
+def translate(models, path, lang, *, cases=grid):
     from importlib.metadata import version
     import torch
 
@@ -75,7 +75,7 @@ def translate(models, path, lang):
     for file, values in refs["files"].items():
         if hashlib.sha256((checkpoint/file).read_bytes()).hexdigest() != values["sha256"]:
             raise ValueError(f"Different weights file {file}")
-    source = {key: split(text) for key, _, _, _, _, ll, text in grid() if lang == ll}
+    source = {key: split(text) for key, _, _, _, _, ll, text in cases() if lang == ll}
     text = list(dict.fromkeys(x for doc in source.values() for x in doc))
     start = time.process_time()
     model = Translator(checkpoint)
