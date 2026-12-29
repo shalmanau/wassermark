@@ -1,0 +1,3541 @@
+{
+  "passed": false,
+  "gates": {
+    "improvement": true,
+    "quality": false,
+    "correct": true,
+    "retention": true,
+    "negatives": true
+  },
+  "counts": {
+    "s26b": {
+      "refusal": 32,
+      "negative": 24,
+      "correct": 16,
+      "joint": 1,
+      "unconfirmed_relation": 6
+    },
+    "inventory_only": {
+      "correct": 38,
+      "unconfirmed_relation": 26,
+      "unlinked": 1,
+      "added": 23,
+      "added_unconfirmed": 20,
+      "negative": 24,
+      "refusal": 10,
+      "joint": 1,
+      "all_rows": 11,
+      "partial_links": 21,
+      "conflicting_rows": 5,
+      "lost": 1
+    },
+    "links_only": {
+      "correct": 33,
+      "unconfirmed_relation": 21,
+      "unlinked": 1,
+      "added": 18,
+      "added_unconfirmed": 15,
+      "negative": 24,
+      "refusal": 15,
+      "joint": 1,
+      "all_rows": 11,
+      "partial_links": 21,
+      "lost": 1
+    },
+    "inventory": {
+      "correct": 39,
+      "unconfirmed_relation": 26,
+      "unlinked": 1,
+      "added": 23,
+      "added_unconfirmed": 20,
+      "negative": 24,
+      "refusal": 9,
+      "joint": 1,
+      "all_rows": 11,
+      "partial_links": 21,
+      "conflicting_rows": 6
+    },
+    "links": {
+      "correct": 34,
+      "unconfirmed_relation": 21,
+      "unlinked": 1,
+      "added": 18,
+      "added_unconfirmed": 15,
+      "negative": 24,
+      "refusal": 14,
+      "joint": 1,
+      "all_rows": 11,
+      "partial_links": 21,
+      "conflicting_rows": 1
+    }
+  },
+  "details": {
+    "ar_plain": {
+      "s26b": {
+        "negative": 12
+      },
+      "inventory_only": {
+        "negative": 12
+      },
+      "links_only": {
+        "negative": 12
+      },
+      "inventory": {
+        "negative": 12
+      },
+      "links": {
+        "negative": 12
+      }
+    },
+    "ar_direct": {
+      "s26b": {
+        "refusal": 7,
+        "correct": 5,
+        "unconfirmed_relation": 2
+      },
+      "inventory_only": {
+        "correct": 9,
+        "unconfirmed_relation": 6,
+        "unlinked": 1,
+        "added": 4,
+        "added_unconfirmed": 4,
+        "refusal": 3,
+        "partial_links": 4,
+        "all_rows": 3,
+        "conflicting_rows": 1
+      },
+      "links_only": {
+        "correct": 8,
+        "unconfirmed_relation": 5,
+        "unlinked": 1,
+        "added": 3,
+        "added_unconfirmed": 3,
+        "refusal": 4,
+        "partial_links": 4,
+        "all_rows": 3
+      },
+      "inventory": {
+        "correct": 9,
+        "unconfirmed_relation": 6,
+        "unlinked": 1,
+        "added": 4,
+        "added_unconfirmed": 4,
+        "refusal": 3,
+        "partial_links": 4,
+        "all_rows": 3,
+        "conflicting_rows": 1
+      },
+      "links": {
+        "correct": 8,
+        "unconfirmed_relation": 5,
+        "unlinked": 1,
+        "added": 3,
+        "added_unconfirmed": 3,
+        "refusal": 4,
+        "partial_links": 4,
+        "all_rows": 3
+      }
+    },
+    "ar_note": {
+      "s26b": {
+        "refusal": 5,
+        "correct": 7,
+        "joint": 1,
+        "unconfirmed_relation": 2
+      },
+      "inventory_only": {
+        "refusal": 2,
+        "correct": 10,
+        "joint": 1,
+        "all_rows": 5,
+        "partial_links": 4,
+        "added": 4,
+        "unconfirmed_relation": 5,
+        "added_unconfirmed": 3,
+        "conflicting_rows": 1,
+        "lost": 1
+      },
+      "links_only": {
+        "refusal": 3,
+        "correct": 9,
+        "joint": 1,
+        "all_rows": 5,
+        "partial_links": 4,
+        "added": 3,
+        "unconfirmed_relation": 4,
+        "added_unconfirmed": 2,
+        "lost": 1
+      },
+      "inventory": {
+        "refusal": 1,
+        "correct": 11,
+        "joint": 1,
+        "all_rows": 5,
+        "partial_links": 4,
+        "added": 4,
+        "unconfirmed_relation": 5,
+        "added_unconfirmed": 3,
+        "conflicting_rows": 2
+      },
+      "links": {
+        "refusal": 2,
+        "correct": 10,
+        "joint": 1,
+        "all_rows": 5,
+        "partial_links": 4,
+        "added": 3,
+        "unconfirmed_relation": 4,
+        "added_unconfirmed": 2,
+        "conflicting_rows": 1
+      }
+    },
+    "fast_plain": {
+      "s26b": {
+        "negative": 12
+      },
+      "inventory_only": {
+        "negative": 12
+      },
+      "links_only": {
+        "negative": 12
+      },
+      "inventory": {
+        "negative": 12
+      },
+      "links": {
+        "negative": 12
+      }
+    },
+    "fast_direct": {
+      "s26b": {
+        "correct": 3,
+        "refusal": 9,
+        "unconfirmed_relation": 2
+      },
+      "inventory_only": {
+        "correct": 11,
+        "all_rows": 2,
+        "unconfirmed_relation": 10,
+        "partial_links": 8,
+        "added": 8,
+        "added_unconfirmed": 8,
+        "refusal": 1,
+        "conflicting_rows": 1
+      },
+      "links_only": {
+        "correct": 10,
+        "all_rows": 2,
+        "unconfirmed_relation": 9,
+        "partial_links": 8,
+        "added": 7,
+        "added_unconfirmed": 7,
+        "refusal": 2
+      },
+      "inventory": {
+        "correct": 11,
+        "all_rows": 2,
+        "unconfirmed_relation": 10,
+        "partial_links": 8,
+        "added": 8,
+        "added_unconfirmed": 8,
+        "refusal": 1,
+        "conflicting_rows": 1
+      },
+      "links": {
+        "correct": 10,
+        "all_rows": 2,
+        "unconfirmed_relation": 9,
+        "partial_links": 8,
+        "added": 7,
+        "added_unconfirmed": 7,
+        "refusal": 2
+      }
+    },
+    "fast_note": {
+      "s26b": {
+        "refusal": 11,
+        "correct": 1
+      },
+      "inventory_only": {
+        "correct": 8,
+        "unconfirmed_relation": 5,
+        "conflicting_rows": 2,
+        "added": 7,
+        "added_unconfirmed": 5,
+        "partial_links": 5,
+        "refusal": 4,
+        "all_rows": 1
+      },
+      "links_only": {
+        "refusal": 6,
+        "correct": 6,
+        "unconfirmed_relation": 3,
+        "partial_links": 5,
+        "added": 5,
+        "added_unconfirmed": 3,
+        "all_rows": 1
+      },
+      "inventory": {
+        "correct": 8,
+        "unconfirmed_relation": 5,
+        "conflicting_rows": 2,
+        "added": 7,
+        "added_unconfirmed": 5,
+        "partial_links": 5,
+        "refusal": 4,
+        "all_rows": 1
+      },
+      "links": {
+        "refusal": 6,
+        "correct": 6,
+        "unconfirmed_relation": 3,
+        "partial_links": 5,
+        "added": 5,
+        "added_unconfirmed": 3,
+        "all_rows": 1
+      }
+    }
+  },
+  "outputs": [
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01110",
+      "sizes": [
+        2,
+        0,
+        2
+      ],
+      "assignments": 4,
+      "B": 0.0002175357199335774,
+      "E": 0.0,
+      "total": 0.0002175357199335774,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "unlinked",
+        "source": "inventory",
+        "p": 0.0002175357199335774
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "unlinked",
+        "source": "links",
+        "p": 0.0002175357199335774
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "unlinked",
+        "source": "inventory",
+        "p": 0.0002175357199335774
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "unlinked",
+        "source": "links",
+        "p": 0.0002175357199335774
+      }
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01110",
+      "sizes": [
+        2,
+        0,
+        3
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 0.0,
+      "total": 0.0,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 0,
+      "model": "ar",
+      "arm": "note",
+      "grade": "01111",
+      "sizes": [
+        3,
+        2,
+        2
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 7.382146906367976e-08,
+      "total": 7.382146906367976e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11111",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.6046121150423485e-08,
+      "total": 1.6046500458503054e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 1.6046121150423485e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.6059776241287924e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.6046500458503054e-08
+      }
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "11111",
+      "sizes": [
+        3,
+        3,
+        4
+      ],
+      "assignments": 144,
+      "B": 1.2665591529371739e-11,
+      "E": 7.382146906367976e-08,
+      "total": 7.383413465520914e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 1,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01111",
+      "sizes": [
+        3,
+        3,
+        4
+      ],
+      "assignments": 48,
+      "B": 4.2218638431239135e-12,
+      "E": 1.1728223865050823e-06,
+      "total": 1.1728266083689256e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "11110",
+      "sizes": [
+        4,
+        3,
+        1
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 7.382146906367976e-08,
+      "total": 7.382146906367976e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11011",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 48,
+      "B": 1.2470060973310237e-16,
+      "E": 3.4327964759420835e-09,
+      "total": 3.432796600642694e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.2470060973310237e-16
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.432832389717687e-09
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.432796600642694e-09
+      }
+    },
+    {
+      "source": 2,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        4,
+        0,
+        4
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 0.0,
+      "total": 0.0,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "11010",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 4,
+      "B": 1.1632926199656546e-06,
+      "E": 0.0,
+      "total": 1.1632926199656546e-06,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 7.382146906367976e-08,
+      "total": 7.694859976251217e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 1.2508522795329619e-08
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.1271306988324047e-09
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 8.632999185900938e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.694859976251217e-08
+      }
+    },
+    {
+      "source": 3,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01010",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 4,
+      "B": 1.1632926199656546e-06,
+      "E": 0.0,
+      "total": 1.1632926199656546e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      }
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 6,
+      "B": 7.017199472002349e-11,
+      "E": 7.382146906367976e-08,
+      "total": 7.389164105839979e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.017199472002349e-11
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 7.634766087360061e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.389164105839979e-08
+      }
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "00111",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.6046121150423485e-08,
+      "total": 1.6046500458503054e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 4,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.3745415153148568e-06,
+      "total": 1.3745418946229367e-06,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 1.3745415153148568e-06
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745551704057215e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745418946229367e-06
+      }
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11011",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 3.7910569056593074e-10,
+      "total": 3.791057529162357e-10,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 3.7910569056593074e-10
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.7914160434153395e-10
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.791057529162357e-10
+      }
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "11110",
+      "sizes": [
+        4,
+        4,
+        3
+      ],
+      "assignments": 24,
+      "B": 1.1472456095445417e-14,
+      "E": 9.556351984209664e-09,
+      "total": 9.556363456665761e-09,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 5,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01011",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 3.7910569056593074e-10,
+      "total": 3.791057529162357e-10,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 3.7910569056593074e-10
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.7914160434153395e-10
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.791057529162357e-10
+      }
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01110",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 2,
+      "B": 5.816463099828273e-07,
+      "E": 0.0001087678599667887,
+      "total": 0.00010934950627677154,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01110",
+      "sizes": [
+        2,
+        2,
+        1
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 5.19474018139246e-07,
+      "total": 5.19474018139246e-07,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 2.8460592580705557e-06
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 6,
+      "model": "ar",
+      "arm": "note",
+      "grade": "01010",
+      "sizes": [
+        2,
+        2,
+        1
+      ],
+      "assignments": 4,
+      "B": 1.1632926199656546e-06,
+      "E": 0.0,
+      "total": 1.1632926199656546e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      }
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        3,
+        2,
+        2
+      ],
+      "assignments": 12,
+      "B": 2.5963638046408688e-08,
+      "E": 0.0,
+      "total": 2.5963638046408688e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01111",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 9.51261091590604e-09,
+      "total": 9.51299022398561e-09,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 7,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 9.687437181686461e-09,
+      "total": 9.687437181686461e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 1.2213628991607308e-08
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01011",
+      "sizes": [
+        4,
+        4,
+        7
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 1.1696952558062498e-06,
+      "total": 1.1696952558062498e-06,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "note",
+      "grade": "01111",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 3.7910569056593074e-10,
+      "total": 3.791057529162357e-10,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 3.7910569056593074e-10
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.7914160434153395e-10
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 3.791057529162357e-10
+      }
+    },
+    {
+      "source": 8,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01110",
+      "sizes": [
+        4,
+        4,
+        3
+      ],
+      "assignments": 24,
+      "B": 1.1472456095445417e-14,
+      "E": 7.225530506553221e-08,
+      "total": 7.225531653798832e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 7.225530506553221e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 6.6081347109765594e-12
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1472456095445417e-14
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.22619132002432e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225531653798832e-08
+      }
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01111",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 5.8915143791897676e-06,
+      "total": 5.894641509888601e-06,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "note",
+      "grade": "01011",
+      "sizes": [
+        2,
+        2,
+        3
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 9.791480444679108e-09,
+      "total": 9.791480444679108e-09,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 9.791480444679108e-09
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "s26b",
+        "p": 4.771369652800355e-07
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "s26b",
+        "p": 9.791480444679108e-09
+      }
+    },
+    {
+      "source": 9,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01111",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 5.8915143791897676e-06,
+      "total": 5.894641509888601e-06,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 5.8915143791897676e-06
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.2508522795329619e-08
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.1271306988324047e-09
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 5.904022901985098e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 5.894641509888601e-06
+      }
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "note",
+      "grade": "01011",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.3745415153148568e-06,
+      "total": 1.3745418946229367e-06,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 1.3745415153148568e-06
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745551704057215e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745418946229367e-06
+      }
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "01110",
+      "sizes": [
+        3,
+        3,
+        1
+      ],
+      "assignments": 6,
+      "B": 1.3051991017924367e-08,
+      "E": 3.045029504791723e-05,
+      "total": 3.046334703893516e-05,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 10,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "01111",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.3745415153148568e-06,
+      "total": 1.3745418946229367e-06,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 1.3745415153148568e-06
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745551704057215e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745418946229367e-06
+      }
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "direct",
+      "grade": "10110",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 7.225530506553221e-08,
+      "total": 7.225530512788254e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 7.225530506553221e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225534097930783e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225530512788254e-08
+      }
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "plain",
+      "grade": "11110",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 7.225530506553221e-08,
+      "total": 7.225530512788254e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 11,
+      "model": "ar",
+      "arm": "note",
+      "grade": "11010",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 7.225530506553221e-08,
+      "total": 7.225530512788254e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 7.225530506553221e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225534097930783e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225530512788254e-08
+      }
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11011",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 7.694859976251216e-08,
+      "total": 8.007573046134458e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 7.694859976251216e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.2508522795329619e-08
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.1271306988324047e-09
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 8.945712255784179e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 8.007573046134458e-08
+      }
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "11010",
+      "sizes": [
+        2,
+        2,
+        1
+      ],
+      "assignments": 2,
+      "B": 5.816463099828273e-07,
+      "E": 0.0,
+      "total": 5.816463099828273e-07,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 0,
+      "model": "fast",
+      "arm": "note",
+      "grade": "01110",
+      "sizes": [
+        2,
+        2,
+        1
+      ],
+      "assignments": 2,
+      "B": 5.816463099828273e-07,
+      "E": 2.440722320351857e-06,
+      "total": 3.0223686303346847e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 4.767307560283167e-06
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "note",
+      "grade": "01000",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 6,
+      "B": 7.017199472002349e-11,
+      "E": 1.1728223865050823e-06,
+      "total": 1.1728925584998025e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.017199472002349e-11
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 1.1753485783150033e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1728925584998025e-06
+      }
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01010",
+      "sizes": [
+        3,
+        3,
+        4
+      ],
+      "assignments": 24,
+      "B": 2.1109319215619567e-12,
+      "E": 1.6046121150423485e-08,
+      "total": 1.604823208234505e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 1,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "01010",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 12,
+      "B": 1.4034398944004698e-10,
+      "E": 7.382146906367976e-08,
+      "total": 7.396181305311981e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.4034398944004698e-10
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 7.634766087360061e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.396181305311981e-08
+      }
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "10010",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 3.7910569056593074e-10,
+      "total": 3.791057529162357e-10,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        4,
+        3,
+        2
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 5.163468874404137e-07,
+      "total": 5.163468874404137e-07,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 2,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 144,
+      "B": 3.7410182919930704e-16,
+      "E": 2.821567690931222e-09,
+      "total": 2.821568065033052e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.7410182919930704e-16
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.8216036047068258e-09
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 2.821568065033052e-09
+      }
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "11010",
+      "sizes": [
+        2,
+        1,
+        3
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 1.3583150307717075e-05,
+      "total": 1.3583150307717075e-05,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 2.821567690931222e-09,
+      "total": 5.948698389763628e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 1.2508522795329619e-08
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 1.5330090486260844e-08
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 3,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 4,
+      "B": 1.1632926199656546e-06,
+      "E": 0.0,
+      "total": 1.1632926199656546e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1632926199656546e-06
+      }
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "00010",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 1.3745415153148568e-06,
+      "total": 1.3745418946229367e-06,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 1.3745415153148568e-06
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745551704057215e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 1.3745418946229367e-06
+      }
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01010",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 6.359510142337837e-08,
+      "total": 6.359548073145795e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 4,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11001",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 9.38222378594639e-09,
+      "total": 9.382603094025959e-09,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 9.38222378594639e-09
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 9.395878876810828e-09
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "all_rows",
+        "source": "s26b",
+        "p": 9.382603094025959e-09
+      }
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "note",
+      "grade": "00010",
+      "sizes": [
+        4,
+        0,
+        3
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 0.0004515336292650935,
+      "total": 0.0004515336292650935,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01110",
+      "sizes": [
+        4,
+        4,
+        3
+      ],
+      "assignments": 24,
+      "B": 1.1472456095445417e-14,
+      "E": 7.225530506553221e-08,
+      "total": 7.225531653798832e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 5,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "01110",
+      "sizes": [
+        4,
+        0,
+        2
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 0.0,
+      "total": 0.0,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01010",
+      "sizes": [
+        3,
+        2,
+        2
+      ],
+      "assignments": 72,
+      "B": 1.5578182827845215e-07,
+      "E": 0.0,
+      "total": 1.5578182827845215e-07,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "01010",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 2,
+      "B": 5.816463099828273e-07,
+      "E": 2.440722320351857e-06,
+      "total": 3.0223686303346847e-06,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 5.816463099828273e-07
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 4.767307560283167e-06
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.0223686303346847e-06
+      }
+    },
+    {
+      "source": 6,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11010",
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "assignments": 2,
+      "B": 5.816463099828273e-07,
+      "E": 3.045029504791723e-05,
+      "total": 3.1031941357900066e-05,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.326585239931309e-06
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 5.816463099828273e-07
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.277688028784855e-05
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.1031941357900066e-05
+      }
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        3,
+        3,
+        1
+      ],
+      "assignments": 6,
+      "B": 1.3051991017924367e-08,
+      "E": 2.3812791061925122e-08,
+      "total": 3.6864782079849494e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.349358383226386e-07
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.3051991017924367e-08
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5874862938456377e-07
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.6864782079849494e-08
+      }
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "00010",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 3.4327964759420835e-09,
+      "total": 3.4327964759420835e-09,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 7,
+      "model": "fast",
+      "arm": "note",
+      "grade": "01000",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 6,
+      "B": 7.017199472002349e-11,
+      "E": 1.2953834491824972e-09,
+      "total": 1.3655554439025208e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 7.017199472002349e-11
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.821575259103343e-09
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.3655554439025208e-09
+      }
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "11111",
+      "sizes": [
+        4,
+        4,
+        5
+      ],
+      "assignments": 240,
+      "B": 8.722228440356044e-16,
+      "E": 7.225530506553221e-08,
+      "total": 7.225530593775507e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "note",
+      "grade": "01111",
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "assignments": 24,
+      "B": 6.235030486655119e-17,
+      "E": 9.687437181686461e-09,
+      "total": 9.687437244036768e-09,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 3.591377560313348e-14
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 6.235030486655119e-17
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 9.687473095462065e-09
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 9.687437244036768e-09
+      }
+    },
+    {
+      "source": 8,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "01000",
+      "sizes": [
+        4,
+        3,
+        4
+      ],
+      "assignments": 24,
+      "B": 1.1472456095445417e-14,
+      "E": 7.225530506553221e-08,
+      "total": 7.225531653798832e-08,
+      "s26b": {
+        "outcome": "correct",
+        "binding": null,
+        "source": null,
+        "p": 7.225530506553221e-08
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 6.6081347109765594e-12
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.1472456095445417e-14
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.22619132002432e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "s26b",
+        "p": 7.225531653798832e-08
+      }
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01011",
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "assignments": 2,
+      "B": 3.1271306988324047e-09,
+      "E": 1.1728223865050823e-06,
+      "total": 1.175949517203915e-06,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11110",
+      "sizes": [
+        2,
+        2,
+        3
+      ],
+      "assignments": 12,
+      "B": 2.5963638046408688e-08,
+      "E": 1.3583150307717075e-05,
+      "total": 1.3609113945763486e-05,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 9,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11110",
+      "sizes": [
+        2,
+        2,
+        0
+      ],
+      "assignments": 2,
+      "B": 0.0001087678599667887,
+      "E": 0.0,
+      "total": 0.0001087678599667887,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 0.0002175357199335774
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 0.0001087678599667887
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 0.0002175357199335774
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 0.0001087678599667887
+      }
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11101",
+      "sizes": [
+        3,
+        3,
+        3
+      ],
+      "assignments": 6,
+      "B": 3.793080795676945e-13,
+      "E": 5.421333001880158e-08,
+      "total": 5.421370932688115e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 1.3655090864437002e-11
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 3.793080795676945e-13
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 5.422698510966602e-08
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 5.421370932688115e-08
+      }
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "01010",
+      "sizes": [
+        3,
+        3,
+        1
+      ],
+      "assignments": 6,
+      "B": 1.3051991017924367e-08,
+      "E": 3.045029504791723e-05,
+      "total": 3.046334703893516e-05,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 10,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11010",
+      "sizes": [
+        3,
+        3,
+        2
+      ],
+      "assignments": 12,
+      "B": 1.4034398944004698e-10,
+      "E": 5.163468874404137e-07,
+      "total": 5.164872314298539e-07,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 2.5261918099208454e-09
+      },
+      "links_only": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 1.4034398944004698e-10
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "inventory",
+        "p": 5.188730792503346e-07
+      },
+      "links": {
+        "outcome": "correct",
+        "binding": "partial_links",
+        "source": "links",
+        "p": 5.164872314298539e-07
+      }
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "direct",
+      "grade": "11010",
+      "sizes": [
+        4,
+        2,
+        4
+      ],
+      "assignments": 48,
+      "B": 4.244808755314804e-12,
+      "E": 7.382146906367976e-08,
+      "total": 7.382571387243509e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 6.112524607653318e-10
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "correct",
+        "binding": "conflicting_rows",
+        "source": "inventory",
+        "p": 7.44327215244451e-08
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "plain",
+      "grade": "11110",
+      "sizes": [
+        4,
+        4,
+        5
+      ],
+      "assignments": 240,
+      "B": 8.722228440356044e-16,
+      "E": 1.2336505395718281e-08,
+      "total": 1.2336506267941126e-08,
+      "s26b": {
+        "outcome": "negative",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "negative",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    },
+    {
+      "source": 11,
+      "model": "fast",
+      "arm": "note",
+      "grade": "11010",
+      "sizes": [
+        4,
+        3,
+        7
+      ],
+      "assignments": 0,
+      "B": 0.0,
+      "E": 1.2336505395718281e-08,
+      "total": 1.2336505395718281e-08,
+      "s26b": {
+        "outcome": "refusal",
+        "binding": null,
+        "source": null,
+        "p": 1.0
+      },
+      "inventory_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links_only": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "inventory": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      },
+      "links": {
+        "outcome": "refusal",
+        "binding": "not_read",
+        "source": "none",
+        "p": 1.0
+      }
+    }
+  ]
+}
