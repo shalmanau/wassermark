@@ -109,3 +109,19 @@ python -m research.authoring.evaluate "$WM_TOKENIZER" "$ROOT/s25.json"
 ```
 
 У S23-E и S23-T есть выходы и оценки. Не принимать выходы слепой подвыборки как человеческую проверку. Для 7B Q7 на двух T4 использовать research/qwen/q7_pilot.json и отдельный вход `--data pilot.jsonl "$ROOT/sciq/pilot.jsonl"`. Веса загружаются с контрольными суммами, хранилище временное. Подробные ограничения и ссылка на [проверку Q7](qwen/Q7.md). Параметр `WM_TOKENIZER` указывает на tokenizer.json модели Qwen3-0.6B. Каталог `HC3` должен содержать проверенные neg.jsonl и neg-full.jsonl.
+
+## S29–S35 и проверка правки одного слова
+
+Примеры с четырьмя реальными городами работают без модели. Исследовательский профиль близких написаний запускается отдельно. Приведённая команда чтения не требует указать вид записи. Режим `certify` предназначен исключительно для P8d без нагрузки, когда соответствующий способ записи был заранее известен.
+
+~~~bash
+wassermark-text daylight --demo-key 2039 --lang ru --value 2026 | wassermark-text read --demo-key 2039
+python -m research.geo_fuzzy.replay --row 65 --show
+export WM_TOKENIZER="$MODELS/Qwen3-0.6B/tokenizer.json"
+python -m pytest -q tests/test_word_heads.py tests/test_word_tracks.py tests/test_exercise_reader.py
+python -m research.word_calibration.report
+~~~
+
+В [S34](word_calibration/RESULTS.md) повтор статистики использует опубликованные массивы p и не требует весов. Для полной пересборки `HC3_SOURCE` — каталог с HC3-ru.parquet и HC3-en.jsonl, `HC3` — с neg-full.jsonl и neg.jsonl, `KERNEL_RESULTS` — корень рабочих каталогов. [Порядок их подготовки](false_positive/PLAN.md). Хеши моделей, температуры и число выходов в соседних run.json, процедуры публичных данных в соответствующих каталогах.
+
+В приватном GPU-ноутбуке [S33-G](word_tracks/gpu.json), [S35](edited_orders/gpu.json), [S30-G](grammar_example/gpu.json) укажите путь к соответствующему gpu_input.jsonl в параметре `--data questions.jsonl`. После загрузки сверить data с SHA-256 входных байтов. В S30-H используется `hy_gpu.json` и `hy_input.jsonl`. При новом прогоне слепой разметки используйте чистую копию каталога, не применяйте старые оценки к другим выходам. В S33-G отложите присоединение сигналов до `python -m research.word_tracks.blind "$BLIND" --freeze`, в S35 аналогично через `research.edited_orders.blind`. Перед этим в первом случае `--make "$TRACKS" "$MODELS"`, во втором `--make "$ORDERS"`. Оригинальные программы прочитывают каждый ответ по идентификатору, поэтому порядок батчей не влияет на отбор. Обсуждение математических отличий и прямые ссылки на источники собраны в [проверке приоритета](review/PRIORITY.md).
