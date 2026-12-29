@@ -17,14 +17,19 @@ from .prepare import INPUTS, sha, source
 from .reader import Reader, TOKEN, coordinates, normalize, split
 
 FIXED = [2027,2039,2053]
-SEEDS = FIXED + list(range(620001,621025))
 FRESH = slice(len(FIXED),None)
 LEVELS = (.001, .01)
 LABELS = ("A","B","C")
 
 
+def seed_list(name):
+    offset = 620001 if name == "sky" else 623001
+    return FIXED + list(range(offset,offset+1024))
+
+
 class Project:
-    def __init__(self, path, mode):
+    def __init__(self, path, mode, name):
+        self.seeds = seed_list(name)
         self.reader = Reader(path,mode)
         self.cache = {}
 
@@ -33,10 +38,10 @@ class Project:
         for j, variants in enumerate(view):
             rows = []
             for sentence in variants:
-                out = np.zeros(len(SEEDS))
+                out = np.zeros(len(self.seeds))
                 for token,w in self.reader.vector(sentence).items():
                     if (j,token) not in self.cache:
-                        self.cache[j,token] = coordinates(j,token,SEEDS)
+                        self.cache[j,token] = coordinates(j,token,self.seeds)
                     out += w*self.cache[j,token]
                 rows.append(out)
             scores.append(np.stack(rows))
@@ -81,15 +86,17 @@ def report_cost(view, idx):
 
 
 def examine(path, mode, corpus, name):
+    seeds = seed_list(name)
+    compare = mode == "soft" or (mode == "hard" and name != "sky")
     tick = time.process_time()
-    project = Project(path, mode)
+    project = Project(path, mode, name)
     stamp = time.process_time()
     a, b = [project.table(corpus[k]) for k in ("A","B")]
     st1 = time.process_time()
     bounds = dual(a,b)
     st2 = time.process_time()
     choices = {"dual": bounds.choices}
-    if mode == "soft":
+    if compare:
         choices.update(A=one(a),B=one(b),half=one([x+y for x,y in zip(a,b)]),
                        plain=np.zeros_like(bounds.choices))
     # C only enters once all decisions are fixed.
@@ -110,10 +117,10 @@ def examine(path, mode, corpus, name):
             else:
                 seen[k] = np.array([
                     project.reader.score(render(corpus[k],idx[:,i]),seed)
-                    for i,seed in enumerate(SEEDS)
+                    for i,seed in enumerate(seeds)
                 ])
             # Verify the scalar blind path separately from batch arithmetic.
-            for i,seed in enumerate(SEEDS[:10]):
+            for i,seed in enumerate(seeds[:10]):
                 text = render(corpus[k],idx[:,i])
                 start = time.process_time()
                 check = project.reader.score(text,seed)
@@ -142,7 +149,7 @@ def examine(path, mode, corpus, name):
         stable=stable, setup_cpu_s=stamp-tick, prepare_scores_cpu_s=st1-stamp, optimize_cpu_s=st2-st1,
         median_reader_ms=float(np.median(cpu[1:])), coordinates=len(project.cache),
         bounds=diagnostic, results=stats)
-    if mode == "soft":
+    if compare:
         comparison = {}
         for label in ("A","B","half"):
             for key in ("AB","ABC"):
@@ -152,7 +159,7 @@ def examine(path, mode, corpus, name):
                     both=int((yes&other).sum()),neither=int((~yes&~other).sum()))
         parameters["paired"] = comparison
         result = stats["dual"][.001]
-        n = len(SEEDS[FRESH])
+        n = len(seeds[FRESH])
         parameters["gate"] = dict(
             ab=result["AB"]/n >= .3, abc=result["ABC"]/n >= .1,
             improvement=(result["AB"]-stats["A"][.001]["AB"])/n >= .05,
@@ -160,8 +167,8 @@ def examine(path, mode, corpus, name):
         )
         # Local unlabelled text caches are separate from the published result.
         local = {str(seed): {k:render(corpus[k],bounds.choices[:,p]) for k in LABELS}
-                 for p,seed in enumerate(SEEDS[:10])}
-        (path / f"{name}-texts.json").write_text(json.dumps(local,ensure_ascii=False,indent=2))
+                 for p,seed in enumerate(seeds[:10])}
+        (path / (f"{name}-texts.json" if mode == "soft" else f"{name}-{mode}-texts.json")).write_text(json.dumps(local,ensure_ascii=False,indent=2))
     return parameters
 
 
@@ -178,7 +185,7 @@ def run(path, name):
         "manifest":report,
         "distinct":{k:sum(len(set(row)) for row in view) for k, view in data.items()},
         "versions":{v:version(v) for v in ("numpy","scipy","pymorphy3","pymorphy3-dicts-ru")},
-        "n_fresh":len(SEEDS[FRESH]), "n_sentences":len(data["A"])
+        "n_fresh":len(seed_list(name)[FRESH]), "n_sentences":len(data["A"])
     }
     for mode in ("soft","word","hard"):
         res = examine(path, mode, data, name)
