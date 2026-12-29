@@ -8,7 +8,8 @@ from pathlib import Path
 
 import requests
 
-MODELS = json.loads(Path(__file__).with_name("sources.json").read_text())
+PRIMARY = json.loads(Path(__file__).with_name("sources.json").read_text())
+MODELS = PRIMARY | json.loads(Path(__file__).with_name("float.json").read_text())
 
 
 def verify(path, item):
@@ -55,4 +56,4 @@ if __name__ == "__main__":
     import sys
 
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(lambda name: fetch(Path(sys.argv[1]), name), sys.argv[2:] or MODELS))
+        list(pool.map(lambda name: fetch(Path(sys.argv[1]), name), sys.argv[2:] or PRIMARY))
