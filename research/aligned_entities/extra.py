@@ -198,14 +198,56 @@ def export(additions):
     DESTINATION.write_text(text)
 
 
+def localized(report):
+    """Correct detections accompanied by an alias in the target writing system."""
+    words = extra.aliases()
+    forms = {direction:{group:[0,0,0] for group in ("new", "old")}
+             for direction in ("en-ru","ru-en")}
+    for row in report["rows"]:
+        if len(row["read"]) != 1:
+            continue
+        target = "[а-я]+" if row["direction"] == "en-ru" else "[a-z]+"
+        hits = {words.get(token) for token in re.findall(r"[^\W\d_]+", base.normalize(row["text"]))
+                if re.fullmatch(target, token)}
+        for role, expected in enumerate(row["row"]):
+            if (role, expected) in hits and row["read"][0][role] == expected:
+                forms[row["direction"]][row["group"]][role] += 1
+    return forms
+
+
+def inversion_audit(report):
+    """Post hoc diagnostic of a concrete error, not a general relation extractor."""
+    suspect = []
+    counts = {}
+    for pair in ("en-ru", "ru-en"):
+        for group in ("new", "old"):
+            for template in range(2):
+                block = [row for row in report["rows"] if row["direction"] == pair
+                         and row["group"] == group and row["template"] == template]
+                exact = [r for r in block if r["read"] == [r["row"]]]
+                counts[pair, group, template] = len(exact)
+                if (pair, group, template) != ("ru-en", "new", 1):
+                    continue
+                for index, row in enumerate(block):
+                    match = re.match(r"^(?:the )?([a-z]+)(?: is|'s) (?:today )?ordering ",
+                                     row["text"].lower())
+                    if match and row in exact and extra.aliases().get(match[1]) == (2, row["row"][2]):
+                        suspect.append(index)
+    return counts, suspect
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("sources", "check", "dev", "test"))
+    parser.add_argument("stage", choices=("sources", "check", "dev", "test", "localized"))
     parser.add_argument("first", type=Path, nargs="?")
     parser.add_argument("second", type=Path, nargs="?")
     opt = parser.parse_args()
     if opt.stage == "sources":
         print(verify_sources(opt.first, opt.second))
+    elif opt.stage == "localized":
+        result = json.loads(opt.first.read_bytes())
+        print(localized(result))
+        print(inversion_audit(result))
     elif opt.stage == "check":
         preflight(*extra._extend(candidates()), groups(True), True)
         if DESTINATION.exists():
