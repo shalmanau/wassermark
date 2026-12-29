@@ -1,0 +1,5087 @@
+{
+  "run": {
+    "data": "31b6e94b0a29ec201c4dcdb9086c5c845518fa71a7db302fcfd6aec464d7fee8",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "fetch_s": 39.63062584599999,
+    "load_s": 17.491448559000048,
+    "elapsed_s": 933.843137627,
+    "batches": [
+      {
+        "batch": 0,
+        "rows": 12,
+        "prefix": 334,
+        "suffix": 369,
+        "seconds": 42.51488420200002
+      },
+      {
+        "batch": 1,
+        "rows": 12,
+        "prefix": 338,
+        "suffix": 341,
+        "seconds": 36.870890369999984
+      },
+      {
+        "batch": 2,
+        "rows": 12,
+        "prefix": 341,
+        "suffix": 351,
+        "seconds": 39.63769404499999
+      },
+      {
+        "batch": 3,
+        "rows": 12,
+        "prefix": 641,
+        "suffix": 357,
+        "seconds": 55.856221405999975
+      },
+      {
+        "batch": 4,
+        "rows": 12,
+        "prefix": 649,
+        "suffix": 360,
+        "seconds": 55.953431852999984
+      },
+      {
+        "batch": 5,
+        "rows": 12,
+        "prefix": 664,
+        "suffix": 363,
+        "seconds": 57.36561320399994
+      },
+      {
+        "batch": 6,
+        "rows": 2,
+        "prefix": 674,
+        "suffix": 360,
+        "seconds": 23.254186606000076
+      },
+      {
+        "batch": 7,
+        "rows": 12,
+        "prefix": 323,
+        "suffix": 543,
+        "seconds": 66.78547815299999
+      },
+      {
+        "batch": 8,
+        "rows": 12,
+        "prefix": 327,
+        "suffix": 551,
+        "seconds": 68.19793362500002
+      },
+      {
+        "batch": 9,
+        "rows": 12,
+        "prefix": 330,
+        "suffix": 538,
+        "seconds": 66.622950489
+      },
+      {
+        "batch": 10,
+        "rows": 12,
+        "prefix": 661,
+        "suffix": 634,
+        "seconds": 106.19375627099998
+      },
+      {
+        "batch": 11,
+        "rows": 12,
+        "prefix": 669,
+        "suffix": 639,
+        "seconds": 107.6113979129999
+      },
+      {
+        "batch": 12,
+        "rows": 12,
+        "prefix": 684,
+        "suffix": 631,
+        "seconds": 107.48017232200004
+      },
+      {
+        "batch": 13,
+        "rows": 2,
+        "prefix": 694,
+        "suffix": 632,
+        "seconds": 42.037234215000126
+      }
+    ],
+    "n": 148,
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "device": "Tesla T4",
+    "peak": 10647997952,
+    "batch": 12
+  },
+  "outputs_sha256": "c6ecda49486085b2f0cd4c34bc0f453af25a8ae8c80acc2532bf5481aa738e07",
+  "structure": {
+    "by_edit": {
+      "birds/translate": {
+        "n": 37,
+        "capped": 0,
+        "empty": 0,
+        "unchanged_n": 7,
+        "original_n": [
+          19
+        ],
+        "delta_histogram": {
+          "-1": 30,
+          "0": 7
+        },
+        "identical": 0,
+        "median_words": 289.0,
+        "median_trigrams": 0.0
+      },
+      "birds/paraphrase": {
+        "n": 37,
+        "capped": 0,
+        "empty": 0,
+        "unchanged_n": 0,
+        "original_n": [
+          19
+        ],
+        "delta_histogram": {
+          "-3": 1,
+          "-2": 28,
+          "-1": 8
+        },
+        "identical": 0,
+        "median_words": 241.0,
+        "median_trigrams": 0.24081632653061225
+      },
+      "noise/translate": {
+        "n": 37,
+        "capped": 0,
+        "empty": 0,
+        "unchanged_n": 37,
+        "original_n": [
+          18
+        ],
+        "delta_histogram": {
+          "0": 37
+        },
+        "identical": 0,
+        "median_words": 223.0,
+        "median_trigrams": 0.0
+      },
+      "noise/paraphrase": {
+        "n": 37,
+        "capped": 0,
+        "empty": 0,
+        "unchanged_n": 18,
+        "original_n": [
+          18
+        ],
+        "delta_histogram": {
+          "-4": 2,
+          "-3": 1,
+          "-2": 2,
+          "-1": 12,
+          "0": 18,
+          "1": 2
+        },
+        "identical": 0,
+        "median_words": 267.0,
+        "median_trigrams": 0.11538461538461539
+      }
+    },
+    "distinct_sources": 72
+  },
+  "paired": {
+    "translate/A": {
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "translate/half": {
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "paraphrase/A": {
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "paraphrase/half": {
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    }
+  },
+  "gate": {
+    "translate": {
+      "at_least_three": false,
+      "both_topics": false,
+      "above_A": false,
+      "no_plain": true
+    },
+    "paraphrase": {
+      "at_least_three": false,
+      "both_topics": false,
+      "above_A": false,
+      "no_plain": true
+    }
+  },
+  "counts": [
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 1,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 1,
+          "edited": 1,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 9,
+          "edited": 3,
+          "joint": 3,
+          "retention": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 11,
+          "edited": 1,
+          "joint": 1,
+          "retention": 0.09090909090909091
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 4,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 10,
+          "edited": 3,
+          "joint": 3,
+          "retention": 0.3
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 9,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 11,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 4,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 17,
+          "edited": 3,
+          "joint": 3,
+          "retention": 0.17647058823529413
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 18,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 23,
+          "edited": 1,
+          "joint": 1,
+          "retention": 0.043478260869565216
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 11,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 20,
+          "edited": 3,
+          "joint": 3,
+          "retention": 0.15
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 24,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 17,
+          "edited": 1,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 18,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 23,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 11,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 20,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "strict",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 24,
+          "original": 1,
+          "edited": 1,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 8,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "birds",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 2,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 2,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 2,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 6,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 3,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 7,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 12,
+          "original": 2,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "noise",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 12,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 5,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 15,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 4,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "translate",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 24,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "dual",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 5,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 12,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "A",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 15,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "half",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 4,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        },
+        "0.01": {
+          "n": 24,
+          "original": 10,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    },
+    {
+      "reader": "diagnostic",
+      "topic": "all",
+      "edit": "paraphrase",
+      "arm": "plain",
+      "levels": {
+        "0.001": {
+          "n": 24,
+          "original": 0,
+          "edited": 0,
+          "joint": 0,
+          "retention": null
+        },
+        "0.01": {
+          "n": 24,
+          "original": 1,
+          "edited": 0,
+          "joint": 0,
+          "retention": 0.0
+        }
+      }
+    }
+  ],
+  "median_cpu_ms": {
+    "strict": 2.1427924999997128,
+    "diagnostic": 4.123523999999934
+  },
+  "rows": [
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625004,
+      "original": {
+        "n": 18,
+        "words": 264,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0005755281620035132,
+        "diagnostic": 0.02187007015613361,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 233,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.363171687437544,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 0,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 263,
+        "retained_trigrams": 0.11068702290076336,
+        "identical": false,
+        "strict": 0.329524562371342,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 121,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625009,
+      "original": {
+        "n": 19,
+        "words": 244,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 6.092142754068066e-07,
+        "diagnostic": 8.338681656173361e-06,
+        "path": "drop-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 287,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2530123869065999,
+        "diagnostic": 0.22710209861753158,
+        "path": "skip-9",
+        "multiplicity": 38,
+        "id": 1,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 228,
+        "retained_trigrams": 0.25311203319502074,
+        "identical": false,
+        "strict": 0.5419529633679554,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 107,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625001,
+      "original": {
+        "n": 19,
+        "words": 245,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00868076642042106,
+        "diagnostic": 0.2035707585402911,
+        "path": "drop-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 293,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.4950582655356406,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 2,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 242,
+        "retained_trigrams": 0.2962962962962963,
+        "identical": false,
+        "strict": 0.6549102849699324,
+        "diagnostic": 1.0,
+        "path": "drop-1",
+        "multiplicity": 38,
+        "id": 39,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625001,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.8679845024402425,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5526197648223797,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.33282130403697596,
+        "diagnostic": 1.0,
+        "path": "skip-16",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625002,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.6738856083668028,
+        "diagnostic": 1.0,
+        "path": "drop-1",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.7897403826180152,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.9448477268511989,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625003,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.4137191513641636,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5830437414056795,
+        "diagnostic": 1.0,
+        "path": "skip-12",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.8796999950570612,
+        "diagnostic": 1.0,
+        "path": "drop-8",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625004,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.4676219959230691,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3863083990225463,
+        "diagnostic": 1.0,
+        "path": "drop-13",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.4518573552041649,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625005,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.4126049978510554,
+        "diagnostic": 1.0,
+        "path": "skip-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.11122141739562014,
+        "diagnostic": 1.0,
+        "path": "drop-16",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.5248230247959024,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625006,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.4756199083159212,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.9650814289541404,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.10526626282652979,
+        "diagnostic": 0.39121156652548134,
+        "path": "skip-14",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625007,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.08573560757973214,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.8141752340316379,
+        "diagnostic": 1.0,
+        "path": "skip-8",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.6498250708618336,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625008,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.8277339378458877,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.9702947568010296,
+        "diagnostic": 1.0,
+        "path": "drop-4",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.008113785757342439,
+        "diagnostic": 0.027638860347060142,
+        "path": "skip-14",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625009,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.07759137445552207,
+        "diagnostic": 1.0,
+        "path": "drop-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.39437817097506,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.5906016439006079,
+        "diagnostic": 1.0,
+        "path": "drop-14",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625010,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00974890082758862,
+        "diagnostic": 0.008018885624732602,
+        "path": "drop-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.4107984633125774,
+        "diagnostic": 1.0,
+        "path": "skip-11",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.7471909653178634,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625011,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.5887159911521369,
+        "diagnostic": 1.0,
+        "path": "drop-3",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.8490771756070183,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.42956181446089775,
+        "diagnostic": 1.0,
+        "path": "skip-12",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "plain",
+      "seed": 625012,
+      "original": {
+        "n": 19,
+        "words": 241,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.11137496278142572,
+        "diagnostic": 0.6094258606028604,
+        "path": "skip-0",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.7965394053050645,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 40,
+        "id": 137,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.3739495798319328,
+        "identical": false,
+        "strict": 0.9186387228251125,
+        "diagnostic": 1.0,
+        "path": "drop-1",
+        "multiplicity": 36,
+        "id": 3,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625008,
+      "original": {
+        "n": 19,
+        "words": 252,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 5.47644314056035e-05,
+        "diagnostic": 0.0007481437714743106,
+        "path": "drop-14",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.4264806402054016,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 4,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 248,
+        "retained_trigrams": 0.264,
+        "identical": false,
+        "strict": 0.32243943178074624,
+        "diagnostic": 0.1540132397496306,
+        "path": "drop-6",
+        "multiplicity": 38,
+        "id": 70,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625002,
+      "original": {
+        "n": 19,
+        "words": 246,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0008511783363231579,
+        "diagnostic": 0.03404713345292624,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 290,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.20209540602383685,
+        "diagnostic": 1.0,
+        "path": "skip-15",
+        "multiplicity": 40,
+        "id": 5,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 249,
+        "retained_trigrams": 0.19672131147540983,
+        "identical": false,
+        "strict": 0.8994423954055633,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 33,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625005,
+      "original": {
+        "n": 18,
+        "words": 267,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 5.397841300247067e-05,
+        "diagnostic": 0.0015360765866428703,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 228,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.005263421401140653,
+        "diagnostic": 0.010415448991539088,
+        "path": "drop-13",
+        "multiplicity": 38,
+        "id": 6,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 266,
+        "retained_trigrams": 0.1509433962264151,
+        "identical": false,
+        "strict": 0.12358028536359517,
+        "diagnostic": 0.8538499240456833,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 75,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625012,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.026241646739125414,
+        "diagnostic": 0.16665196431085733,
+        "path": "drop-8",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 233,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.39414324347718127,
+        "diagnostic": 0.7463895036956354,
+        "path": "drop-3",
+        "multiplicity": 38,
+        "id": 7,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 251,
+        "retained_trigrams": 0.09923664122137404,
+        "identical": false,
+        "strict": 0.4937586572990216,
+        "diagnostic": 0.6818022218764127,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 118,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625011,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00036186074316670594,
+        "diagnostic": 0.0014939472695674424,
+        "path": "drop-15",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 224,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.1220238443172087,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 8,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 266,
+        "retained_trigrams": 0.07984790874524715,
+        "identical": false,
+        "strict": 0.5336716485383476,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 36,
+        "id": 10,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625005,
+      "original": {
+        "n": 18,
+        "words": 264,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00024440913832895643,
+        "diagnostic": 0.002941365950793009,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 231,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.03735225780725346,
+        "diagnostic": 0.01663376973521612,
+        "path": "drop-10",
+        "multiplicity": 38,
+        "id": 9,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 269,
+        "retained_trigrams": 0.1297709923664122,
+        "identical": false,
+        "strict": 0.2577191617720721,
+        "diagnostic": 0.19346618447374062,
+        "path": "drop-4",
+        "multiplicity": 38,
+        "id": 106,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625005,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00010485932672632218,
+        "diagnostic": 0.002550762509508486,
+        "path": "skip-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 290,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.39333028045752255,
+        "diagnostic": 1.0,
+        "path": "skip-4",
+        "multiplicity": 38,
+        "id": 46,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 236,
+        "retained_trigrams": 0.27530364372469635,
+        "identical": false,
+        "strict": 0.8301451977549923,
+        "diagnostic": 1.0,
+        "path": "drop-11",
+        "multiplicity": 36,
+        "id": 11,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625009,
+      "original": {
+        "n": 18,
+        "words": 260,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00010826476639498405,
+        "diagnostic": 0.0034002514599636214,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 221,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.27934485169007395,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 96,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 16,
+        "words": 266,
+        "retained_trigrams": 0.09689922480620156,
+        "identical": false,
+        "strict": 0.1435524110364012,
+        "diagnostic": 0.5725477182081415,
+        "path": "drop-1",
+        "multiplicity": 34,
+        "id": 12,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625010,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00030984330597390883,
+        "diagnostic": 0.00021676193907630917,
+        "path": "skip-13",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 219,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.001697516784787247,
+        "diagnostic": 0.043732926158843825,
+        "path": "skip-13",
+        "multiplicity": 38,
+        "id": 13,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 271,
+        "retained_trigrams": 0.1423076923076923,
+        "identical": false,
+        "strict": 0.018730062152994775,
+        "diagnostic": 0.15566215512425302,
+        "path": "skip-13",
+        "multiplicity": 38,
+        "id": 110,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625008,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.000263632674028822,
+        "diagnostic": 0.0016669671408717551,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 218,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.022176537223098303,
+        "diagnostic": 0.4539837302202453,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 30,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 276,
+        "retained_trigrams": 0.15648854961832062,
+        "identical": false,
+        "strict": 0.26011036305738167,
+        "diagnostic": 1.0,
+        "path": "skip-11",
+        "multiplicity": 36,
+        "id": 14,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625007,
+      "original": {
+        "n": 19,
+        "words": 244,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 2.1632366972259596e-05,
+        "diagnostic": 0.0008652946788903807,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 281,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5485592893584773,
+        "diagnostic": 1.0,
+        "path": "drop-5",
+        "multiplicity": 38,
+        "id": 15,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 228,
+        "retained_trigrams": 0.256198347107438,
+        "identical": false,
+        "strict": 0.6589993027554517,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 27,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625003,
+      "original": {
+        "n": 18,
+        "words": 260,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.011707059484567175,
+        "diagnostic": 0.13126735633720632,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 229,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.1721683816289979,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 26,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 19,
+        "words": 313,
+        "retained_trigrams": 0.1245136186770428,
+        "identical": false,
+        "strict": 0.4859963552736187,
+        "diagnostic": 0.2501649786748974,
+        "path": "skip-1",
+        "multiplicity": 40,
+        "id": 16,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625010,
+      "original": {
+        "n": 19,
+        "words": 253,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 3.819170418695336e-11,
+        "diagnostic": 5.398172580496324e-11,
+        "path": "skip-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 287,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.44918418600071097,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 38,
+        "id": 17,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 245,
+        "retained_trigrams": 0.252,
+        "identical": false,
+        "strict": 0.9157276970071155,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 134,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625003,
+      "original": {
+        "n": 18,
+        "words": 261,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0549138053095213,
+        "diagnostic": 0.7979090552691729,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 220,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2579675766387583,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 76,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 264,
+        "retained_trigrams": 0.11969111969111969,
+        "identical": false,
+        "strict": 0.8502114028989916,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 38,
+        "id": 18,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625001,
+      "original": {
+        "n": 18,
+        "words": 264,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00917673642661547,
+        "diagnostic": 0.02977436888223937,
+        "path": "drop-11",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 220,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.32964394223516685,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 38,
+        "id": 19,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 294,
+        "retained_trigrams": 0.11877394636015326,
+        "identical": false,
+        "strict": 0.8148460488911531,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 38,
+        "id": 129,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625010,
+      "original": {
+        "n": 19,
+        "words": 252,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 7.307158179143301e-08,
+        "diagnostic": 5.44832387075128e-08,
+        "path": "drop-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 291,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.1015268327685373,
+        "diagnostic": 1.0,
+        "path": "drop-14",
+        "multiplicity": 38,
+        "id": 20,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 241,
+        "retained_trigrams": 0.276,
+        "identical": false,
+        "strict": 0.7403490838712493,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 36,
+        "id": 94,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625008,
+      "original": {
+        "n": 19,
+        "words": 256,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0520927570054201,
+        "diagnostic": 0.06856992002519409,
+        "path": "skip-11",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 293,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.45960980890241304,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 21,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 256,
+        "retained_trigrams": 0.3031496062992126,
+        "identical": false,
+        "strict": 0.0069632640554945675,
+        "diagnostic": 0.2111128921512688,
+        "path": "skip-14",
+        "multiplicity": 36,
+        "id": 122,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625004,
+      "original": {
+        "n": 19,
+        "words": 245,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0012153936875370492,
+        "diagnostic": 0.048615747501482065,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.20514697572587282,
+        "diagnostic": 1.0,
+        "path": "skip-5",
+        "multiplicity": 38,
+        "id": 91,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 16,
+        "words": 237,
+        "retained_trigrams": 0.25925925925925924,
+        "identical": false,
+        "strict": 0.9517052876854857,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 34,
+        "id": 22,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625002,
+      "original": {
+        "n": 18,
+        "words": 263,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0010524104223262106,
+        "diagnostic": 0.016082324678042628,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 223,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.02454927309992835,
+        "diagnostic": 0.34709835712904913,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 23,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 273,
+        "retained_trigrams": 0.09195402298850575,
+        "identical": false,
+        "strict": 0.8131343430428544,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 37,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625009,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 3.379020408307007e-05,
+        "diagnostic": 0.0013516081633228143,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.15368679695445203,
+        "diagnostic": 0.11988172313862368,
+        "path": "skip-9",
+        "multiplicity": 38,
+        "id": 24,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 242,
+        "retained_trigrams": 0.1862348178137652,
+        "identical": false,
+        "strict": 0.7077356297620376,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 67,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625002,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00473204895246147,
+        "diagnostic": 0.07922354289057033,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 222,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.002079661985988932,
+        "diagnostic": 0.032590306412748134,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 36,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 268,
+        "retained_trigrams": 0.11406844106463879,
+        "identical": false,
+        "strict": 0.7992483517150718,
+        "diagnostic": 1.0,
+        "path": "skip-5",
+        "multiplicity": 38,
+        "id": 25,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625004,
+      "original": {
+        "n": 18,
+        "words": 261,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.017727342483386522,
+        "diagnostic": 0.6736390143686894,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 224,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3391665313932996,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 28,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 268,
+        "retained_trigrams": 0.09266409266409266,
+        "identical": false,
+        "strict": 0.1483677026605279,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 52,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625007,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 5.364675045328037e-07,
+        "diagnostic": 2.1458700181311748e-05,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 294,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.7953449282541284,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 38,
+        "id": 29,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 233,
+        "retained_trigrams": 0.2388663967611336,
+        "identical": false,
+        "strict": 0.6402611363523487,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 115,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625002,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0016770762437223292,
+        "diagnostic": 0.024932169929028296,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 224,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.005611338028504221,
+        "diagnostic": 0.09547513043712604,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 138,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 273,
+        "retained_trigrams": 0.11742424242424243,
+        "identical": false,
+        "strict": 0.47592676328146893,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 31,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625001,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0018851374152462975,
+        "diagnostic": 0.01414124286411119,
+        "path": "drop-11",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 226,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.239586405345656,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 38,
+        "id": 41,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 19,
+        "words": 292,
+        "retained_trigrams": 0.12927756653992395,
+        "identical": false,
+        "strict": 0.9397760180327505,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 40,
+        "id": 32,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625003,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00523390485064834,
+        "diagnostic": 0.07551035229055844,
+        "path": "drop-15",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 226,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.25194959974006836,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 78,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 290,
+        "retained_trigrams": 0.12213740458015267,
+        "identical": false,
+        "strict": 0.36853697824218723,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 38,
+        "id": 34,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625006,
+      "original": {
+        "n": 19,
+        "words": 250,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0004889751513696663,
+        "diagnostic": 0.013785898485513384,
+        "path": "drop-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 290,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.343600541074197,
+        "diagnostic": 1.0,
+        "path": "drop-3",
+        "multiplicity": 38,
+        "id": 35,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 228,
+        "retained_trigrams": 0.28225806451612906,
+        "identical": false,
+        "strict": 0.014791056809542485,
+        "diagnostic": 0.08986401963799712,
+        "path": "drop-14",
+        "multiplicity": 36,
+        "id": 51,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625012,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.06509527632381636,
+        "diagnostic": 0.35959411450269213,
+        "path": "drop-8",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 232,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.23881748237030176,
+        "diagnostic": 0.8786557164566007,
+        "path": "drop-3",
+        "multiplicity": 38,
+        "id": 38,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 14,
+        "words": 216,
+        "retained_trigrams": 0.06844106463878327,
+        "identical": false,
+        "strict": 0.9888185103227626,
+        "diagnostic": 1.0,
+        "path": "drop-3",
+        "multiplicity": 30,
+        "id": 92,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625006,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 3.45101755136318e-05,
+        "diagnostic": 0.0013113866695180084,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 216,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.026790036983214926,
+        "diagnostic": 0.0766718126595714,
+        "path": "drop-14",
+        "multiplicity": 38,
+        "id": 40,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 0.17045454545454544,
+        "identical": false,
+        "strict": 0.530051465431954,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 103,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625010,
+      "original": {
+        "n": 19,
+        "words": 251,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 2.0974259531176574e-08,
+        "diagnostic": 2.2580884384003616e-08,
+        "path": "skip-13",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 290,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.11860667181004847,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 38,
+        "id": 81,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 248,
+        "retained_trigrams": 0.29435483870967744,
+        "identical": false,
+        "strict": 0.663923203455329,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 36,
+        "id": 42,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625011,
+      "original": {
+        "n": 19,
+        "words": 248,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.03659918169528521,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.973122842175265,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 43,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 224,
+        "retained_trigrams": 0.1951219512195122,
+        "identical": false,
+        "strict": 0.6629483312334697,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 143,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625012,
+      "original": {
+        "n": 18,
+        "words": 267,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.036491575711161954,
+        "diagnostic": 0.16703536675836117,
+        "path": "drop-8",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 229,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.4024010736773135,
+        "diagnostic": 1.0,
+        "path": "drop-3",
+        "multiplicity": 38,
+        "id": 65,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 16,
+        "words": 259,
+        "retained_trigrams": 0.10606060606060606,
+        "identical": false,
+        "strict": 0.24593798193683158,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 34,
+        "id": 44,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625001,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.017101265032632543,
+        "diagnostic": 0.3790255990836297,
+        "path": "drop-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 293,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5444531515100705,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 38,
+        "id": 77,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 243,
+        "retained_trigrams": 0.2938775510204082,
+        "identical": false,
+        "strict": 0.7596841725072778,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 38,
+        "id": 45,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625006,
+      "original": {
+        "n": 19,
+        "words": 248,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.004436924134521824,
+        "diagnostic": 0.09924405225456101,
+        "path": "drop-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 286,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3543509662571396,
+        "diagnostic": 1.0,
+        "path": "drop-4",
+        "multiplicity": 38,
+        "id": 105,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 241,
+        "retained_trigrams": 0.21224489795918366,
+        "identical": false,
+        "strict": 0.6872240380470027,
+        "diagnostic": 1.0,
+        "path": "drop-4",
+        "multiplicity": 38,
+        "id": 47,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625005,
+      "original": {
+        "n": 19,
+        "words": 246,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0005827040340717591,
+        "diagnostic": 0.008979908582898512,
+        "path": "skip-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 287,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2729411593976332,
+        "diagnostic": 1.0,
+        "path": "skip-4",
+        "multiplicity": 38,
+        "id": 48,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 230,
+        "retained_trigrams": 0.2581967213114754,
+        "identical": false,
+        "strict": 0.7778396597891419,
+        "diagnostic": 1.0,
+        "path": "drop-11",
+        "multiplicity": 36,
+        "id": 111,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625004,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 9.149728866039216e-06,
+        "diagnostic": 0.00036598915464156675,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 293,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.29099642396497827,
+        "diagnostic": 1.0,
+        "path": "skip-5",
+        "multiplicity": 38,
+        "id": 63,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 229,
+        "retained_trigrams": 0.23673469387755103,
+        "identical": false,
+        "strict": 0.6561705455048541,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 49,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625001,
+      "original": {
+        "n": 19,
+        "words": 243,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.004690198479763182,
+        "diagnostic": 0.15277834034552365,
+        "path": "drop-17",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 293,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.73999342919165,
+        "diagnostic": 1.0,
+        "path": "drop-1",
+        "multiplicity": 38,
+        "id": 74,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 236,
+        "retained_trigrams": 0.26141078838174275,
+        "identical": false,
+        "strict": 0.9177341971629382,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 38,
+        "id": 50,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625008,
+      "original": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0019972972534955447,
+        "diagnostic": 0.016247460086267252,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 221,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.1257826422948527,
+        "diagnostic": 1.0,
+        "path": "drop-8",
+        "multiplicity": 38,
+        "id": 53,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 303,
+        "retained_trigrams": 0.17490494296577946,
+        "identical": false,
+        "strict": 0.4183849600031251,
+        "diagnostic": 1.0,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 133,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625005,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0009531932982818313,
+        "diagnostic": 0.012763227460110712,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 227,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.039950913669171285,
+        "diagnostic": 0.017382531222623426,
+        "path": "drop-10",
+        "multiplicity": 38,
+        "id": 142,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 14,
+        "words": 247,
+        "retained_trigrams": 0.045627376425855515,
+        "identical": false,
+        "strict": 0.1708770576754094,
+        "diagnostic": 0.816602670477538,
+        "path": "drop-9",
+        "multiplicity": 30,
+        "id": 54,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625011,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0008041645154004249,
+        "diagnostic": 0.003304382301072256,
+        "path": "drop-15",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 226,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.012415662355568369,
+        "diagnostic": 0.4717951695115987,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 55,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 253,
+        "retained_trigrams": 0.09541984732824428,
+        "identical": false,
+        "strict": 0.8381366649256833,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 136,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625006,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.014942196155510982,
+        "diagnostic": 0.2167747068733502,
+        "path": "drop-8",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 284,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3559780143427489,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 38,
+        "id": 56,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 240,
+        "retained_trigrams": 0.21721311475409835,
+        "identical": false,
+        "strict": 0.6063334584617269,
+        "diagnostic": 0.8322668254337888,
+        "path": "drop-4",
+        "multiplicity": 38,
+        "id": 112,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625012,
+      "original": {
+        "n": 19,
+        "words": 252,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00010177907457420571,
+        "diagnostic": 0.0040711629829682,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 300,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.7916311806360166,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 82,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 246,
+        "retained_trigrams": 0.228,
+        "identical": false,
+        "strict": 0.6550956532039585,
+        "diagnostic": 0.3330144814370619,
+        "path": "drop-1",
+        "multiplicity": 36,
+        "id": 57,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625006,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 8.428244401936885e-06,
+        "diagnostic": 0.00032027328727360046,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 221,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.02132151402280166,
+        "diagnostic": 0.17652749867499073,
+        "path": "drop-14",
+        "multiplicity": 38,
+        "id": 58,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 266,
+        "retained_trigrams": 0.1,
+        "identical": false,
+        "strict": 0.23335192972659635,
+        "diagnostic": 0.6628612505550537,
+        "path": "drop-10",
+        "multiplicity": 38,
+        "id": 102,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625007,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 5.966346011905589e-05,
+        "diagnostic": 0.00238653840476224,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 284,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5578703804744788,
+        "diagnostic": 1.0,
+        "path": "skip-7",
+        "multiplicity": 38,
+        "id": 123,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 232,
+        "retained_trigrams": 0.24081632653061225,
+        "identical": false,
+        "strict": 0.8994369351790641,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 59,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625009,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 4.851894971825626e-06,
+        "diagnostic": 0.00019407579887302718,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 285,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.18082199527559945,
+        "diagnostic": 0.015934981054502792,
+        "path": "skip-9",
+        "multiplicity": 38,
+        "id": 60,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 244,
+        "retained_trigrams": 0.19838056680161945,
+        "identical": false,
+        "strict": 0.6937971845174136,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 97,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625008,
+      "original": {
+        "n": 19,
+        "words": 253,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0013595760574677388,
+        "diagnostic": 0.00357676500666254,
+        "path": "drop-14",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 297,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.6698504344888331,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 140,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 247,
+        "retained_trigrams": 0.2948207171314741,
+        "identical": false,
+        "strict": 0.025637856080842614,
+        "diagnostic": 0.14133404327964688,
+        "path": "skip-14",
+        "multiplicity": 36,
+        "id": 61,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625008,
+      "original": {
+        "n": 18,
+        "words": 263,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0001822764757034025,
+        "diagnostic": 0.0011047581214589997,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 216,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.023574964338624802,
+        "diagnostic": 0.40224337205249816,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 120,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 239,
+        "retained_trigrams": 0.12692307692307692,
+        "identical": false,
+        "strict": 0.3122561070903242,
+        "diagnostic": 1.0,
+        "path": "skip-11",
+        "multiplicity": 36,
+        "id": 62,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625006,
+      "original": {
+        "n": 18,
+        "words": 268,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00043797498384417523,
+        "diagnostic": 0.01664304938607858,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 229,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.030210847593293774,
+        "diagnostic": 0.3445214302532049,
+        "path": "drop-14",
+        "multiplicity": 38,
+        "id": 64,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 276,
+        "retained_trigrams": 0.11320754716981132,
+        "identical": false,
+        "strict": 0.1874178609918516,
+        "diagnostic": 0.4957210993719795,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 109,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625004,
+      "original": {
+        "n": 19,
+        "words": 245,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 8.345157353788461e-07,
+        "diagnostic": 3.3380629415153226e-05,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 291,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.11346741212377864,
+        "diagnostic": 1.0,
+        "path": "skip-2",
+        "multiplicity": 38,
+        "id": 66,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 228,
+        "retained_trigrams": 0.24279835390946503,
+        "identical": false,
+        "strict": 0.7936973175209872,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 147,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625009,
+      "original": {
+        "n": 18,
+        "words": 261,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.002313704545769377,
+        "diagnostic": 0.08180959154462089,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 215,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.22500708228915733,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 38,
+        "id": 68,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 273,
+        "retained_trigrams": 0.11969111969111969,
+        "identical": false,
+        "strict": 0.4180226984050801,
+        "diagnostic": 0.14926269344299908,
+        "path": "skip-2",
+        "multiplicity": 36,
+        "id": 128,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625012,
+      "original": {
+        "n": 19,
+        "words": 256,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 4.3145514515972585e-06,
+        "diagnostic": 0.00017258205806389002,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 299,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.8340088546306161,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 87,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 256,
+        "retained_trigrams": 0.20866141732283464,
+        "identical": false,
+        "strict": 0.9131000332026558,
+        "diagnostic": 1.0,
+        "path": "drop-1",
+        "multiplicity": 36,
+        "id": 69,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625001,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.8481595867187389,
+        "diagnostic": 1.0,
+        "path": "drop-6",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.86137718339606,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.11330964801748744,
+        "diagnostic": 1.0,
+        "path": "drop-10",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625002,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.5709153649707894,
+        "diagnostic": 1.0,
+        "path": "drop-8",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3680608627284722,
+        "diagnostic": 1.0,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.09394154554926532,
+        "diagnostic": 1.0,
+        "path": "skip-14",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625003,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.9308468569402507,
+        "diagnostic": 1.0,
+        "path": "drop-2",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.8468433323048294,
+        "diagnostic": 1.0,
+        "path": "skip-2",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.7039369844488733,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625004,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.3314198366573399,
+        "diagnostic": 1.0,
+        "path": "drop-5",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2341335697611423,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.8041058652387186,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625005,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.27922125737938863,
+        "diagnostic": 1.0,
+        "path": "drop-10",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5939566495118798,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.5556236093622539,
+        "diagnostic": 1.0,
+        "path": "skip-1",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625006,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.14699113600569808,
+        "diagnostic": 1.0,
+        "path": "drop-14",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.30627463985200554,
+        "diagnostic": 1.0,
+        "path": "drop-11",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.5901373980915039,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625007,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.5018739011372287,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.08597620707110387,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.8070506838222897,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625008,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.1986033559917071,
+        "diagnostic": 1.0,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.10434209837973257,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.778317128885606,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625009,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.3124311001559545,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.35348594164856484,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.01972374960154411,
+        "diagnostic": 0.6311599872494115,
+        "path": "strict",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625010,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.1269797633222245,
+        "diagnostic": 0.15039980307924547,
+        "path": "skip-12",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.07110522911310704,
+        "diagnostic": 1.0,
+        "path": "skip-16",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.07475706026840633,
+        "diagnostic": 0.4720292112684162,
+        "path": "skip-9",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625011,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.18302585707753904,
+        "diagnostic": 0.10569077780387215,
+        "path": "drop-0",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2937582959739536,
+        "diagnostic": 1.0,
+        "path": "drop-6",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.5993317495599002,
+        "diagnostic": 1.0,
+        "path": "drop-0",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "plain",
+      "seed": 625012,
+      "original": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.9252860456718996,
+        "diagnostic": 1.0,
+        "path": "drop-8",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 212,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.6374957318679711,
+        "diagnostic": 1.0,
+        "path": "drop-8",
+        "multiplicity": 38,
+        "id": 71,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 15,
+        "words": 249,
+        "retained_trigrams": 0.10588235294117647,
+        "identical": false,
+        "strict": 0.3463303203145932,
+        "diagnostic": 0.9112961146390784,
+        "path": "skip-10",
+        "multiplicity": 32,
+        "id": 119,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625007,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 4.710725348730994e-05,
+        "diagnostic": 0.0005634530025669101,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 220,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.04669103580055049,
+        "diagnostic": 1.0,
+        "path": "drop-13",
+        "multiplicity": 38,
+        "id": 72,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 263,
+        "retained_trigrams": 0.09885931558935361,
+        "identical": false,
+        "strict": 0.1369804168550086,
+        "diagnostic": 1.0,
+        "path": "drop-12",
+        "multiplicity": 36,
+        "id": 141,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625001,
+      "original": {
+        "n": 18,
+        "words": 264,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.006411365972135313,
+        "diagnostic": 0.048922723845176604,
+        "path": "drop-11",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 222,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.3871730873390426,
+        "diagnostic": 1.0,
+        "path": "drop-7",
+        "multiplicity": 38,
+        "id": 95,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 295,
+        "retained_trigrams": 0.12643678160919541,
+        "identical": false,
+        "strict": 0.7698944155634198,
+        "diagnostic": 1.0,
+        "path": "skip-2",
+        "multiplicity": 38,
+        "id": 73,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625011,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.018742970210956604,
+        "diagnostic": 0.7497188084382621,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 283,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.9804811729738596,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 79,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 245,
+        "retained_trigrams": 0.2,
+        "identical": false,
+        "strict": 0.49128502206798874,
+        "diagnostic": 1.0,
+        "path": "skip-5",
+        "multiplicity": 36,
+        "id": 131,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625002,
+      "original": {
+        "n": 19,
+        "words": 246,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0022454000029266366,
+        "diagnostic": 0.08981600011706561,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2658373579348096,
+        "diagnostic": 1.0,
+        "path": "skip-15",
+        "multiplicity": 40,
+        "id": 124,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 258,
+        "retained_trigrams": 0.20491803278688525,
+        "identical": false,
+        "strict": 0.7202308229069028,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 80,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625003,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 1.1241516746657006e-06,
+        "diagnostic": 4.4966066986627944e-05,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 283,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.14942939244714276,
+        "diagnostic": 1.0,
+        "path": "skip-15",
+        "multiplicity": 40,
+        "id": 139,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 227,
+        "retained_trigrams": 0.2163265306122449,
+        "identical": false,
+        "strict": 0.5669249798320961,
+        "diagnostic": 1.0,
+        "path": "drop-9",
+        "multiplicity": 36,
+        "id": 83,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625012,
+      "original": {
+        "n": 19,
+        "words": 252,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00010177907457420571,
+        "diagnostic": 0.0040711629829682,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 300,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.7916311806360166,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 38,
+        "id": 84,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 246,
+        "retained_trigrams": 0.216,
+        "identical": false,
+        "strict": 0.6550956532039585,
+        "diagnostic": 0.3330144814370619,
+        "path": "drop-1",
+        "multiplicity": 36,
+        "id": 99,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625007,
+      "original": {
+        "n": 18,
+        "words": 263,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0003181200671414424,
+        "diagnostic": 0.001995897467956894,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 228,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.003930186501481164,
+        "diagnostic": 0.08433034376337636,
+        "path": "skip-16",
+        "multiplicity": 38,
+        "id": 130,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 261,
+        "retained_trigrams": 0.1111111111111111,
+        "identical": false,
+        "strict": 0.5186896037972027,
+        "diagnostic": 0.585966712219072,
+        "path": "drop-0",
+        "multiplicity": 36,
+        "id": 85,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "half",
+      "seed": 625003,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 4.4607928887154425e-05,
+        "diagnostic": 0.0017843171554861818,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.22862633223146628,
+        "diagnostic": 1.0,
+        "path": "skip-12",
+        "multiplicity": 40,
+        "id": 116,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 232,
+        "retained_trigrams": 0.23076923076923078,
+        "identical": false,
+        "strict": 0.9021460820158604,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 86,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625011,
+      "original": {
+        "n": 18,
+        "words": 265,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.002570654207850059,
+        "diagnostic": 0.010485563939791102,
+        "path": "drop-15",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 230,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.029355285334781784,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 88,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 257,
+        "retained_trigrams": 0.06870229007633588,
+        "identical": false,
+        "strict": 0.8625277405101516,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 38,
+        "id": 126,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625003,
+      "original": {
+        "n": 19,
+        "words": 247,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 1.6461905177852077e-05,
+        "diagnostic": 0.0006584762071140867,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 289,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.13022550778602826,
+        "diagnostic": 1.0,
+        "path": "skip-15",
+        "multiplicity": 40,
+        "id": 89,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 232,
+        "retained_trigrams": 0.19183673469387755,
+        "identical": false,
+        "strict": 0.9314286964238584,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 113,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "half",
+      "seed": 625004,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.009197937699993126,
+        "diagnostic": 0.3495216325997392,
+        "path": "strict",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 225,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.08820670601225505,
+        "diagnostic": 1.0,
+        "path": "strict",
+        "multiplicity": 38,
+        "id": 108,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 276,
+        "retained_trigrams": 0.12307692307692308,
+        "identical": false,
+        "strict": 0.6938014769984837,
+        "diagnostic": 0.08942000434552212,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 90,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625005,
+      "original": {
+        "n": 19,
+        "words": 249,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00013018593915719483,
+        "diagnostic": 0.0018648505891870075,
+        "path": "skip-15",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 294,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.34348479455590913,
+        "diagnostic": 1.0,
+        "path": "skip-4",
+        "multiplicity": 38,
+        "id": 98,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 241,
+        "retained_trigrams": 0.29554655870445345,
+        "identical": false,
+        "strict": 0.6194230047294821,
+        "diagnostic": 0.42660511992296873,
+        "path": "skip-7",
+        "multiplicity": 38,
+        "id": 93,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "dual",
+      "seed": 625002,
+      "original": {
+        "n": 19,
+        "words": 245,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.02474404832527741,
+        "diagnostic": 0.9897619330110949,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 19,
+        "words": 286,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.5964603824286718,
+        "diagnostic": 1.0,
+        "path": "skip-3",
+        "multiplicity": 40,
+        "id": 100,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 257,
+        "retained_trigrams": 0.21810699588477367,
+        "identical": false,
+        "strict": 0.9654683243432826,
+        "diagnostic": 1.0,
+        "path": "skip-0",
+        "multiplicity": 36,
+        "id": 145,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "A",
+      "seed": 625010,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 9.914344308626848e-05,
+        "diagnostic": 9.109101344330216e-05,
+        "path": "skip-13",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 219,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.012483501433186696,
+        "diagnostic": 0.12863479966494334,
+        "path": "skip-16",
+        "multiplicity": 38,
+        "id": 101,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 267,
+        "retained_trigrams": 0.09615384615384616,
+        "identical": false,
+        "strict": 0.12246053058507639,
+        "diagnostic": 0.14692844243732178,
+        "path": "skip-9",
+        "multiplicity": 36,
+        "id": 144,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625009,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.005731825218096,
+        "diagnostic": 0.2091826846312971,
+        "path": "drop-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 213,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.2662817143124455,
+        "diagnostic": 1.0,
+        "path": "skip-17",
+        "multiplicity": 38,
+        "id": 114,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 323,
+        "retained_trigrams": 0.11538461538461539,
+        "identical": false,
+        "strict": 0.16818103846155869,
+        "diagnostic": 0.4323655087508679,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 104,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625010,
+      "original": {
+        "n": 18,
+        "words": 262,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.00030984330597390883,
+        "diagnostic": 0.00021676193907630917,
+        "path": "skip-13",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 219,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.001697516784787247,
+        "diagnostic": 0.043732926158843825,
+        "path": "skip-13",
+        "multiplicity": 38,
+        "id": 117,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 271,
+        "retained_trigrams": 0.1423076923076923,
+        "identical": false,
+        "strict": 0.018730062152994775,
+        "diagnostic": 0.15566215512425302,
+        "path": "skip-13",
+        "multiplicity": 38,
+        "id": 127,
+        "capped": false
+      }
+    },
+    {
+      "topic": "noise",
+      "arm": "dual",
+      "seed": 625007,
+      "original": {
+        "n": 18,
+        "words": 261,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 7.601152043051149e-05,
+        "diagnostic": 0.00078539177896862,
+        "path": "skip-17",
+        "multiplicity": 38
+      },
+      "translate": {
+        "n": 18,
+        "words": 221,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.006472713789995734,
+        "diagnostic": 0.21088207665276776,
+        "path": "drop-17",
+        "multiplicity": 38,
+        "id": 146,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 18,
+        "words": 256,
+        "retained_trigrams": 0.138996138996139,
+        "identical": false,
+        "strict": 0.12878076852181153,
+        "diagnostic": 0.15299104668703045,
+        "path": "drop-0",
+        "multiplicity": 38,
+        "id": 125,
+        "capped": false
+      }
+    },
+    {
+      "topic": "birds",
+      "arm": "A",
+      "seed": 625011,
+      "original": {
+        "n": 19,
+        "words": 242,
+        "retained_trigrams": 1.0,
+        "identical": true,
+        "strict": 0.0020737571706058227,
+        "diagnostic": 0.08295028682423307,
+        "path": "strict",
+        "multiplicity": 40
+      },
+      "translate": {
+        "n": 18,
+        "words": 287,
+        "retained_trigrams": 0.0,
+        "identical": false,
+        "strict": 0.863922861521842,
+        "diagnostic": 1.0,
+        "path": "drop-14",
+        "multiplicity": 38,
+        "id": 132,
+        "capped": false
+      },
+      "paraphrase": {
+        "n": 17,
+        "words": 252,
+        "retained_trigrams": 0.19246861924686193,
+        "identical": false,
+        "strict": 0.1383446342479901,
+        "diagnostic": 0.29162883067912815,
+        "path": "drop-2",
+        "multiplicity": 36,
+        "id": 135,
+        "capped": false
+      }
+    }
+  ]
+}
