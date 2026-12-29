@@ -1,0 +1,1825 @@
+{
+  "train": {
+    "rows": 97467,
+    "unique": 80628,
+    "numbers": 2864,
+    "inclusions": 201399
+  },
+  "holdout": {
+    "rows": 1000,
+    "unique": 1000,
+    "numbers": 370,
+    "inclusions": 2783
+  },
+  "domains": {
+    "rail": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 38591,
+      "distinct_supports": 5413,
+      "max_edits": 12,
+      "max_multiplicity": 5,
+      "priors": {
+        "uniform": {
+          "heldout_log": 1.3604154401051862,
+          "nonzero_0": 1.84375,
+          "nonzero_1": 2.28125,
+          "nonzero_2": 3.167724609375,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.022705078125,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.001220703125,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.022705078125,
+              "rounded": 0.998013671875,
+              "dual": 0.998013671875,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.022705078125,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.0048828125,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.022705078125,
+              "rounded": 0.7311249999999999,
+              "dual": 0.731125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.009000000000000001,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.022705078125,
+              "rounded": 0.97970703125,
+              "dual": 0.97970703125,
+              "max_risk": 0.01,
+              "wrong_bound": 0.020292968749999973,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.0058125,
+              "rounded": 0.18568750000000006,
+              "dual": 0.1856875000000001,
+              "max_risk": 0.001,
+              "wrong_bound": 0.01125,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.0036328124999999998,
+              "rounded": 0.11605468749999999,
+              "dual": 0.11605468750000006,
+              "max_risk": 0.01,
+              "wrong_bound": 0.11953124999999999,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.00036328125,
+              "rounded": 0.011605468750000004,
+              "dual": 0.011605468750000006,
+              "max_risk": 0.001,
+              "wrong_bound": 0.011953125,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 1.3677594265466655,
+          "nonzero_0": 1.7894736842105239,
+          "nonzero_1": 2.2812499999999982,
+          "nonzero_2": 3.1223273026315774,
+          "largest_probability": 0.00041118421052631577,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.038240131578947366,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0014391447368421052,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.038240131578947366,
+              "rounded": 0.9971891447368417,
+              "dual": 0.9971891447368412,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.038240131578947366,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.005756578947368421,
+              "wrong_bound": 2.220446049250313e-16,
+              "wrong_independent": 2.220446049250313e-16
+            },
+            "4/0.001": {
+              "exact": 0.8762105263157893,
+              "synchronous": 0.8762105263157894,
+              "exact_guarantee_on_all_edits": 0.02325,
+              "rounded": 0.6711200657894736,
+              "dual": 0.671120065789474,
+              "max_risk": 0.001,
+              "wrong_bound": 0.009000000000000001,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.038240131578947366,
+              "rounded": 0.9497615131578945,
+              "dual": 0.9497615131578939,
+              "max_risk": 0.01,
+              "wrong_bound": 0.05023848684210552,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.0058125,
+              "rounded": 0.18568750000000006,
+              "dual": 0.1856875000000001,
+              "max_risk": 0.001,
+              "wrong_bound": 0.01125,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.0036328124999999998,
+              "rounded": 0.11605468749999999,
+              "dual": 0.11605468750000006,
+              "max_risk": 0.01,
+              "wrong_bound": 0.11953124999999999,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.00036328125,
+              "rounded": 0.011605468750000004,
+              "dual": 0.011605468750000006,
+              "max_risk": 0.001,
+              "wrong_bound": 0.011953125,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 2.422446652856188,
+          "nonzero_0": 1.2802373141796934,
+          "nonzero_1": 1.1921617849132742,
+          "nonzero_2": 1.2987677189431122,
+          "largest_probability": 0.117661994514261,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.5795955487405142,
+              "synchronous": 0.5795955487405142,
+              "exact_guarantee_on_all_edits": 0.07551152451076037,
+              "rounded": 0.4815688751984322,
+              "dual": 0.48156887519843217,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.18894744768642893,
+              "synchronous": 0.18894744768642893,
+              "exact_guarantee_on_all_edits": 0.02438907436984806,
+              "rounded": 0.13853527174962804,
+              "dual": 0.13853527174962804,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.3183382679790051,
+              "synchronous": 0.3183382679790051,
+              "exact_guarantee_on_all_edits": 0.04249772425804274,
+              "rounded": 0.24186092464738612,
+              "dual": 0.2418609246473861,
+              "max_risk": 0.01,
+              "wrong_bound": 0.09,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.08006661490465813,
+              "synchronous": 0.08006661490465813,
+              "exact_guarantee_on_all_edits": 0.009707294265585416,
+              "rounded": 0.05774716685038317,
+              "dual": 0.057747166850383176,
+              "max_risk": 0.001,
+              "wrong_bound": 0.009000000000000001,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.142397514650982,
+              "synchronous": 0.142397514650982,
+              "exact_guarantee_on_all_edits": 0.01792041618371871,
+              "rounded": 0.10340520665256954,
+              "dual": 0.10340520665256954,
+              "max_risk": 0.01,
+              "wrong_bound": 0.11249999999999999,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.03265453875743847,
+              "synchronous": 0.03265453875743846,
+              "exact_guarantee_on_all_edits": 0.003410033595511585,
+              "rounded": 0.023628175079779722,
+              "dual": 0.023628175079779726,
+              "max_risk": 0.001,
+              "wrong_bound": 0.01125,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.02364269261936871,
+              "synchronous": 0.023642692619368712,
+              "exact_guarantee_on_all_edits": 0.002333380179372443,
+              "rounded": 0.017280616813874626,
+              "dual": 0.017280616813874633,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.11953124999999999,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.004366301440049791,
+              "synchronous": 0.00436630144004979,
+              "exact_guarantee_on_all_edits": 0.0003159230011793953,
+              "rounded": 0.0032343177197177967,
+              "dual": 0.003234317719717797,
+              "max_risk": 0.001,
+              "wrong_bound": 0.011953125,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 93,
+      "construction": {
+        "rows": 200000,
+        "active": 192641,
+        "success": 0.24080125,
+        "loss": 0.0010596746473861274,
+        "max_rows": 2000,
+        "max_neighborhood": 5892,
+        "swaps": 560,
+        "occupancy": [
+          66390,
+          84449,
+          40000,
+          8452,
+          709
+        ],
+        "cpu_s": 0.577216935,
+        "sha256_i32le": "31f3d04ef0435fe28e9548a570a3677f19e3b47babd8b40900d8bdb883c48534"
+      },
+      "cpu_s": 1.6500686499999997
+    },
+    "pump": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 22431,
+      "distinct_supports": 5849,
+      "max_edits": 8,
+      "max_multiplicity": 14,
+      "priors": {
+        "uniform": {
+          "heldout_log": 2.0824360129770336,
+          "nonzero_0": 1.6875,
+          "nonzero_1": 2.0078125,
+          "nonzero_2": 3.004150390625,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.05615234375,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.00341796875,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.05615234375,
+              "rounded": 0.6787519531249999,
+              "dual": 0.678751953125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.05615234375,
+              "rounded": 0.9957714843750001,
+              "dual": 0.995771484375,
+              "max_risk": 0.01,
+              "wrong_bound": 0.004228515624999929,
+              "wrong_independent": 0.004228515624999929
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.05615234375,
+              "rounded": 0.17473828125,
+              "dual": 0.17473828125000002,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.05615234375,
+              "rounded": 0.4311914062500001,
+              "dual": 0.43119140625,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.014375000000000006,
+              "rounded": 0.0436875,
+              "dual": 0.043687500000000004,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.008984375000000003,
+              "rounded": 0.027304687500000004,
+              "dual": 0.0273046875,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0008984375000000004,
+              "rounded": 0.00273046875,
+              "dual": 0.0027304687500000003,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 2.096436961471535,
+          "nonzero_0": 1.5912505523641205,
+          "nonzero_1": 1.9041095890410966,
+          "nonzero_2": 2.7075784357048187,
+          "largest_probability": 0.0008837825894829872,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999997,
+              "synchronous": 0.9999999999999726,
+              "exact_guarantee_on_all_edits": 0.11224038886433937,
+              "rounded": 0.9999999999999997,
+              "dual": 0.9999999999999997,
+              "max_risk": 0.0036456031816173217,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999997,
+              "synchronous": 0.9999999999999726,
+              "exact_guarantee_on_all_edits": 0.11224038886433937,
+              "rounded": 0.6786173221387537,
+              "dual": 0.6786173221387543,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999997,
+              "synchronous": 0.9999999999999726,
+              "exact_guarantee_on_all_edits": 0.11224038886433937,
+              "rounded": 0.9140123729562526,
+              "dual": 0.9140123729562535,
+              "max_risk": 0.01,
+              "wrong_bound": 0.06,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.6539739284136102,
+              "synchronous": 0.6539739284136102,
+              "exact_guarantee_on_all_edits": 0.05750000000000002,
+              "rounded": 0.17438378258948295,
+              "dual": 0.174383782589483,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9596299160406536,
+              "synchronous": 0.9596299160406541,
+              "exact_guarantee_on_all_edits": 0.10602960671674767,
+              "rounded": 0.43208545072912063,
+              "dual": 0.43208545072912063,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.014375000000000006,
+              "rounded": 0.0436875,
+              "dual": 0.043687500000000004,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.008984375000000003,
+              "rounded": 0.027304687500000004,
+              "dual": 0.0273046875,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0008984375000000004,
+              "rounded": 0.00273046875,
+              "dual": 0.0027304687500000003,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 3.965593701328413,
+          "nonzero_0": 1.0851411387030272,
+          "nonzero_1": 1.0882121900940644,
+          "nonzero_2": 1.4229079177411401,
+          "largest_probability": 0.045682272231606084,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.6425683625625292,
+              "synchronous": 0.6425683625625292,
+              "exact_guarantee_on_all_edits": 0.06491981485295663,
+              "rounded": 0.32331911657840556,
+              "dual": 0.3233191165784056,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.20356062451957102,
+              "synchronous": 0.20356062451957102,
+              "exact_guarantee_on_all_edits": 0.02701646984427963,
+              "rounded": 0.0960498931824243,
+              "dual": 0.09604989318242432,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.34347889957839517,
+              "synchronous": 0.3434788995783951,
+              "exact_guarantee_on_all_edits": 0.041343802027775774,
+              "rounded": 0.16233818646492706,
+              "dual": 0.1623381864649271,
+              "max_risk": 0.01,
+              "wrong_bound": 0.06,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.08461512496494633,
+              "synchronous": 0.08461512496494632,
+              "exact_guarantee_on_all_edits": 0.01238476567465235,
+              "rounded": 0.03892297105101897,
+              "dual": 0.03892297105101898,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.1531037819013784,
+              "synchronous": 0.1531037819013784,
+              "exact_guarantee_on_all_edits": 0.02116938727132355,
+              "rounded": 0.07125520445032969,
+              "dual": 0.0712552044503297,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.033964468764488304,
+              "synchronous": 0.033964468764488304,
+              "exact_guarantee_on_all_edits": 0.004942045960708855,
+              "rounded": 0.014672843175887258,
+              "dual": 0.014672843175887264,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.024230747991166826,
+              "synchronous": 0.02423074799116683,
+              "exact_guarantee_on_all_edits": 0.003507639769908295,
+              "rounded": 0.010285511854993545,
+              "dual": 0.010285511854993545,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.004604697928830993,
+              "synchronous": 0.004604697928830992,
+              "exact_guarantee_on_all_edits": 0.0005733416717550628,
+              "rounded": 0.0016607409423775052,
+              "dual": 0.0016607409423775054,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 230,
+      "construction": {
+        "rows": 200000,
+        "active": 128990,
+        "success": 0.1612375,
+        "loss": 0.0011006864649270587,
+        "max_rows": 1999,
+        "max_neighborhood": 5611,
+        "swaps": 412,
+        "occupancy": [
+          98626,
+          76689,
+          21876,
+          2687,
+          122
+        ],
+        "cpu_s": 0.3989415319999994,
+        "sha256_i32le": "e7d4ac547634c58073afe6d2287c9d97609cdbcfbad96540937c92dd2c3b3a7c"
+      },
+      "cpu_s": 1.5576276619999998
+    },
+    "power": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 20551,
+      "distinct_supports": 6767,
+      "max_edits": 8,
+      "max_multiplicity": 30,
+      "priors": {
+        "uniform": {
+          "heldout_log": 1.524967989254202,
+          "nonzero_0": 2.25,
+          "nonzero_1": 1.625,
+          "nonzero_2": 2.920166015625,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12939453125,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.00732421875,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12939453125,
+              "rounded": 0.9163691406250001,
+              "dual": 0.916369140625,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12939453125,
+              "rounded": 0.97921875,
+              "dual": 0.97921875,
+              "max_risk": 0.01,
+              "wrong_bound": 0.020781249999999973,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12939453125,
+              "rounded": 0.41712109375000006,
+              "dual": 0.41712109375,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12939453125,
+              "rounded": 0.8474414062500001,
+              "dual": 0.84744140625,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.033125000000000016,
+              "rounded": 0.10431250000000002,
+              "dual": 0.1043125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.020703125000000003,
+              "rounded": 0.0651953125,
+              "dual": 0.06519531249999999,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.002070312500000001,
+              "rounded": 0.006519531250000001,
+              "dual": 0.00651953125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 1.5298071261147705,
+          "nonzero_0": 2.249999999999995,
+          "nonzero_1": 1.5789473684210502,
+          "nonzero_2": 2.8875411184210495,
+          "largest_probability": 0.00041118421052631577,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.1681743421052632,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0074013157894736795,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.1681743421052632,
+              "rounded": 0.9140164473684208,
+              "dual": 0.9140164473684201,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.1681743421052632,
+              "rounded": 0.9835361842105261,
+              "dual": 0.983536184210525,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.016463815789473868,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.8762105263157893,
+              "synchronous": 0.8762105263157894,
+              "exact_guarantee_on_all_edits": 0.12175328947368426,
+              "rounded": 0.41636184210526317,
+              "dual": 0.41636184210526317,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.1681743421052632,
+              "rounded": 0.8013980263157894,
+              "dual": 0.8013980263157889,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.033125000000000016,
+              "rounded": 0.10431250000000002,
+              "dual": 0.1043125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.020703125000000003,
+              "rounded": 0.0651953125,
+              "dual": 0.06519531249999999,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.002070312500000001,
+              "rounded": 0.006519531250000001,
+              "dual": 0.00651953125,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 3.651618479651165,
+          "nonzero_0": 1.107247853925327,
+          "nonzero_1": 1.0454872892076263,
+          "nonzero_2": 1.1872580237970916,
+          "largest_probability": 0.0936938065845596,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.5163708154637686,
+              "synchronous": 0.5163708154637687,
+              "exact_guarantee_on_all_edits": 0.17079853543937715,
+              "rounded": 0.28322515497793743,
+              "dual": 0.28322515497793743,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.15049999427577138,
+              "synchronous": 0.15049999427577138,
+              "exact_guarantee_on_all_edits": 0.0533990484962882,
+              "rounded": 0.07355546448012194,
+              "dual": 0.07355546448012196,
+              "max_risk": 0.0009999999999999998,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.25486314667202886,
+              "synchronous": 0.2548631466720288,
+              "exact_guarantee_on_all_edits": 0.0846930477340935,
+              "rounded": 0.12582806724279888,
+              "dual": 0.1258280672427989,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.06,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.0631124894196859,
+              "synchronous": 0.0631124894196859,
+              "exact_guarantee_on_all_edits": 0.02289531423971878,
+              "rounded": 0.030917617273039464,
+              "dual": 0.030917617273039464,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.11298560143712326,
+              "synchronous": 0.11298560143712327,
+              "exact_guarantee_on_all_edits": 0.04062526677482072,
+              "rounded": 0.055177600967881206,
+              "dual": 0.055177600967881206,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.025252163821709094,
+              "synchronous": 0.025252163821709094,
+              "exact_guarantee_on_all_edits": 0.009178054037561601,
+              "rounded": 0.012271711433754353,
+              "dual": 0.012271711433754356,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.017952188451970226,
+              "synchronous": 0.017952188451970226,
+              "exact_guarantee_on_all_edits": 0.006445385272378831,
+              "rounded": 0.008733009913849442,
+              "dual": 0.008733009913849444,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.0032706672272655494,
+              "synchronous": 0.0032706672272655485,
+              "exact_guarantee_on_all_edits": 0.0010682935638975464,
+              "rounded": 0.0016208056583973084,
+              "dual": 0.0016208056583973086,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 530,
+      "construction": {
+        "rows": 200000,
+        "active": 100049,
+        "success": 0.12506125,
+        "loss": 0.0007668172427988673,
+        "max_rows": 1999,
+        "max_neighborhood": 5996,
+        "swaps": 327,
+        "occupancy": [
+          116960,
+          67441,
+          14241,
+          1306,
+          52
+        ],
+        "cpu_s": 0.3717053340000005,
+        "sha256_i32le": "bb794468cb0a98a1d48a9bced0bb59a2ed78ff2d9d45a074d1bf5e2740d5d898"
+      },
+      "cpu_s": 1.6664263400000001
+    },
+    "area": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 18034,
+      "distinct_supports": 5560,
+      "max_edits": 5,
+      "max_multiplicity": 5,
+      "priors": {
+        "uniform": {
+          "heldout_log": 1.227057823226882,
+          "nonzero_0": 1.890625,
+          "nonzero_1": 2.5,
+          "nonzero_2": 3.523681640625,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.049560546875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.001220703125,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.049560546875,
+              "rounded": 0.9920546875,
+              "dual": 0.9920546875,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.049560546875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.0048828125,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.049560546875,
+              "rounded": 0.5307851562500001,
+              "dual": 0.53078515625,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00375,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.049560546875,
+              "rounded": 0.9140625,
+              "dual": 0.9140625,
+              "max_risk": 0.01,
+              "wrong_bound": 0.046875,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.012687500000000004,
+              "rounded": 0.13381250000000003,
+              "dual": 0.13381250000000003,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.007929687500000003,
+              "rounded": 0.08363281249999999,
+              "dual": 0.08363281250000001,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0007929687500000003,
+              "rounded": 0.008363281250000002,
+              "dual": 0.008363281250000002,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 1.236715181498977,
+          "nonzero_0": 1.7670951712217786,
+          "nonzero_1": 2.400345684346982,
+          "nonzero_2": 3.209571135357029,
+          "largest_probability": 0.0008642108674516582,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12574268121421625,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0025926326023549746,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12574268121421625,
+              "rounded": 0.9086878038241331,
+              "dual": 0.9086878038241333,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.12574268121421625,
+              "rounded": 0.9988884087717401,
+              "dual": 0.9988884087717407,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.0011115912282598783,
+              "wrong_independent": 0.0011115912282598783
+            },
+            "4/0.001": {
+              "exact": 0.6547265582802204,
+              "synchronous": 0.6547265582802204,
+              "exact_guarantee_on_all_edits": 0.05075000000000002,
+              "rounded": 0.44983571891541535,
+              "dual": 0.4498357189154154,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00375,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9595733634006697,
+              "synchronous": 0.9595733634006697,
+              "exact_guarantee_on_all_edits": 0.10469212487847035,
+              "rounded": 0.7940579426380037,
+              "dual": 0.7940579426380038,
+              "max_risk": 0.01,
+              "wrong_bound": 0.046875,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.012687500000000004,
+              "rounded": 0.13381250000000003,
+              "dual": 0.13381250000000003,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.007929687500000003,
+              "rounded": 0.08363281249999999,
+              "dual": 0.08363281250000001,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0007929687500000003,
+              "rounded": 0.008363281250000002,
+              "dual": 0.008363281250000002,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 1.4622400440358674,
+          "nonzero_0": 1.1658820538956831,
+          "nonzero_1": 1.248359781203868,
+          "nonzero_2": 1.3058772547871897,
+          "largest_probability": 0.27062670714269826,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.3333536881514929,
+              "synchronous": 0.3333536881514929,
+              "exact_guarantee_on_all_edits": 0.29373036312741396,
+              "rounded": 0.3297111411853296,
+              "dual": 0.3297111411853296,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.12443331924303512,
+              "synchronous": 0.12443331924303512,
+              "exact_guarantee_on_all_edits": 0.08661347677983079,
+              "rounded": 0.11809779171525149,
+              "dual": 0.11809779171525152,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.1855464975228286,
+              "synchronous": 0.18554649752282856,
+              "exact_guarantee_on_all_edits": 0.14592317249874967,
+              "rounded": 0.18068647805372523,
+              "dual": 0.1806864780537252,
+              "max_risk": 0.01,
+              "wrong_bound": 0.037500000000000006,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.06237507266064192,
+              "synchronous": 0.06237507266064193,
+              "exact_guarantee_on_all_edits": 0.03375690572118041,
+              "rounded": 0.05486282782388377,
+              "dual": 0.05486282782388378,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00375,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.09946098554005378,
+              "synchronous": 0.09946098554005377,
+              "exact_guarantee_on_all_edits": 0.0640019375257979,
+              "rounded": 0.09225742906837521,
+              "dual": 0.0922574290683752,
+              "max_risk": 0.01,
+              "wrong_bound": 0.046875,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.029560561478854837,
+              "synchronous": 0.029560561478854837,
+              "exact_guarantee_on_all_edits": 0.011192412941008735,
+              "rounded": 0.023908519393238684,
+              "dual": 0.023908519393238688,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.02286752887799344,
+              "synchronous": 0.02286752887799344,
+              "exact_guarantee_on_all_edits": 0.007251969083466152,
+              "rounded": 0.018088755211695617,
+              "dual": 0.01808875521169562,
+              "max_risk": 0.009999999999999998,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.0065520231948650995,
+              "synchronous": 0.0065520231948650995,
+              "exact_guarantee_on_all_edits": 0.0007890671483272531,
+              "rounded": 0.0043369766027138,
+              "dual": 0.0043369766027138,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 203,
+      "construction": {
+        "rows": 200000,
+        "active": 142957,
+        "success": 0.17869625,
+        "loss": 0.0019902280537252293,
+        "max_rows": 2000,
+        "max_neighborhood": 2007,
+        "swaps": 355,
+        "occupancy": [
+          90821,
+          79508,
+          25763,
+          3709,
+          199
+        ],
+        "cpu_s": 0.2946114409999989,
+        "sha256_i32le": "bcdf0f1528912b6a8e85ffd1f55a52edc87b1edcf5e0190ed4325f65f2280608"
+      },
+      "cpu_s": 1.3847271929999998
+    },
+    "tickets": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 18186,
+      "distinct_supports": 4096,
+      "max_edits": 5,
+      "max_multiplicity": 1,
+      "priors": {
+        "uniform": {
+          "heldout_log": 1.8872265606370084,
+          "nonzero_0": 1.890625,
+          "nonzero_1": 1.890625,
+          "nonzero_2": 3.185546875,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.280029296875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.000244140625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.280029296875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.000244140625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.280029296875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.0009765625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.280029296875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.0009765625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.280029296875,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.00390625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.07168750000000004,
+              "rounded": 0.2560000000000001,
+              "dual": 0.2560000000000001,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.044804687500000016,
+              "rounded": 0.16,
+              "dual": 0.16,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.004480468750000003,
+              "rounded": 0.016000000000000007,
+              "dual": 0.016000000000000007,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 1.8861208059553276,
+          "nonzero_0": 1.7670951712217786,
+          "nonzero_1": 1.767095171221779,
+          "nonzero_2": 2.8636707356595026,
+          "largest_probability": 0.0008642108674516582,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.5530949551690612,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0008642108674516582,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.5530949551690612,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0008642108674516582,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.5530949551690612,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.0034568434698066326,
+              "wrong_bound": 2.220446049250313e-16,
+              "wrong_independent": 2.220446049250313e-16
+            },
+            "4/0.001": {
+              "exact": 0.6547265582802204,
+              "synchronous": 0.6547265582802204,
+              "exact_guarantee_on_all_edits": 0.28675000000000017,
+              "rounded": 0.6547265582802204,
+              "dual": 0.6547265582802204,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00375,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9595733634006697,
+              "synchronous": 0.9595733634006697,
+              "exact_guarantee_on_all_edits": 0.5212799097979907,
+              "rounded": 0.9595733634006697,
+              "dual": 0.9595733634006697,
+              "max_risk": 0.01,
+              "wrong_bound": 0.04042663659933032,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.07168750000000004,
+              "rounded": 0.2560000000000001,
+              "dual": 0.2560000000000001,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.044804687500000016,
+              "rounded": 0.16,
+              "dual": 0.16,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.004480468750000003,
+              "rounded": 0.016000000000000007,
+              "dual": 0.016000000000000007,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 2.805119529867719,
+          "nonzero_0": 1.2823091742940067,
+          "nonzero_1": 1.2823091742940065,
+          "nonzero_2": 1.3904392934628627,
+          "largest_probability": 0.16601012289730402,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.6074881502355128,
+              "synchronous": 0.607488150235513,
+              "exact_guarantee_on_all_edits": 0.5868755736493869,
+              "rounded": 0.6074881502355128,
+              "dual": 0.6074881502355128,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.20800877907366477,
+              "synchronous": 0.20800877907366475,
+              "exact_guarantee_on_all_edits": 0.18974535003562826,
+              "rounded": 0.20800877907366477,
+              "dual": 0.20800877907366477,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.32886888289209426,
+              "synchronous": 0.3288688828920942,
+              "exact_guarantee_on_all_edits": 0.30883193269027337,
+              "rounded": 0.32886888289209426,
+              "dual": 0.32886888289209426,
+              "max_risk": 0.01,
+              "wrong_bound": 0.037500000000000006,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.09474858175154324,
+              "synchronous": 0.09474858175154324,
+              "exact_guarantee_on_all_edits": 0.0797683509877066,
+              "rounded": 0.09474858175154324,
+              "dual": 0.09474858175154324,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00375,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.16075156677013847,
+              "synchronous": 0.16075156677013847,
+              "exact_guarantee_on_all_edits": 0.14323813773210198,
+              "rounded": 0.16075156677013847,
+              "dual": 0.16075156677013847,
+              "max_risk": 0.01,
+              "wrong_bound": 0.046875,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.04101891952622497,
+              "synchronous": 0.04101891952622497,
+              "exact_guarantee_on_all_edits": 0.03097236581267105,
+              "rounded": 0.04101891952622497,
+              "dual": 0.04101891952622497,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0046875,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.030350581498771068,
+              "synchronous": 0.030350581498771068,
+              "exact_guarantee_on_all_edits": 0.022000856838833162,
+              "rounded": 0.030350581498771068,
+              "dual": 0.030350581498771068,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0498046875,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.006066669341809905,
+              "synchronous": 0.006066669341809905,
+              "exact_guarantee_on_all_edits": 0.0033481514015883344,
+              "rounded": 0.006066669341809905,
+              "dual": 0.006066669341809905,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0049804687500000005,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 1147,
+      "construction": {
+        "rows": 200000,
+        "active": 261905,
+        "success": 0.32738125,
+        "loss": 0.0014876328920942483,
+        "max_rows": 2000,
+        "max_neighborhood": 2000,
+        "swaps": 695,
+        "occupancy": [
+          40902,
+          79691,
+          58200,
+          19014,
+          2193
+        ],
+        "cpu_s": 0.4810017160000015,
+        "sha256_i32le": "73ced21171c7b65295c6b8dc7eeb6b1022f518f9e82d4a00c2e30bacbe7ded4f"
+      },
+      "cpu_s": 0.9189199370000001
+    },
+    "bread": {
+      "language": {
+        "checked": 768,
+        "errors": 0,
+        "by_pair": {}
+      },
+      "distinct_observations": 22502,
+      "distinct_supports": 5974,
+      "max_edits": 8,
+      "max_multiplicity": 10,
+      "priors": {
+        "uniform": {
+          "heldout_log": 1.0944826313328384,
+          "nonzero_0": 1.90625,
+          "nonzero_1": 1.84375,
+          "nonzero_2": 3.210205078125,
+          "largest_probability": 0.000244140625,
+          "levels": {
+            "1/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.00244140625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.4465,
+              "dual": 0.4465,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 1.0,
+              "dual": 1.0,
+              "max_risk": 0.009765625,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.001": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.11200000000000002,
+              "dual": 0.112,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 1.0,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.28,
+              "dual": 0.28,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.024000000000000007,
+              "rounded": 0.028000000000000004,
+              "dual": 0.028,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.014999999999999998,
+              "rounded": 0.0175,
+              "dual": 0.0175,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0015000000000000005,
+              "rounded": 0.0017500000000000003,
+              "dual": 0.00175,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "round5": {
+          "heldout_log": 1.0897852333328113,
+          "nonzero_0": 1.9062499999999978,
+          "nonzero_1": 1.7894736842105239,
+          "nonzero_2": 3.1262335526315757,
+          "largest_probability": 0.00041118421052631577,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.9999999999999998,
+              "dual": 0.9999999999999998,
+              "max_risk": 0.004111842105263158,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.4387631578947368,
+              "dual": 0.43876315789473685,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.8839473684210525,
+              "dual": 0.8839473684210519,
+              "max_risk": 0.01,
+              "wrong_bound": 0.06,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.8762105263157892,
+              "synchronous": 0.8762105263157894,
+              "exact_guarantee_on_all_edits": 0.08214473684210527,
+              "rounded": 0.11200000000000002,
+              "dual": 0.112,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.9999999999999998,
+              "synchronous": 1.0,
+              "exact_guarantee_on_all_edits": 0.09375,
+              "rounded": 0.27999999999999997,
+              "dual": 0.28,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.2560000000000001,
+              "synchronous": 0.256,
+              "exact_guarantee_on_all_edits": 0.024000000000000007,
+              "rounded": 0.028000000000000004,
+              "dual": 0.028,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.16,
+              "synchronous": 0.16,
+              "exact_guarantee_on_all_edits": 0.014999999999999998,
+              "rounded": 0.0175,
+              "dual": 0.0175,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.016000000000000007,
+              "synchronous": 0.016,
+              "exact_guarantee_on_all_edits": 0.0015000000000000005,
+              "rounded": 0.0017500000000000003,
+              "dual": 0.00175,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        },
+        "aqua": {
+          "heldout_log": 1.4591457341838245,
+          "nonzero_0": 1.323081095789198,
+          "nonzero_1": 1.2043545409900194,
+          "nonzero_2": 1.446998951065202,
+          "largest_probability": 0.07650363198980642,
+          "levels": {
+            "1/0.01": {
+              "exact": 0.693420519399522,
+              "synchronous": 0.6934205193995221,
+              "exact_guarantee_on_all_edits": 0.4252025536622907,
+              "rounded": 0.50944413731441,
+              "dual": 0.5094441373144101,
+              "max_risk": 0.01,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "1/0.001": {
+              "exact": 0.22441526560870745,
+              "synchronous": 0.22441526560870742,
+              "exact_guarantee_on_all_edits": 0.09998381300140856,
+              "rounded": 0.12282829849854152,
+              "dual": 0.12282829849854156,
+              "max_risk": 0.0010000000000000002,
+              "wrong_bound": 0.0,
+              "wrong_independent": 0.0
+            },
+            "4/0.01": {
+              "exact": 0.36092578713173784,
+              "synchronous": 0.36092578713173784,
+              "exact_guarantee_on_all_edits": 0.18821212414683125,
+              "rounded": 0.22867738778693453,
+              "dual": 0.22867738778693453,
+              "max_risk": 0.010000000000000002,
+              "wrong_bound": 0.06,
+              "wrong_independent": 0.0075
+            },
+            "4/0.001": {
+              "exact": 0.10309252399816918,
+              "synchronous": 0.10309252399816916,
+              "exact_guarantee_on_all_edits": 0.037078097406736454,
+              "rounded": 0.04542336732303332,
+              "dual": 0.04542336732303333,
+              "max_risk": 0.001,
+              "wrong_bound": 0.006,
+              "wrong_independent": 0.00075
+            },
+            "16/0.01": {
+              "exact": 0.17357393783462852,
+              "synchronous": 0.17357393783462852,
+              "exact_guarantee_on_all_edits": 0.07120696768175672,
+              "rounded": 0.0881737235807246,
+              "dual": 0.08817372358072463,
+              "max_risk": 0.01,
+              "wrong_bound": 0.075,
+              "wrong_independent": 0.009375
+            },
+            "16/0.001": {
+              "exact": 0.043044431151319416,
+              "synchronous": 0.043044431151319416,
+              "exact_guarantee_on_all_edits": 0.012931787021048045,
+              "rounded": 0.01577957378101737,
+              "dual": 0.015779573781017374,
+              "max_risk": 0.001,
+              "wrong_bound": 0.0075,
+              "wrong_independent": 0.0009375
+            },
+            "256/0.01": {
+              "exact": 0.03140852961671925,
+              "synchronous": 0.03140852961671925,
+              "exact_guarantee_on_all_edits": 0.008912154816425967,
+              "rounded": 0.010888535937470554,
+              "dual": 0.010888535937470556,
+              "max_risk": 0.01,
+              "wrong_bound": 0.07968750000000001,
+              "wrong_independent": 0.009960937500000001
+            },
+            "256/0.001": {
+              "exact": 0.00655365072994634,
+              "synchronous": 0.006553650729946339,
+              "exact_guarantee_on_all_edits": 0.0012772935424605215,
+              "rounded": 0.0015590457088565642,
+              "dual": 0.0015590457088565646,
+              "max_risk": 0.001,
+              "wrong_bound": 0.00796875,
+              "wrong_independent": 0.00099609375
+            }
+          }
+        }
+      },
+      "unchanged_scenarios": 384,
+      "construction": {
+        "rows": 200000,
+        "active": 181637,
+        "success": 0.22704625,
+        "loss": 0.0016311377869345223,
+        "max_rows": 1999,
+        "max_neighborhood": 3998,
+        "swaps": 599,
+        "occupancy": [
+          71233,
+          84202,
+          36802,
+          7221,
+          542
+        ],
+        "cpu_s": 0.35654163399999916,
+        "sha256_i32le": "b47abd0bbb6ab21331ad46f3c09b35950f4dcf968619e1fd7aa9300e72fe578a"
+      },
+      "cpu_s": 1.7479898149999986
+    }
+  },
+  "gate": {
+    "heldout_wins": 6,
+    "proxy_supported": true,
+    "mean_q": 0.21137665451464435,
+    "text": true,
+    "construction": true,
+    "able": false
+  },
+  "cpu_s": 10.985702604
+}
