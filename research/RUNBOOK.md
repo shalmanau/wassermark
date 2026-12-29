@@ -91,3 +91,21 @@ python -m research.payload_wide.cli decode "$ROOT/list.txt" --key 2027 --alpha 0
 | Два байта в порядке фраз, пропуски и перевод | [S4](payload_wide/README.md) |
 
 Тестирование всех установленных модулей — `python -m pytest -q`. Учесть, что отдельные эксперименты зависят от сетевых весов и оборудования. Параметры CUDA и контрольные суммы указаны в каталогах. Никогда не загружать локальные ключи в бандл ноутбука. После записи всех ответов зарегистрированных пилотов для анализа сверить идентификаторы источников, точную версию модели и токенизацию. При несовпадении Plain не объединять его как общий контроль.
+
+## S26b, R8 и экспериментальные данные 7B
+
+```bash
+pytest -q tests/test_event*.py tests/test_text_cli.py
+python -m research.event_insert.verify
+python -m research.event_insert.words
+python -m research.event_insert.regress "$ROOT/regress.json"
+python -m research.event_insert.extra "$ROOT/extra.json"
+python -m research.combined8.trial positive "$ROOT/r8-positive.json"
+python -m research.combined8.trial null "$ROOT/r8-null.json"
+python -m research.combined8.legacy "$HC3" "$WM_TOKENIZER" "$ROOT/r8-legacy.json"
+python -m research.independent_editor.evaluate research/independent_editor research/independent_editor/ratings "$ROOT/s23-e.json"
+python -m research.translate_events.evaluate "$ROOT/s23-t.json"
+python -m research.authoring.evaluate "$WM_TOKENIZER" "$ROOT/s25.json"
+```
+
+У S23-E и S23-T есть выходы и оценки. Не принимать выходы слепой подвыборки как человеческую проверку. Для 7B Q7 на двух T4 использовать research/qwen/q7_pilot.json и отдельный вход `--data pilot.jsonl "$ROOT/sciq/pilot.jsonl"`. Веса загружаются с контрольными суммами, хранилище временное. Подробные ограничения и ссылка на [проверку Q7](qwen/Q7.md). Параметр `WM_TOKENIZER` указывает на tokenizer.json модели Qwen3-0.6B. Каталог `HC3` должен содержать проверенные neg.jsonl и neg-full.jsonl.
