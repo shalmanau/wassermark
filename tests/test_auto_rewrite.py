@@ -103,3 +103,57 @@ def test_grid(r):
     other = Reader(key) if isinstance(r,Reader) else SentenceBytes(key,symbol_bits=r.s)
     written = Grid(other,row,opts,limit=1000).write(0,8)
     assert written.text==TEXT and written.cost==0
+
+
+def test_masked_morphology_and_pair_spacing():
+    from research.auto_rewrite.masked import compatible,locations,variants,Patch
+    source = "The strong wind made local visitors suddenly depart"
+    idx = {w:(i,a,b) for i,a,b,w in locations(source)}
+    assert "made" not in idx and "The" not in idx
+    assert compatible("workers","visitors") and not compatible("workers","visitor")
+    changes = [Patch(*idx[w],v,1.0,False) for w,v in
+               [("strong","heavy"),("wind","breeze"),("visitors","tourists")]]
+    out = variants(source,changes)
+    assert len(out)==5 and sum(len(x["edits"])==2 for x in out)==2
+    assert all("heavy breeze" not in o["body"] for o in out)
+
+
+def test_teacher_order_swap_and_filter():
+    from research.auto_rewrite.teacher import merge_scores
+    jobs = [dict(id=0,control=True),dict(id=1,control=False),dict(id=2)]
+    rows = []
+    for i,arr in enumerate(((3,4),(1,-4),(5,5))):
+        for flip,margin in enumerate(arr):
+            z = margin*(-1 if flip else 1)
+            rows.append(dict(id=i,reversed=bool(flip),A=z,B=0.,margin=margin,top=32,
+                             p_A=.7 if i!=2 else .01,p_B=.2))
+    report = merge_scores(list(reversed(rows)),jobs,letters=(32,33))
+    assert [r["keep"] for r in report]==[True,False,False]
+    assert report[0]["correct"] and report[1]["correct"]
+    with pytest.raises(ValueError):
+        merge_scores(rows+rows[:1],jobs,letters=(32,33))
+    rows[0]["A"] -= 1
+    with pytest.raises(ValueError):
+        merge_scores(rows,jobs,letters=(32,33))
+
+
+def test_teacher_singletons_control_per_document():
+    from research.auto_rewrite.teacher import authorize
+    from research.auto_rewrite.teacher_pack import entries
+    from research.auto_rewrite.masked import Patch,variants
+    text = "A large gathering requires extra space."
+    slots = spans(text)
+    slots[0]["choices"] = variants(slots[0]["body"],[
+        Patch(1,2,7,"big",0,True),Patch(4,27,32,"additional",0,True)])
+    for j,c in enumerate(slots[0]["choices"]):
+        c["sample"] = j
+        c["keep"] = True
+    docs = [dict(id=0,text=text,slots=slots)]
+    jobs = entries(docs)
+    assert len(jobs)==2
+    slots[0]["eligible"] = slots[0].pop("choices")
+    decisions = [dict(keep=True,mean=3.0),dict(keep=False,mean=0.0)]
+    filtered,counts = authorize(docs,jobs,decisions)
+    assert counts==dict(one=1,two=0)
+    assert filtered[0]["slots"][0]["eligible"][0]["keep"]
+    assert slots[0]["eligible"][-1]["keep"]

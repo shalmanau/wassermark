@@ -49,11 +49,11 @@ def validate(reader,text,b,v):
     return len(seq)*31
 
 
-def outcomes(doc,method,seed,alpha,key_fn=draw_key,payload_fn=payload):
+def outcomes(doc,method,seed,alpha,key_fn=draw_key,payload_fn=payload,chooser=choices):
     key = key_fn(seed)
     reader = build(method,key,alpha)
     mode = method if method in ("lexical","pair") else "full"
-    opts = choices(doc,mode)
+    opts = chooser(doc,mode)
     start = time.process_time()
     n = len(opts)
     enabled = 1<=n<=32 and (
@@ -128,7 +128,7 @@ def stats(records,methods=METHODS):
     return result
 
 
-def compare(docs,methods=METHODS,key_fn=draw_key,payload_fn=payload):
+def compare(docs,methods=METHODS,key_fn=draw_key,payload_fn=payload,chooser=choices):
     rows = []
     targets = defaultdict(dict)
     for doc in docs:
@@ -136,7 +136,7 @@ def compare(docs,methods=METHODS,key_fn=draw_key,payload_fn=payload):
         for seed in SEEDS:
             for a in (.001,.01):
                 for m in methods:
-                    for row,text in outcomes(doc,m,seed,a,key_fn,payload_fn):
+                    for row,text in outcomes(doc,m,seed,a,key_fn,payload_fn,chooser):
                         if m=="S24" and text and a==.001 and row["b"] in (8,0):
                             targets[doc["id"]].setdefault(row["b"],(row,text))
                         rows.append(row)
