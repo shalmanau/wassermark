@@ -1,0 +1,443 @@
+{
+  "packets": "e5f0d77055a0f8e111bad3e8f60e2f2587fa2fbe074de81eafbb59d589510b32",
+  "source": "bea51f4a76694c86f483a77f6dd37b5e4542a92f9fb1236b4b5ee14c4d98d54c",
+  "judges": {
+    "methods": "5fd01e9b30b74bc2fcaf5692f7ee9b7b40f36fbcd0090599c5f59e0147b91771",
+    "semantic": "c8bce78c134d655181dcc48ad8cbda8f28214254834ea6dc3a81ec7bbf7e8b41",
+    "coordinator": "b201246e1bbb2bb3c214d6eb0f2a6ecdda85baf6c7782a194527ec064ad19189"
+  },
+  "summary": {
+    "0.01": {
+      "rescue": {
+        "changed": 1,
+        "full_ok": 0,
+        "shortened_ok": 0,
+        "retained": 1,
+        "retained_and_ok": 0,
+        "recovered": 1,
+        "recovered_models": {
+          "fast": 1
+        },
+        "recovered_and_ok": 0,
+        "lost_facts": 0,
+        "lost_complete": 0,
+        "changed_ids": [
+          4
+        ]
+      },
+      "early": {
+        "changed": 24,
+        "full_ok": 2,
+        "shortened_ok": 6,
+        "retained": 15,
+        "retained_and_ok": 4,
+        "recovered": 2,
+        "recovered_models": {
+          "fast": 2
+        },
+        "recovered_and_ok": 0,
+        "lost_facts": 0,
+        "lost_complete": 0,
+        "changed_ids": [
+          3,
+          8,
+          17,
+          22,
+          0,
+          10,
+          5,
+          31,
+          27,
+          26,
+          28,
+          2,
+          13,
+          23,
+          6,
+          12,
+          19,
+          15,
+          29,
+          21,
+          9,
+          14,
+          7,
+          30
+        ]
+      }
+    },
+    "0.001": {
+      "rescue": {
+        "changed": 0,
+        "full_ok": 0,
+        "shortened_ok": 0,
+        "retained": 0,
+        "retained_and_ok": 0,
+        "recovered": 0,
+        "recovered_models": {},
+        "recovered_and_ok": 0,
+        "lost_facts": 0,
+        "lost_complete": 0,
+        "changed_ids": []
+      },
+      "early": {
+        "changed": 20,
+        "full_ok": 2,
+        "shortened_ok": 4,
+        "retained": 14,
+        "retained_and_ok": 3,
+        "recovered": 2,
+        "recovered_models": {
+          "fast": 2
+        },
+        "recovered_and_ok": 0,
+        "lost_facts": 0,
+        "lost_complete": 0,
+        "changed_ids": [
+          3,
+          8,
+          20,
+          11,
+          18,
+          25,
+          1,
+          32,
+          16,
+          23,
+          6,
+          12,
+          19,
+          15,
+          24,
+          34,
+          9,
+          14,
+          33,
+          30
+        ]
+      }
+    }
+  },
+  "n": 35,
+  "retained": 22,
+  "retained_and_ok": 5,
+  "no_new_wrong": true,
+  "qualified": false,
+  "grades": [
+    {
+      "id": 0,
+      "row": 15,
+      "end": 656,
+      "judge": "methods",
+      "full": "111",
+      "short": "111",
+      "retained": 0
+    },
+    {
+      "id": 1,
+      "row": 27,
+      "end": 787,
+      "judge": "semantic",
+      "full": "010",
+      "short": "011",
+      "retained": 1
+    },
+    {
+      "id": 2,
+      "row": 28,
+      "end": 893,
+      "judge": "coordinator",
+      "full": "010",
+      "short": "010",
+      "retained": 0
+    },
+    {
+      "id": 3,
+      "row": 3,
+      "end": 748,
+      "judge": "methods",
+      "full": "111",
+      "short": "111",
+      "retained": 1
+    },
+    {
+      "id": 4,
+      "row": 34,
+      "end": 2118,
+      "judge": "semantic",
+      "full": "010",
+      "short": "010",
+      "retained": 1
+    },
+    {
+      "id": 5,
+      "row": 19,
+      "end": 1253,
+      "judge": "coordinator",
+      "full": "011",
+      "short": "011",
+      "retained": 1
+    },
+    {
+      "id": 6,
+      "row": 63,
+      "end": 842,
+      "judge": "methods",
+      "full": "010",
+      "short": "010",
+      "retained": 0
+    },
+    {
+      "id": 7,
+      "row": 104,
+      "end": 577,
+      "judge": "semantic",
+      "full": "000",
+      "short": "001",
+      "retained": 0
+    },
+    {
+      "id": 8,
+      "row": 6,
+      "end": 822,
+      "judge": "coordinator",
+      "full": "011",
+      "short": "111",
+      "retained": 1
+    },
+    {
+      "id": 9,
+      "row": 100,
+      "end": 685,
+      "judge": "methods",
+      "full": "100",
+      "short": "100",
+      "retained": 1
+    },
+    {
+      "id": 10,
+      "row": 18,
+      "end": 1352,
+      "judge": "semantic",
+      "full": "010",
+      "short": "010",
+      "retained": 1
+    },
+    {
+      "id": 11,
+      "row": 15,
+      "end": 852,
+      "judge": "coordinator",
+      "full": "111",
+      "short": "111",
+      "retained": 0
+    },
+    {
+      "id": 12,
+      "row": 81,
+      "end": 795,
+      "judge": "methods",
+      "full": "010",
+      "short": "010",
+      "retained": 1
+    },
+    {
+      "id": 13,
+      "row": 33,
+      "end": 799,
+      "judge": "semantic",
+      "full": "010",
+      "short": "010",
+      "retained": 0
+    },
+    {
+      "id": 14,
+      "row": 102,
+      "end": 651,
+      "judge": "coordinator",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    },
+    {
+      "id": 15,
+      "row": 96,
+      "end": 688,
+      "judge": "methods",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    },
+    {
+      "id": 16,
+      "row": 33,
+      "end": 929,
+      "judge": "semantic",
+      "full": "010",
+      "short": "010",
+      "retained": 0
+    },
+    {
+      "id": 17,
+      "row": 9,
+      "end": 746,
+      "judge": "coordinator",
+      "full": "011",
+      "short": "011",
+      "retained": 1
+    },
+    {
+      "id": 18,
+      "row": 20,
+      "end": 1089,
+      "judge": "methods",
+      "full": "010",
+      "short": "110",
+      "retained": 0
+    },
+    {
+      "id": 19,
+      "row": 93,
+      "end": 603,
+      "judge": "semantic",
+      "full": "000",
+      "short": "000",
+      "retained": 0
+    },
+    {
+      "id": 20,
+      "row": 10,
+      "end": 983,
+      "judge": "coordinator",
+      "full": "011",
+      "short": "111",
+      "retained": 1
+    },
+    {
+      "id": 21,
+      "row": 99,
+      "end": 770,
+      "judge": "methods",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    },
+    {
+      "id": 22,
+      "row": 10,
+      "end": 731,
+      "judge": "semantic",
+      "full": "011",
+      "short": "111",
+      "retained": 0
+    },
+    {
+      "id": 23,
+      "row": 34,
+      "end": 1732,
+      "judge": "coordinator",
+      "full": "010",
+      "short": "010",
+      "retained": 1
+    },
+    {
+      "id": 24,
+      "row": 97,
+      "end": 829,
+      "judge": "methods",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    },
+    {
+      "id": 25,
+      "row": 24,
+      "end": 991,
+      "judge": "semantic",
+      "full": "010",
+      "short": "110",
+      "retained": 1
+    },
+    {
+      "id": 26,
+      "row": 24,
+      "end": 689,
+      "judge": "coordinator",
+      "full": "010",
+      "short": "111",
+      "retained": 1
+    },
+    {
+      "id": 27,
+      "row": 21,
+      "end": 1196,
+      "judge": "methods",
+      "full": "110",
+      "short": "110",
+      "retained": 1
+    },
+    {
+      "id": 28,
+      "row": 27,
+      "end": 660,
+      "judge": "semantic",
+      "full": "010",
+      "short": "111",
+      "retained": 1
+    },
+    {
+      "id": 29,
+      "row": 97,
+      "end": 650,
+      "judge": "coordinator",
+      "full": "000",
+      "short": "000",
+      "retained": 0
+    },
+    {
+      "id": 30,
+      "row": 105,
+      "end": 629,
+      "judge": "methods",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    },
+    {
+      "id": 31,
+      "row": 20,
+      "end": 917,
+      "judge": "semantic",
+      "full": "010",
+      "short": "110",
+      "retained": 0
+    },
+    {
+      "id": 32,
+      "row": 28,
+      "end": 1195,
+      "judge": "coordinator",
+      "full": "010",
+      "short": "011",
+      "retained": 1
+    },
+    {
+      "id": 33,
+      "row": 104,
+      "end": 694,
+      "judge": "methods",
+      "full": "000",
+      "short": "001",
+      "retained": 0
+    },
+    {
+      "id": 34,
+      "row": 99,
+      "end": 885,
+      "judge": "semantic",
+      "full": "000",
+      "short": "000",
+      "retained": 1
+    }
+  ]
+}
