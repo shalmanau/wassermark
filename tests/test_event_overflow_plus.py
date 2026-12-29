@@ -49,3 +49,11 @@ def test_pair_digit_dp_shortened():
             brute = sum(((j % 5-i % 5) % 7, (j//5-i//5) % 7) == delta
                         for i,j in product(range(m), repeat=2))
             assert brute == plus.digit_pairs(m, 5, 7, delta)
+
+
+def test_conditional_attainment_and_64bit_witness():
+    from research.event_overflow.attain import report
+    result = report()
+    assert [s["compatible"] for s in result["sharp"]] == [39, 46, 12, 12, 120, 630]
+    assert result["other"]["lower_witness"] == 247
+    assert result["other"]["mask_bound"] == 426
