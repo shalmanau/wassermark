@@ -25,3 +25,24 @@ def test_reviewer_does_not_repeat_a_question():
         for q in batch:
             assert judge != previous[(q-1)//3]
             assert sorted(perm(q)) == sorted(MODES)
+
+
+def test_frozen_review_covers_all_outputs_without_new_keyed_reads_on_unchanged_text():
+    import json
+    from research.stop_sentence import score
+    rows=json.loads((score.HERE/"results.json").read_bytes())["rows"]
+    assert len(rows)==len({(r["question"],r["model"],r["arm"]) for r in rows})==48
+    for r in rows:
+        a,b=r["before"],r["after"]
+        assert b["grade"]==score.rating(r["question"],r["model"],r["arm"])
+        assert a["words"]-b["words"]==r["removed_words"]>=0
+        assert b["clean"]<=b["worst"]
+        if not r["changed"]:
+            assert a["clean"]==b["clean"] and a["worst"]==b["worst"]
+        else:
+            assert r["capped"]
+    r=score.analyze(rows)
+    assert r["gates"]==dict(ar=True,fast=False,combined=False)
+    assert r["groups"]["both-tracks-trim"]["n"]==7
+    assert r["groups"]["both-plain-trim"]["n"]==12
+    assert r["groups"]["both-both-same"]["identical_grades"]==29
