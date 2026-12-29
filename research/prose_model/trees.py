@@ -202,6 +202,8 @@ def _named(word,tag):
 
 class TreeEditor:
     def __init__(self,parser):
+        # SWIG Pipeline borrows the model. Keep its owning Python object alive.
+        self.parser=parser
         self.pipe=parser.pipe
         self.cache={}
         self.attempted=0

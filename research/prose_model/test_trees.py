@@ -54,3 +54,16 @@ def test_coordinated_objects_keep_external_parent_and_internal_relation():
     assert not same_tree(old,new,order)
     assert same_tree(old,new,order,(1,3))
     assert not same_tree(old,(*new[:3],replace(new[3],head=0)),order,(1,3))
+
+
+def test_pipeline_keeps_model_owner_alive():
+    import weakref
+    from research.prose_model.trees import TreeEditor
+    class Owner:
+        pipe=object()
+    temporary=Owner()
+    owner=weakref.ref(temporary)
+    editor=TreeEditor(temporary)
+    del temporary
+    assert owner() is not None
+    assert editor.pipe is owner().pipe
