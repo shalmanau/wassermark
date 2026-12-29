@@ -10,7 +10,8 @@ import time
 import numpy as np
 from scipy.special import ndtri
 
-from .conditional import decision,marginal,paired_tail,subspace
+from .conditional import Active,marginal,paired_tail,subspace
+from .optimize import dual,one
 from .editor_data import EDITS,read_run
 from .editor_tasks import ARMS,HERE,KEYS,TOPICS
 from .pilot import render,simple_boundaries
@@ -32,6 +33,54 @@ def source(cache,topic):
     return data
 
 
+def unstable(features):
+    """Measure equivalent features with distinct floating-point expressions."""
+    addresses = set()
+    for a,b in features.values():
+        for j,(original,translation) in enumerate(zip(a,b,strict=True)):
+            for mode in ("A","B","half"):
+                first = {}
+                for one_a,one_b in zip(original,translation,strict=True):
+                    rows = {"A":(one_a,), "B":(one_b,), "half":(one_a,one_b)}[mode]
+                    components = set().union(*(row.keys() for row in rows))
+                    canonical = tuple((w,round(sum(row.get(w,0.) for row in rows),13))
+                                      for w in sorted(components))
+                    ordered = tuple(tuple(row.items()) for row in rows)
+                    if ordered != first.setdefault(canonical,ordered):
+                        addresses.add(j)
+    return addresses
+
+
+def enlarged(problems,columns,slots):
+    fixed = np.array([j in slots for j,t in columns])
+    if not fixed.any():
+        return subspace(problems.values()),fixed
+    d = len(columns)
+    unit = np.eye(d)[fixed]
+    if fixed.all():
+        return Active(unit,(0,d),0.,0.,0.),fixed
+    projected = [[[v[:,~fixed] for v in group] for group in problem]
+                 for problem in problems.values()]
+    base = subspace(projected)
+    spans = np.zeros((len(base.basis),d))
+    spans[:,~fixed] = base.basis
+    return Active(np.vstack([unit,spans]),base.shape,base.defect,base.smallest,base.omitted),fixed
+
+
+def ordered_decision(problem,columns,keys):
+    """Same term order as Project.table, even on hard-component duplicates."""
+    def tab(j,group):
+        values = np.zeros((len(group),len(keys)))
+        for i,row in enumerate(group):
+            for token,w in row.items():
+                values[i] += w*keys[:,columns[j,token]]
+        return values
+    a,b = [[tab(j,opts) for j,opts in enumerate(group)] for group in problem]
+    return {"dual":dual(a,b).choices, "A":one(a),
+            "half":one([x+y for x,y in zip(a,b,strict=True)]),
+            "plain":np.zeros((len(a),len(keys)),dtype=int)}
+
+
 def prepare(cache):
     reader = Reader(cache,"hard")
     texts = {topic:source(cache,topic) for topic in TOPICS}
@@ -51,14 +100,16 @@ def prepare(cache):
 
     problems = {topic:[[table(j,opts) for j,opts in enumerate(group)] for group in problem]
                 for topic,problem in features.items()}
-    active = subspace(problems.values())
+    slots = unstable(features)
+    active,fixed = enlarged(problems,columns,slots)
     keys = np.stack([coordinates(j,t,KEYS) for j,t in coords]).T
     observed = active.project(keys)
+    observed[:,fixed] = keys[:,fixed]
     generated = {}
     mismatches = 0
     for topic,problem in problems.items():
-        full = decision(problem,keys)
-        projected = decision(problem,observed)
+        full = ordered_decision(features[topic],columns,keys)
+        projected = ordered_decision(features[topic],columns,observed)
         for arm in ARMS:
             for i,seed in enumerate(KEYS):
                 x,y = full[arm][:,i],projected[arm][:,i]
@@ -67,7 +118,10 @@ def prepare(cache):
                 if pairs[0] != pairs[1]:
                     raise ArithmeticError(f"Different output after projection: {topic}, {arm}, {seed}")
                 generated[topic,arm,seed] = pairs[0]
-    meta = dict(shape=list(active.shape),rank=len(active.basis),defect=active.defect,
+    if mismatches:
+        raise ArithmeticError("Different index on projected table")
+    meta = dict(reduced_shape=list(active.shape),rank=len(active.basis),defect=active.defect,
+                dimension=len(columns),protected=int(fixed.sum()),slots=sorted(slots),
                 smallest=active.smallest,omitted=active.omitted,index_mismatches=mismatches)
     return reader,columns,active,observed,generated,meta
 
@@ -148,7 +202,7 @@ def run(root,cache):
     summary = aggregate(rows)
     primary = next(r for r in summary if r["topic"] == "all" and r["arm"] == "dual")
     gate = dict(zip(EDITS,[t >= 6 for t in primary["levels"][.001]["inside"][2:]],strict=True))
-    return dict(protocol="07d3c2e",synthetic="f6d3bec",outputs_sha256=sha(root/"outputs.jsonl"),
+    return dict(protocol="07d3c2e",addendum="be2fd34",synthetic="f6d3bec",outputs_sha256=sha(root/"outputs.jsonl"),
                 views=VIEWS,projection=meta,gate=gate,summary=summary,rows=rows,
                 cpu_s=time.process_time()-start)
 

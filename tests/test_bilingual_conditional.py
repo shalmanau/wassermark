@@ -44,3 +44,20 @@ def test_s20d_synthetic_and_rank_zero():
     assert len(active.basis)==0
     assert np.allclose(active.project(e),0.)
     assert simulate(2048)["mismatches"] == 0
+
+
+def test_s20d_protected_arithmetic():
+    from research.bilingual_prose.conditional_editor import enlarged,unstable
+    order1 = {"a":.8,"b":.6}
+    order2 = {"b":.6,"a":.8}
+    first = [[order1,order2],[{"c":1.},{"d":1.}]]
+    other = [[order1,order1],[{"c":1.},{"d":1.}]]
+    features = {"example":[first,other]}
+    fixed = unstable(features)
+    assert fixed == {0}
+    columns = {(0,"a"):0,(0,"b"):1,(1,"c"):2,(1,"d"):3}
+    first = [np.array([[.8,.6,0.,0.],[.8,.6,0.,0.]]),np.eye(4)[2:]]
+    active,kept = enlarged({"example":[first,first]},columns,fixed)
+    assert kept.tolist() == [True,True,False,False]
+    assert len(active.basis) == 3
+    assert np.allclose(active.project(np.eye(4))[:2], np.eye(4)[:2])
