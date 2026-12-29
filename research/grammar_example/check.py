@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations, product
 import json
-from math import comb,isqrt,prod
+from math import comb,isqrt
 from pathlib import Path
 import re
 

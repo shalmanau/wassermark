@@ -1,0 +1,4270 @@
+{
+  "passed": false,
+  "sent": 24,
+  "languages": {
+    "en": {
+      "summaries": {
+        "plain": {
+          "normal": {
+            "negative": 8
+          },
+          "secondary": {
+            "negative": 8
+          },
+          "exact": {
+            "negative": 8
+          },
+          "n": 8,
+          "unavailable": 0,
+          "avg_words": 12.875
+        },
+        "example": {
+          "normal": {
+            "correct": 24
+          },
+          "secondary": {
+            "correct": 24
+          },
+          "exact": {
+            "correct": 24
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 12.958333333333334,
+          "correct_ci": [
+            0.8575264022774186,
+            1.0
+          ],
+          "by_bits": [
+            8,
+            8,
+            8
+          ],
+          "joint": 20
+        },
+        "lesson": {
+          "normal": {
+            "correct": 24
+          },
+          "secondary": {
+            "correct": 24
+          },
+          "exact": {
+            "correct": 24
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 37.958333333333336,
+          "correct_ci": [
+            0.8575264022774186,
+            1.0
+          ],
+          "by_bits": [
+            8,
+            8,
+            8
+          ],
+          "joint": 20
+        },
+        "mt": {
+          "normal": {
+            "refusal": 12,
+            "correct": 12
+          },
+          "secondary": {
+            "correct": 20,
+            "refusal": 4
+          },
+          "exact": {
+            "refusal": 17,
+            "correct": 7
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 10.208333333333334,
+          "correct_ci": [
+            0.29124177983621197,
+            0.7087582201637881
+          ],
+          "by_bits": [
+            5,
+            5,
+            2
+          ],
+          "joint": 9
+        }
+      },
+      "quality": {
+        "first": 21,
+        "best": 20,
+        "plain": 8,
+        "improved": 3,
+        "lost": 4,
+        "unadjusted": 1.0,
+        "bonferroni": 1.0,
+        "best_ci": [
+          0.6261582865113247,
+          0.9526463733927428
+        ]
+      },
+      "gates": {
+        "coverage": true,
+        "quality": true,
+        "retention": true,
+        "own": true,
+        "transfer": false,
+        "no_wrong": true
+      },
+      "passed": false
+    },
+    "ru": {
+      "summaries": {
+        "plain": {
+          "normal": {
+            "negative": 8
+          },
+          "secondary": {
+            "negative": 8
+          },
+          "exact": {
+            "negative": 8
+          },
+          "n": 8,
+          "unavailable": 0,
+          "avg_words": 9.0
+        },
+        "example": {
+          "normal": {
+            "correct": 24
+          },
+          "secondary": {
+            "correct": 24
+          },
+          "exact": {
+            "correct": 24
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 9.0,
+          "correct_ci": [
+            0.8575264022774186,
+            1.0
+          ],
+          "by_bits": [
+            8,
+            8,
+            8
+          ],
+          "joint": 20
+        },
+        "lesson": {
+          "normal": {
+            "correct": 24
+          },
+          "secondary": {
+            "correct": 24
+          },
+          "exact": {
+            "correct": 24
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 36.0,
+          "correct_ci": [
+            0.8575264022774186,
+            1.0
+          ],
+          "by_bits": [
+            8,
+            8,
+            8
+          ],
+          "joint": 20
+        },
+        "mt": {
+          "normal": {
+            "correct": 20,
+            "refusal": 4
+          },
+          "secondary": {
+            "correct": 23,
+            "refusal": 1
+          },
+          "exact": {
+            "refusal": 14,
+            "correct": 10
+          },
+          "n": 24,
+          "unavailable": 0,
+          "avg_words": 12.958333333333334,
+          "correct_ci": [
+            0.6261582865113247,
+            0.9526463733927428
+          ],
+          "by_bits": [
+            6,
+            7,
+            7
+          ],
+          "joint": 17
+        }
+      },
+      "quality": {
+        "first": 20,
+        "best": 20,
+        "plain": 8,
+        "improved": 4,
+        "lost": 4,
+        "unadjusted": 1.0,
+        "bonferroni": 1.0,
+        "best_ci": [
+          0.6261582865113247,
+          0.9526463733927428
+        ]
+      },
+      "gates": {
+        "coverage": true,
+        "quality": true,
+        "retention": true,
+        "own": true,
+        "transfer": true,
+        "no_wrong": true
+      },
+      "passed": true
+    }
+  },
+  "decisions": [
+    {
+      "id": 0,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 9,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 1,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 12,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 37,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 11,
+        "normal": "refusal",
+        "secondary": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 2,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "words": 11,
+        "normal": "refusal",
+        "secondary": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 9,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 5,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 10,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 6,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 7,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 8,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 9,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 9,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 11,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 9,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 13,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 14,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 15,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 12,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 16,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "words": 12,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 17,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "words": 10,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 18,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "words": 11,
+        "normal": "refusal",
+        "secondary": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 19,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 9,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 20,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 21,
+      "lang": "en",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 10,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 22,
+      "lang": "en",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 12,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 9,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 23,
+      "lang": "en",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 10,
+        "normal": "refusal",
+        "secondary": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 24,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 12,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 37,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "lang": "en",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 13,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 38,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 0,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 1,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 12,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 2,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 3,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 4,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "refusal",
+        "secondary": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 5,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 6,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 7,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 8,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 9,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 11,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 12,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 13,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 14,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 15,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 16,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 17,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 18,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 13,
+        "normal": "refusal",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 19,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 20,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 21,
+      "lang": "ru",
+      "marked": true,
+      "bits": 0,
+      "selected": true,
+      "first": {
+        "grade": "101",
+        "ok": false,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 22,
+      "lang": "ru",
+      "marked": true,
+      "bits": 8,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 23,
+      "lang": "ru",
+      "marked": true,
+      "bits": 16,
+      "selected": true,
+      "first": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "correct",
+          "secondary": "correct",
+          "exact": "correct"
+        }
+      },
+      "mt": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "words": 13,
+        "normal": "correct",
+        "secondary": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 24,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "lang": "ru",
+      "marked": false,
+      "bits": 0,
+      "selected": true,
+      "best": {
+        "grade": "111",
+        "ok": true,
+        "text": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 9,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        },
+        "lesson": {
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "words": 36,
+          "normal": "negative",
+          "secondary": "negative",
+          "exact": "negative"
+        }
+      }
+    }
+  ]
+}
