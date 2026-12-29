@@ -1,0 +1,70 @@
+{
+  "tiny": {
+    "model": "Stepami/rubert-tiny-bilingual-nli-onnx",
+    "commit": "7af4923a3c2c4b6ffc633dbc37e0a2009337f4e2",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "af99e9762a6bdc8f135c7a8fbd470720598e600d",
+        "size": 875
+      },
+      {
+        "rfilename": "model.onnx",
+        "blobId": "fae817e781153019f52851c251898513ea426024",
+        "size": 47219789,
+        "sha256": "aeb85d1b156a0a206e7fa9d2f7bc483330e1b88775969c3ee4ef89ccf5b2b94a"
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "blobId": "12314c35cf853d789a9cfa58d01c380b1e1db498",
+        "size": 468145
+      }
+    ]
+  },
+  "mini": {
+    "model": "onnx-community/multilingual-MiniLMv2-L6-mnli-xnli-ONNX",
+    "commit": "ca5daf3d11b6c4b3143b1f4602a2edfb64c3ad7e",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "c6b2a9ebeec877127ad50a3c88469599e6a887d0",
+        "size": 989
+      },
+      {
+        "rfilename": "onnx/model_quantized.onnx",
+        "blobId": "7726cf1cbe3f24ee1e3f7c011e1aa6baf541d6de",
+        "size": 107415176,
+        "sha256": "55614f3c7da74184742eaa0006b978744437aa91de9ba4913db42f94d7844a8f"
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "blobId": "3e44923828d101a79a79c4e022d1c24f4b16441a",
+        "size": 17082832,
+        "sha256": "d0091a328b3441d754e481db5a390d7f3b8dabc6016869fd13ba350d23ddc4cd"
+      }
+    ]
+  },
+  "base": {
+    "model": "Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "commit": "0864ced79bf1ef851bfaf9dd9de0aa54d735d9d0",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "1deb01478dd09a0a29ca40538cd8d99ec57438f4",
+        "size": 1061
+      },
+      {
+        "rfilename": "onnx/model_quantized.onnx",
+        "blobId": "c347381cf8ab6ddc47cd25c6957140fc5edc2a8d",
+        "size": 338679132,
+        "sha256": "ccb655bf617edf1d3b0ccdc5b4576a4322e28cee5ce9ab8cd21af4b1f13e6836"
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "blobId": "a6e166b3337568d64663b1389059d78ab8ee3250",
+        "size": 16316151,
+        "sha256": "e23095eb61ba944c7be3a5d3e8ec19e37ce7ced0daa03550bde03e83c21b3f8a"
+      }
+    ]
+  }
+}
