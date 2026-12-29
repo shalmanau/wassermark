@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "root": "6e37b74379b3ba1a50c038f298bdaedf080492432bd3d240578bea03785855ca",
+    "semantic": "1351bae4fefe35f9bf238058d8e0688e5bfe2a23596d921d74a63b98bf682f1d",
+    "diffusion": "e3c3219090f0be04a3f2d7fa57941923415e4805839cc4f92993ee3dc5f46f6f",
+    "ru": {
+      "source": "ru",
+      "repo": "Helsinki-NLP/opus-mt-ru-en",
+      "revision": null,
+      "sentences": 149,
+      "versions": {
+        "torch": "2.8.0+cpu",
+        "transformers": "4.57.6",
+        "sentencepiece": "0.2.3"
+      },
+      "cpu": 50.948,
+      "max_rss_kb": 776260
+    },
+    "en": {
+      "source": "en",
+      "repo": "Helsinki-NLP/opus-mt-en-ru",
+      "revision": null,
+      "sentences": 149,
+      "versions": {
+        "torch": "2.8.0+cpu",
+        "transformers": "4.57.6",
+        "sentencepiece": "0.2.3"
+      },
+      "cpu": 46.471,
+      "max_rss_kb": 770964
+    }
+  },
+  "results": {
+    "quality": {
+      "6": 6,
+      "8": 6
+    },
+    "marian-6-ru": {
+      "n": 12,
+      "exact": 2,
+      "erasure": 10,
+      "correct": 10,
+      "wrong": 0,
+      "delete_first": 7,
+      "delete_wrong": 0
+    },
+    "retell-6": {
+      "n": 6,
+      "exact": 6,
+      "erasure": 6,
+      "correct": 6,
+      "wrong": 0,
+      "delete_first": 6,
+      "delete_wrong": 0
+    },
+    "translated-6": {
+      "n": 6,
+      "exact": 6,
+      "erasure": 6,
+      "correct": 6,
+      "wrong": 0,
+      "delete_first": 6,
+      "delete_wrong": 0
+    },
+    "marian-6-en": {
+      "n": 12,
+      "exact": 10,
+      "erasure": 12,
+      "correct": 12,
+      "wrong": 0,
+      "delete_first": 12,
+      "delete_wrong": 0
+    },
+    "marian-8-ru": {
+      "n": 12,
+      "exact": 7,
+      "erasure": 10,
+      "correct": 10,
+      "wrong": 0,
+      "delete_first": 9,
+      "delete_wrong": 0
+    },
+    "retell-8": {
+      "n": 6,
+      "exact": 6,
+      "erasure": 6,
+      "correct": 6,
+      "wrong": 0,
+      "delete_first": 6,
+      "delete_wrong": 0
+    },
+    "translated-8": {
+      "n": 6,
+      "exact": 6,
+      "erasure": 6,
+      "correct": 6,
+      "wrong": 0,
+      "delete_first": 6,
+      "delete_wrong": 0
+    },
+    "marian-8-en": {
+      "n": 12,
+      "exact": 10,
+      "erasure": 12,
+      "correct": 12,
+      "wrong": 0,
+      "delete_first": 12,
+      "delete_wrong": 0
+    },
+    "sets": {
+      "distinct": 24,
+      "in_prior": 0
+    }
+  }
+}
