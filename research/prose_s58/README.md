@@ -34,3 +34,5 @@ python -m research.prose_s58.score research/prose_s58/replay /tmp/s58-audit.json
 cmp /tmp/s58-counts.json research/prose_s58/technical.json
 cmp /tmp/s58-audit.json research/prose_s58/audit.json
 ```
+
+[Следующая проверка S58b](QUOTES.md) достигла точного исправления одной замены в цитатах, но пропустила слишком много обрывочных фрагментов.
