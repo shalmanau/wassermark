@@ -6,6 +6,7 @@ import pytest
 from wassermark import text_cli as cli
 from wassermark.combined import CombinedKey
 from wassermark.joint_reader import JointKey
+from wassermark.event_reader import UniversalKey
 from wassermark.paired_examples import DOMAINS,key,read,select
 
 class Toy:
@@ -28,7 +29,7 @@ def test_keys_private_and_never_overwrite(tmp_path,capsys):
     path=tmp_path/"test.wmkey"
     cli.main(["keygen",str(path)])
     first=path.read_bytes()
-    assert first==JointKey.from_bytes(first).to_bytes()
+    assert first==UniversalKey.from_bytes(first).to_bytes()
     assert path.stat().st_mode & 0o077==0
     with pytest.raises(SystemExit):
         cli.main(["keygen",str(path)])
@@ -107,7 +108,7 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
     cli.main(["read",*public,str(path)])
     got=json.loads(capsys.readouterr().out)
-    assert got["detected"] and got["value"]==2026 and got["reader"]=="R7c"
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R8"
     path.write_text("Just an ordinary phrase.")
     old=tmp_path/"old.wmkey"
     old.write_bytes(CombinedKey.fresh().to_bytes())

@@ -1,4 +1,4 @@
-"""One text-only reader, six writing profiles. No model or network on read."""
+"""One text-only reader, seven writing profiles. No model or network on read."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ import time
 from .combined import CombinedKey, CombinedReader, write_order
 from .joint_reader import JointKey, FORMAT
 from .relation_reader import ThemedReader
+from .event_reader import UniversalKey, UniversalReader, FORMAT as EVENT_FORMAT
 from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
@@ -68,10 +69,12 @@ def example(domain, lang, steps):
 
 def key_material(args):
     if args.key_file is None:
-        return JointKey.demo(args.demo_key)
+        return UniversalKey.demo(args.demo_key)
     if args.key_file.stat().st_mode & 0o077:
         raise PermissionError("Keep the key file private (chmod 600)")
     raw = args.key_file.read_bytes()
+    if raw.startswith(EVENT_FORMAT):
+        return UniversalKey.from_bytes(raw)
     return JointKey.from_bytes(raw) if raw.startswith(FORMAT) else CombinedKey.from_bytes(raw)
 
 
@@ -85,15 +88,16 @@ def payload(args):
         n = len(raw)*8
     elif args.value is not None:
         value = args.value
-        n = n or next((b for b in (8,16,32,64) if value < 1<<b),64)
+        widths = range(8,65,8) if args.action=="events" else (8,16,32,64)
+        n = n or next((b for b in widths if value < 1<<b),64)
         if not 0 <= value < 1<<n:
             raise ValueError("Number outside the selected range")
     else:
         if n is not None:
             raise ValueError("--bits requires --value")
         return 0,None
-    if args.action not in ("edit","game") and n > 16:
-        raise ValueError("Only approved edits and picture games accept more than two bytes")
+    if args.action not in ("edit","game","events") and n > 16:
+        raise ValueError("Use events, edit or game to send more than two bytes")
     return n,value
 
 
@@ -109,6 +113,12 @@ def generate(args,key,reader,tok):
         facts = entities.select(key.entities,bits,value)
         text = entities.story(facts,args.lang)
         stage = "fictional orders"
+    elif args.action == "events":
+        if not isinstance(key, UniversalKey):
+            raise ValueError("Events require an R8 key. Keep the old file and generate a new one.")
+        raw = value.to_bytes(bits//8,"big") if bits else None
+        text = reader.events.write(raw,lang=args.lang)
+        stage = "linked fictional events"
     elif args.action == "game":
         if not isinstance(key, JointKey):
             raise ValueError("This legacy key predates games. Generate a new key in a different file.")
@@ -158,12 +168,14 @@ def cli():
     ex = choices.add_parser("example",help="Create an illustrative calculation")
     story = choices.add_parser("story",help="Illustrate a spreadsheet mistake using fictional orders")
     story.add_argument("--lang",choices=("ru","en"),default="ru")
+    events = choices.add_parser("events",help="Write fictional events supporting a mark alone or 1 to 8 bytes")
+    events.add_argument("--lang",choices=("ru","en"),default="ru")
     game = choices.add_parser("game",help="Create a picture game in English with up to 8 bytes")
     game.add_argument("--theme",choices=("concert","picnic"),default="concert")
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
-    for cmd in (read,ex,story,game,order,edit,chat):
+    for cmd in (read,ex,story,events,game,order,edit,chat):
         key = cmd.add_mutually_exclusive_group(required=True)
         key.add_argument("--demo-key",type=int,help="Public study seed")
         key.add_argument("--key-file",type=Path)
@@ -176,7 +188,7 @@ def cli():
             load = cmd.add_mutually_exclusive_group()
             load.add_argument("--message",help="Printable text in UTF-8")
             load.add_argument("--value",type=int,help="Omit for a watermark alone")
-            cmd.add_argument("--bits",type=int,choices=(8,16,32,64))
+            cmd.add_argument("--bits",type=int,choices=tuple(range(8,65,8)) if cmd==events else (8,16,32,64))
     ex.add_argument("domain",choices=[d.name for d in DOMAINS])
     ex.add_argument("--lang",choices=("ru","en"),default="ru")
     chat.add_argument("prompt")
@@ -193,22 +205,23 @@ def main(argv=None):
     try:
         if args.action == "keygen":
             with open(args.path,"xb",opener=lambda name,flags:os.open(name,flags,0o600)) as f:
-                f.write(JointKey.fresh().to_bytes())
+                f.write(UniversalKey.fresh().to_bytes())
             return
         if args.tokenizer is None and args.action=="ask":
             args.tokenizer = args.models/"Qwen3-0.6B/tokenizer.json"
-        if args.tokenizer is None:
-            raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
-        tok = vocabulary(args.tokenizer)
         key = key_material(args)
-        factory = ThemedReader if isinstance(key, JointKey) else CombinedReader
+        if args.tokenizer is None and (not isinstance(key,UniversalKey) or args.action not in ("events","read","game","story")):
+            raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
+        tok = vocabulary(args.tokenizer) if args.tokenizer is not None else None
+        factory = (UniversalReader if isinstance(key,UniversalKey) else
+                   ThemedReader if isinstance(key,JointKey) else CombinedReader)
         reader = factory(tok,key,fast_scores=True)
         if args.action == "read":
             text = read_text(args.file)
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
-            info["reader"] = "R7c" if isinstance(key,JointKey) else "R5"
+            info["reader"] = "R8" if isinstance(key,UniversalKey) else "R7c" if isinstance(key,JointKey) else "R5"
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)
             print(json.dumps(info,ensure_ascii=False))
         else:
