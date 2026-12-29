@@ -40,3 +40,14 @@ def test_binary_has_no_contradiction_class():
     assert relative(s, .99, .99)["strict"]
     with pytest.raises(ValueError):
         summarize({"neutral": .2}, e)
+
+
+@pytest.mark.parametrize("folder", ["", "mini_fp", "base_fp"])
+def test_summary_from_measured_scores(folder):
+    import json
+    from .measure import HERE, summarize
+
+    data = json.loads((HERE / folder / "evidence.json").read_text())
+    assert len(data["rows"]) == 150
+    assert [(r["group"], r["key"]) for r in data["rows"]] == [(g, k) for g, k, *_ in dataset()]
+    assert summarize(data) == json.loads((HERE / folder / "summary.json").read_text())
