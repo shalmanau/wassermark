@@ -1,0 +1,1863 @@
+[
+  {
+    "key": "01-ru",
+    "seed": 69001,
+    "raw": "6875",
+    "ids": [
+      35,
+      63,
+      64,
+      82,
+      111,
+      115
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома европия 63 электрона. У нейтрального атома гадолиния на один электрон больше, то есть 64. Если убрать один электрон, останется столько же, сколько у европия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У свинца это 82, у рентгения — 111. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 35 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 114 электронов? В первом случае сразу получаем номер 35. Во втором прибавляем единицу и получаем 115. Ответы по порядку — бром и московий.",
+    "marian": "The neutral atom has 63 electrons. The neutral atom has a hadolinium that's one more electron, that's 64. If you remove one electron, you'll have as much as the Europium, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Lead is 82, X-ray is 111. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 35 electrons. What's the element of an ion with a charge of plus one if it has 114 electrons? In the first case, you get the number 35 immediately. In the second, add one and get 115. The answers are bromine and Moscow.",
+    "judge": "root",
+    "id": 2,
+    "grade": "1111",
+    "note": "",
+    "retell": "Надёжно определить элемент можно по ядру. Сколько в нём протонов, таков и порядковый номер элемента. В периодической таблице у свинца стоит 82, у рентгения — 111. В нейтральном атоме электронов ровно столько же, сколько и протонов. А если атом потеряет электрон? У гадолиния их было 64, станет 63, как у нейтрального атома европия. При этом ядро останется ядром гадолиния. У иона важно учитывать заряд. Вырази его в единицах элементарного заряда и прибавь со своим знаком к количеству электронов. А теперь определи по таблице, какой элемент в нейтральном состоянии имеет 35 электронов и у какого элемента в ионе с зарядом +1 их 114. Номер 35 есть у брома. Во втором случае считаем 114 + 1 = 115 и находим московий.",
+    "translated": "A neutral europium atom has 63 electrons. A neutral gadolinium atom has one more, so it has 64. If it loses an electron, it has the same number as europium, but its nucleus stays the same. That's why charge matters. Each element has a particular number of protons in its nucleus. This is its atomic number in the periodic table. Lead has atomic number 82 and roentgenium has atomic number 111. Those are also the electron counts for the neutral atoms. For an ion, add the charge in units of elementary charge to the number of electrons, keeping the sign. Now try to find the element whose neutral atom has 35 electrons. Which element does an ion with a charge of +1 and 114 electrons belong to? In the first problem, the atomic number is 35. In the second, add one to get 115. The answers are bromine and moscovium, respectively.",
+    "checks": {
+      "marian": {
+        "missing": [
+          64,
+          111,
+          115
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "01-en",
+    "seed": 69001,
+    "raw": "6875",
+    "ids": [
+      35,
+      63,
+      64,
+      82,
+      111,
+      115
+    ],
+    "lang": "en",
+    "source": "A neutral atom of europium has 63 electrons. Now start with a neutral atom of gadolinium, which has 64 electrons. Remove one electron and the count matches that of europium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 82 for lead and 111 for roentgenium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 35 electrons in a neutral atom? Which element gives an ion with 114 electrons and a charge of +1? The first atomic number is simply 35. For the second, add one to get 115. The answers are bromine and moscovium, in that order.",
+    "marian": "Нейтральный атом европия имеет 63 электрона. Начни с нейтрального атома гадолиния, который состоит из 64 электронов. Удалите один электрон, и число совпадает с количеством европия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 82 для свинца и 111 для рентгениума. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 35 электронов в нейтральном атоме? Какой элемент дает ион со 114 электронами и зарядом +1? Первый атомный номер - 35. Во-вторых, добавьте один, чтобы получить 115. Ответом на этот вопрос являются бром и москвий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          111,
+          115
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "02-ru",
+    "seed": 69002,
+    "raw": "6875",
+    "ids": [
+      1,
+      2,
+      53,
+      66,
+      82,
+      104
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома водорода 1 электрон. У нейтрального атома гелия на один электрон больше, то есть 2. Если убрать один электрон, останется столько же, сколько у водорода, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У диспрозия это 66, у свинца — 82. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 53 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 103 электрона? В первом случае сразу получаем номер 53. Во втором прибавляем единицу и получаем 104. Ответы по порядку — йод и резерфордий.",
+    "marian": "The neutral hydrogen atom has 1 electron. The neutral atom has helium one more electron, that is 2. If you remove one electron, you'll have as much hydrogen as you have, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Disprosy is 66, lead is 82. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 53 electrons. What's the element of ion with a charge plus one if it has 103 electrons? In the first case, you get the number 53 immediately. In the second, add one and get 104. The answers are iodine and Reserford.",
+    "checks": {
+      "marian": {
+        "missing": [
+          66,
+          104
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "02-en",
+    "seed": 69002,
+    "raw": "6875",
+    "ids": [
+      1,
+      2,
+      53,
+      66,
+      82,
+      104
+    ],
+    "lang": "en",
+    "source": "A neutral atom of hydrogen has 1 electron. Now start with a neutral atom of helium, which has 2 electrons. Remove one electron and the count matches that of hydrogen, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 66 for dysprosium and 82 for lead. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 53 electrons in a neutral atom? Which element gives an ion with 103 electrons and a charge of +1? The first atomic number is simply 53. For the second, add one to get 104. The answers are iodine and rutherfordium, in that order.",
+    "marian": "Нейтральный атом водорода имеет 1 электрон. Начни с нейтрального атома гелия, который состоит из двух электронов. Удалите один электрон, и число совпадает с количеством водорода, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 66 для диспрозиума и 82 для свинца. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 53 электрона в нейтральном атоме? Какой элемент дает ион с 103 электронами и зарядом +1? Первый атомный номер - 53. Во-вторых, добавьте один, чтобы получить 104. Ответом на этот вопрос являются йод и рутерфордий.",
+    "judge": "root",
+    "id": 1,
+    "grade": "1111",
+    "note": "",
+    "retell": "Counting electrons works straight away if you know the atom is neutral. Hydrogen has one electron and helium has two. But take an electron off helium and you have a helium ion with just one electron. Its nucleus is unchanged. To tell which element you have, find its proton count, or atomic number, in the periodic table. The numbers 66 and 82, for example, belong to dysprosium and lead. They also tell you how many electrons each neutral atom has. For an ion, add the charge in elementary units, keeping its sign, to the electron count. Can you identify a neutral atom with 53 electrons and an ion with 103 electrons and charge +1? The neutral atom is iodine, number 53. The ion has 103 + 1 = 104 protons, so it belongs to rutherfordium.",
+    "translated": "У нейтрального атома водорода один электрон. Теперь возьмём нейтральный атом гелия, у него два электрона. Если убрать один, останется столько же электронов, сколько у водорода, но ядро останется прежним. Вот почему важно знать заряд. Элемент определяется числом протонов в ядре. Найди его порядковый номер в периодической таблице. У диспрозия это 66, у свинца — 82. Столько же электронов в их нейтральных атомах. Чтобы узнать порядковый номер по иону, к числу электронов прибавь заряд иона в единицах элементарного заряда, сохраняя знак. Теперь попробуй сам поработать с таблицей. У какого элемента в нейтральном атоме 53 электрона? А какому элементу принадлежит ион со 103 электронами и зарядом +1? В первом случае порядковый номер равен 53. Во втором прибавляем единицу и получаем 104. Ответы по порядку — йод и резерфордий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          66,
+          104
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "03-ru",
+    "seed": 69003,
+    "raw": "6875",
+    "ids": [
+      2,
+      44,
+      74,
+      75,
+      76,
+      89
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома рения 75 электронов. У нейтрального атома осмия на один электрон больше, то есть 76. Если убрать один электрон, останется столько же, сколько у рения, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У рутения это 44, у вольфрама — 74. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 2 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 88 электронов? В первом случае сразу получаем номер 2. Во втором прибавляем единицу и получаем 89. Ответы по порядку — гелий и актиний.",
+    "marian": "The neutral atom has 75 electrons. The neutral atom has osmium one more electron, which is 76. If you remove one electron, you'll have as much as the rotor, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Rating is 44 and tungsten has 74. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with two electrons. What's the element of an ion with a charge of +1, if it has 88 electrons? In the first case, you get the number 2. In the second, add one and get 89. The answers are helium and actinium.",
+    "judge": "semantic",
+    "id": 2,
+    "grade": "1111",
+    "note": "",
+    "retell": "В таблице Менделеева элемент можно найти по числу протонов в ядре. Это число называют порядковым номером. В нейтральном атоме электронов столько же, сколько протонов, поэтому у рутения их 44, а у вольфрама 74. Можно ли тогда по 75 электронам узнать рений? Только если атом нейтрален. У нейтрального осмия 76 электронов, и стоит убрать один, как станет 75. При этом ядро останется ядром осмия. Для иона к числу электронов прибавь заряд со знаком, выразив его в единицах элементарного заряда. Проверь себя по таблице. Какой элемент имеет два электрона в нейтральном атоме? А чей ион с зарядом +1 содержит 88 электронов? Номер первого элемента равен двум, это гелий. Номер второго равен 88 + 1 = 89, это актиний.",
+    "translated": "A neutral rhenium atom has 75 electrons. A neutral osmium atom has one more, giving it 76. If you remove one electron, the count will match that of rhenium, but the nucleus will stay the same. That's why it matters what the charge is. Each element has a particular number of protons in its nucleus. This is its atomic number in the periodic table. Ruthenium's atomic number is 44 and tungsten's is 74. For a neutral atom, these numbers also tell you how many electrons it has. For an ion, add the charge in elementary charge units to the electron count, taking care to keep the sign. Now try finding the element whose neutral atom has 2 electrons. Which element does an ion with a charge of +1 and 88 electrons belong to? In the first case, we get atomic number 2 straight away. In the second, we add one to get 89. The answers are helium and actinium, respectively.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44,
+          75
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "03-en",
+    "seed": 69003,
+    "raw": "6875",
+    "ids": [
+      2,
+      44,
+      74,
+      75,
+      76,
+      89
+    ],
+    "lang": "en",
+    "source": "A neutral atom of rhenium has 75 electrons. Now start with a neutral atom of osmium, which has 76 electrons. Remove one electron and the count matches that of rhenium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 44 for ruthenium and 74 for tungsten. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 2 electrons in a neutral atom? Which element gives an ion with 88 electrons and a charge of +1? The first atomic number is simply 2. For the second, add one to get 89. The answers are helium and actinium, in that order.",
+    "marian": "Нейтральный атом регия имеет 75 электронов. Начни с нейтрального атома осмия, имеющего 76 электронов. Удалите один электрон, и число совпадает с количеством регия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 44 для рутениума и 74 для вольфрама. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 2 электрона в нейтральном атоме? Какой элемент дает ион с 88 электронами и зарядом +1? Первый атомный номер - всего 2. Во-вторых, добавьте один, чтобы получить 89. Ответом на этот вопрос являются гелий и актиний.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44,
+          75
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "04-ru",
+    "seed": 69004,
+    "raw": "6875",
+    "ids": [
+      1,
+      2,
+      47,
+      50,
+      74,
+      79
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома водорода 1 электрон. У нейтрального атома гелия на один электрон больше, то есть 2. Если убрать один электрон, останется столько же, сколько у водорода, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У олова это 50, у вольфрама — 74. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 47 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 78 электронов? В первом случае сразу получаем номер 47. Во втором прибавляем единицу и получаем 79. Ответы по порядку — серебро и золото.",
+    "marian": "The neutral hydrogen atom has 1 electron. The neutral atom has helium one more electron, that is 2. If you remove one electron, you'll have as much hydrogen as you have, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Tin has 50, tungsten has 74. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 47 electrons. What's the element of an ion with a charge plus one if it has 78 electrons? In the first case, you get number 47 immediately. In the second, add one and get 79. The answers are silver and gold.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "04-en",
+    "seed": 69004,
+    "raw": "6875",
+    "ids": [
+      1,
+      2,
+      47,
+      50,
+      74,
+      79
+    ],
+    "lang": "en",
+    "source": "A neutral atom of hydrogen has 1 electron. Now start with a neutral atom of helium, which has 2 electrons. Remove one electron and the count matches that of hydrogen, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 50 for tin and 74 for tungsten. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 47 electrons in a neutral atom? Which element gives an ion with 78 electrons and a charge of +1? The first atomic number is simply 47. For the second, add one to get 79. The answers are silver and gold, in that order.",
+    "marian": "Нейтральный атом водорода имеет 1 электрон. Начни с нейтрального атома гелия, который состоит из двух электронов. Удалите один электрон, и число совпадает с количеством водорода, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 50 для олова и 74 для вольфрама. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 47 электронов в нейтральном атоме? Какой элемент дает ион с 78 электронами и зарядом +1? Первый атомный номер - 47. Во-вторых, добавьте один, чтобы получить 79. Ответы на эти вопросы - серебро и золото.",
+    "judge": "semantic",
+    "id": 3,
+    "grade": "1111",
+    "note": "",
+    "retell": "One electron doesn't always mean hydrogen. A neutral hydrogen atom does have a single electron, but a neutral helium atom has two and can lose one. The helium nucleus stays exactly the same. It's the proton count in that nucleus that tells you which element you have. Find the corresponding atomic number in the periodic table. Tin is number 50 and tungsten is number 74, so their neutral atoms contain 50 and 74 electrons respectively. An ion's charge is the extra piece of information you need. Express it in elementary charge units and add it, with its sign, to the electron count to find the atomic number. Here are two problems to solve with your table. Identify a neutral atom with 47 electrons. Then identify the element whose ion has 78 electrons and a charge of +1. The first has atomic number 47, which makes it silver. In the second case 78 + 1 gives atomic number 79, so the element is gold.",
+    "translated": "У нейтрального атома водорода один электрон. Теперь возьмём нейтральный атом гелия, у которого два электрона. Уберём один, и электронов станет столько же, сколько у водорода, хотя ядро не изменилось. Поэтому нужно знать заряд. Элемент определяют по числу протонов в ядре. Найди его порядковый номер в таблице Менделеева. У олова это 50, у вольфрама — 74. Эти числа показывают и то, сколько электронов в нейтральных атомах. В случае иона для определения порядкового номера прибавь к числу электронов его заряд в единицах элементарного заряда с учётом знака. Попробуй сам поработать с таблицей. У какого элемента в нейтральном атоме 47 электронов? Какой элемент образует ион с 78 электронами и зарядом +1? В первой задаче порядковый номер сразу равен 47. Во второй прибавь единицу и получишь 79. Ответы по порядку — серебро и золото.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "05-ru",
+    "seed": 69005,
+    "raw": "6875",
+    "ids": [
+      28,
+      35,
+      49,
+      59,
+      60,
+      99
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома празеодима 59 электронов. У нейтрального атома неодима на один электрон больше, то есть 60. Если убрать один электрон, останется столько же, сколько у празеодима, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У брома это 35, у индия — 49. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 28 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 98 электронов? В первом случае сразу получаем номер 28. Во втором прибавляем единицу и получаем 99. Ответы по порядку — никель и эйнштейний.",
+    "marian": "The neutral atom has 59 electrons. The neutral atom has a neodim by one electron, which is 60. If you remove one electron, you'll have as much as the prazeodem, but the core will not change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Bromine has 35 and Indy has 49. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 28 electrons. What's the element of an ion with a charge plus one if it has 98 electrons? In the first case, you get the number 28 immediately. In the second, add one and get 99. The answers are nickel and Einstein.",
+    "judge": "diffusion",
+    "id": 2,
+    "grade": "1111",
+    "note": "",
+    "retell": "Если от нейтрального атома неодима с 60 электронами отнять один электрон, останется 59. Столько же электронов у нейтрального атома празеодима. По их числу эти две частицы теперь не различить, а вот ядро у каждой осталось своим. Элемент определяют по числу протонов в ядре. В таблице Менделеева это порядковый номер, например 35 у брома и 49 у индия. Для нейтральных атомов те же числа показывают, сколько у них электронов. Если же перед тобой ион, прибавь к числу его электронов заряд в единицах элементарного заряда, обязательно учитывая знак. Проверь себя по таблице. Какой элемент образует нейтральный атом с 28 электронами? А какой даст ион с 98 электронами и зарядом +1? Атом с номером 28 принадлежит никелю. Для иона прибавляем единицу и находим под номером 99 эйнштейний.",
+    "translated": "A neutral atom of praseodymium has 59 electrons. A neutral atom of neodymium has one more, for a total of 60. If you remove one electron, you'll have as many left as in praseodymium, but the nucleus will stay the same. That's why you need to know the charge. Each element has its own number of protons in the nucleus, which is its atomic number in the periodic table. Bromine has atomic number 35 and indium has atomic number 49. These numbers also give the electron counts for neutral atoms. For an ion, add the charge in units of the elementary charge to the electron count, taking the sign into account. Now try to find the element whose neutral atom has 28 electrons. Which element does an ion with a charge of +1 and 98 electrons belong to? The first atomic number is 28 straight away. In the second case, we add one to get 99. The answers are nickel and einsteinium, respectively.",
+    "checks": {
+      "marian": {
+        "missing": [
+          49,
+          59,
+          60,
+          99
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "05-en",
+    "seed": 69005,
+    "raw": "6875",
+    "ids": [
+      28,
+      35,
+      49,
+      59,
+      60,
+      99
+    ],
+    "lang": "en",
+    "source": "A neutral atom of praseodymium has 59 electrons. Now start with a neutral atom of neodymium, which has 60 electrons. Remove one electron and the count matches that of praseodymium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 35 for bromine and 49 for indium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 28 electrons in a neutral atom? Which element gives an ion with 98 electrons and a charge of +1? The first atomic number is simply 28. For the second, add one to get 99. The answers are nickel and einsteinium, in that order.",
+    "marian": "В нейтральном атоме praseodymium 59 электронов. Начни с нейтрального атома неодима, имеющего 60 электронов. Удалите один электрон, и число совпадает с количеством praseodymium, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 35 для брома и 49 для индейского. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 28 электронов в нейтральном атоме? Какой элемент дает ион с 98 электронами и зарядом +1? Первый атомный номер - 28. Во-вторых, добавьте один, чтобы получить 99. Ответы на эти вопросы - никель и эйнштейний, в том порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          49
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "06-ru",
+    "seed": 69006,
+    "raw": "6875",
+    "ids": [
+      9,
+      10,
+      25,
+      56,
+      89,
+      91
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома фтора 9 электронов. У нейтрального атома неона на один электрон больше, то есть 10. Если убрать один электрон, останется столько же, сколько у фтора, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У бария это 56, у актиния — 89. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 25 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 90 электронов? В первом случае сразу получаем номер 25. Во втором прибавляем единицу и получаем 91. Ответы по порядку — марганец и протактиний.",
+    "marian": "The neutral atom has nine electrons. Neon's neutral atom has one more electron, which is 10. If you remove one electron, you'll have as much as the fluorine, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Barium has 56, actinium has 89. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 25 electrons. What's the element of an ion with a charge of +1, if it has 90 electrons? In the first case, you get the number 25 immediately. In the second, add one and get 91. The answers are manganese and protrusion.",
+    "checks": {
+      "marian": {
+        "missing": [
+          91
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "06-en",
+    "seed": 69006,
+    "raw": "6875",
+    "ids": [
+      9,
+      10,
+      25,
+      56,
+      89,
+      91
+    ],
+    "lang": "en",
+    "source": "A neutral atom of fluorine has 9 electrons. Now start with a neutral atom of neon, which has 10 electrons. Remove one electron and the count matches that of fluorine, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 56 for barium and 89 for actinium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 25 electrons in a neutral atom? Which element gives an ion with 90 electrons and a charge of +1? The first atomic number is simply 25. For the second, add one to get 91. The answers are manganese and protactinium, in that order.",
+    "marian": "У нейтрального атома фтора 9 электронов. Начни с нейтрального атома неона, который состоит из 10 электронов. Удалите один электрон, и число совпадает с количеством фтора, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 56 для бария и 89 для актиния. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 25 электронов в нейтральном атоме? Какой элемент дает ион с 90 электронами и зарядом +1? Первый атомный номер - 25. Во-вторых, добавьте один, чтобы получить 91. Ответом на этот вопрос являются марганец и протактиний.",
+    "judge": "diffusion",
+    "id": 3,
+    "grade": "1111",
+    "note": "",
+    "retell": "Find an element in the periodic table by looking up the number of protons in its nucleus. This is the atomic number, such as 56 for barium or 89 for actinium. A neutral atom has just as many electrons as protons. With an ion you also need to know the charge. For instance, a neutral neon atom has 10 electrons. If it loses one, the remaining 9 match the electron count of neutral fluorine. The nucleus still belongs to neon. To recover the atomic number, add the ion's charge, expressed in units of the elementary charge and including its sign, to the number of electrons. Can you use the table to identify a neutral atom with 25 electrons? What about an ion with 90 electrons and a +1 charge? The neutral atom has atomic number 25 and is manganese. For the ion, 90 + 1 gives atomic number 91, which is protactinium.",
+    "translated": "У нейтрального атома фтора 9 электронов. Теперь возьмём нейтральный атом неона с 10 электронами. Уберём один электрон, и их останется столько же, сколько у фтора, хотя ядро не изменилось. Вот почему нужно знать заряд. Элемент определяют по числу протонов в ядре. Найди его порядковый номер в таблице Менделеева. У бария это 56, а у актиния 89. Эти числа показывают и количество электронов в нейтральных атомах. Чтобы получить порядковый номер по числу электронов иона, прибавь к нему заряд иона в единицах элементарного заряда, учитывая знак. Теперь попробуй сам воспользоваться таблицей. У какого элемента нейтральный атом содержит 25 электронов? Какой элемент образует ион с 90 электронами и зарядом +1? В первом случае порядковый номер равен 25. Во втором нужно прибавить единицу, чтобы получить 91. Ответы по порядку — марганец и протактиний.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "07-ru",
+    "seed": 69007,
+    "raw": "6875",
+    "ids": [
+      18,
+      39,
+      40,
+      80,
+      88,
+      118
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома иттрия 39 электронов. У нейтрального атома циркония на один электрон больше, то есть 40. Если убрать один электрон, останется столько же, сколько у иттрия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У ртути это 80, у радия — 88. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 18 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 117 электронов? В первом случае сразу получаем номер 18. Во втором прибавляем единицу и получаем 118. Ответы по порядку — аргон и оганесон.",
+    "marian": "The neutral atom has 39 electrons. The neutral atom of zirconium has one more electron, that is, 40. If you remove one electron, you'll have as much as ittrius, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Mercury has 80, radium has 88. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 18 electrons. What's the element of an ion with a charge of +1, if it has 117 electrons? In the first case, we get the number 18 immediately. In the second, add one and get 118. The answers are argon and oganeson.",
+    "checks": {
+      "marian": {
+        "missing": [
+          39,
+          118
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "07-en",
+    "seed": 69007,
+    "raw": "6875",
+    "ids": [
+      18,
+      39,
+      40,
+      80,
+      88,
+      118
+    ],
+    "lang": "en",
+    "source": "A neutral atom of yttrium has 39 electrons. Now start with a neutral atom of zirconium, which has 40 electrons. Remove one electron and the count matches that of yttrium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 80 for mercury and 88 for radium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 18 electrons in a neutral atom? Which element gives an ion with 117 electrons and a charge of +1? The first atomic number is simply 18. For the second, add one to get 118. The answers are argon and oganesson, in that order.",
+    "marian": "Нейтральный атом иттриума имеет 39 электронов. Начни с нейтрального атома циркония, который состоит из 40 электронов. Удалите один электрон, и число совпадает с количеством иттриума, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 80 для ртути и 88 для радия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 18 электронов в нейтральном атоме? Какой элемент дает ион с 117 электронами и зарядом +1? Первый атомный номер - 18. Во-вторых, добавьте один, чтобы получить 118. Ответы - это аргон и огенесон, в этом порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          39,
+          118
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "08-ru",
+    "seed": 69008,
+    "raw": "6875",
+    "ids": [
+      30,
+      38,
+      41,
+      42,
+      59,
+      65
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома ниобия 41 электрон. У нейтрального атома молибдена на один электрон больше, то есть 42. Если убрать один электрон, останется столько же, сколько у ниобия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У стронция это 38, у празеодима — 59. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 30 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 64 электрона? В первом случае сразу получаем номер 30. Во втором прибавляем единицу и получаем 65. Ответы по порядку — цинк и тербий.",
+    "marian": "The neutral atom has 41 electrons of niobium. The neutral molybdenum has one more electron, that is 42. If you remove one electron, you'll have as much as the niobium, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. The strontium is 38 and the prazeodim is 59. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 30 electrons. What's the element of ion with charge plus one if it has 64 electrons? In the first case, you get the number 30 immediately. In the second, add one and get 65. The answers are zinc and terbium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          59
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "08-en",
+    "seed": 69008,
+    "raw": "6875",
+    "ids": [
+      30,
+      38,
+      41,
+      42,
+      59,
+      65
+    ],
+    "lang": "en",
+    "source": "A neutral atom of niobium has 41 electrons. Now start with a neutral atom of molybdenum, which has 42 electrons. Remove one electron and the count matches that of niobium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 38 for strontium and 59 for praseodymium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 30 electrons in a neutral atom? Which element gives an ion with 64 electrons and a charge of +1? The first atomic number is simply 30. For the second, add one to get 65. The answers are zinc and terbium, in that order.",
+    "marian": "Нейтральный атом ниобия состоит из 41 электрона. Начни с нейтрального атома молибдена, который состоит из 42 электронов. Удалите один электрон, и число совпадает с количеством ниобия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 38 для стронтиума и 59 для прасеодима. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 30 электронов в нейтральном атоме? Какой элемент дает ион с 64 электронами и зарядом +1? Первый атомный номер - 30. Во-вторых, добавьте один, чтобы получить 65. Ответы на этот вопрос состоят из цинка и тербиума.",
+    "checks": {
+      "marian": {
+        "missing": [
+          38,
+          59,
+          65
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "09-ru",
+    "seed": 69009,
+    "raw": "6875",
+    "ids": [
+      21,
+      27,
+      53,
+      62,
+      73,
+      74
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома тантала 73 электрона. У нейтрального атома вольфрама на один электрон больше, то есть 74. Если убрать один электрон, останется столько же, сколько у тантала, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У кобальта это 27, у йода — 53. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 21 электрон. А какому элементу принадлежит ион с зарядом +1, если у него 61 электрон? В первом случае сразу получаем номер 21. Во втором прибавляем единицу и получаем 62. Ответы по порядку — скандий и самарий.",
+    "marian": "The neutral atom has 73 electrons. The neutral atom has tungsten one more electron, which is 74. If you remove one electron, you'll have as much as the tantalum, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Cobalt has 27, iodine has 53. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 21 electrons. What's the element of an ion with a charge plus one if it has 61 electrons? In the first case, you get the number 21 immediately. In the second, add one and get 62. The answers are in order: Scandi and Samaritan.",
+    "checks": {
+      "marian": {
+        "missing": [
+          21,
+          62
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "09-en",
+    "seed": 69009,
+    "raw": "6875",
+    "ids": [
+      21,
+      27,
+      53,
+      62,
+      73,
+      74
+    ],
+    "lang": "en",
+    "source": "A neutral atom of tantalum has 73 electrons. Now start with a neutral atom of tungsten, which has 74 electrons. Remove one electron and the count matches that of tantalum, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 27 for cobalt and 53 for iodine. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 21 electrons in a neutral atom? Which element gives an ion with 61 electrons and a charge of +1? The first atomic number is simply 21. For the second, add one to get 62. The answers are scandium and samarium, in that order.",
+    "marian": "Нейтральный атом тантала имеет 73 электрона. Начни с нейтрального атома вольфрама, который содержит 74 электрона. Удалите один электрон, и число совпадает с количеством тантала, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 27 для кобальта и 53 для йода. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 21 электрон в нейтральном атоме? Какой элемент дает ион с 61 электроном и зарядом +1? Первый атомный номер - всего 21. Во-вторых, добавьте один, чтобы получить 62. Ответы - это скандий и самарий, в этом порядке.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "10-ru",
+    "seed": 69010,
+    "raw": "6875",
+    "ids": [
+      10,
+      57,
+      64,
+      87,
+      113,
+      114
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома нихония 113 электронов. У нейтрального атома флеровия на один электрон больше, то есть 114. Если убрать один электрон, останется столько же, сколько у нихония, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У лантана это 57, у гадолиния — 64. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 10 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 86 электронов? В первом случае сразу получаем номер 10. Во втором прибавляем единицу и получаем 87. Ответы по порядку — неон и франций.",
+    "marian": "The neutral atom has 113 electrons. The neutral atom has a flerovy of one more electron, which is 114. If you remove one electron, you'll have as much on it as you have on it, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Lantan has 57, Gadolinium has 64. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 10 electrons. What's the element of an ion with a charge of plus one if it has 86 electrons? In the first case, you get the number 10 immediately. In the second, add one and get 87. The answers are neon and francia.",
+    "checks": {
+      "marian": {
+        "missing": [
+          57,
+          87,
+          113,
+          114
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "10-en",
+    "seed": 69010,
+    "raw": "6875",
+    "ids": [
+      10,
+      57,
+      64,
+      87,
+      113,
+      114
+    ],
+    "lang": "en",
+    "source": "A neutral atom of nihonium has 113 electrons. Now start with a neutral atom of flerovium, which has 114 electrons. Remove one electron and the count matches that of nihonium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 57 for lanthanum and 64 for gadolinium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 10 electrons in a neutral atom? Which element gives an ion with 86 electrons and a charge of +1? The first atomic number is simply 10. For the second, add one to get 87. The answers are neon and francium, in that order.",
+    "marian": "Нейтральный атом нигония имеет 113 электронов. Начни с нейтрального атома флеровия, который состоит из 114 электронов. Удалите один электрон, и число совпадает с количеством нигония, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 57 для лантана и 64 для гадолиния. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 10 электронов в нейтральном атоме? Какой элемент дает ион с 86 электронами и зарядом +1? Первый атомный номер - всего 10. Во-вторых, добавьте одну, чтобы получить 87. Ответы - это неон и франций, в этом порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          113
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "11-ru",
+    "seed": 69011,
+    "raw": "6875",
+    "ids": [
+      15,
+      16,
+      29,
+      35,
+      44,
+      46
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома фосфора 15 электронов. У нейтрального атома серы на один электрон больше, то есть 16. Если убрать один электрон, останется столько же, сколько у фосфора, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У брома это 35, у рутения — 44. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 29 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 45 электронов? В первом случае сразу получаем номер 29. Во втором прибавляем единицу и получаем 46. Ответы по порядку — медь и палладий.",
+    "marian": "The neutral phosphorous atom has 15 electrons. The neutral atom of sulphur has one more electron, which is 16. If you remove one electron, you'll have as much as phosphorus, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Bromine has 35, rhyme 44. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with 29 electrons. What's the element of an ion with a charge of +1, if it has 45 electrons? In the first case, you get the number 29 immediately. In the second, add one and get 46. The answers are copper and palladium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "11-en",
+    "seed": 69011,
+    "raw": "6875",
+    "ids": [
+      15,
+      16,
+      29,
+      35,
+      44,
+      46
+    ],
+    "lang": "en",
+    "source": "A neutral atom of phosphorus has 15 electrons. Now start with a neutral atom of sulfur, which has 16 electrons. Remove one electron and the count matches that of phosphorus, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 35 for bromine and 44 for ruthenium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 29 electrons in a neutral atom? Which element gives an ion with 45 electrons and a charge of +1? The first atomic number is simply 29. For the second, add one to get 46. The answers are copper and palladium, in that order.",
+    "marian": "Нейтральный атом фосфора имеет 15 электронов. Начни с нейтрального атома серы, который состоит из 16 электронов. Удалите один электрон, и число совпадает с количеством фосфора, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 35 для брома и 44 для рутениума. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе 29 электронов в нейтральном атоме? Какой элемент дает ион с 45 электронами и зарядом +1? Первый атомный номер - 29. Во-вторых, добавьте один, чтобы получить 46. Ответы на этот вопрос - медь и палладий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "12-ru",
+    "seed": 69012,
+    "raw": "6875",
+    "ids": [
+      6,
+      39,
+      41,
+      75,
+      81,
+      82
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома таллия 81 электрон. У нейтрального атома свинца на один электрон больше, то есть 82. Если убрать один электрон, останется столько же, сколько у таллия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У иттрия это 39, у ниобия — 41. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 6 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 74 электрона? В первом случае сразу получаем номер 6. Во втором прибавляем единицу и получаем 75. Ответы по порядку — углерод и рений.",
+    "marian": "The neutral atom has 81 electrons. The neutral atom has lead one more electron, that is 82. If you remove one electron, you'll have as much as the tallia, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Ittrius has 39, niobium has 41. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Try to find an element in the table that has a neutral atom with six electrons. What's the element of ion with a charge plus one if it has 74 electrons? In the first case, you get the number six right away. In the second, add one and get 75. The answers are carbon and rinium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          39,
+          75,
+          81
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "12-en",
+    "seed": 69012,
+    "raw": "6875",
+    "ids": [
+      6,
+      39,
+      41,
+      75,
+      81,
+      82
+    ],
+    "lang": "en",
+    "source": "A neutral atom of thallium has 81 electrons. Now start with a neutral atom of lead, which has 82 electrons. Remove one electron and the count matches that of thallium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 39 for yttrium and 41 for niobium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. Try using the table yourself. Which element has 6 electrons in a neutral atom? Which element gives an ion with 74 electrons and a charge of +1? The first atomic number is simply 6. For the second, add one to get 75. The answers are carbon and rhenium, in that order.",
+    "marian": "Нейтральный атом талия имеет 81 электрон. Начни с нейтрального атома свинца, который состоит из 82 электронов. Удалите один электрон, и число совпадает с количеством талия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 39 для иттриума и 41 для ниобия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Попробуй сам использовать столик. В каком элементе шесть электронов в нейтральном атоме? Какой элемент дает ион с 74 электронами и зарядом +1? Первый атомный номер - всего лишь 6. Во-вторых, добавьте один, чтобы получить 75. Ответом на этот вопрос являются углерод и риф, в том порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          39,
+          75,
+          81
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "13-ru",
+    "seed": 69013,
+    "raw": "0000",
+    "ids": [
+      9,
+      24,
+      37,
+      40,
+      58,
+      77,
+      83,
+      84
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома висмута 83 электрона. У нейтрального атома полония на один электрон больше, то есть 84. Если убрать один электрон, останется столько же, сколько у висмута, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У хрома это 24, у церия — 58. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион рубидия имеет 35 электронов, а ион циркония — 38 электронов. Прибавим по два и вернёмся к номерам 37 и 40. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 9 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 76 электронов? В первом случае сразу получаем номер 9. Во втором прибавляем единицу и получаем 77. Ответы по порядку — фтор и иридий.",
+    "marian": "The neutral atom has a 83-electro. The neutral atom has a polonium by one more electron, which is 84. If you remove one electron, you'll have as much as the vismut, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. The chrome has 24 and the ceremony has 58. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Rubidia has 35 electrons and ion zirconium has 38 electrons. We add two and we go back to 37 and 40. Try to find an element in the table that has a neutral atom with nine electrons. What's the element of an ion with a charge plus one if it has 76 electrons? In the first case, you get the number 9. In the second, add one and get 77. The answers are fluorine and iridium.",
+    "judge": "root",
+    "id": 3,
+    "grade": "1111",
+    "note": "",
+    "retell": "Сравни висмут и полоний. Пока их атомы нейтральны, у первого 83 электрона, а у второго 84. Полоний может отдать один электрон. Счёт сравняется, хотя число протонов в ядре останется прежним. Именно по этому числу, порядковому номеру, и находят элемент в таблице Менделеева. Так, 24 соответствует хрому, 58 — церию. У нейтральных атомов это и число электронов. Для иона к числу электронов прибавь его заряд со знаком в единицах элементарного заряда. Проверим на двух ионах с зарядом +2. Если у иона рубидия 35 электронов, то протонов 37, а у иона циркония с 38 электронами протонов 40. Сможешь назвать элемент с девятью электронами в нейтральном атоме? А чей ион с зарядом +1 содержит 76 электронов? Девятый элемент — фтор, а 76 + 1 даёт 77, порядковый номер иридия.",
+    "translated": "A neutral atom of bismuth has 83 electrons. A neutral atom of polonium has one more, which makes 84. Remove one electron and the number left is the same as in bismuth, even though the nucleus hasn't changed. That's why it helps to know the charge. The number of protons in the nucleus is specific to each element. It gives you the atomic number in the periodic table. It's 24 for chromium and 58 for cerium. For a neutral atom, this also tells you how many electrons it has. For an ion, add its charge in units of elementary charge, with the sign, to the electron count. Let's check the sign using two ions with charge +2. The rubidium ion has 35 electrons and the zirconium ion has 38. Adding two to each takes us back to 37 and 40. Now use the table to find the element that has 9 electrons in a neutral atom. Which element has an ion with charge +1 and 76 electrons? In the first problem we get 9 straight away. In the second, add one to get 77. The answers are fluorine and iridium, in that order.",
+    "checks": {
+      "marian": {
+        "missing": [
+          24,
+          37,
+          58,
+          83
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "13-en",
+    "seed": 69013,
+    "raw": "0000",
+    "ids": [
+      9,
+      24,
+      37,
+      40,
+      58,
+      77,
+      83,
+      84
+    ],
+    "lang": "en",
+    "source": "A neutral atom of bismuth has 83 electrons. Now start with a neutral atom of polonium, which has 84 electrons. Remove one electron and the count matches that of bismuth, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 24 for chromium and 58 for cerium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of rubidium has 35 electrons and the ion of zirconium has 38 electrons. Adding two gives the atomic numbers 37 and 40 again. Try using the table yourself. Which element has 9 electrons in a neutral atom? Which element gives an ion with 76 electrons and a charge of +1? The first atomic number is simply 9. For the second, add one to get 77. The answers are fluorine and iridium, in that order.",
+    "marian": "Нейтральный атом бисмута состоит из 83 электронов. Начни с нейтрального атома полония, который состоит из 84 электронов. Удалите один электрон, и число совпадает с количеством бисмута, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 24 для хрома и 58 для церия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион рубидиума имеет 35 электронов, а ион циркония — 38 электронов. Добавление 2 даёт атомные номера 37 и 40 снова. Попробуй сам использовать столик. В каком элементе 9 электронов в нейтральном атоме? Какой элемент дает ион с 76 электронами и зарядом +1? Первый атомный номер - это всего лишь 9. Во-вторых, добавьте одну, чтобы получить 77. Ответы на этот вопрос - фтор и иридий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          37,
+          83
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "14-ru",
+    "seed": 69014,
+    "raw": "0001",
+    "ids": [
+      3,
+      15,
+      37,
+      52,
+      72,
+      91,
+      92,
+      102
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома протактиния 91 электрон. У нейтрального атома урана на один электрон больше, то есть 92. Если убрать один электрон, останется столько же, сколько у протактиния, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У фосфора это 15, у гафния — 72. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион рубидия имеет 35 электронов, а ион теллура — 50 электронов. Прибавим по два и вернёмся к номерам 37 и 52. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 3 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 101 электрон? В первом случае сразу получаем номер 3. Во втором прибавляем единицу и получаем 102. Ответы по порядку — литий и нобелий.",
+    "marian": "The neutral atom has 91 electrons. The neutral atom has one more electron, which is 92. If you remove one electron, you'll have as much protrusion as you have, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Phosphorus has 15, Gafnia has 72. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Rubidium has 35 electrons and the ion of the Tellura has 50 electrons. We add two and we go back to numbers 37 and 52. Try to find an element in the table that has a neutral atom with three electrons. What's the element of an ion with a charge plus one if it has 101 electrons? In the first case, you get the number three immediately. In the second, add one and get 102. The answers are lithium and Nobel.",
+    "checks": {
+      "marian": {
+        "missing": [
+          52,
+          72,
+          91,
+          92,
+          102
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "14-en",
+    "seed": 69014,
+    "raw": "0001",
+    "ids": [
+      3,
+      15,
+      37,
+      52,
+      72,
+      91,
+      92,
+      102
+    ],
+    "lang": "en",
+    "source": "A neutral atom of protactinium has 91 electrons. Now start with a neutral atom of uranium, which has 92 electrons. Remove one electron and the count matches that of protactinium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 15 for phosphorus and 72 for hafnium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of rubidium has 35 electrons and the ion of tellurium has 50 electrons. Adding two gives the atomic numbers 37 and 52 again. Try using the table yourself. Which element has 3 electrons in a neutral atom? Which element gives an ion with 101 electrons and a charge of +1? The first atomic number is simply 3. For the second, add one to get 102. The answers are lithium and nobelium, in that order.",
+    "marian": "В нейтральном атоме протактиния 91 электрон. Начни с нейтрального атома урана, который содержит 92 электрона. Удалите один электрон, и число совпадает с количеством протактиния, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 15 для фосфора и 72 для гафния. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион рубидиума имеет 35 электронов, и ион теллурия — 50 электронов. Добавление 2 даёт атомные номера 37 и 52 снова. Попробуй сам использовать столик. В каком элементе три электрона в нейтральном атоме? Какой элемент дает ион с 101 электроном и зарядом +1? Первый атомный номер - это просто 3. Во-вторых, добавьте один, чтобы получить 102. Ответы на этот вопрос - литий и нобелий.",
+    "judge": "root",
+    "id": 4,
+    "grade": "1111",
+    "note": "",
+    "retell": "Look up an element's proton count in the periodic table to identify it. This atomic number is 15 for phosphorus and 72 for hafnium. It's also the number of electrons in a neutral atom. Counting electrons alone can be misleading for ions. Start with uranium, which has 92 electrons when neutral, and take one electron away. You now count 91, just as in neutral protactinium, although the nucleus still belongs to uranium. To get the proton count, add the signed ion charge, measured in elementary charges, to the number of electrons. Take +2 ions of rubidium and tellurium with 35 and 50 electrons. You get 37 and 52 protons when you add two. Can you identify the neutral atom with 3 electrons? How about a +1 ion with 101? Element 3 is lithium, and 101 + 1 gives 102, which is nobelium.",
+    "translated": "У нейтрального атома протактиния 91 электрон. Теперь возьмём нейтральный атом урана, у которого их 92. Уберём один электрон, и останется столько же, сколько у протактиния, хотя ядро не изменилось. Поэтому нам и нужно знать заряд. Элемент определяется числом протонов в ядре. Найди его порядковый номер в периодической таблице. У фосфора это 15, у гафния — 72. Эти числа показывают и количество электронов в нейтральных атомах. Чтобы получить порядковый номер элемента по иону, прибавь к числу электронов заряд иона в единицах элементарного заряда с учётом знака. Для проверки знака возьмём два иона с зарядом +2. У иона рубидия 35 электронов, у иона теллура — 50. Прибавим по два и снова получим порядковые номера 37 и 52. Теперь попробуй поработать с таблицей сам. У какого элемента в нейтральном атоме три электрона? У какого элемента ион с зарядом +1 имеет 101 электрон? В первой задаче порядковый номер сразу равен трём. Во второй прибавим единицу и получим 102. Ответы — литий и нобелий соответственно.",
+    "checks": {
+      "marian": {
+        "missing": [
+          37,
+          52
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "15-ru",
+    "seed": 69015,
+    "raw": "00ff",
+    "ids": [
+      15,
+      16,
+      54,
+      56,
+      63,
+      90,
+      95,
+      108
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома фосфора 15 электронов. У нейтрального атома серы на один электрон больше, то есть 16. Если убрать один электрон, останется столько же, сколько у фосфора, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У бария это 56, у америция — 95. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион европия имеет 61 электрон, а ион тория — 88 электронов. Прибавим по два и вернёмся к номерам 63 и 90. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 54 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 107 электронов? В первом случае сразу получаем номер 54. Во втором прибавляем единицу и получаем 108. Ответы по порядку — ксенон и хассий.",
+    "marian": "The neutral phosphorous atom has 15 electrons. The neutral atom of sulphur has one more electron, which is 16. If you remove one electron, you'll have as much as phosphorus, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Barium has 56, americium 95. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. The ion of Europe has 61 electrons and the ion of thorium has 88 electrons. We add two and we go back to numbers 63 and 90. Try to find an element in the table that has a neutral atom with 54 electrons. What's the element of an ion with a charge of +1, if it has 107 electrons? In the first case, you get the number 54 immediately. In the second, add one and get 108. The answers are Xenon and Hassiah.",
+    "judge": "semantic",
+    "id": 4,
+    "grade": "1111",
+    "note": "",
+    "retell": "Представь две частицы по 15 электронов. Одной может быть нейтральный атом фосфора, а другой — ион серы. У нейтрального атома серы 16 электронов, и при потере одного из них ядро остаётся тем же. Чтобы различить такие частицы, узнай заряд. В таблице Менделеева ищи порядковый номер элемента, равный числу протонов в ядре. В нейтральном атоме столько же электронов. Например, у бария их 56, у америция 95. Для иона порядковый номер получается, если к числу электронов прибавить заряд со знаком в единицах элементарного заряда. Проверим это на ионах европия и тория с зарядом +2. Электронов у них 61 и 88, значит, порядковые номера равны 61 + 2 = 63 и 88 + 2 = 90. Теперь найди по таблице два элемента. У первого 54 электрона в нейтральном атоме, у второго 107 электронов в ионе с зарядом +1. Первый элемент, номер 54, — ксенон. Для второго получаем 107 + 1 = 108, это хассий.",
+    "translated": "A neutral phosphorus atom has 15 electrons. A neutral sulfur atom has one more, for a total of 16. Remove one electron and you'll have as many left as in phosphorus, but the nucleus will remain unchanged. That's why knowing the charge is important. Each element has a characteristic number of protons in its nucleus. This is its atomic number in the periodic table. It's 56 for barium and 95 for americium. In a neutral atom these numbers also give the electron count. For an ion, add the charge in elementary charge units to the number of electrons, keeping the sign. Let's check the sign using two ions with a charge of +2. The europium ion has 61 electrons and the thorium ion has 88. Adding two to each takes us back to atomic numbers 63 and 90. Now try to find the element whose neutral atom has 54 electrons. What element does an ion with a charge of +1 and 107 electrons belong to? In the first case we get atomic number 54 straight away. In the second we add one to get 108. The answers, in order, are xenon and hassium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          63,
+          108
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "15-en",
+    "seed": 69015,
+    "raw": "00ff",
+    "ids": [
+      15,
+      16,
+      54,
+      56,
+      63,
+      90,
+      95,
+      108
+    ],
+    "lang": "en",
+    "source": "A neutral atom of phosphorus has 15 electrons. Now start with a neutral atom of sulfur, which has 16 electrons. Remove one electron and the count matches that of phosphorus, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 56 for barium and 95 for americium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of europium has 61 electrons and the ion of thorium has 88 electrons. Adding two gives the atomic numbers 63 and 90 again. Try using the table yourself. Which element has 54 electrons in a neutral atom? Which element gives an ion with 107 electrons and a charge of +1? The first atomic number is simply 54. For the second, add one to get 108. The answers are xenon and hassium, in that order.",
+    "marian": "Нейтральный атом фосфора имеет 15 электронов. Начни с нейтрального атома серы, который состоит из 16 электронов. Удалите один электрон, и число совпадает с количеством фосфора, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 56 для бария и 95 для америция. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион европий имеет 61 электрон, а ион тория — 88 электронов. Добавление 2 даёт атомные номера 63 и 90 снова. Попробуй сам использовать столик. В каком элементе 54 электрона в нейтральном атоме? Какой элемент дает ион с 107 электронами и зарядом +1? Первый атомный номер - 54. Во-вторых, добавьте одну, чтобы получить 108. Ответы на эти вопросы - ксенон и хассий.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "16-ru",
+    "seed": 69016,
+    "raw": "0100",
+    "ids": [
+      24,
+      26,
+      47,
+      61,
+      81,
+      82,
+      106,
+      110
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома таллия 81 электрон. У нейтрального атома свинца на один электрон больше, то есть 82. Если убрать один электрон, останется столько же, сколько у таллия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У железа это 26, у сиборгия — 106. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион серебра имеет 45 электронов, а ион прометия — 59 электронов. Прибавим по два и вернёмся к номерам 47 и 61. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 24 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 109 электронов? В первом случае сразу получаем номер 24. Во втором прибавляем единицу и получаем 110. Ответы по порядку — хром и дармштадтий.",
+    "marian": "The neutral atom has 81 electrons. The neutral atom has lead one more electron, that is 82. If you remove one electron, you'll have as much as the tallia, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Iron has 26, cyborgia has 106. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion of silver has 45 electrons and ion of promethium has 59 electrons. We add two and we go back to numbers 47 and 61. Try to find an element in the table that has a neutral atom with 24 electrons. What's the element of an ion with a charge of plus one if it has 109 electrons? In the first case, you get the number 24 immediately. In the second, add one and get 110. The answers are in order of the lame and the gift stady.",
+    "checks": {
+      "marian": {
+        "missing": [
+          24,
+          81,
+          106,
+          110
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "16-en",
+    "seed": 69016,
+    "raw": "0100",
+    "ids": [
+      24,
+      26,
+      47,
+      61,
+      81,
+      82,
+      106,
+      110
+    ],
+    "lang": "en",
+    "source": "A neutral atom of thallium has 81 electrons. Now start with a neutral atom of lead, which has 82 electrons. Remove one electron and the count matches that of thallium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 26 for iron and 106 for seaborgium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of silver has 45 electrons and the ion of promethium has 59 electrons. Adding two gives the atomic numbers 47 and 61 again. Try using the table yourself. Which element has 24 electrons in a neutral atom? Which element gives an ion with 109 electrons and a charge of +1? The first atomic number is simply 24. For the second, add one to get 110. The answers are chromium and darmstadtium, in that order.",
+    "marian": "Нейтральный атом талия имеет 81 электрон. Начни с нейтрального атома свинца, который состоит из 82 электронов. Удалите один электрон, и число совпадает с количеством талия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 26 для железа и 106 для мореборга. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион серебра имеет 45 электронов, а ион прометия — 59 электронов. Добавление 2 даёт атомные номера 47 и 61 снова. Попробуй сам использовать столик. В каком элементе 24 электрона в нейтральном атоме? Какой элемент дает ион с 109 электронами и зарядом +1? Первый атомный номер - 24. Во-вторых, добавьте один, чтобы получить 110. Ответом на этот вопрос являются хром и дромштадтий.",
+    "judge": "semantic",
+    "id": 1,
+    "grade": "1111",
+    "note": "",
+    "retell": "The periodic table lists elements by atomic number, the number of protons in the nucleus. A neutral atom has one electron for each proton. Iron, number 26, therefore has 26 electrons, and seaborgium, number 106, has 106. But what if you counted 81 electrons? You could be looking at a neutral thallium atom or at a lead ion. A neutral lead atom starts with 82 electrons and can lose one without any change to its nucleus. To work back to the atomic number, add the charge in elementary charge units to the number of electrons, keeping the sign. Check this with two ions that each carry a +2 charge. Silver has 45 electrons in this case, giving 45 + 2 = 47, and promethium has 59, giving 59 + 2 = 61. Now use your table to identify a neutral atom with 24 electrons and an ion with 109 electrons and charge +1. The first is chromium, number 24. The second has atomic number 109 + 1 = 110, so it is darmstadtium.",
+    "translated": "У нейтрального атома таллия 81 электрон. Теперь возьмём нейтральный атом свинца с 82 электронами. Уберём один электрон, и их станет столько же, сколько у таллия, хотя ядро не изменилось. Вот почему нужно знать заряд. Определить элемент можно по числу протонов в ядре. Найди его порядковый номер в таблице Менделеева. У железа это 26, у сиборгия — 106. Столько же электронов содержат нейтральные атомы этих элементов. Чтобы найти порядковый номер по данным об ионе, прибавь к числу электронов его заряд в единицах элементарного заряда, сохраняя знак. Проверим знак на двух ионах с зарядом +2. У иона серебра 45 электронов, у иона прометия — 59. Прибавив к каждому числу два, снова получим порядковые номера 47 и 61. Попробуй сам воспользоваться таблицей. У какого элемента в нейтральном атоме 24 электрона? Какой элемент образует ион со 109 электронами и зарядом +1? В первом случае порядковый номер равен 24. Во втором прибавь единицу и получишь 110. Ответы по порядку — хром и дармштадтий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          81,
+          106,
+          110
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "17-ru",
+    "seed": 69017,
+    "raw": "0101",
+    "ids": [
+      25,
+      33,
+      63,
+      64,
+      76,
+      78,
+      81,
+      92
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома европия 63 электрона. У нейтрального атома гадолиния на один электрон больше, то есть 64. Если убрать один электрон, останется столько же, сколько у европия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У мышьяка это 33, у таллия — 81. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион осмия имеет 74 электрона, а ион платины — 76 электронов. Прибавим по два и вернёмся к номерам 76 и 78. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 25 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 91 электрон? В первом случае сразу получаем номер 25. Во втором прибавляем единицу и получаем 92. Ответы по порядку — марганец и уран.",
+    "marian": "The neutral atom has 63 electrons. The neutral atom has a hadolinium that's one more electron, that's 64. If you remove one electron, you'll have as much as the Europium, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Arsenic has 33 and thallium has 81. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion osmium has 74 electrons and ion platinum has 76 electrons. We add two and we go back to room 76 and 78. Try to find an element in the table that has a neutral atom with 25 electrons. What's the element of ion with a charge plus one if it has 91 electrons? In the first case, you get the number 25 immediately. In the second, add one and get 92. The answers are manganese and uranium.",
+    "judge": "diffusion",
+    "id": 1,
+    "grade": "1111",
+    "note": "",
+    "retell": "В таблице Менделеева каждому элементу соответствует номер, равный числу протонов в ядре. Например, у мышьяка 33 протона, а у таллия 81. В нейтральном атоме электронов столько же, сколько протонов. Одного подсчёта электронов, однако, недостаточно, если частица может быть ионом. У европия в нейтральном состоянии 63 электрона, а у гадолиния 64. Потеряв один электрон, гадолиний сравняется по числу электронов с европием, хотя ядро останется прежним. Поэтому к числу электронов иона нужно прибавить его заряд в элементарных единицах, сохранив знак. Проверим это на ионах с зарядом +2. У осмия 74 электрона, так что его номер равен 74 + 2 = 76. У платины получим 76 + 2 = 78. Попробуй по таблице определить сначала нейтральный атом с 25 электронами, затем ион с 91 электроном и зарядом +1. Для атома ищи номер 25, это марганец. Для иона получаем 91 + 1 = 92, это уран.",
+    "translated": "A neutral europium atom has 63 electrons. A neutral gadolinium atom has one more, giving it 64. Take one electron away from the gadolinium atom and it will have as many electrons as europium, even though its nucleus hasn't changed. That's why knowing the charge matters. Each element has a particular number of protons in its nucleus. This is its atomic number in the periodic table. The number is 33 for arsenic and 81 for thallium. In a neutral atom, it also tells you how many electrons there are. For an ion, add its charge in units of the elementary charge to its electron count, keeping the sign. Let's check the sign using two ions with a charge of +2. The osmium ion has 74 electrons and the platinum ion has 76. Adding two to each brings us back to atomic numbers 76 and 78. Now use the table to find the element whose neutral atom has 25 electrons. Which element does an ion with 91 electrons and a charge of +1 belong to? In the first case, the atomic number is simply 25. In the second, we add one to get 92. The answers, in order, are manganese and uranium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          64
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "17-en",
+    "seed": 69017,
+    "raw": "0101",
+    "ids": [
+      25,
+      33,
+      63,
+      64,
+      76,
+      78,
+      81,
+      92
+    ],
+    "lang": "en",
+    "source": "A neutral atom of europium has 63 electrons. Now start with a neutral atom of gadolinium, which has 64 electrons. Remove one electron and the count matches that of europium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 33 for arsenic and 81 for thallium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of osmium has 74 electrons and the ion of platinum has 76 electrons. Adding two gives the atomic numbers 76 and 78 again. Try using the table yourself. Which element has 25 electrons in a neutral atom? Which element gives an ion with 91 electrons and a charge of +1? The first atomic number is simply 25. For the second, add one to get 92. The answers are manganese and uranium, in that order.",
+    "marian": "Нейтральный атом европия имеет 63 электрона. Начни с нейтрального атома гадолиния, который состоит из 64 электронов. Удалите один электрон, и число совпадает с количеством европия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 33 для мышьяка и 81 для талия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион осмия имеет 74 электрона, а ион платины — 76 электронов. Добавление 2 даёт атомные номера 76 и 78 снова. Попробуй сам использовать столик. В каком элементе 25 электронов в нейтральном атоме? Какой элемент дает ион с 91 электроном и зарядом +1? Первый атомный номер - 25. Во-вторых, добавьте один, чтобы получить 92. Ответом на этот вопрос являются марганц и уран.",
+    "checks": {
+      "marian": {
+        "missing": [
+          25,
+          81
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "18-ru",
+    "seed": 69018,
+    "raw": "1234",
+    "ids": [
+      33,
+      41,
+      44,
+      64,
+      105,
+      106,
+      114,
+      116
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома дубния 105 электронов. У нейтрального атома сиборгия на один электрон больше, то есть 106. Если убрать один электрон, останется столько же, сколько у дубния, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У ниобия это 41, у флеровия — 114. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион рутения имеет 42 электрона, а ион гадолиния — 62 электрона. Прибавим по два и вернёмся к номерам 44 и 64. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 33 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 115 электронов? В первом случае сразу получаем номер 33. Во втором прибавляем единицу и получаем 116. Ответы по порядку — мышьяк и ливерморий.",
+    "marian": "The neutral atom has 105 electrons. The neutral atom has cyborgs one more electron, which is 106. If you remove one electron, you'll have as much as a oak, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Niobium has 41, flerovy has 114. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion of the routine has 42 electrons and the ion of the hadolinium has 62 electrons. We add two and we go back to 44 and 64. Try to find an element in the table that has a neutral atom with 33 electrons. What's the element of an ion with a charge of +1, if it has 115 electrons? In the first case, you get the number 33 immediately. In the second, add one and get 116. The answers are arsenic and livermore.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44,
+          64,
+          105,
+          106,
+          114,
+          116
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "18-en",
+    "seed": 69018,
+    "raw": "1234",
+    "ids": [
+      33,
+      41,
+      44,
+      64,
+      105,
+      106,
+      114,
+      116
+    ],
+    "lang": "en",
+    "source": "A neutral atom of dubnium has 105 electrons. Now start with a neutral atom of seaborgium, which has 106 electrons. Remove one electron and the count matches that of dubnium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 41 for niobium and 114 for flerovium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of ruthenium has 42 electrons and the ion of gadolinium has 62 electrons. Adding two gives the atomic numbers 44 and 64 again. Try using the table yourself. Which element has 33 electrons in a neutral atom? Which element gives an ion with 115 electrons and a charge of +1? The first atomic number is simply 33. For the second, add one to get 116. The answers are arsenic and livermorium, in that order.",
+    "marian": "Нейтральный атом дубния имеет 105 электронов. Начни с нейтрального атома морского борджия, содержащего 106 электронов. Удалите один электрон, и число совпадает с количеством дубния, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 41 для ниобия и 114 для флеровия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион рутениума имеет 42 электрона, а ион гадолиния — 62 электрона. Добавление 2 даёт атомные номера 44 и 64 снова. Попробуй сам использовать столик. В каком элементе 33 электрона в нейтральном атоме? Какой элемент дает ион с 115 электронами и зарядом +1? Первый атомный номер - 33. Во-вторых, добавьте один, чтобы получить 116. Ответом на этот вопрос являются мышьяк и печени.",
+    "judge": "diffusion",
+    "id": 4,
+    "grade": "1111",
+    "note": "",
+    "retell": "Imagine a neutral seaborgium atom losing one of its 106 electrons. It now has 105, just like a neutral atom of dubnium. Since its nucleus hasn't changed, it's still seaborgium. You need the charge to tell these particles apart by their electron counts. Each element has a specific number of protons in the nucleus, listed as its atomic number in the periodic table. For a neutral atom, that's also the electron count. Niobium, for example, has 41 and flerovium has 114. To identify an ion, add its charge in elementary charge units, with the correct sign, to the number of electrons. Take a ruthenium ion with 42 electrons and a gadolinium ion with 62, each charged +2. Adding two gives the correct atomic numbers, 44 and 64. Can you identify the element whose neutral atom has 33 electrons? What if you have an ion with 115 electrons and a +1 charge? Look up 33 to find arsenic. Add one to 115 and look up 116 to find livermorium.",
+    "translated": "В нейтральном атоме дубния 105 электронов. Теперь возьмём нейтральный атом сиборгия, у которого их 106. Если убрать один электрон, останется столько же, сколько у дубния, а ядро не изменится. Вот почему важно знать заряд. Число протонов в ядре определяет, что это за элемент. Найди его порядковый номер в таблице Менделеева. У ниобия это 41, у флеровия — 114. Эти же числа показывают, сколько электронов в нейтральных атомах. Чтобы определить порядковый номер элемента по иону, к числу электронов прибавь заряд иона в единицах элементарного заряда с учётом знака. Для проверки знака возьмём два иона с зарядом +2. У иона рутения 42 электрона, у иона гадолиния — 62. Прибавив к каждому числу два, снова получим порядковые номера 44 и 64. Попробуй воспользоваться таблицей самостоятельно. У какого элемента нейтральный атом имеет 33 электрона? Какой элемент образует ион со 115 электронами и зарядом +1? В первом случае порядковый номер сразу равен 33. Во втором прибавляем единицу и получаем 116. Ответы по порядку — мышьяк и ливерморий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          44,
+          106,
+          116
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      },
+      "translated": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      },
+      "retell": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "19-ru",
+    "seed": 69019,
+    "raw": "4142",
+    "ids": [
+      19,
+      29,
+      31,
+      32,
+      56,
+      71,
+      78,
+      112
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома галлия 31 электрон. У нейтрального атома германия на один электрон больше, то есть 32. Если убрать один электрон, останется столько же, сколько у галлия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У меди это 29, у платины — 78. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион бария имеет 54 электрона, а ион лютеция — 69 электронов. Прибавим по два и вернёмся к номерам 56 и 71. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 19 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 111 электронов? В первом случае сразу получаем номер 19. Во втором прибавляем единицу и получаем 112. Ответы по порядку — калий и коперниций.",
+    "marian": "The neutral atom has 31 electrons. The neutral atom has a single electron of hermania, which is 32. If you remove one electron, you'll have as much as the hallium, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Copper's 29, platinum's 78. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Baria has 54 electrons and ion lutetia has 69 electrons. We add two and we go back to numbers 56 and 71. Try to find an element in the table that has a neutral atom with 19 electrons. What's the element of an ion with a charge of +1, if it has 111 electrons? In the first case, you get number 19 immediately. In the second, add one and get 112. The answers are potassium and copernicus.",
+    "checks": {
+      "marian": {
+        "missing": [
+          31,
+          32,
+          56,
+          71,
+          112
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "19-en",
+    "seed": 69019,
+    "raw": "4142",
+    "ids": [
+      19,
+      29,
+      31,
+      32,
+      56,
+      71,
+      78,
+      112
+    ],
+    "lang": "en",
+    "source": "A neutral atom of gallium has 31 electrons. Now start with a neutral atom of germanium, which has 32 electrons. Remove one electron and the count matches that of gallium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 29 for copper and 78 for platinum. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of barium has 54 electrons and the ion of lutetium has 69 electrons. Adding two gives the atomic numbers 56 and 71 again. Try using the table yourself. Which element has 19 electrons in a neutral atom? Which element gives an ion with 111 electrons and a charge of +1? The first atomic number is simply 19. For the second, add one to get 112. The answers are potassium and copernicium, in that order.",
+    "marian": "Нейтральный атом галлия имеет 31 электрон. Начни с нейтрального атома германского, с 32 электронов. Удалите один электрон, и число совпадает с количеством галлия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 29 для меди и 78 для платины. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион бария имеет 54 электрона, а ион лутетия — 69 электронов. Добавление 2 дает атомные номера 56 и 71 снова. Попробуй сам использовать столик. В каком элементе 19 электронов в нейтральном атоме? Какой элемент дает ион с 111 электронами и зарядом +1? Первый атомный номер - 19. Во-вторых, добавьте один, чтобы получить 112. Ответы на этот вопрос - калий и коперник, в том же порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          32,
+          71,
+          112
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "20-ru",
+    "seed": 69020,
+    "raw": "8000",
+    "ids": [
+      6,
+      14,
+      15,
+      16,
+      52,
+      59,
+      77,
+      104
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома фосфора 15 электронов. У нейтрального атома серы на один электрон больше, то есть 16. Если убрать один электрон, останется столько же, сколько у фосфора, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У кремния это 14, у иридия — 77. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион теллура имеет 50 электронов, а ион празеодима — 57 электронов. Прибавим по два и вернёмся к номерам 52 и 59. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 6 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 103 электрона? В первом случае сразу получаем номер 6. Во втором прибавляем единицу и получаем 104. Ответы по порядку — углерод и резерфордий.",
+    "marian": "The neutral phosphorous atom has 15 electrons. The neutral atom of sulphur has one more electron, which is 16. If you remove one electron, you'll have as much as phosphorus, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Silicon has 14 and iridium has 77. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Tellura has 50 electrons and Ion of the prazeodema has 57 electrons. We add two and we go back to numbers 52 and 59. Try to find an element in the table that has a neutral atom with six electrons. What's the element of ion with a charge plus one if it has 103 electrons? In the first case, you get the number six right away. In the second, add one and get 104. The answers are carbon and Reserfordium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          52,
+          59,
+          104
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "20-en",
+    "seed": 69020,
+    "raw": "8000",
+    "ids": [
+      6,
+      14,
+      15,
+      16,
+      52,
+      59,
+      77,
+      104
+    ],
+    "lang": "en",
+    "source": "A neutral atom of phosphorus has 15 electrons. Now start with a neutral atom of sulfur, which has 16 electrons. Remove one electron and the count matches that of phosphorus, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 14 for silicon and 77 for iridium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of tellurium has 50 electrons and the ion of praseodymium has 57 electrons. Adding two gives the atomic numbers 52 and 59 again. Try using the table yourself. Which element has 6 electrons in a neutral atom? Which element gives an ion with 103 electrons and a charge of +1? The first atomic number is simply 6. For the second, add one to get 104. The answers are carbon and rutherfordium, in that order.",
+    "marian": "Нейтральный атом фосфора имеет 15 электронов. Начни с нейтрального атома серы, который состоит из 16 электронов. Удалите один электрон, и число совпадает с количеством фосфора, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 14 для кремния и 77 для иридия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион теллурия имеет 50 электронов, а ион praseodymium 57 электронов. Добавление 2 даёт атомные номера 52 и 59 снова. Попробуй сам использовать столик. В каком элементе шесть электронов в нейтральном атоме? Какой элемент дает ион с 103 электронами и зарядом +1? Первый атомный номер - всего лишь 6. Во-вторых, добавьте один, чтобы получить 104. Ответом на этот вопрос являются углерод и рутерфордий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          52,
+          104
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "21-ru",
+    "seed": 69021,
+    "raw": "d18f",
+    "ids": [
+      8,
+      12,
+      37,
+      38,
+      49,
+      75,
+      92,
+      98
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома рубидия 37 электронов. У нейтрального атома стронция на один электрон больше, то есть 38. Если убрать один электрон, останется столько же, сколько у рубидия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У магния это 12, у урана — 92. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион индия имеет 47 электронов, а ион рения — 73 электрона. Прибавим по два и вернёмся к номерам 49 и 75. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 8 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 97 электронов? В первом случае сразу получаем номер 8. Во втором прибавляем единицу и получаем 98. Ответы по порядку — кислород и калифорний.",
+    "marian": "The neutral atom has a ruby of 37 electrons. The neutral atom has strontion by one electron, which is 38. If you remove one electron, you'll have as much as the ruby, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Magnesium has 12 and uranium has 92. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion India has 47 electrons and ion of irradiation has 73 electrons. We add two and we go back to numbers 49 and 75. Try to find an element in the table that has a neutral atom with eight electrons. What's the element of an ion with a charge plus one if it has 97 electrons? In the first case, you get the number 8. In the second, add one and get 98. The answers are oxygen and california.",
+    "checks": {
+      "marian": {
+        "missing": [
+          37,
+          38,
+          49,
+          75,
+          98
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "21-en",
+    "seed": 69021,
+    "raw": "d18f",
+    "ids": [
+      8,
+      12,
+      37,
+      38,
+      49,
+      75,
+      92,
+      98
+    ],
+    "lang": "en",
+    "source": "A neutral atom of rubidium has 37 electrons. Now start with a neutral atom of strontium, which has 38 electrons. Remove one electron and the count matches that of rubidium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 12 for magnesium and 92 for uranium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of indium has 47 electrons and the ion of rhenium has 73 electrons. Adding two gives the atomic numbers 49 and 75 again. Try using the table yourself. Which element has 8 electrons in a neutral atom? Which element gives an ion with 97 electrons and a charge of +1? The first atomic number is simply 8. For the second, add one to get 98. The answers are oxygen and californium, in that order.",
+    "marian": "Нейтральный атом рубидиума имеет 37 электронов. Начни с нейтрального атома стронтия, который состоит из 38 электронов. Удалите один электрон, и число совпадает с количеством рубдиума, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 12 для магния и 92 для урана. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион индей имеет 47 электронов, и ион регения — 73 электрона. Добавление 2 даёт атомные номера 49 и 75 снова. Попробуй сам использовать столик. В каком элементе восемь электронов в нейтральном атоме? Какой элемент дает ион с 97 электронами и зарядом +1? Первый атомный номер - 8. Во-вторых, добавьте одну, чтобы получить 98. Ответом на этот вопрос являются кислород и калифорний.",
+    "checks": {
+      "marian": {
+        "missing": [
+          37,
+          38,
+          49,
+          75
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "22-ru",
+    "seed": 69022,
+    "raw": "ff00",
+    "ids": [
+      5,
+      23,
+      24,
+      55,
+      62,
+      89,
+      111,
+      115
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома ванадия 23 электрона. У нейтрального атома хрома на один электрон больше, то есть 24. Если убрать один электрон, останется столько же, сколько у ванадия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У цезия это 55, у рентгения — 111. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион самария имеет 60 электронов, а ион актиния — 87 электронов. Прибавим по два и вернёмся к номерам 62 и 89. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 5 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 114 электронов? В первом случае сразу получаем номер 5. Во втором прибавляем единицу и получаем 115. Ответы по порядку — бор и московий.",
+    "marian": "The neutral atom has a vanadium of 23 electrons. The neutral atom has a chrome that's one more electron, that's 24. If you remove one electron, you'll have as much as vanadium, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Cesium is 55, X-ray is 111. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Samaritan has 60 electrons and the ion actinium has 87 electrons. We add two and we go back to numbers 62 and 89. Try to find an element in the table that has a neutral atom with five electrons. What's the element of an ion with a charge of plus one if it has 114 electrons? In the first case, you get the number 5. In the second, add one and get 115. The answers are in order: Bohr and Moscow.",
+    "checks": {
+      "marian": {
+        "missing": [
+          5,
+          24,
+          62,
+          111,
+          115
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "22-en",
+    "seed": 69022,
+    "raw": "ff00",
+    "ids": [
+      5,
+      23,
+      24,
+      55,
+      62,
+      89,
+      111,
+      115
+    ],
+    "lang": "en",
+    "source": "A neutral atom of vanadium has 23 electrons. Now start with a neutral atom of chromium, which has 24 electrons. Remove one electron and the count matches that of vanadium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 55 for caesium and 111 for roentgenium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of samarium has 60 electrons and the ion of actinium has 87 electrons. Adding two gives the atomic numbers 62 and 89 again. Try using the table yourself. Which element has 5 electrons in a neutral atom? Which element gives an ion with 114 electrons and a charge of +1? The first atomic number is simply 5. For the second, add one to get 115. The answers are boron and moscovium, in that order.",
+    "marian": "Нейтральный атом ванадия имеет 23 электрона. Начни с нейтрального атома хрома, который состоит из 24 электронов. Удалите один электрон, и число совпадает с количеством ванадия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. Это 55 для цезия и 111 для рентижа. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион самариума имеет 60 электронов, а ион актиния - 87 электронов. Добавление 2 даёт атомные номера 62 и 89 снова. Попробуй сам использовать столик. В каком элементе пять электронов в нейтральном атоме? Какой элемент дает ион со 114 электронами и зарядом +1? Первый атомный номер - всего лишь 5. Во-вторых, добавьте один, чтобы получить 115. Ответом на этот вопрос являются бор и москвий.",
+    "checks": {
+      "marian": {
+        "missing": [
+          62,
+          111,
+          115
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "23-ru",
+    "seed": 69023,
+    "raw": "fffe",
+    "ids": [
+      4,
+      11,
+      13,
+      14,
+      31,
+      53,
+      77,
+      101
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома алюминия 13 электронов. У нейтрального атома кремния на один электрон больше, то есть 14. Если убрать один электрон, останется столько же, сколько у алюминия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У натрия это 11, у иридия — 77. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион галлия имеет 29 электронов, а ион йода — 51 электрон. Прибавим по два и вернёмся к номерам 31 и 53. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 4 электрона. А какому элементу принадлежит ион с зарядом +1, если у него 100 электронов? В первом случае сразу получаем номер 4. Во втором прибавляем единицу и получаем 101. Ответы по порядку — бериллий и менделевий.",
+    "marian": "The neutral atom has 13 electrons. The neutral atom has a silicon one more electron, which is 14. If you remove one electron, you'll have as much as aluminum, but the core will not change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Sodium has 11 and iridium has 77. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion Gallia has 29 electrons and ion of iodine has 51 electrons. We add two and we go back to numbers 31 and 53. Try to find an element in the table that has a neutral atom with four electrons. What's the element of an ion with a charge of +1, if it has 100 electrons? In the first case, you get the number 4. In the second, add one and get 101. The answers are beryllium and mendelium.",
+    "checks": {
+      "marian": {
+        "missing": [
+          31,
+          101
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "23-en",
+    "seed": 69023,
+    "raw": "fffe",
+    "ids": [
+      4,
+      11,
+      13,
+      14,
+      31,
+      53,
+      77,
+      101
+    ],
+    "lang": "en",
+    "source": "A neutral atom of aluminium has 13 electrons. Now start with a neutral atom of silicon, which has 14 electrons. Remove one electron and the count matches that of aluminium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 11 for sodium and 77 for iridium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of gallium has 29 electrons and the ion of iodine has 51 electrons. Adding two gives the atomic numbers 31 and 53 again. Try using the table yourself. Which element has 4 electrons in a neutral atom? Which element gives an ion with 100 electrons and a charge of +1? The first atomic number is simply 4. For the second, add one to get 101. The answers are beryllium and mendelevium, in that order.",
+    "marian": "Нейтральный атом алюминия состоит из 13 электронов. Начни с нейтрального атома кремния, с 14 электронов. Удалите один электрон, и число совпадает с количеством алюминия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 11 для натрия и 77 для иридия. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион галлия имеет 29 электронов, и ион йода — 51 электрон. Добавление 2 даёт атомные номера 31 и 53 снова. Попробуй сам использовать столик. В каком элементе 4 электрона в нейтральном атоме? Какой элемент дает ион с 100 электронами и зарядом +1? Первый атомный номер - всего 4. Во-вторых, добавьте одну, чтобы получить 101. Ответом на этот вопрос являются бериллий и менделевий.",
+    "checks": {
+      "marian": {
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "erasure": true,
+        "correct": true,
+        "wrong": false,
+        "delete_first": true,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "24-ru",
+    "seed": 69024,
+    "raw": "ffff",
+    "ids": [
+      12,
+      16,
+      22,
+      30,
+      66,
+      83,
+      101,
+      102
+    ],
+    "lang": "ru",
+    "source": "У нейтрального атома менделевия 101 электрон. У нейтрального атома нобелия на один электрон больше, то есть 102. Если убрать один электрон, останется столько же, сколько у менделевия, но ядро не изменится. Вот почему важно знать заряд. У каждого элемента своё число протонов в ядре, то есть порядковый номер в таблице Менделеева. У серы это 16, у диспрозия — 66. Для нейтрального атома эти числа дают и количество электронов. Для иона к числу электронов надо прибавить заряд в единицах элементарного заряда с учётом знака. Проверим знак на двух ионах с зарядом +2. Ион титана имеет 20 электронов, а ион цинка — 28 электронов. Прибавим по два и вернёмся к номерам 22 и 30. Попробуй теперь найти в таблице элемент, у которого нейтральный атом имеет 12 электронов. А какому элементу принадлежит ион с зарядом +1, если у него 82 электрона? В первом случае сразу получаем номер 12. Во втором прибавляем единицу и получаем 83. Ответы по порядку — магний и висмут.",
+    "marian": "The neutral atom has 101 electrons. The neutral atom has a single electron, 102 more. If you remove one electron, you'll have as much as the mandelion, but the core won't change. That's why it's important to know the charge. Each element has a number of protons in its core, which is the order number in the Mendeleev table. Sulphur is 16 and disprosy is 66. For a neutral atom, these numbers also give us the number of electrons. For ion, add charge to the number of electrons in the unit of elemental charge, taking into account the label. Check the sign on two ions with a charge of +2. Ion titania has 20 electrons and zinc ion has 28 electrons. We add two and we go back to numbers 22 and 30. Try to find an element in the table that has a neutral atom with 12 electrons. What's the element of an ion with a charge of +1, if it has 82 electrons? In the first case, you get the number 12 immediately. In the second, add one and get 83. The answers are magnesium and hanging.",
+    "checks": {
+      "marian": {
+        "missing": [
+          22,
+          66,
+          83,
+          101,
+          102
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  },
+  {
+    "key": "24-en",
+    "seed": 69024,
+    "raw": "ffff",
+    "ids": [
+      12,
+      16,
+      22,
+      30,
+      66,
+      83,
+      101,
+      102
+    ],
+    "lang": "en",
+    "source": "A neutral atom of mendelevium has 101 electrons. Now start with a neutral atom of nobelium, which has 102 electrons. Remove one electron and the count matches that of mendelevium, yet the nucleus hasn't changed. That's why you need the charge. The number of protons in the nucleus identifies the element. Look for its atomic number in the periodic table. It's 16 for sulfur and 66 for dysprosium. These numbers also count the electrons in the neutral atoms. For an ion, add its signed charge in elementary charge units to its electron count to get the atomic number. To check the sign, take two ions of charge +2. The ion of titanium has 20 electrons and the ion of zinc has 28 electrons. Adding two gives the atomic numbers 22 and 30 again. Try using the table yourself. Which element has 12 electrons in a neutral atom? Which element gives an ion with 82 electrons and a charge of +1? The first atomic number is simply 12. For the second, add one to get 83. The answers are magnesium and bismuth, in that order.",
+    "marian": "Нейтральный атом менделевия имеет 101 электрон. Начни с нейтрального атома нобелия, который состоит из 102 электронов. Удалите один электрон, и число совпадает с количеством менделевия, но ядро не изменилось. Вот почему тебе нужен заряд. Количество протонов в ядре идентифицирует элемент. Ищите его атомный номер в периодической таблице. 16 для серы и 66 для диспрозиума. Эти числа также учитывают электроны в нейтральных атомах. Для иона добавьте подписанный заряд в элементарные зарядные блоки к его электрону, чтобы получить атомный номер. Чтобы проверить знак, возьмите два иона заряда +2. Ион титана имеет 20 электронов, а ион цинка — 28 электронов. Добавление 2 дает атомные номера 22 и 30 снова. Попробуй сам использовать столик. В каком элементе 12 электронов в нейтральном атоме? Какой элемент дает ион с 82 электронами и зарядом +1? Первый атомный номер - всего лишь 12. Во-вторых, добавьте один, чтобы получить 83. Ответы на эти вопросы - магний и бисмут, в том порядке.",
+    "checks": {
+      "marian": {
+        "missing": [
+          66,
+          83
+        ],
+        "extra": [],
+        "exact": false,
+        "erasure": false,
+        "correct": false,
+        "wrong": false,
+        "delete_first": false,
+        "delete_wrong": false
+      }
+    }
+  }
+]
