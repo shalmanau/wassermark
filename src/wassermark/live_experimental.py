@@ -98,19 +98,21 @@ class Experimental:
         return ProseWriter(self._tok, self._key, bits=bits, value=value)
 
     def detect(self, profile: str, text: str, alpha: float = .01) -> dict:
-        _check_profile(profile)
+        if profile != "s32":
+            _check_profile(profile)
         if not isinstance(text, str) or len(text) > 24_000:
             raise MarkError("Нужен текст длиной до 24 000 символов.")
         if type(alpha) not in (float, int) or not 0 < alpha < 1:
             raise MarkError("Порог должен быть больше нуля и меньше единицы.")
         result = dict(channel="experiment", profile=profile, nominal=alpha,
                       bits=0, number=None)
-        if profile == "rim":
-            c = self.rim.certify(text)
+        if profile in ("rim", "s32"):
+            reader = self.rim if profile == "rim" else self._s32
+            c = reader.certify(text)
             hit = c.clean <= alpha
             reason = "presence" if hit else "short" if c.count < MIN_WORDS else "outside"
             return dict(result, p=c.clean, count=c.count, detected=hit, reason=reason,
-                        certificate=_certificate(c, alpha), certificate_profile="rim1",
+                        certificate=_certificate(c, alpha), certificate_profile="rim1" if profile == "rim" else "S32",
                         certificate_scope="presence_only")
 
         reader = self.local if profile == "local" else self.heads

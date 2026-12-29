@@ -1,4 +1,4 @@
-"""Private, stateless HTTP demo. Only web/ and docs/ are public."""
+"""Private, stateless HTTP demo. Serves web/, docs/ and selected public study results."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from .live_ar import LiveAR, SOURCES
 from .live_mark import ListChannel, MarkError, display_lines, load_book, parse_lines
@@ -29,15 +29,13 @@ from .wordcode import example
 from .joint import JointReader
 from .prose_token import ProseToken
 from .minilm import MiniLM
+from .live_tools import Detect, Encode, LiveTools, Params, Translation
+from .live_studio import edit_example
 
 LOG = logging.getLogger('wassermark.server')
 NAMES = {'ar': 'Qwen3 0.6B', 'ar4': 'Qwen3 4B Instruct', 'fast': 'Fast-dLLM v2 1.5B'}
 AR_PATH = {name: data[2] for name, data in SOURCES.items()}
 DIFF_PATH = 'Fast_dLLM_v2_1.5B'
-
-
-class Params(BaseModel):
-    model_config = ConfigDict(extra='forbid')
 
 
 class Settings(Params):
@@ -47,11 +45,6 @@ class Settings(Params):
 
 class Manual(Settings):
     text: str = Field(min_length=1, max_length=14000)
-
-
-class Detect(Params):
-    text: str = Field(min_length=1, max_length=24000)
-    kind: Literal["auto","words","semantic"] = "auto"
 
 
 class Message(Params):
@@ -65,7 +58,19 @@ class Chat(Settings):
     as_list: bool = False
 
 
+class ExperimentalChat(Chat):
+    channel: Literal['rim', 'heads', 'local']
+    bits: Literal[0, 8, 16]
+    number: int | None = Field(default=None, ge=0, le=65535, strict=True)
+
+
 def check(params: Settings):
+    if isinstance(params, ExperimentalChat):
+        if params.as_list or (params.channel == 'rim' and params.bits):
+            raise MarkError('Проверьте выбранный режим метки.')
+        if (params.bits == 0) != (params.number is None) or (
+                params.bits and params.number >= (1 << params.bits)):
+            raise MarkError('Число не соответствует выбранной длине сообщения.')
     if params.channel == 'plain' and params.number is not None:
         raise MarkError('Без метки нельзя передать число.')
     if isinstance(params, Chat):
@@ -93,6 +98,7 @@ class Demo:
         self.key = load_book(private)
         tok = ProseToken(self.models/'Qwen3-0.6B',method='unigram',seed=0).tok
         self.prose = JointReader.load(tok,private)
+        self.tools = LiveTools(tok, private)
         self.lock = threading.Lock()
         self.encoder_lock = threading.Lock()
         self.generation = threading.Lock()
@@ -156,7 +162,14 @@ class Demo:
         current = time.perf_counter()
         if settings.channel == 'plain':
             return dict(text=text, channel='plain', ms=0)
-        if settings.channel == 'words':
+        if isinstance(settings, ExperimentalChat):
+            result = self.tools.experiment.detect(settings.channel, text)
+            if not result['detected']:
+                raise MarkError('Детектор не подтвердил экспериментальную метку в этом ответе.')
+            if (result['bits'], result['number']) != (settings.bits, settings.number):
+                raise MarkError('Детектор прочитал другие данные. Передача не подтверждена.')
+            result['text'] = text
+        elif settings.channel == 'words':
             if source=='manual':
                 output, result = self.prose.embed(text,settings.number)
             else:
@@ -175,21 +188,7 @@ class Demo:
         return result
 
     def detect(self, params):
-        current = time.perf_counter()
-        if not params.text.strip():
-            raise MarkError('Вставьте непустой текст.')
-        items = parse_lines(params.text)
-        structured = len(re.findall(r"(?m)^\s*(?:[-*•–—]|\d{1,2}[).:])\s+",params.text)) >= 5
-        # Choose a single channel from the input structure before scoring.
-        # This lets a recipient type a list without bullets or numbered labels.
-        lines = params.text.strip().splitlines()
-        structured |= 5 <= len(lines) <= 32 and all(0 < len(s.strip()) <= 500 for s in lines)
-        if params.kind == 'semantic' or (params.kind == 'auto' and structured):
-            result = self.semantic().detect(items)
-        else:
-            result = self.prose.detect(params.text)
-        result['ms'] = round((time.perf_counter() - current) * 1000, 2)
-        return result
+        return self.tools.detect(self, params)
 
     async def stream(self, data, request):
         events = queue.SimpleQueue()
@@ -219,16 +218,22 @@ class Demo:
 
                 as_list = data.as_list or data.channel == 'semantic'
                 seed = secrets.randbelow(2**30)
-                if data.channel == 'words':
-                    race = self.prose.reader(data.number,family=data.model)
+                experimental = isinstance(data, ExperimentalChat)
+                if data.channel == 'words' or experimental:
+                    if experimental:
+                        race = self.tools.experiment.writer(data.channel, data.bits, data.number)
+                        bit = None
+                    else:
+                        race = self.prose.reader(data.number, family=data.model)
+                        bit = data.number
                     if data.model=='fast':
                         text = model.generate(messages,as_list=False,seed=seed,progress=show,
                             cancelled=stop.is_set,prose=True,temperature=.5,length='detailed',
-                            race=race,number=data.number)
+                            race=race,number=bit)
                     else:
                         from .projected_race import generate_ar
                         text,_ = generate_ar(model,race,messages,seed=seed,mode='marked',
-                            bit=data.number,limit=482,progress=show,cancelled=stop.is_set,
+                            bit=bit,temperature=.75 if experimental else .9,limit=482,progress=show,cancelled=stop.is_set,
                             length='detailed',incremental=True)
                 else:
                     kwargs = {'length':'original' if as_list else 'detailed'}
@@ -246,6 +251,7 @@ class Demo:
                     output = self.mark(text, data, source=data.model)
                 except MarkError as err:
                     output = dict(text=text, channel='unconfirmed', warning=str(err))
+                output['reader'] = data.channel if data.channel != 'plain' else 'auto'
                 output.update(type='answer', seconds=round(seconds, 3), first=first,
                               total=round(time.perf_counter()-begin, 3), model=data.model)
                 events.put(output)
@@ -286,11 +292,14 @@ def app_for(service, docs, *, warm=False):
     async def no_store(request, call_next):
         if request.url.path.startswith('/api/'):
             if request.method == 'POST':
+                photo = request.url.path == '/api/ocr'
+                mime = ('image/png','image/jpeg') if photo else ('application/json',)
+                limit = 8*1024**2 if photo else 120000
                 length = request.headers.get('content-length', '0')
-                if not length.isdecimal() or len(length) > 7 or not 1 <= int(length) <= 120000:
+                if not length.isdecimal() or len(length) > 7 or not 1 <= int(length) <= limit:
                     return JSONResponse({'detail': 'Слишком большой запрос.'}, status_code=413)
                 if (request.headers.get('x-wassermark') != '1' or
-                        request.headers.get('content-type', '').partition(';')[0] != 'application/json' or
+                        request.headers.get('content-type', '').partition(';')[0] not in mime or
                         request.headers.get('sec-fetch-site') == 'cross-site'):
                     return JSONResponse({'detail': 'Разрешены только запросы приложения.'}, status_code=403)
         response = await call_next(request)
@@ -325,8 +334,52 @@ def app_for(service, docs, *, warm=False):
     def detect(data: Detect):
         return service.detect(data)
 
+    root = Path(docs).resolve().parent
+
+    @app.get('/api/studio-examples')
+    def examples():
+        source = root / 'research' / 'payload_wide' / 'example.txt'
+        return dict(order=source.read_text(encoding='utf-8'), edit=edit_example())
+
+    @app.post('/api/encode')
+    def encode(data: Encode):
+        return service.tools.encode(data)
+
+    @app.get('/api/archive')
+    def catalogue():
+        return service.tools.archive.examples()
+
+    @app.get('/api/archive/{example_id}')
+    def archive(example_id: str):
+        return service.tools.archive.load(example_id)
+
+    @app.post('/api/translate')
+    def translate(data: Translation):
+        from .live_translate import translate
+        if not service.generation.acquire(blocking=False):
+            raise MarkError('Переводчик занят. Дождитесь окончания генерации.')
+        try:
+            return dict(text=translate(service.model('fast'), data.text, data.target))
+        finally:
+            service.generation.release()
+
+    @app.post('/api/ocr')
+    async def photo(request: Request, lang: Literal['ru','en','auto'] = 'auto'):
+        from .live_paper import ocr
+        data = await request.body()
+        return dict(text=await asyncio.to_thread(ocr, data, lang))
+
+    @app.get('/api/paper/{index}')
+    def paper(index: int):
+        from .live_paper import page
+        return dict(text=page(index))
+
+    @app.get('/paper/{name}')
+    def download(name: Literal['s12r-paper', 's19-game', 's30-lesson', 'wassermark-study']):
+        return FileResponse(root / 'output' / 'pdf' / (name + '.pdf'), media_type='application/pdf')
+
     @app.post('/api/chat')
-    async def chat(data: Chat, request: Request):
+    async def chat(data: Chat | ExperimentalChat, request: Request):
         check(data)
         if data.model not in {r['id'] for r in service.available()}:
             raise MarkError('Модель недоступна на этом компьютере.')
@@ -337,7 +390,14 @@ def app_for(service, docs, *, warm=False):
                                  headers={'X-Accel-Buffering':'no'})
 
     web = Path(docs).resolve().parent / 'web'
+    @app.get('/')
+    @app.get('/index.html')
+    @app.get('/chat.html')
+    @app.get('/detector.html')
     @app.get('/chat')
+    @app.get('/encode')
+    @app.get('/how.html')
+    @app.get('/results.html')
     @app.get('/detector')
     def live_page():
         return FileResponse(web / 'index.html')
@@ -360,7 +420,8 @@ def main():
     parser.add_argument('--host', default='127.0.0.1')
     args = parser.parse_args()
     for path in (args.models, args.encoder, args.private):
-        if path.resolve().is_relative_to(args.docs.resolve()):
+        public = (args.docs.resolve(), (args.docs.resolve().parent / 'web').resolve())
+        if any(path.resolve().is_relative_to(base) for base in public):
             parser.error('Models and demo keys must be outside the public directory')
     app = app_for(Demo(args.models, args.encoder, args.private), args.docs, warm=True)
     uvicorn.run(app, host=args.host, port=args.port, access_log=False, log_level='warning')
