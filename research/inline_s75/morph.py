@@ -99,9 +99,9 @@ def render(line,tokens,tree,order,protected):
     for pos,i in enumerate(order):
         t = tokens[pos]
         word = tree[i].text
-        if not i and pos and not protected and tree[i].pos!="PROPN" and not word.isupper():
+        if not i and pos and not protected and tree[i].pos!="PROPN" and (len(word)==1 or not word.isupper()):
             word = word[:1].lower()+word[1:]
-        if not pos and i and tree[0].text[:1].isupper():
+        if not pos and i and (tree[0].text[:1].isupper() or tree[0].text.isdecimal()):
             word = word[:1].upper()+word[1:]
         out.extend((line[end:t.start()],word))
         end = t.end()
