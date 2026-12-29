@@ -1,0 +1,253 @@
+"""S23: variable-length byte payload in partial, unordered rows of three roles.
+
+The decoder sees no message length, order, original story or model identity.
+It checks visible links, not the truth of the text. Reading is a single test.
+"""
+from dataclasses import dataclass,field
+from fractions import Fraction
+from functools import lru_cache
+import math
+from operator import index
+import secrets
+
+import numpy as np
+
+from . import event_polynomial as rs
+
+Q=161
+INITIAL=((),(),("01","01"),("120","201"),("1032","1023"),("42310","12043"),
+         ("041235","342510"),("1462053","0132645"),("72143506","12560437"))
+ROBUST=((),(),("01","01"),("120","201"),("0123","0123"),("24013","13240"),
+        ("031452","540132"),("4615320","6205314"),("64752103","34702156"))
+
+
+def _int(x):
+    if isinstance(x,(bool,np.bool_)):
+        raise ValueError("Booleans are not event indices")
+    try:
+        return index(x)
+    except TypeError as e:
+        raise ValueError("Expected integer event index") from e
+
+
+@dataclass(frozen=True)
+class EventKey:
+    permutations:tuple=field(repr=False)
+
+    def __post_init__(self):
+        if len(self.permutations)!=3:
+            raise ValueError("Expected three independent permutations")
+        rows=tuple(tuple(map(_int,row)) for row in self.permutations)
+        if any(sorted(row)!=list(range(Q)) for row in rows):
+            raise ValueError("Invalid event dictionary key")
+        object.__setattr__(self,"permutations",rows)
+
+    @classmethod
+    def demo(cls,seed):
+        gen=np.random.default_rng(seed)
+        return cls(tuple(gen.permutation(Q) for _ in range(3)))
+
+    @classmethod
+    def fresh(cls):
+        gen=secrets.SystemRandom()
+        return cls(tuple(gen.sample(range(Q),Q) for _ in range(3)))
+
+
+def number(data):
+    if data is None:
+        return 0
+    if type(data) is not bytes or not 1<=len(data)<=8:
+        raise ValueError("Provide 1 to 8 bytes, or None for a watermark alone")
+    return rs.SIZES[len(data)-1]+int.from_bytes(data,"big")
+
+
+def extract_bytes(slot):
+    if slot==0:
+        return None
+    n=next(n for n in range(1,9) if slot<rs.SIZES[n])
+    return (slot-rs.SIZES[n-1]).to_bytes(n,"big")
+
+
+@lru_cache(maxsize=16)
+def intervals(n,version):
+    """First and last (exclusive) hidden indices in each evaluation position."""
+    scheme=INITIAL if version=="b" else ROBUST
+    block=[None]*(3*n)
+    for a,order in enumerate((range(n),*scheme[n])):
+        rank=list(map(int,order))
+        pos=0
+        for j in sorted(range(n),key=rank.__getitem__):
+            t=3*j+a
+            width=18 if n==8 and t<16 else rs.PRIME[n]
+            block[t]=(pos,pos+width)
+            pos+=width
+        if pos>Q:
+            raise ArithmeticError("Dictionary too short for code")
+    return tuple(block)
+
+
+def radius(n,s,version):
+    if not max(4,rs.DIM[n])<=s<=3*n:
+        return -1
+    if version=="b" or (n==2 and s==5 and version=="c"):
+        return 0
+    return (s-rs.DIM[n])//2
+
+
+def _price(n,r,s,e):
+    t=s-e
+    u,v=divmod(t,n)
+    denominator=math.perm(Q,n)**u*math.perm(Q,v)
+    return Fraction(rs.SIZES[n]*math.perm(n,r)*math.comb(s,e),denominator)
+
+
+@lru_cache(maxsize=1024)
+def plan(r,s,version="c",fixed=None):
+    """Only public shape parameters. There is no key-dependent model selection."""
+    if version not in ("a","b","c"):
+        raise ValueError("Unknown event version")
+    if version=="a":
+        if fixed not in (2,None):
+            raise ValueError("The fixed two-event profile requires two events")
+        fixed=2
+    if fixed is not None and fixed not in range(2,9):
+        raise ValueError("Choose 2 to 8 events")
+    if not 1<=r<=8 or not r<=s<=3*r:
+        return (),0.
+    options=[]
+    fee=Fraction(0)
+    for n in (range(2,9) if fixed is None else (fixed,)):
+        if r>n:
+            continue
+        e=radius(n,s,version)
+        if e>=0:
+            fee+=_price(n,r,s,e)
+            options.append((n,e))
+    return tuple(options),math.nextafter(float(fee),math.inf) if fee else 0.
+
+
+def agreement(rows,word):
+    """Maximum compatible matches over injective assignments of the observed rows."""
+    n=len(word)//3
+    reachable={0:0}
+    for row in rows:
+        gain={}
+        for t,y in row:
+            if word[t]==y:
+                b=1<<(t//3)
+                gain[b]=gain.get(b,0)+1
+        # Rows earning zero can be assigned at the end, as len(rows) <= n.
+        if not gain:
+            continue
+        next_states=reachable.copy()
+        for mask,x in reachable.items():
+            for b,w in gain.items():
+                if not mask&b:
+                    next_states[mask|b]=max(next_states.get(mask|b,0),x+w)
+        reachable=next_states
+    return max(reachable.values())
+
+
+def _check(rows):
+    observed=[]
+    for row in rows:
+        if len(row)!=3:
+            raise ValueError("Each row has exactly three roles")
+        entry=tuple(None if x is None else _int(x) for x in row)
+        if any(x is not None and not 0<=x<Q for x in entry):
+            raise ValueError("Invalid event ID")
+        if any(x is not None for x in entry):
+            observed.append(entry)
+    return tuple(observed)
+
+
+@dataclass(frozen=True)
+class EventResult:
+    detected:bool
+    bits:int
+    value:int|None
+    p:float
+    reason:str
+    observed:int
+    size:int|None=None
+    mismatches:int|None=None
+
+    @property
+    def data(self):
+        return None if self.value is None else self.value.to_bytes(self.bits//8,"big")
+
+
+class EventCode:
+    def __init__(self,key,*,version="c",fixed=None):
+        if not isinstance(key,EventKey):
+            raise ValueError("Expected EventKey")
+        self.version=version
+        self.fixed=fixed
+        plan(0,0,version,fixed)
+        self.key=key
+        self.inverse=[]
+        for row in key.permutations:
+            inv=[None]*Q
+            for i,x in enumerate(row):
+                inv[x]=i
+            self.inverse.append(tuple(inv))
+        self.watch={}
+        for n in range(2,9):
+            mapping=[[None]*Q for _ in range(3)]
+            for t,(a,b) in enumerate(intervals(n,version)):
+                for loc in range(a,b):
+                    mapping[t%3][key.permutations[t%3][loc]]=(t,loc-a)
+            self.watch[n]=tuple(map(tuple,mapping))
+
+    def encode(self,data=None,*,n=None):
+        slot=number(data)
+        fixed=2 if self.version=="a" else self.fixed
+        if n is None:
+            n=fixed if fixed is not None else max(2,len(data or b""))
+        n=_int(n)
+        if not 2<=n<=8 or fixed is not None and n!=fixed:
+            raise ValueError("Incorrect number of events")
+        poly=rs.encode(n,slot)
+        ids=[self.key.permutations[t%3][a+poly[t]]
+             for t,(a,_) in enumerate(intervals(n,self.version))]
+        return tuple(tuple(ids[t:t+3]) for t in range(0,len(ids),3))
+
+    def _read(self,observed,n,s,e):
+        positions=self.watch[n]
+        symbols=[None]*(3*n)
+        collided=set()
+        rows=[]
+        for row in observed:
+            votes=[]
+            for a,x in enumerate(row):
+                if x is None or positions[a][x] is None:
+                    continue
+                t,y=positions[a][x]
+                votes.append((t,y))
+                if symbols[t] is not None:
+                    collided.add(t)
+                symbols[t]=y
+            rows.append(votes)
+        for t in collided:
+            symbols[t]=None
+        for slot,poly in rs.recover(n,symbols):
+            d=s-agreement(rows,poly)
+            if d<=e:
+                yield slot,d
+
+    def read(self,rows,*,alpha=.001):
+        if not 0<alpha<1:
+            raise ValueError("Invalid level")
+        observed=_check(rows)
+        s=sum(x is not None for row in observed for x in row)
+        options,cost=plan(len(observed),s,self.version,self.fixed)
+        if not options or cost>alpha:
+            return EventResult(False,0,None,1.,"insufficient",s)
+        hits=[(n,slot,d) for n,e in options for slot,d in self._read(observed,n,s,e)]
+        if len(hits)!=1:
+            return EventResult(False,0,None,1.,"conflict" if hits else "outside",s)
+        n,slot,d=hits[0]
+        data=extract_bytes(slot)
+        value=None if data is None else int.from_bytes(data,"big")
+        return EventResult(True,8*len(data or b""),value,cost,
+                           "presence" if data is None else "payload",s,n,d)
