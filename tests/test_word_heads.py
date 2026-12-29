@@ -77,3 +77,16 @@ def test_certified_including_arbitrary_word_sizes(reader):
         x=base[:]
         cert=reader.certify(' '.join(x))
         assert reader.detect(' '.join(x[:2]+[token]+x[2:]))<=cert.insertion
+
+
+def test_certification_cli(reader,capsys,monkeypatch,tmp_path):
+    import json
+    from wassermark import text_cli
+    path=tmp_path/"input.txt"
+    path.write_text("Я ничего не понял и попросил объяснить этот результат снова.")
+    monkeypatch.setattr(text_cli,"vocabulary",lambda _:reader.race.tok)
+    text_cli.main(["certify","--demo-key","2751","--alpha","0.01",str(path)])
+    out=json.loads(capsys.readouterr().out)
+    c=reader.certify(path.read_text())
+    assert out["worst"]==c.worst and out["profile"]=="S32"
+    assert out["certified"]==(c.worst<=.01)

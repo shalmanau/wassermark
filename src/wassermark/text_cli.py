@@ -1,4 +1,4 @@
-"""One text-only reader, seven writing profiles. No model or network on read."""
+"""One text-only reader, eight writing profiles and a separate one-word audit. No model or network on read."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,7 @@ from .combined import CombinedKey, CombinedReader, write_order
 from .joint_reader import JointKey, FORMAT
 from .relation_reader import ThemedReader
 from .event_reader import UniversalKey, UniversalReader, FORMAT as EVENT_FORMAT
+from .daylight_reader import CautiousReader, DaylightKey, FORMAT as DAYLIGHT_FORMAT
 from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
@@ -69,10 +70,12 @@ def example(domain, lang, steps):
 
 def key_material(args):
     if args.key_file is None:
-        return UniversalKey.demo(args.demo_key)
+        return DaylightKey.demo(args.demo_key)
     if args.key_file.stat().st_mode & 0o077:
         raise PermissionError("Keep the key file private (chmod 600)")
     raw = args.key_file.read_bytes()
+    if raw.startswith(DAYLIGHT_FORMAT):
+        return DaylightKey.from_bytes(raw)
     if raw.startswith(EVENT_FORMAT):
         return UniversalKey.from_bytes(raw)
     return JointKey.from_bytes(raw) if raw.startswith(FORMAT) else CombinedKey.from_bytes(raw)
@@ -113,9 +116,14 @@ def generate(args,key,reader,tok):
         facts = entities.select(key.entities,bits,value)
         text = entities.story(facts,args.lang)
         stage = "fictional orders"
+    elif args.action == "daylight":
+        if not isinstance(key, DaylightKey):
+            raise ValueError("Daylight requires an R9 key. Keep the old file and generate a new one.")
+        text = reader.cities.write(bits,value,lang=args.lang)
+        stage = "daylight examples"
     elif args.action == "events":
         if not isinstance(key, UniversalKey):
-            raise ValueError("Events require an R8 key. Keep the old file and generate a new one.")
+            raise ValueError("Events require an R8 or newer key. Keep the old file and generate a new one.")
         raw = value.to_bytes(bits//8,"big") if bits else None
         text = reader.events.write(raw,lang=args.lang)
         stage = "linked fictional events"
@@ -165,6 +173,9 @@ def cli():
     gen = choices.add_parser("keygen",help="Create one new 0600 key outside version control")
     gen.add_argument("path",type=Path)
     read = choices.add_parser("read",help="Inspect a file or standard input")
+    audit = choices.add_parser("certify",help="Audit a P8d presence-only text for one word edit (S32)")
+    daylight = choices.add_parser("daylight",help="Illustrate seasons with four real places, up to 2 bytes")
+    daylight.add_argument("--lang",choices=("ru","en","de"),default="ru")
     ex = choices.add_parser("example",help="Create an illustrative calculation")
     story = choices.add_parser("story",help="Illustrate a spreadsheet mistake using fictional orders")
     story.add_argument("--lang",choices=("ru","en"),default="ru")
@@ -175,16 +186,16 @@ def cli():
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
-    for cmd in (read,ex,story,events,game,order,edit,chat):
+    for cmd in (read,audit,ex,story,events,daylight,game,order,edit,chat):
         key = cmd.add_mutually_exclusive_group(required=True)
         key.add_argument("--demo-key",type=int,help="Public study seed")
         key.add_argument("--key-file",type=Path)
         cmd.add_argument("--alpha",type=float,choices=(.001,.01),default=.001)
         cmd.add_argument("--tokenizer",type=Path,default=os.environ.get("WM_TOKENIZER"),
                          help="Pinned Qwen3-0.6B tokenizer.json, or set WM_TOKENIZER")
-        if cmd in (read,order,edit):
+        if cmd in (read,audit,order,edit):
             cmd.add_argument("file",nargs="?",default="-")
-        if cmd != read:
+        if cmd not in (read,audit):
             load = cmd.add_mutually_exclusive_group()
             load.add_argument("--message",help="Printable text in UTF-8")
             load.add_argument("--value",type=int,help="Omit for a watermark alone")
@@ -205,15 +216,29 @@ def main(argv=None):
     try:
         if args.action == "keygen":
             with open(args.path,"xb",opener=lambda name,flags:os.open(name,flags,0o600)) as f:
-                f.write(UniversalKey.fresh().to_bytes())
+                f.write(DaylightKey.fresh().to_bytes())
             return
         if args.tokenizer is None and args.action=="ask":
             args.tokenizer = args.models/"Qwen3-0.6B/tokenizer.json"
         key = key_material(args)
-        if args.tokenizer is None and (not isinstance(key,UniversalKey) or args.action not in ("events","read","game","story")):
+        if args.tokenizer is None and (not isinstance(key,UniversalKey) or args.action not in ("events","read","game","story","daylight")):
             raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
         tok = vocabulary(args.tokenizer) if args.tokenizer is not None else None
-        factory = (UniversalReader if isinstance(key,UniversalKey) else
+        if args.action == "certify":
+            from dataclasses import asdict
+            from .local_race import LocalRace
+            from .word_heads import HeadReader
+            text = read_text(args.file)
+            audit = HeadReader(LocalRace(tok,key.prose))
+            t = time.perf_counter()
+            cert = audit.certify(text)
+            print(json.dumps(dict(profile="S32",scope="P8d presence only",alpha=args.alpha,
+                                  detected=cert.clean<=args.alpha,certified=cert.worst<=args.alpha,
+                                  worst=cert.worst,**asdict(cert),
+                                  read_ms=round((time.perf_counter()-t)*1000,3))))
+            return
+        factory = (CautiousReader if isinstance(key,DaylightKey) else
+                   UniversalReader if isinstance(key,UniversalKey) else
                    ThemedReader if isinstance(key,JointKey) else CombinedReader)
         reader = factory(tok,key,fast_scores=True)
         if args.action == "read":
@@ -221,7 +246,9 @@ def main(argv=None):
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
-            info["reader"] = "R8" if isinstance(key,UniversalKey) else "R7c" if isinstance(key,JointKey) else "R5"
+            info["reader"] = ("R9b" if isinstance(key,DaylightKey) else
+                              "R8" if isinstance(key,UniversalKey) else
+                              "R7c" if isinstance(key,JointKey) else "R5")
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)
             print(json.dumps(info,ensure_ascii=False))
         else:

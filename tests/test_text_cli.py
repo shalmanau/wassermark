@@ -7,6 +7,7 @@ from wassermark import text_cli as cli
 from wassermark.combined import CombinedKey
 from wassermark.joint_reader import JointKey
 from wassermark.event_reader import UniversalKey
+from wassermark.daylight_reader import DaylightKey
 from wassermark.paired_examples import DOMAINS,key,read,select
 
 class Toy:
@@ -29,7 +30,7 @@ def test_keys_private_and_never_overwrite(tmp_path,capsys):
     path=tmp_path/"test.wmkey"
     cli.main(["keygen",str(path)])
     first=path.read_bytes()
-    assert first==UniversalKey.from_bytes(first).to_bytes()
+    assert first==DaylightKey.from_bytes(first).to_bytes()
     assert path.stat().st_mode & 0o077==0
     with pytest.raises(SystemExit):
         cli.main(["keygen",str(path)])
@@ -108,7 +109,7 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
     cli.main(["read",*public,str(path)])
     got=json.loads(capsys.readouterr().out)
-    assert got["detected"] and got["value"]==2026 and got["reader"]=="R8"
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R9b"
     path.write_text("Just an ordinary phrase.")
     old=tmp_path/"old.wmkey"
     old.write_bytes(CombinedKey.fresh().to_bytes())
@@ -136,3 +137,39 @@ def test_game_loses_two_sentences_and_keeps_bytes(tmp_path,capsys,monkeypatch):
         assert result.get("as_utf8")==expected
         if w==64 and expected is None:
             assert result["value"]==str(2**64-1)
+
+
+def test_daylight_accepts_an_edited_name_without_tokenizer(tmp_path,capsys,monkeypatch):
+    from wassermark import cities
+    monkeypatch.delenv("WM_TOKENIZER",raising=False)
+    key=["--demo-key","2039"]
+    file=tmp_path/"retyped.txt"
+    for lang in ("ru","de","en"):
+        for args,bits,n in [([],0,None),(["--value","0"],8,0),(["--bits","16","--value","0"],16,0),
+                            (["--message","OK"],16,20299)]:
+            cli.main(["daylight",*key,"--lang",lang,*args])
+            src=capsys.readouterr()
+            assert json.loads(src.err)["confirmed"]
+            name=next(m[0] for m in cities.TOKENS.finditer(src.out)
+                      if cities.normalize(m[0]) in cities.vocabulary()[1])
+            file.write_text(src.out.replace(name,"unknown",1).lower())
+            cli.main(["read",*key,str(file)])
+            out=json.loads(capsys.readouterr().out)
+            assert out["detected"] and out["channels"]==["daylight"] and out["reader"]=="R9b"
+            assert (out["bits"],out["value"])==(bits,n)
+
+
+def test_legacy_r8_cli(tmp_path,capsys,monkeypatch):
+    monkeypatch.delenv("WM_TOKENIZER",raising=False)
+    old=tmp_path/"old.wmkey"
+    old.write_bytes(UniversalKey.fresh().to_bytes())
+    old.chmod(0o600)
+    key=["--key-file",str(old)]
+    cli.main(["events",*key,"--message","proof"])
+    file=tmp_path/"events.txt"
+    file.write_text(capsys.readouterr().out)
+    cli.main(["read",*key,str(file)])
+    received=json.loads(capsys.readouterr().out)
+    assert received["reader"]=="R8" and received["as_utf8"]=="proof"
+    with pytest.raises(SystemExit):
+        cli.main(["daylight",*key])
