@@ -1,0 +1,5521 @@
+{
+  "passed": true,
+  "languages": {
+    "en-ru": {
+      "models": {
+        "hy": {
+          "counts": {
+            "primary": {
+              "refusal": 11,
+              "correct": 35,
+              "unavailable": 2
+            },
+            "secondary": {
+              "refusal": 7,
+              "correct": 39,
+              "unavailable": 2
+            },
+            "six": {
+              "refusal": 18,
+              "correct": 28,
+              "unavailable": 2
+            },
+            "exact": {
+              "refusal": 38,
+              "correct": 8,
+              "unavailable": 2
+            }
+          },
+          "ci": [
+            0.5815436346738113,
+            0.8472181313917835
+          ],
+          "by_bits": [
+            13,
+            11,
+            11
+          ],
+          "audit": {
+            "n": 9,
+            "quality": 4,
+            "meaning": 6,
+            "criteria": [
+              6,
+              6,
+              5
+            ],
+            "joint": 3,
+            "detected": 5,
+            "loss_on_detected": 1
+          },
+          "capped": 0,
+          "recognized": [
+            35,
+            23,
+            43,
+            38,
+            31,
+            42,
+            33
+          ]
+        },
+        "marian": {
+          "counts": {
+            "primary": {
+              "correct": 37,
+              "unavailable": 2,
+              "refusal": 9
+            },
+            "secondary": {
+              "correct": 37,
+              "unavailable": 2,
+              "refusal": 9
+            },
+            "six": {
+              "refusal": 14,
+              "correct": 32,
+              "unavailable": 2
+            },
+            "exact": {
+              "refusal": 32,
+              "correct": 14,
+              "unavailable": 2
+            }
+          },
+          "ci": [
+            0.6268797526841396,
+            0.8796698331742108
+          ],
+          "by_bits": [
+            13,
+            10,
+            14
+          ],
+          "audit": {
+            "n": 9,
+            "quality": 4,
+            "meaning": 5,
+            "criteria": [
+              5,
+              8,
+              6
+            ],
+            "joint": 3,
+            "detected": 7,
+            "loss_on_detected": 3
+          },
+          "capped": 0,
+          "recognized": [
+            36,
+            24,
+            46,
+            37,
+            37,
+            45,
+            42
+          ]
+        }
+      },
+      "comparison": {
+        "loss": 6,
+        "gain": 4,
+        "p": 0.75390625,
+        "bonferroni": 1.0
+      },
+      "checks": {
+        "coverage": true,
+        "no_wrong": true,
+        "two_bytes": true
+      }
+    },
+    "ru-en": {
+      "models": {
+        "hy": {
+          "counts": {
+            "primary": {
+              "correct": 41,
+              "unavailable": 2,
+              "refusal": 5
+            },
+            "secondary": {
+              "correct": 41,
+              "unavailable": 2,
+              "refusal": 5
+            },
+            "six": {
+              "correct": 41,
+              "unavailable": 2,
+              "refusal": 5
+            },
+            "exact": {
+              "refusal": 24,
+              "correct": 22,
+              "unavailable": 2
+            }
+          },
+          "ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "by_bits": [
+            15,
+            12,
+            14
+          ],
+          "audit": {
+            "n": 9,
+            "quality": 6,
+            "meaning": 6,
+            "criteria": [
+              7,
+              7,
+              9
+            ],
+            "joint": 6,
+            "detected": 8,
+            "loss_on_detected": 2
+          },
+          "capped": 0,
+          "recognized": [
+            39,
+            39,
+            46,
+            40,
+            43,
+            44,
+            38
+          ]
+        },
+        "marian": {
+          "counts": {
+            "primary": {
+              "correct": 41,
+              "refusal": 5,
+              "unavailable": 2
+            },
+            "secondary": {
+              "correct": 42,
+              "refusal": 4,
+              "unavailable": 2
+            },
+            "six": {
+              "correct": 36,
+              "refusal": 10,
+              "unavailable": 2
+            },
+            "exact": {
+              "refusal": 28,
+              "correct": 18,
+              "unavailable": 2
+            }
+          },
+          "ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "by_bits": [
+            14,
+            12,
+            15
+          ],
+          "audit": {
+            "n": 9,
+            "quality": 6,
+            "meaning": 6,
+            "criteria": [
+              6,
+              8,
+              8
+            ],
+            "joint": 6,
+            "detected": 7,
+            "loss_on_detected": 1
+          },
+          "capped": 0,
+          "recognized": [
+            43,
+            28,
+            44,
+            38,
+            42,
+            43,
+            42
+          ]
+        }
+      },
+      "comparison": {
+        "loss": 4,
+        "gain": 4,
+        "p": 1.0,
+        "bonferroni": 1.0
+      },
+      "checks": {
+        "coverage": true,
+        "no_wrong": true,
+        "two_bytes": true
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": 0,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "001"
+      },
+      "marian": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "011"
+      }
+    },
+    {
+      "id": 1,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "000"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "110"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "en-ru",
+      "issued": false,
+      "bits": 8,
+      "hy": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      },
+      "marian": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "110"
+      },
+      "marian": {
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "000"
+      }
+    },
+    {
+      "id": 6,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "110"
+      }
+    },
+    {
+      "id": 7,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 8,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "000"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "011"
+      }
+    },
+    {
+      "id": 9,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 10,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "010"
+      }
+    },
+    {
+      "id": 11,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 12,
+      "direction": "en-ru",
+      "issued": false,
+      "bits": 0,
+      "hy": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      },
+      "marian": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      }
+    },
+    {
+      "id": 13,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 14,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 15,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 16,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 17,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 18,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 19,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 20,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 21,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 22,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 23,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 24,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 25,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 26,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 27,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 28,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 29,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 30,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 31,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 32,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 33,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 34,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 35,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 36,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 37,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 38,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 39,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 40,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 41,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 42,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 43,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 44,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 45,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 46,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 47,
+      "direction": "en-ru",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 0,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 1,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "001"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "101"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "ru-en",
+      "issued": false,
+      "bits": 8,
+      "hy": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      },
+      "marian": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "001"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 6,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 7,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "011"
+      }
+    },
+    {
+      "id": 8,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal",
+        "grade": "111"
+      }
+    },
+    {
+      "id": 9,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "011"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal",
+        "grade": "010"
+      }
+    },
+    {
+      "id": 11,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 12,
+      "direction": "ru-en",
+      "issued": false,
+      "bits": 0,
+      "hy": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      },
+      "marian": {
+        "primary": "unavailable",
+        "secondary": "unavailable",
+        "six": "unavailable",
+        "exact": "unavailable"
+      }
+    },
+    {
+      "id": 13,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 14,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 15,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 16,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 17,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 18,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 19,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 20,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 21,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 22,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 23,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 24,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 25,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 26,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 27,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 28,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 29,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 30,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 31,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 32,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 33,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 34,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 35,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 36,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 37,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 38,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 39,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 40,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 41,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 42,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 43,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "refusal",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 44,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 45,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 0,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      }
+    },
+    {
+      "id": 46,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 8,
+      "hy": {
+        "shape": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "recognized": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    },
+    {
+      "id": 47,
+      "direction": "ru-en",
+      "issued": true,
+      "bits": 16,
+      "hy": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "refusal",
+        "secondary": "refusal",
+        "six": "refusal",
+        "exact": "refusal"
+      },
+      "marian": {
+        "shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "capped": false,
+        "primary": "correct",
+        "secondary": "correct",
+        "six": "correct",
+        "exact": "correct"
+      }
+    }
+  ]
+}
