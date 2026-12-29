@@ -13,14 +13,14 @@ from .data import GROUPS,HERE
 KEYS=(634807,634811,634817,634771,634781,634793)
 
 
-def compute(source,tokenizer,group):
+def compute(source,tokenizer,group,mode='rim3'):
     meta=json.loads((source/"data.json").read_bytes())
     path=source/(group+".json")
     assert digest(path)==meta["groups"][group]["sha"]
     rows=json.loads(path.read_bytes())
     assert len(rows)==2*meta["half"]
     tok=vocabulary(tokenizer)
-    readers=[TrackReader(TrackRace(tok,np.random.default_rng([8,seed]).bytes(32))) for seed in KEYS]
+    readers=[TrackReader(TrackRace(tok,np.random.default_rng([8,seed]).bytes(32)),mode=mode) for seed in KEYS]
     out=np.ones((len(rows),len(KEYS)),dtype=np.float64)
     for i,(_,text) in enumerate(rows):
         count,points=readers[0].rows(text)
