@@ -1,0 +1,433 @@
+{
+  "tests": {
+    "few": {
+      "total": 311328,
+      "supported": 137,
+      "levels": {
+        "100": {
+          "count": 137,
+          "rate": 0.00044005036488847777
+        },
+        "1000": {
+          "count": 137,
+          "rate": 0.00044005036488847777
+        },
+        "300": {
+          "count": 137,
+          "rate": 0.00044005036488847777
+        },
+        "3000": {
+          "count": 69,
+          "rate": 0.00022163120567375886
+        }
+      }
+    },
+    "ties": {
+      "total": 311328,
+      "supported": 5625,
+      "levels": {
+        "100": {
+          "count": 3078,
+          "rate": 0.00988667900092507
+        },
+        "1000": {
+          "count": 126,
+          "rate": 0.0004047178538390379
+        },
+        "300": {
+          "count": 1026,
+          "rate": 0.003295559666975023
+        },
+        "3000": {
+          "count": 63,
+          "rate": 0.00020235892691951895
+        }
+      }
+    },
+    "same": {
+      "total": 311328,
+      "supported": 311328,
+      "levels": {
+        "100": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "1000": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "300": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "3000": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "dense": {
+      "total": 311328,
+      "supported": 311328,
+      "levels": {
+        "100": {
+          "count": 2659,
+          "rate": 0.008540831534587316
+        },
+        "1000": {
+          "count": 280,
+          "rate": 0.0008993730085311954
+        },
+        "300": {
+          "count": 890,
+          "rate": 0.0028587213485455855
+        },
+        "3000": {
+          "count": 84,
+          "rate": 0.00026981190255935864
+        }
+      }
+    },
+    "sparse": {
+      "total": 311328,
+      "supported": 72765,
+      "levels": {
+        "100": {
+          "count": 2877,
+          "rate": 0.009241057662658033
+        },
+        "1000": {
+          "count": 263,
+          "rate": 0.0008447682187275157
+        },
+        "300": {
+          "count": 1023,
+          "rate": 0.0032859235275979034
+        },
+        "3000": {
+          "count": 75,
+          "rate": 0.00024090348442799877
+        }
+      }
+    }
+  },
+  "seeds": [
+    632021,
+    632029,
+    632041
+  ],
+  "groups": [
+    {
+      "group": "en-human",
+      "conditions": {
+        "total": 500,
+        "two": 6,
+        "eight": 0,
+        "exact_route": 0,
+        "names": 54
+      },
+      "readers": {
+        "632021": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632029": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632041": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        }
+      }
+    },
+    {
+      "group": "en-chat",
+      "conditions": {
+        "total": 500,
+        "two": 5,
+        "eight": 1,
+        "exact_route": 0,
+        "names": 47
+      },
+      "readers": {
+        "632021": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632029": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632041": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        }
+      }
+    },
+    {
+      "group": "ru-human",
+      "conditions": {
+        "total": 500,
+        "two": 6,
+        "eight": 0,
+        "exact_route": 0,
+        "names": 54
+      },
+      "readers": {
+        "632021": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 1,
+            "eight": 0
+          }
+        },
+        "632029": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632041": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        }
+      }
+    },
+    {
+      "group": "ru-chat",
+      "conditions": {
+        "total": 500,
+        "two": 5,
+        "eight": 1,
+        "exact_route": 0,
+        "names": 41
+      },
+      "readers": {
+        "632021": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632029": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 0,
+            "weighted": 0,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 2,
+            "weighted": 2,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        },
+        "632041": {
+          "0.001": {
+            "n": 500,
+            "exact": 0,
+            "any": 1,
+            "weighted": 1,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          },
+          "0.01": {
+            "n": 500,
+            "exact": 0,
+            "any": 3,
+            "weighted": 3,
+            "conflict": 0,
+            "two": 0,
+            "eight": 0
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "0.001": {
+      "n": 6000,
+      "any": 1,
+      "weighted": 1
+    },
+    "0.01": {
+      "n": 6000,
+      "any": 10,
+      "weighted": 10,
+      "two": 1
+    }
+  },
+  "alert": false,
+  "cold_ms": 1284.026038,
+  "public_ms": [
+    7.2418724999999995,
+    12.982980299999998
+  ],
+  "private_ms": [
+    0.345583,
+    0.698109
+  ],
+  "rss_kib": 228432
+}
