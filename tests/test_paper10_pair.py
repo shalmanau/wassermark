@@ -82,3 +82,42 @@ def test_single_role_cannot_be_filled_from_a_guess():
     assert pair.reduce_rows(rows[:1]+rows,"pair")==((rows[0],*rows),"unchanged")
     assert pair.reduce_rows(rows+rows,"raw")==((*rows,*rows),"unchanged")
     assert pair.reduce_rows(rows+rows,"exact")== (rows,"exact")
+
+
+def test_full_page_trial_inventory_and_paired_recount():
+    from collections import Counter,defaultdict
+    from fractions import Fraction
+    import json
+    from math import comb
+    from pathlib import Path
+    root=Path(__file__).parents[1]/"research"/"paper10"
+    raw=json.loads((root/"whole.json").read_bytes())
+    scored=json.loads((root/"whole_scores.json").read_bytes())
+    assert len(raw)==168
+    assert len(scored["rows"])==252
+    options={"positive":(1,2),"negative":(1,2),"partial":(2,),
+             "negative_partial":(2,),"conflict":(2,)}
+    assert {(r["i"],r["case"],r["page"],r["dpi"]) for r in raw}=={
+        (i,case,p,d) for i in range(12) for case,pages in options.items()
+        for p in pages for d in (150,300)}
+    counts=defaultdict(set)
+    totals=defaultdict(lambda:{mode:Counter() for mode in pair.MODES})
+    for row in scored["rows"]:
+        tag=row["condition"]
+        counts[tag].add(row["i"])
+        for mode in pair.MODES:
+            result=row[mode]
+            totals[tag][mode][result["status"]]+=1
+            if result.get("transform")=="conflict":
+                assert result["p"]==1. and not result["detected"]
+            if result.get("detected"):
+                assert result["p"]<=.001
+    assert totals==scored["summary"]
+    assert all(v==set(range(12)) for v in counts.values())
+    for dpi in ("150","300"):
+        rows=[r for r in scored["rows"] if r["condition"]=="partial_2_"+dpi]
+        wins=sum(r["pair"]["status"]=="correct" and r["exact"]["status"]!="correct" for r in rows)
+        losses=sum(r["pair"]["status"]!="correct" and r["exact"]["status"]=="correct" for r in rows)
+        n=wins+losses
+        tail=Fraction(sum(comb(n,k) for k in range(min(wins,losses)+1)),2**n)
+        assert abs(float(min(1,tail*4))-scored["paired"][dpi]["adjusted_p"])<1.e-12
