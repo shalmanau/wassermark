@@ -30,7 +30,7 @@
 <div class="modes" id="modes">
 <label><input type="radio" name="channel" value="words" checked><span>Текст</span></label>
 <label id="order-mode"><input type="radio" name="channel" value="semantic"><span>Список</span></label>
-<label><input type="radio" name="channel" value="events"><span>64 бита</span></label>
+<label><input type="radio" name="channel" value="events"><span>До 64 бит</span></label>
 <label><input type="radio" name="channel" value="plain"><span>Без метки</span></label>
 </div>
 <p class="small" id="mode-note"></p>
@@ -81,7 +81,7 @@
 <div class="mobile-modes" role="group" aria-label="Режим ответа">
 <button type="button" data-mode="words">Текст</button>
 <button type="button" data-mode="semantic">Список</button>
-<button type="button" data-mode="events">64 бита</button>
+<button type="button" data-mode="events">До 64 бит</button>
 <button type="button" data-mode="plain">Без метки</button>
 </div>
 <div class="mobile-modes mobile-payload" role="group" aria-label="Водяной знак">
@@ -110,7 +110,7 @@
 <div id="chat-alert" role="alert" hidden></div>
 <form id="event-form" class="composer" hidden autocomplete="off">
 <div class="inline-pair">
-<select id="event-profile" aria-label="Вид задания"><option value="events">Заказы</option><option value="panel">Панно</option><option value="trail">Маршрут</option></select>
+<select id="event-profile" aria-label="Вид задания"><option value="events">Заказы</option><option value="panel">Панно</option><option value="trail">Маршрут</option><option value="geography">География · 16 бит</option><option value="chemistry">Химия · 16 бит</option></select>
 <select id="event-format" aria-label="Формат данных"><option value="utf8">Текст</option><option value="decimal">Число</option><option value="hex">HEX</option><option value="binary">Биты</option></select>
 <select id="event-lang" aria-label="Язык сюжета"><option value="ru">Русский</option><option value="en">English</option></select>
 </div>
@@ -142,6 +142,8 @@
 <option value="concert">Игра «Концерт» · EN</option>
 </optgroup>
 <optgroup label="До 16 бит">
+<option value="geography">География · города и страны</option>
+<option value="chemistry">Химия · атомы и ионы</option>
 <option value="order">Список · переставить независимые пункты</option>
 <option value="grammar">Упражнение по грамматике</option>
 <option value="story">Таблица заказов</option>
@@ -186,7 +188,7 @@
 <option value="auto">Авто · локальный ключ</option>
 <optgroup label="Чат"><option value="words">Текст · обычная метка и 1 бит</option><option value="semantic">Список · 4 бита</option>
 <option value="rim">Одна правка · S36</option><option value="s32">Проверка присутствия · S32</option><option value="heads">Начала слов · 8/16 бит</option><option value="local">Фрагменты · 8/16 бит</option></optgroup>
-<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="index">Слова из текста</option><option value="prose_known">Чтение без проверки метки</option><option value="tiles">Панно и маршрут · до 64 бит</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
+<optgroup label="Скрыть данные"><option value="prose">Свой текст · формулировки</option><option value="index">Слова из текста</option><option value="prose_known">Чтение без проверки метки</option><option value="lesson">География и химия · до 16 бит</option><option value="tiles">Панно и маршрут · до 64 бит</option><option value="events">Вымышленные заказы · до 64 бит</option><option value="studio">Все задания · локальный ключ</option><option value="demo">Все задания · ключ 2039</option></optgroup>
 <optgroup label="Опыты"><option value="archive">Архив · только метка</option><option value="payloads">Архив · 8 и 16 бит</option><option value="paper">Печатное задание · ключ 2039</option></optgroup>
 </select>
 <select id="threshold" aria-label="Порог проверки" title="Порог проверки"><option value="0.01">1%</option><option value="0.001">0,1%</option></select>

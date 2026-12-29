@@ -16,10 +16,16 @@
 <p>На четырёх других источниках с 16 384 текстами и 128 новыми ключами группировка частых пар не дала ожидаемого снижения разброса. На новостях CNN/DailyMail он даже вырос на 6,6%. <a href="https://github.com/shalmanau/wassermark/blob/main/research/transfer_s66/RESULTS.md">Как проверяли перенос</a></p>
 <div class="routes"><a href="https://github.com/shalmanau/wassermark/blob/main/research/conditional_pivot_s62/beta/RESULTS.md">Проверка на двух языках</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/word_pivots/THEORY.md">Как проверяется устойчивость</a></div>
 </section>
+<section class="panel" id="lesson">
+<h2>Сколько названий сохраняется при переводе?</h2>
+<p>В заданиях по географии сообщение занимает до 16 бит. Передаётся набором стран и столиц. Из 48 машинных переводов 29 сохранили все названия. Ещё в 15 случаях помогло исправление одного пропуска. Итого 44 верных сообщения, четыре отказа и ни одного чужого номера.</p>
+<p>В химии детектор прочитал 13 из 48 переводов. Переводчик часто искажал названия элементов. Проверяли одни и те же два задания с разными примерами. Эти числа не относятся к другим школьным темам.</p>
+<div class="routes"><a href="/detector?example=geography">Прочитать «hu» с пропуском</a><a href="/how.html#lesson">Как это устроено</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/examples_s69/CONFIRM.md">География</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/examples_s69/README.md">Химия</a></div>
+</section>
 <section class="panel" id="evidence"><h2>Можно ли сохранить метку после перевода?</h2>
 <p>Для рассказа о математике Кэтрин Джонсон оставили два главных факта и выбирали шесть дополнительных из сорока. Набор этих подробностей передаёт метку или число от 0 до 15. Порядок предложений не важен.</p>
-<p>В 289 вариантах одной биографии детектор прочитал все сообщения после перевода на русский и на немецкий. Мы переводили готовые фразы по отдельности. Теперь проверяем, что сохранится, если модель напишет весь рассказ своими словами.</p>
-<div class="routes"><a href="https://github.com/shalmanau/wassermark/blob/main/research/evidence_s72/A_RESULTS.md">Что именно проверено</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/evidence_s72/johnson.json">Исходные факты</a></div>
+<p>В 289 вариантах одной биографии детектор прочитал все сообщения после перевода на русский и на немецкий. Мы переводили готовые фразы по отдельности. При свободной генерации строгий детектор отклонил все 12 ответов малых моделей. Ни один ответ не прошёл полную проверку фактов. Ищем способ сохранять подробности без выдумок.</p>
+<div class="routes"><a href="https://github.com/shalmanau/wassermark/blob/main/research/evidence_s72/A_RESULTS.md">Готовые фразы</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/evidence_s72/B_RESULTS.md">Свободные ответы</a><a href="https://github.com/shalmanau/wassermark/blob/main/research/evidence_s72/johnson.json">Исходные факты</a></div>
 </section>
 <section class="panel" id="models"><h2>Как справка влияет на качество ответа?</h2>
 <p>Проверили 64 ответа на четыре вопроса о космосе. Справка помогла Qwen2.5 7B пройти проверку качества в четырёх ответах с меткой из четырёх. Только в одном из этих ответов хватало сигнала для обнаружения после любой одной правки слова. У Fast-dLLM 7B во всех четырёх были замечания к языку.</p>

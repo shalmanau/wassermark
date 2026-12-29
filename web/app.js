@@ -180,6 +180,7 @@ function update(){
   $('only-tip').hidden=data;
   $('word-fields').hidden=type!=='words'||!data;
   $('code-fields').hidden=type!=='semantic'||!data;
+  const lesson=['geography','chemistry'].includes($('event-profile').value);
   const events=type==='events',width=$('width').value, many=width!=='1';
   $('model-group').hidden=events;
   $('presence-fields').hidden=type!=='words'||data;
@@ -191,18 +192,18 @@ function update(){
   $('event-value').hidden=$('event-format').hidden=!data;
   $('event-submit').textContent=data?'Скрыть данные':'Поставить метку';
   if(events&&typeof refreshEvent==='function')refreshEvent();
-  $('welcome-title').textContent=events?(data?'Скрыть до 64 бит':'Только метка'):'Спросите у модели';
-  $('welcome-tip').textContent=events?(data?'Введите до четырёх русских или восьми латинских букв.':'Составим учебный сюжет без скрытого сообщения.'):
+  $('welcome-title').textContent=events?(data?(lesson?'Скрыть до 16 бит':'Скрыть до 64 бит'):'Только метка'):'Спросите у модели';
+  $('welcome-tip').textContent=events?(data?(lesson?'Введите две латинские буквы, одну русскую или число до 65 535.':'Введите до четырёх русских или восьми латинских букв.'):'Составим учебное задание без скрытого сообщения.'):
     type==='plain'?'Обычный ответ без водяного знака.':
     data?(type==='words'?(many?'Пробуем передать '+width+' бит в связном ответе.':'Передайте один бит через выбор слов.'):'Передайте число от 0 до 15 в порядке идей.'):
       (type==='words'?'Метка в обычном ответе без скрытого сообщения.':'Метка в порядке независимых идей без скрытого сообщения.');
   $('manual').hidden=events;
   $('manual').disabled=type==='plain'||!!running;
   $('manual').textContent='Пометить свой текст';
-  if(!running)$('chat-tip').textContent=events?'Вымышленный сюжет создаёт алгоритм. Доступ к детектору позволяет прочитать сообщение.':'Модели могут ошибаться. Не вводите личные данные.';
+  if(!running)$('chat-tip').textContent=events?'Задание составляет алгоритм по шаблону. Сообщение доступно каждому с этим детектором.':'Модели могут ошибаться. Не вводите личные данные.';
   $('bits').textContent=$('code').value===''?'····':binary($('code').value);
   $('mode-note').textContent={
-    events:'Выберите заказы, панно или маршрут. Сообщение записано в деталях задания.',
+    events:lesson?'До 16 бит в выборе учебных примеров.':'До 64 бит в заказах, панно или маршруте. В химии и географии до 16 бит.',
     words:'Модель пишет связный ответ. Короткого текста может не хватить для обнаружения метки.',
     semantic:'Модель предложит независимые идеи. Метку несёт их порядок.',
     plain:'Ответ модели без изменений. Используйте его как контроль.'
@@ -220,7 +221,7 @@ function update(){
 $('payload-mode').onchange=$('code').onchange=$('bit').onchange=$('reader').onchange=$('presence-method').onchange=update;
 $('word-number').oninput=update;
 $('width').onchange=()=>{
-  if($('width').value==='64'){$('width').value='1';setMode('events');drawer(false);$('event-value').focus();return;}
+  if($('width').value==='64'){$('width').value='1';$('event-profile').value='events';$('event-profile').onchange();setMode('events');drawer(false);$('event-value').focus();return;}
   update();
 };
 $('modes').onchange=()=>{if(mode()==='events')setPayload('data');else update();};
@@ -267,7 +268,7 @@ function grow(){
 $('question').oninput=grow;
 all('.starters button').forEach(b=>b.onclick=()=>{
   if(b.dataset.kind==='events'){
-    setMode('events');$('event-format').value='utf8';$('event-value').value='парк';refreshEvent();$('event-value').select();return;
+    $('event-profile').value='events';$('event-profile').onchange();setMode('events');$('event-format').value='utf8';$('event-value').value='парк';refreshEvent();$('event-value').select();return;
   }
   if(b.dataset.kind==='semantic'){setMode('semantic');setPayload('data');}else if(mode()==='semantic')setMode('words');$('question').value=b.dataset.start;grow();$('question').focus();
 });
@@ -297,7 +298,7 @@ function finishRow(msg,out){
   let label='Без метки';
   if(['words','tokens'].includes(out.channel))label=out.number===null?'Метка обнаружена · без данных':'Детектор прочитал '+out.number+' по выбору слов';
   if(out.channel==='semantic')label='Порядок '+out.count+' пунктов'+(out.number===null?' · только метка':' · код '+out.number);
-  if(['events','experiment','studio','tiles'].includes(out.channel))
+  if(['events','experiment','studio','tiles','lesson'].includes(out.channel))
     label=out.bits?'Детектор прочитал '+out.bits+' бит · '+(out.utf8??out.decimal??out.number):'Метка обнаружена · без данных';
   const a=el('div','status-line '+(out.warning?'warn':out.channel==='plain'?'':'good'));
   a.append(icon(out.warning?'warn':out.channel==='plain'?'message':'check',16),out.warning?out.warning:label);
@@ -314,6 +315,7 @@ function finishRow(msg,out){
     acts.append(link);
   }
   if(out.channel==='tiles')acts.append(tryDrawingEdit(out));
+  if(out.channel==='lesson'&&out.change)acts.append(tryOmission(out));
   msg.row.append(acts);scrollFeed();
 }
 let recodeSource='';
@@ -490,7 +492,7 @@ function result(out){
       metric('HEX',out.hex.toUpperCase());
       explain('Формат должен быть известен заранее. Случайный текст тоже может дать значение.');
     }else explain('Для этого формата не удалось извлечь данные.');
-  }else if(['studio','events','experiment','prose','index','tiles'].includes(out.channel)){
+  }else if(['studio','events','experiment','prose','index','tiles','lesson'].includes(out.channel)){
     extendedResult(out,body,payload,metric,explain);
   }else if(out.channel==='words'||out.channel==='tokens'){
     if(out.detected){

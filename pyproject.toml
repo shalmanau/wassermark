@@ -32,6 +32,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 wassermark = ["qwen25.json", "zarya.json", "entities.json", "event_extra.json", "cities.json",
               "geo_coordinates.json", "grammar_example.json"]
+"wassermark.examples16" = ["names.csv", "countries.csv"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

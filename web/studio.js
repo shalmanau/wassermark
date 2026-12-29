@@ -1,6 +1,8 @@
 'use strict';
 // A 64-bit integer is always a string on the wire, including in detector output.
 const definitions={
+  geography:'Задание о том, как написать адрес на открытке. Сообщение определяет, какие страны и столицы встретятся в примерах. Порядок названий не важен.',
+  chemistry:'Объяснение на примерах, почему числа электронов недостаточно для определения элемента. Сообщение задаёт набор элементов. Порядок названий не важен.',
   index:'Оставим абзац без изменений и добавим видимую строку «Слова из текста». Данные будут только в ней. До двух байтов, двух строчных русских или трёх строчных латинских букв.',
   prose:'Подберём другие формулировки в русском тексте. Предложения останутся на своих местах. Проверьте смысл перед отправкой.',
   panel:'В задании о панно сообщение задаёт число, цвет и форму фигур на 16 плитках. Можно заменить одно слово или удалить два.',
@@ -48,13 +50,16 @@ function changeFormat(prefix,max){
   }
   meter(prefix,max,format);
 }
-function refreshEvent(){meter('event',64,hasData()?$('event-format').value:'only');}
+const eventCapacity=()=>wideProfiles.includes($('event-profile').value)?64:16;
+function refreshEvent(){meter('event',eventCapacity(),hasData()?$('event-format').value:'only');}
 $('event-profile').onchange=()=>{
   const story=$('event-profile');
   $('event-help').textContent=definitions[story.value];
   $('current-mode').textContent=story.selectedOptions[0].textContent;
+  changeFormat('event',eventCapacity());
+  update();
 };
-$('event-format').onchange=()=>changeFormat('event',64);
+$('event-format').onchange=()=>changeFormat('event',eventCapacity());
 $('event-value').oninput=refreshEvent;
 $('event-form').onsubmit=async e=>{
   e.preventDefault();message('chat-alert');
@@ -285,6 +290,7 @@ async function buildStudio(override){
       }),
       button('Копировать','copy','copy',()=>copyText(out.text)));
     if(out.channel==='tiles')actions.append(tryDrawingEdit(out));
+    if(out.channel==='lesson'&&out.change)actions.append(tryOmission(out));
     $('output').replaceChildren(el('div','small',label+' · '+(spec.demo?'ключ 2039':'локальный ключ')),ok,actions,
       el('div','output-text',out.text));
     if(out.channel==='tiles'){
@@ -292,6 +298,11 @@ async function buildStudio(override){
       diagram.append(el('summary','',out.profile==='trail'?'Показать маршрут':'Показать панно'));
       showDrawing(out,diagram);
       $('output').insertBefore(diagram,$('output').querySelector('.output-text'));
+    }
+    if(out.channel==='lesson'){
+      const hint=el('p','small','Детектор узнаёт названия. Можно потерять одно из них и всё ещё прочитать сообщение. ');
+      const link=el('a','link','Как это работает');link.href='/how.html#lesson';
+      hint.append(link);$('output').append(hint);
     }
     if(out.channel==='index')$('output').append(el('p','small','Метка относится к добавленной строке. Если её удалить или заменить одно из выбранных слов, данные могут потеряться.'));
     if(out.known)$('output').append(el('p','small','Без проверки наличия метки. Для чтения укажите «'+agreedLabel(out.kind)+'».'));
@@ -305,7 +316,18 @@ async function buildStudio(override){
 };
 
 
-const ruleNames={panel:'Панно из фигур',trail:'Маршрут по клеткам',tiles:'Панно и маршрут',index:'Слова из текста',examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
+function tryOmission(out){
+  return button('Проверить без «'+out.change.before+'»',null,'chip drawing-edit',
+    ()=>inspect(out.change.text,out.reader));
+}
+async function loadLesson(profile){
+  try{
+    const out=await request('encode',{profile,lang:'ru',format:'utf8',value:'hu'});
+    inspect(out.change?.text||out.text,'auto');
+  }catch(err){message('det-alert',human(err));}
+}
+
+const ruleNames={geography:'Города и страны',chemistry:'Атомы и ионы',lesson:'География и химия',panel:'Панно из фигур',trail:'Маршрут по клеткам',tiles:'Панно и маршрут',index:'Слова из текста',examples:'Расчётная задача',entities:'Таблица заказов',grammar:'Грамматика',
   game:'Игра с животными',daylight:'Световой день',events:'Вымышленные заказы',order:'Порядок строк',
   editorial:'Выбор фраз',prose:'Свой текст',rim:'Границы слов · S36',s32:'Присутствие · S32',heads:'Начала слов · S38',local:'Фрагменты · P8d'};
 function extendedResult(out,body,payload,metric,explain){
@@ -333,11 +355,19 @@ function extendedResult(out,body,payload,metric,explain){
     explain('Исправляется одна ошибка в каждой из трёх последовательностей. Перевод может изменить сразу несколько значений.');
     if(out.demo)explain('Здесь выбран публичный ключ 2039. Он нужен для демонстрации.');
   }
+  if(out.channel==='lesson'&&out.detected){
+    if(out.missing)metric('Не хватало названия',out.missing.ru+' · '+out.missing.en);
+    if(out.extra)metric('Лишнее название',out.extra.ru+' · '+out.extra.en);
+    explain(out.missing||out.extra?'Сообщение восстановлено по остальным названиям. Детектор не знает, в каком месте изменился текст.':
+      'Сообщение записано в наборе названий. Их порядок и оформление не влияют на чтение.');
+    explain('Метка не подтверждает правильность ответа.');
+    if(out.demo)explain('Использован публичный ключ 2039 для примера.');
+  }
   if(out.channel==='events')metric('Записей',out.count);
   if(out.channel==='experiment')metric('Слов',out.count);
   const rules=out.rules?.map(k=>ruleNames[k]||k).join(', ');
   metric('Способ',rules||ruleNames[out.profile||out.channel]||'Учебные задания');
-  if(out.channel==='tiles'&&out.detected){
+  if(['lesson','tiles'].includes(out.channel)&&out.detected){
     if(!out.demo)metric('Оценка при случайном ключе',num(Math.ceil(out.p*1e7)/1e7,7));
   }else if(out.p!=null)metric('p-оценка',displayNumber(out.p));
   if(out.nominal)metric('Порог',displayNumber(out.nominal));
@@ -387,6 +417,7 @@ function readerSettings(kind){
   archiveLoad++;
   const notes={
     auto:'Авто делит общий порог 1% между проверками. Если знаете способ записи, выберите его заранее.',
+    lesson:'Распознаём страны и столицы или химические элементы. Исправляется потеря одного названия. Порог 0,1%.',
     tiles:'Проверяем 16 наборов признаков. Важен порядок, язык и оформление могут меняться. Порог 0,1%.',
     events:'Заказы и связи между ними. Фиксированный порог 0,1%.',
     index:'Данные несёт отдельная строка «Слова из текста» в конце абзаца.',
@@ -402,8 +433,8 @@ function readerSettings(kind){
   $('archive-options').hidden=!['archive','payloads'].includes(kind);$('paper-options').hidden=kind!=='paper';
   $('agreed').hidden=kind!=='prose_known';
   $('threshold').hidden=kind==='prose_known';
-  $('threshold').value=['paper','studio','events','tiles','demo','prose','index'].includes(kind)?'0.001':'0.01';
-  $('threshold').disabled=['auto','events','tiles','prose','index','prose_known'].includes(kind);
+  $('threshold').value=['paper','studio','events','tiles','lesson','demo','prose','index'].includes(kind)?'0.001':'0.01';
+  $('threshold').disabled=['auto','events','tiles','lesson','prose','index','prose_known'].includes(kind);
 }
 function inspectionRequest(text){
   const kind=$('check-kind').value, q={text,kind};
@@ -535,7 +566,7 @@ $('data-value').dataset.format='utf8';
 selectProfile(params.get('profile')||'prose');changeFormat('event',64);
 if(location.pathname==='/chat'&&params.get('study')==='events')setMode('events');
 if(location.pathname==='/detector'){
-  const load={list:()=>loadExample(true),64:load64,panel:loadTileExample,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};
+  const load={list:()=>loadExample(true),64:load64,geography:()=>loadLesson('geography'),chemistry:()=>loadLesson('chemistry'),panel:loadTileExample,archive:openArchive,paper:openPaper,numbers:()=>openArchive("payloads")};
   if(Object.hasOwn(load,params.get('example')))load[params.get('example')]();
 }
 

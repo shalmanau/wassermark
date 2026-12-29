@@ -16,6 +16,7 @@ from .live_mark import MarkError, parse_lines
 from .live_prose import Paragraph
 from .live_studio import Studio
 from . import live_tiles
+from .live_examples import Lessons, Examples
 from .wordcode import words
 from .word_index import suffix, PRICE as INDEX_PRICE
 from .robust_words import ALPHA as EDIT_ALPHA
@@ -26,7 +27,7 @@ class Params(BaseModel):
 
 
 class Encode(Params):
-    profile: Literal['prose', 'index', 'prose_known', 'panel', 'trail', 'events', 'train', 'pump', 'heater', 'grammar', 'story',
+    profile: Literal['prose', 'index', 'prose_known', 'chemistry', 'geography', 'panel', 'trail', 'events', 'train', 'pump', 'heater', 'grammar', 'story',
                      'daylight', 'edit', 'order', 'picnic', 'concert']
     format: Literal['only', 'decimal', 'hex', 'binary', 'utf8']
     value: str = Field(default='', max_length=128)
@@ -37,7 +38,7 @@ class Encode(Params):
 
 class Detect(Params):
     text: str = Field(min_length=1, max_length=24000)
-    kind: Literal['auto', 'prose', 'prose_known', 'index', 'words', 'semantic', 'events', 'tiles', 'studio', 'demo', 'archive', 'payloads',
+    kind: Literal['auto', 'prose', 'prose_known', 'index', 'words', 'semantic', 'events', 'tiles', 'lesson', 'studio', 'demo', 'archive', 'payloads',
                   'paper', 'rim', 's32', 'local', 'heads'] = 'auto'
     example: str = Field(default='', max_length=64)
     alpha: Literal[.01, .001] | None = None
@@ -68,6 +69,7 @@ class LiveTools:
         self.events = EventChannel(private)
         self.paragraph = Paragraph(self.events.key.prose)
         self.drawings = live_tiles.Drawings(self.events.key.prose)
+        self.lessons = Lessons(self.events.key.prose)
         self.studio = Studio(tok, self.events.key)
         self.public = Studio(tok, ExerciseKey.demo(2039), demo=True)
         self.experiment = Experimental(tok, self.events.key.prose)
@@ -81,6 +83,8 @@ class LiveTools:
                 raise MarkError('Для своего текста используется локальный ключ.')
             result = self.paragraph.encode(request.source, request.format, request.value,
                                            profile=request.profile)
+        elif request.profile in ('chemistry', 'geography'):
+            result = self.lessons.create(request)
         elif request.profile in ('panel', 'trail'):
             result = self.drawings.create(request)
         elif request.profile == 'events' and not request.demo:
@@ -120,6 +124,16 @@ class LiveTools:
             plan = live_tiles.extract(text)
             if plan is not None and plan.price:
                 return self.drawings.detect(text, demo=kind == 'demo', plan=plan)
+        # Test eligibility of both school subjects before opening either book.
+        if kind == 'lesson' or (kind in ('studio', 'demo') and Examples.matches(text)):
+            return self.lessons.detect(text, demo=kind == 'demo')
+        if kind == 'auto' and Examples.matches(text):
+            # A story about cities may also be a normal paragraph. Preserve
+            # its original readers, reserving the lesson budget even on a miss.
+            budget -= .001
+            lesson = self.lessons.detect(text)
+            if lesson['detected']:
+                return lesson
         if kind == 'prose':
             return self.paragraph.detect(text)
         if kind == 'prose_known':
