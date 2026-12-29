@@ -11,7 +11,7 @@ import time
 
 from .combined import CombinedKey, CombinedReader, write_order
 from .joint_reader import JointKey, FORMAT
-from .relation_reader import RoutedReader
+from .relation_reader import ThemedReader
 from . import entities
 from .paired_examples import DOMAINS, select
 from .prose_generate import answer, load_model, ProseWriter, vocabulary
@@ -113,7 +113,7 @@ def generate(args,key,reader,tok):
         if not isinstance(key, JointKey):
             raise ValueError("This legacy key predates games. Generate a new key in a different file.")
         raw = value.to_bytes(bits//8,"big") if bits else None
-        text = reader.game.encode(raw,animals=8 if bits<=32 else 10)
+        text = reader.game.encode(raw,animals=8 if bits<=32 else 10,theme=args.theme)
         stage = "picture game"
     elif args.action == "order":
         rows = [s for s in read_text(args.file).splitlines() if s.strip()]
@@ -159,6 +159,7 @@ def cli():
     story = choices.add_parser("story",help="Illustrate a spreadsheet mistake using fictional orders")
     story.add_argument("--lang",choices=("ru","en"),default="ru")
     game = choices.add_parser("game",help="Create a picture game in English with up to 8 bytes")
+    game.add_argument("--theme",choices=("concert","picnic"),default="concert")
     order = choices.add_parser("order",help="Arrange 10 to 24 unnumbered independent items")
     edit = choices.add_parser("edit",help="Select approved phrases in a prepared JSON document")
     chat = choices.add_parser("ask",help="Obtain a single response from a local model")
@@ -200,14 +201,14 @@ def main(argv=None):
             raise ValueError("Use --tokenizer or set WM_TOKENIZER to the Qwen3 vocabulary path")
         tok = vocabulary(args.tokenizer)
         key = key_material(args)
-        factory = RoutedReader if isinstance(key, JointKey) else CombinedReader
+        factory = ThemedReader if isinstance(key, JointKey) else CombinedReader
         reader = factory(tok,key,fast_scores=True)
         if args.action == "read":
             text = read_text(args.file)
             t = time.perf_counter()
             result = reader.detect(text,alpha=args.alpha)
             info = report(result)
-            info["reader"] = "R7b" if isinstance(key,JointKey) else "R5"
+            info["reader"] = "R7c" if isinstance(key,JointKey) else "R5"
             info["read_ms"] = round((time.perf_counter()-t)*1000,3)
             print(json.dumps(info,ensure_ascii=False))
         else:

@@ -56,3 +56,21 @@ def test_public_routing_suppresses_spurious_prose_on_both_outcomes(monkeypatch):
                 z=scores.decide(a)
                 assert z.detected==label
                 assert z.channels==(('game',) if label else ())
+
+
+def test_r7c_auto_theme_and_unrelated_text():
+    from wassermark.relation_reader import ThemedReader
+    key=JointKey.demo(632951)
+    r=ThemedReader(Toy(),key)
+    for theme in ("concert","picnic"):
+        for n in (8,10):
+            for msg in (None,b'code'):
+                text=r.game.encode(msg,animals=n,theme=theme)
+                for a in (.001,.01):
+                    got=r.detect(text,alpha=a)
+                    assert got.detected and got.channels==("game",)
+                    assert got.bits==8*len(msg or b"")
+                    assert got.value==(int.from_bytes(msg,"big") if msg else None)
+                    assert got.p<=.001
+    for s in ("", "A note from the library.", "A bird wears a red scarf."):
+        assert r.detect(s)==JointReader(Toy(),key).detect(s)

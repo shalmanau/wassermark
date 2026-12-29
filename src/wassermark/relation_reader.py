@@ -66,3 +66,27 @@ class RoutedReader(RelationReader):
                 raise ArithmeticError("Game result exceeds preassigned budget")
             found=(Hit("game",hit.bits,hit.value,hit.p),)
         return JointScores(costs,found,Hit("prose",0,None,1.))
+
+
+class ThemedReader(JointReader):
+    """R7c. Preselect a single theme and permitted search depth in plain text."""
+
+    def __init__(self,tokenizer,key,*,fast_scores=True):
+        from .relation_picnic import JointGame
+        super().__init__(tokenizer,key,fast_scores=fast_scores)
+        self.game=JointGame(key.order)
+
+    def evaluate(self,text):
+        from .relation_picnic import public_search
+        query=public_search(text,alpha=LIMIT)
+        cost=query.cost
+        if not 0<cost or math.nextafter(cost,math.inf)>LIMIT:
+            return super().evaluate(text)
+        costs=RelationCosts(0.,0.,0.,0.,cost)
+        hit=query.decode(self.game)
+        found=()
+        if hit.detected:
+            if hit.p>cost:
+                raise ArithmeticError("Game result exceeds preassigned budget")
+            found=(Hit("game",hit.bits,hit.value,hit.p),)
+        return JointScores(costs,found,Hit("prose",0,None,1.))

@@ -107,7 +107,7 @@ def test_story_and_legacy_compatibility(tmp_path,capsys,monkeypatch):
     path.write_text("Zoe lives in Vienna, and the other customer in Oslo bought a bucket.")
     cli.main(["read",*public,str(path)])
     got=json.loads(capsys.readouterr().out)
-    assert got["detected"] and got["value"]==2026 and got["reader"]=="R7b"
+    assert got["detected"] and got["value"]==2026 and got["reader"]=="R7c"
     path.write_text("Just an ordinary phrase.")
     old=tmp_path/"old.wmkey"
     old.write_bytes(CombinedKey.fresh().to_bytes())
@@ -123,7 +123,7 @@ def test_game_loses_two_sentences_and_keeps_bytes(tmp_path,capsys,monkeypatch):
     monkeypatch.setattr(cli,"vocabulary",lambda _: Toy())
     public=["--demo-key","2039"]
     for rest,w,expected in [([],0,None),(["--message","парк"],64,"парк"),
-                             (["--message","ABC"],24,"ABC"),(["--value",str(2**64-1)],64,None)]:
+                             (["--message","ABC","--theme","picnic"],24,"ABC"),(["--value",str(2**64-1)],64,None)]:
         cli.main(["game",*public,*rest])
         sent=capsys.readouterr()
         assert json.loads(sent.err)["confirmed"]
