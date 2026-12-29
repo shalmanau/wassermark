@@ -1,0 +1,90 @@
+{
+  "n": 1230,
+  "N": 2460,
+  "digest": "d2e6dab9cce02a128c6b3ba8ac618ba0fae7fb869db4d3beaa0c9f1e64b9fa5a",
+  "model": {
+    "family": "ar",
+    "name": "Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weights": [
+      7773383680,
+      7457849344
+    ],
+    "tensors": 339,
+    "parameters": 7615616512,
+    "kv_bytes_per_token": [
+      24576,
+      32768
+    ],
+    "shards": 4,
+    "context": 32768,
+    "fetch_s": 69.87758219799997,
+    "load_s": 70.20845606200004,
+    "prepared": [
+      {
+        "name": "Tesla T4",
+        "free": 7659651072,
+        "allocated": 7793307136,
+        "peak": 7793317888,
+        "reserved": 7849639936
+      },
+      {
+        "name": "Tesla T4",
+        "free": 7944863744,
+        "allocated": 7483015168,
+        "peak": 7483018752,
+        "reserved": 7564427264
+      }
+    ]
+  },
+  "letters": [
+    32,
+    33
+  ],
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "tokens": 408826,
+  "probe_padded": {
+    "id": 1222,
+    "reversed": false,
+    "tokens": 123,
+    "top": 32,
+    "A": 44.53125,
+    "B": 26.0625,
+    "p_A": 1.0,
+    "p_B": 9.530678468649967e-09,
+    "margin": 18.46875
+  },
+  "probe_single": {
+    "id": 1222,
+    "reversed": false,
+    "tokens": 123,
+    "top": 32,
+    "A": 44.5,
+    "B": 26.0625,
+    "p_A": 1.0,
+    "p_B": 9.833214242860322e-09,
+    "margin": 18.4375
+  },
+  "drift": 0.03125,
+  "completed": 2460,
+  "batches": 103,
+  "devices": [
+    {
+      "name": "Tesla T4",
+      "free": 6898384896,
+      "allocated": 7802875392,
+      "peak": 8386809344,
+      "reserved": 8598323200
+    },
+    {
+      "name": "Tesla T4",
+      "free": 7204569088,
+      "allocated": 7492583424,
+      "peak": 8047283200,
+      "reserved": 8292139008
+    }
+  ],
+  "inference_s": 287.28348679399994,
+  "elapsed_s": 430.88547894399994
+}

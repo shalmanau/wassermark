@@ -49,7 +49,7 @@ def validate(reader,text,b,v):
     return len(seq)*31
 
 
-def outcomes(doc,method,seed,alpha,key_fn=draw_key,payload_fn=payload,chooser=choices):
+def outcomes(doc,method,seed,alpha,key_fn=draw_key,payload_fn=payload,chooser=choices,bits=None):
     key = key_fn(seed)
     reader = build(method,key,alpha)
     mode = method if method in ("lexical","pair") else "full"
@@ -61,6 +61,8 @@ def outcomes(doc,method,seed,alpha,key_fn=draw_key,payload_fn=payload,chooser=ch
     grid = Grid(reader,doc,opts) if enabled else None
     prepared = time.process_time()-start
     for b in BIT:
+        if bits is not None and b not in bits:
+            continue
         if b==4 and isinstance(reader,SentenceBytes):
             continue
         v = payload_fn(doc["index"],b)
@@ -128,15 +130,16 @@ def stats(records,methods=METHODS):
     return result
 
 
-def compare(docs,methods=METHODS,key_fn=draw_key,payload_fn=payload,chooser=choices):
+def compare(docs,methods=METHODS,key_fn=draw_key,payload_fn=payload,chooser=choices,
+            bits=None,alphas=(.001,.01)):
     rows = []
     targets = defaultdict(dict)
     for doc in docs:
         t = time.process_time()
         for seed in SEEDS:
-            for a in (.001,.01):
+            for a in alphas:
                 for m in methods:
-                    for row,text in outcomes(doc,m,seed,a,key_fn,payload_fn,chooser):
+                    for row,text in outcomes(doc,m,seed,a,key_fn,payload_fn,chooser,bits):
                         if m=="S24" and text and a==.001 and row["b"] in (8,0):
                             targets[doc["id"]].setdefault(row["b"],(row,text))
                         rows.append(row)
