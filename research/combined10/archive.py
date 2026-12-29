@@ -46,8 +46,8 @@ def run(folder,tok,out):
             for a in LEVELS:
                 before,after=prev.decide(a),now.decide(a)
                 if triple(before)!=triple(after):
-                    changes.append(dict(group=group,seed=key,doc=d['documents']-1,a=a,before=before,
-                                        after=after,bits=bits,expected=value))
+                    changes.append(dict(group=group,seed=key,doc=d['documents']-1,a=a,before=vars(before),
+                                        after=vars(after),bits=bits,expected=value))
 
     def save(group):
         print(group,dict(counts[group]),len(changes),flush=True)
@@ -60,7 +60,7 @@ def run(folder,tok,out):
     book=edits()
     for i,text in sorted(screen.readlines(E/"outputs.jsonl").items()):
         entry=book[i//6]
-        check("S29-E",[entry['key']],text,entry['bits'],entry['value'])
+        check("S29-E",[entry['key']],text,entry['bits'] if entry['marked'] else None,entry['num'])
     save("S29-E")
     rows={(r['source'],r['model'],r['arm']):r for r in json.loads((SOLAR/'answers.json').read_bytes())}
     for i in range(16):
@@ -109,7 +109,7 @@ def run(folder,tok,out):
                 return 'correct' if triple(r)==expected else 'wrong' if r.detected else 'miss'
             d[f"{a}:{classify(new)}"]+=1
             if triple(alone)!=triple(new):
-                grammar.append(dict(group=group,i=i,a=a,prior=classify(alone),current=classify(new),result=new))
+                grammar.append(dict(group=group,i=i,a=a,prior=classify(alone),current=classify(new),result=vars(new)))
     hy={r['id']:r['text'] for r in json.loads((workload.HERE/'hy_outputs.json').read_bytes())}
     mar={int(i):s for i,s in json.loads((workload.HERE/'hy_marian.json').read_bytes()).items()}
     assert len(hy)==len(mar)==92 and hy.keys()==mar.keys()
