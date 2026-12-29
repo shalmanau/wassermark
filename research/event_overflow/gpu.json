@@ -1,0 +1,25 @@
+{
+  "entry": "research/rewriter4/gpu.py",
+  "files": [
+    "src/wassermark/__init__.py",
+    "src/wassermark/diffusion.py",
+    "src/wassermark/qwen3.py",
+    "src/wassermark/qwen25.py",
+    "src/wassermark/qwen25.json",
+    "research/qwen/q2.py",
+    "research/qwen/prepare.py",
+    "research/qwen/check.py",
+    "research/qwen/sources.json",
+    "research/rewriter4/source.json"
+  ],
+  "deps": [
+    "transformers==4.57.6",
+    "accelerate>=1.10,<2"
+  ],
+  "args": [
+    "/kaggle/temp/wassermark/questions.jsonl",
+    "/kaggle/temp/models",
+    "/kaggle/working/extra",
+    "32d4edf36b45b15b8f6cfd3c14d24b41c2425b1bf390f579667a19d414382dd9"
+  ]
+}
