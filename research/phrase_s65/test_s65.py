@@ -63,3 +63,14 @@ def test_targets():
                 assert read(text,(x-h)%R,profile)!=(16,RAW)
         assert read("12345",1,profile) is None
     assert M==676
+
+
+def test_published_readback():
+    from .run import read as load
+    from .summary import group
+    report = group(load("results.json"),load("grades.json"))
+    assert report["editor"]["one"]["grade"]["111"] == 12
+    assert report["editor"]["agreed"]["grade"]["111"] == 15
+    assert report["auto"]["one"]["hits"] == 0
+    assert report["auto"]["agreed"]["hits"] == 2
+    assert not any(report[r][m]["passes"] for r in report for m in ("one","agreed"))
