@@ -27,7 +27,7 @@ from .batch import ALPHAS, RULES, Matrix, required
 HERE = Path(__file__).parent
 REPEATS = 256
 SIZES = (48,80)
-STAGES = {"cpu":("answers",), "ar4":("answers",), "paired":("ar","fast")}
+STAGES = {"cpu":("answers",), "fastcpu":("fast",), "ar4":("answers",), "paired":("ar","fast")}
 NAMES = ("S","H","W","E","R")
 
 
@@ -209,7 +209,7 @@ def evaluate(stage,source,tok,*,quick=False):
                   [(k,p[k]['0.01']['clean'],p[k]['0.01']['worst']) for k in NAMES],flush=True)
             if quick:
                 return
-    expected = {"cpu":12,"ar4":48,"paired":24}[stage]
+    expected = {"cpu":12,"fastcpu":12,"ar4":48,"paired":24}[stage]
     if len(rows)!=expected or len({(r['model'],r['id']) for r in rows})!=expected:
         raise ValueError("Incomplete S49 packet")
     output = dict(stage=stage,repeats=REPEATS,rows=rows)
