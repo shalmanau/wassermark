@@ -1,0 +1,73 @@
+{
+  "data": "45d70c2c7d4cf6ccc1cafb990246dabcb03be7bd94f77c64e4e0ac66be804864",
+  "model": "tencent/HY-MT1.5-1.8B",
+  "revision": "dbad03788f49709801014c95d481a514c272ca52",
+  "n": 92,
+  "batch": 12,
+  "device": "Tesla T4",
+  "peak": 4083506688,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "elapsed_s": 49.56803656700001,
+  "load_s": 10.227484621000002,
+  "fetch_s": 24.622914277999996,
+  "batches": [
+    {
+      "batch": 0,
+      "seconds": 4.307090675000012,
+      "rows": 12,
+      "prefix": 30,
+      "suffix": 55
+    },
+    {
+      "batch": 1,
+      "seconds": 2.227974998999997,
+      "rows": 12,
+      "prefix": 30,
+      "suffix": 45
+    },
+    {
+      "batch": 2,
+      "seconds": 1.8703476609999825,
+      "rows": 12,
+      "prefix": 31,
+      "suffix": 38
+    },
+    {
+      "batch": 3,
+      "seconds": 2.1469494659999953,
+      "rows": 12,
+      "prefix": 58,
+      "suffix": 42
+    },
+    {
+      "batch": 4,
+      "seconds": 0.9611865189999946,
+      "rows": 12,
+      "prefix": 60,
+      "suffix": 18
+    },
+    {
+      "batch": 5,
+      "seconds": 0.9955073149999976,
+      "rows": 12,
+      "prefix": 62,
+      "suffix": 19
+    },
+    {
+      "batch": 6,
+      "seconds": 1.143020072000013,
+      "rows": 12,
+      "prefix": 65,
+      "suffix": 21
+    },
+    {
+      "batch": 7,
+      "seconds": 1.0146365740000078,
+      "rows": 8,
+      "prefix": 69,
+      "suffix": 20
+    }
+  ]
+}
