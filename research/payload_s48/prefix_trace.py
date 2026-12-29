@@ -16,7 +16,7 @@ from wassermark.prose_generate import vocabulary
 from .code import heads
 from .prefix import PROFILES, Reveal, frontier, select_position
 from .race import Projection
-from .trace import (LEVELS, WIDTHS, REPEATS, SIZES, Posterior, evaluate)
+from .trace import (LEVELS, WIDTHS, REPEATS, SIZES, Posterior, evaluate, series)
 
 
 class LetterPosterior(Posterior):
@@ -120,8 +120,7 @@ def groups(records):
 
 
 def jobs(root, tok, *, repeats=REPEATS):
-    data = ["answers.jsonl"] if (root/"answers.jsonl").exists() else ["ar.jsonl", "fast.jsonl"]
-    labels = [json.loads(row) for f in data for row in (root/f).read_text().splitlines()]
+    labels = series(root)
     reveal = Reveal(tok)
     result = []
     for i, item in enumerate(sorted(labels, key=lambda x:(x["model"],x["id"]))):

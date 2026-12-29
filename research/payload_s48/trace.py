@@ -181,9 +181,27 @@ def groups(records):
     return answer
 
 
+def series(root):
+    """S49-C or AR4, paired 7B, or the separately audited local S49-D."""
+    if (root/"answers.jsonl").exists():
+        paths = ["answers.jsonl"]
+    elif (root/"ar.jsonl").exists():
+        paths = ["ar.jsonl","fast.jsonl"]
+    else:
+        paths = ["fast.jsonl"]
+        manifest = Path(__file__).parents[1]/"trace_s49"/"audit_fastcpu.json"
+        files = json.loads(manifest.read_bytes())["files"]
+        if len(files)!=12 or any(hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest
+                                 for name,digest in files.items()):
+            raise ValueError("not the audited S49-D inputs")
+    items = [json.loads(row) for f in paths for row in (root/f).read_text().splitlines()]
+    if paths==["fast.jsonl"] and (len(items)!=12 or {r["file"] for r in items}!=set(files)):
+        raise ValueError("incomplete S49-D archive")
+    return items
+
+
 def jobs(root, tok, *, repeats=REPEATS):
-    data = ["answers.jsonl"] if (root/"answers.jsonl").exists() else ["ar.jsonl", "fast.jsonl"]
-    labels = [json.loads(row) for f in data for row in (root/f).read_text().splitlines()]
+    labels = series(root)
     projection = Projection(tok)
     result = []
     for i, item in enumerate(sorted(labels, key=lambda x:(x["model"],x["id"]))):

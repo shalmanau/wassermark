@@ -16,7 +16,7 @@ from .code import LAW, W, symbols
 from .conditional import geometry, projection_bound, signal
 from .predict import corpus, Fit, quantize
 from .race import Projection
-from .trace import LEVELS, REPEATS, WIDTHS, project_trace
+from .trace import LEVELS, REPEATS, WIDTHS, project_trace, series
 from .weight_law import limits
 
 RULES = ("C", "W", "N", "oracle", "oracle_next")
@@ -43,8 +43,7 @@ class Observation:
 
 
 def observe(root, tok, book):
-    paths = ["answers.jsonl"] if (root/"answers.jsonl").exists() else ["ar.jsonl", "fast.jsonl"]
-    labels = [json.loads(row) for f in paths for row in (root/f).read_text().splitlines()]
+    labels = series(root)
     projection = Projection(tok)
     result = []
     for i,item in enumerate(sorted(labels,key=lambda x:(x["model"],x["id"]))):
