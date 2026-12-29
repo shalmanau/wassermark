@@ -1,0 +1,2963 @@
+{
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "alpha": 0.001,
+  "encoder": {
+    "onnx/model_quint8_avx2.onnx": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+    "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+  },
+  "paired": {
+    "normal": {
+      "correct_to_correct": 16
+    },
+    "partial": {
+      "correct_to_correct": 16
+    },
+    "conflict": {
+      "refused_to_refused": 16
+    },
+    "negative": {
+      "negative_to_negative": 16
+    }
+  },
+  "summary": {
+    "normal": {
+      "flex": {
+        "correct": 16
+      },
+      "cuts": {
+        "correct": 16
+      },
+      "order": {
+        "correct": 16
+      },
+      "minilm": {
+        "correct": 16
+      }
+    },
+    "partial": {
+      "flex": {
+        "miss": 5,
+        "correct": 11
+      },
+      "cuts": {
+        "correct": 16
+      },
+      "order": {
+        "correct": 16
+      },
+      "minilm": {
+        "correct": 14,
+        "miss": 2
+      }
+    },
+    "conflict": {
+      "flex": {
+        "refused": 16
+      },
+      "cuts": {
+        "refused": 16
+      },
+      "order": {
+        "refused": 16
+      },
+      "minilm": {
+        "unsafe": 15,
+        "refused": 1
+      }
+    },
+    "negative": {
+      "flex": {
+        "negative": 16
+      },
+      "cuts": {
+        "negative": 16
+      },
+      "order": {
+        "negative": 16
+      },
+      "minilm": {
+        "negative": 16
+      }
+    }
+  },
+  "distance": {
+    "original": {
+      "n": 64,
+      "total": 90,
+      "median": 1.0
+    },
+    "degraded": {
+      "n": 64,
+      "total": 21,
+      "median": 0.0
+    },
+    "source_words": 5010
+  },
+  "rows": [
+    {
+      "i": 0,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 0,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "miss"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 0,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "a638",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 0,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 1,
+      "case": "normal",
+      "words": 80,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 1,
+      "case": "partial",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 2,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 1,
+      "case": "conflict",
+      "words": 80,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "26bd",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 1,
+      "case": "negative",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 2,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 2,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "miss"
+      }
+    },
+    {
+      "i": 2,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "e693",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 2,
+      "case": "negative",
+      "words": 77,
+      "distance_original": 3,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 3,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 3,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "miss"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 3,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "314c",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 3,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 4,
+      "case": "normal",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 4,
+      "case": "partial",
+      "words": 79,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "miss"
+      }
+    },
+    {
+      "i": 4,
+      "case": "conflict",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b447",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 4,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 5,
+      "case": "normal",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 5,
+      "case": "partial",
+      "words": 79,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 5,
+      "case": "conflict",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "3a61",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 5,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 6,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 6,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 6,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b75e",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 6,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 7,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 7,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "miss"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "4ac4",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 7,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "refused"
+      }
+    },
+    {
+      "i": 7,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 8,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 8,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 8,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "bd4c",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 8,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 9,
+      "case": "normal",
+      "words": 81,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 9,
+      "case": "partial",
+      "words": 79,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 9,
+      "case": "conflict",
+      "words": 81,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "1036",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 9,
+      "case": "negative",
+      "words": 77,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 10,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 2,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 10,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 10,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "39d1",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 10,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 11,
+      "case": "normal",
+      "words": 77,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 11,
+      "case": "partial",
+      "words": 75,
+      "distance_original": 2,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "miss"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 11,
+      "case": "conflict",
+      "words": 77,
+      "distance_original": 2,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "7001",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 11,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 1,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 12,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 12,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 12,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "2409",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 12,
+      "case": "negative",
+      "words": 83,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 13,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 13,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "miss"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 13,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "50e4",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 13,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 14,
+      "case": "normal",
+      "words": 83,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 14,
+      "case": "partial",
+      "words": 81,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 14,
+      "case": "conflict",
+      "words": 83,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "ae98",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 14,
+      "case": "negative",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    },
+    {
+      "i": 15,
+      "case": "normal",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 15,
+      "case": "partial",
+      "words": 76,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "order": {
+        "transform": "order",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.00014908470256304925,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "correct"
+      }
+    },
+    {
+      "i": 15,
+      "case": "conflict",
+      "words": 78,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "cuts": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "order": {
+        "transform": "span_conflict",
+        "detected": false,
+        "p": 1.0,
+        "status": "refused"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": true,
+        "p": 0.000883382491306426,
+        "channels": [
+          "grammar"
+        ],
+        "bits": 16,
+        "hex": "b97c",
+        "status": "unsafe"
+      }
+    },
+    {
+      "i": 15,
+      "case": "negative",
+      "words": 77,
+      "distance_original": 1,
+      "distance_degraded": 0,
+      "flex": {
+        "transform": "flex",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "cuts": {
+        "transform": "cuts",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "order": {
+        "transform": "order",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      },
+      "minilm": {
+        "transform": "minilm",
+        "detected": false,
+        "p": 1.0,
+        "channels": [],
+        "bits": 0,
+        "hex": null,
+        "status": "negative"
+      }
+    }
+  ]
+}
