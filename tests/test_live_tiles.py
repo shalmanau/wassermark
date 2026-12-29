@@ -19,7 +19,7 @@ def tools(key=12):
 
 def test_frozen_sources():
     base=Path(__file__).parents[1]
-    for name in ("code.py","panel.py","tasks.py"):
+    for name in ("code.py","panel.py","tasks.py","adaptive.py","order.py"):
         assert (base/"research"/"semantic_s64"/name).read_bytes()==(base/"src"/"wassermark"/"panel64"/name).read_bytes()
 
 
@@ -88,6 +88,34 @@ def test_conflicting_input_and_lengths():
             tools().encode(req.model_copy(update=extra))
     with pytest.raises(MarkError):
         tools().detect(None,Detect(text="а"*16001,kind="tiles"))
-    assert differences(((0,0),),((0,0,0),))==[
+    assert differences(((0,)*2+(1,)*13,)+((1,)*16,)*2,
+                       ((0,)*3+(1,)*13,)+((1,)*16,)*2)==[
         dict(role=0,op="supply",positions=[0,1,2],before=None,after=0)]
     assert code.PRICE<.001
+
+
+@pytest.mark.parametrize("profile",["panel","trail"])
+@pytest.mark.parametrize("lang",["ru","en"])
+@pytest.mark.parametrize("role,foreign",[(0,"three пять"),(1,"yellow зелёный"),(2,"star юг")])
+@pytest.mark.parametrize("demo",[True,False])
+def test_two_dropped_or_two_extra_words(profile,lang,role,foreign,demo):
+    req=Encode(profile=profile,lang=lang,format="hex",value="0000000000000001",demo=demo)
+    out=tools().encode(req)
+    text=out["text"]
+    seen=[hit for hit in panel.find(text) if hit.role==role]
+    shorter=text
+    for hit in (seen[-2],seen[3]):
+        shorter=shorter[:hit.start]+shorter[hit.end:]
+    for variant in (shorter,foreign+" "+text):
+        for kind in (("demo",) if demo else ("auto","studio","tiles")):
+            ans=tools().detect(None,Detect(text=variant,kind=kind))
+            assert ans["hex"]==req.value and ans["steps"]==out["steps"]
+            assert 0<ans["p"]<=.001 and ans["profile"]==profile
+            assert sum(x.get("count",1) for x in ans["corrections"])==2
+            assert all(x["role"]==role for x in ans["corrections"])
+
+
+def test_too_many_and_ambiguous():
+    assert not tools().detect(None,Detect(kind="tiles",text="three "*30))["detected"]
+    ambiguous=differences(((0,)*14,)+((1,)*16,)*2,((0,)*16,)+((1,)*16,)*2)
+    assert ambiguous==[dict(role=0,op="gaps",positions=[],ways=120,missing=True,count=2)]

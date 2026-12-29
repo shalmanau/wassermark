@@ -8,7 +8,7 @@ from math import inf,nextafter
 
 from .live_events import pack_payload, payload_fields
 from .live_mark import MarkError
-from .panel64 import code, panel, tasks
+from .panel64 import adaptive, code, panel, tasks
 
 LEVEL=.001
 _LANGS=("ru","en")
@@ -32,7 +32,11 @@ def _book(key):
 def extract(text):
     if not isinstance(text,str) or len(text)>16000:
         return None
-    return panel.extract(text)
+    try:
+        return adaptive.public(text)
+    except code.Refusal:
+        # A long run of ordinary numerals must not block other readers.
+        return None
 
 
 def _theme(text):
@@ -43,25 +47,25 @@ def _theme(text):
 
 
 def differences(observed,restored):
+    """Report only positions and values justified by all shortest alignments."""
     changes=[]
-    for role,(seen,right) in enumerate(zip(observed,restored,strict=True)):
-        if seen==right:
+    for role,info in enumerate(adaptive.differences(observed,restored)):
+        if not info["distance"]:
             continue
-        if len(seen)==len(right):
-            positions=[i for i,(l,r) in enumerate(zip(seen,right,strict=True)) if l!=r]
-            if len(positions)!=1:
-                raise MarkError("Нельзя восстановить исходное задание.")
-            i=positions[0]
-            changes.append(dict(role=role,op="replace",positions=[i],before=seen[i],after=right[i]))
-        else:
-            long,short=(seen,right) if len(seen)>len(right) else (right,seen)
-            positions=[i for i in range(len(long)) if long[:i]+long[i+1:]==short]
-            if not positions:
-                raise MarkError("Не удалось однозначно исправить запись.")
-            value=long[positions[0]]
-            removal=len(seen)>len(right)
-            changes.append(dict(role=role,op="remove" if removal else "supply",positions=positions,
-                                before=value if removal else None,after=None if removal else value))
+        paths=info["alternatives"]
+        if info["uncertain"] and info["distance"]>1:
+            # Several shortest alignments can even disagree on the order of
+            # the restored colours. Never label an arbitrary location.
+            changes.append(dict(role=role,op="gaps",positions=[],ways=info["ways"],
+                                missing=len(observed[role])<len(restored[role]),
+                                count=info["distance"]))
+            continue
+        for n,edit in enumerate(paths[0]):
+            op={"replace":"replace","missing":"supply","extra":"remove"}[edit["kind"]]
+            index="observed_at" if op=="remove" else "expected_at"
+            positions=sorted({path[n][index]-1 for path in paths})
+            changes.append(dict(role=role,op=op,positions=positions,
+                                before=edit["observed"],after=edit["expected"]))
     return changes
 
 
@@ -91,28 +95,28 @@ class Drawings:
     def public(self):
         return code.Book.demo(2039)
 
-    def detect(self,text,*,demo=False,tapes=None):
-        if tapes is None:
-            tapes=extract(text)
-        if tapes is None:
+    def detect(self,text,*,demo=False,plan=None):
+        if not isinstance(text,str) or len(text)>16000:
             raise MarkError("Для рисунка или маршрута вставьте до 16 000 символов.")
         fail=dict(channel="tiles",detected=False,p=1.,nominal=LEVEL,demo=demo,
                   profile="tiles",corrections=[],**payload_fields(None))
-        price=code.price(tapes)
-        if not price or price>LEVEL:
+        if plan is None:
+            plan=extract(text)
+        if plan is None or not plan.price or plan.price>LEVEL:
             return fail
         book=self.public if demo else self.local
         try:
-            raw=book.read(tapes)
+            raw=plan.read(book)
             clean=book.write(raw)
+            changes=differences(plan.tapes,clean)
         except code.Refusal:
             return fail
         profile=_theme(text)
         steps=[(n+2,c,k) for n,c,k in zip(*clean,strict=True)]
         return dict(channel="tiles",profile=profile,detected=True,
-                    p=nextafter(float(price),inf),nominal=LEVEL,demo=demo,
+                    p=nextafter(float(plan.price),inf),nominal=LEVEL,demo=demo,
                     steps=steps,answer=tasks.answer(clean,"tiles" if profile=="panel" else "trail"),
-                    corrections=differences(tapes,clean),**payload_fields(raw))
+                    corrections=changes,**payload_fields(raw))
 
     def create(self,request):
         if request.source:

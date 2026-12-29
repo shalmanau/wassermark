@@ -131,4 +131,3 @@ def public(text: str) -> Plan:
             raise c.Refusal("Слишком много упоминаний одной роли")
         roles.append(hit.role)
     return plan(tuple(roles), tuple(tuple(x) for x in values))
-

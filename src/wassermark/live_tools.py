@@ -117,9 +117,9 @@ class LiveTools:
         # Deterministic, public routing. For an eligible shape this is the only
         # branch tried. No combined search across alternative story keys.
         if kind in ('auto', 'studio', 'demo') and len(text) >= 89:
-            tapes = live_tiles.extract(text)
-            if tapes is not None and live_tiles.code.price(tapes):
-                return self.drawings.detect(text, demo=kind == 'demo', tapes=tapes)
+            plan = live_tiles.extract(text)
+            if plan is not None and plan.price:
+                return self.drawings.detect(text, demo=kind == 'demo', plan=plan)
         if kind == 'prose':
             return self.paragraph.detect(text)
         if kind == 'prose_known':

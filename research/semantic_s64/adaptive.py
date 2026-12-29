@@ -111,4 +111,3 @@ def differences(observed: c.Bundle, expected: c.Bundle) -> list[dict]:
     if len(observed) != 3 or len(expected) != 3:
         raise c.Refusal("Нужны три роли")
     return [_paths(a, b) for a, b in zip(observed, expected)]
-

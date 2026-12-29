@@ -16,6 +16,10 @@ function patchText(out,c){
   const trail=out.profile==='trail';
   const field=[trail?'длина':'количество','цвет',trail?'направление':'форма'][c.role];
   const value=n=>[String(n+2),inkNames[n],(trail?compassNames:tileNames)[n]][c.role];
+  if(c.op==='gaps'){
+    const what=c.missing?'Восстановлены два пропущенных значения':'Убраны два лишних значения';
+    return what+' ('+field+'). Точные места неизвестны. Вариантов расположения — '+c.ways+'.';
+  }
   const unique=c.positions.length===1;
   const place=(trail?'Отрезок ':'Плитка ')+(c.positions[0]+1);
   if(c.op==='replace')return place+' · '+field+' · «'+value(c.before)+'» → «'+value(c.after)+'».';

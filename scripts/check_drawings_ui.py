@@ -1,4 +1,4 @@
-"""Verify the S64b UI through local HTTP. The detector must work without the chat."""
+"""Verify the S64c+ UI through local HTTP. The detector must work without the chat."""
 from __future__ import annotations
 
 import argparse
@@ -54,6 +54,19 @@ def run(url,width,browser,output=None):
         check.wait_for_selector("#result .word-fix")
         assert check.input_value("#check-kind")=="auto"
         assert check.inner_text("#result .payload strong")=="парк"
+        check.fill("#inspect","")
+        check.wait_for_selector("#result .word-fix",state="detached")
+        from wassermark.panel64 import panel
+        edited=original
+        colours=[h for h in panel.find(original) if h.role==1]
+        for hit in (colours[9],colours[5]):
+            edited=edited[:hit.start]+edited[hit.end:]
+        check.fill("#inspect",edited)
+        check.wait_for_selector("#result .word-fix")
+        assert check.inner_text("#result .payload strong")=="парк"
+        body=check.inner_text("#result")
+        assert "undefined" not in body and "Восстановлен" in body
+        assert check.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
         check.close()
     tab.goto(url+"/chat?study=events",wait_until="domcontentloaded")
     tab.select_option("#event-profile","panel")
@@ -70,7 +83,7 @@ def run(url,width,browser,output=None):
     assert tab.inner_text("#result .payload strong")=="парк"
     verify()
     tab.close()
-    print("S64b drawings and one-word repair OK",width,flush=True)
+    print("S64c+ drawings, one substitution and two removals OK",width,flush=True)
 
 
 if __name__=="__main__":
