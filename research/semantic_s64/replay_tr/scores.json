@@ -1,0 +1,698 @@
+{
+  "counts": {
+    "prior": {
+      "n": 12,
+      "exact": 1,
+      "joint": 2,
+      "failures_by_role": [
+        0,
+        4,
+        4
+      ],
+      "translation": {
+        "refusal": 7,
+        "correct": 5
+      },
+      "substitute": {
+        "refusal": 10,
+        "correct": 2
+      },
+      "cross_role": {
+        "refusal": 10,
+        "correct": 2
+      }
+    },
+    "panel": {
+      "n": 12,
+      "exact": 0,
+      "joint": 1,
+      "failures_by_role": [
+        7,
+        7,
+        7
+      ],
+      "translation": {
+        "refusal": 10,
+        "correct": 2
+      },
+      "substitute": {
+        "refusal": 11,
+        "correct": 1
+      },
+      "cross_role": {
+        "refusal": 11,
+        "correct": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "key": "00-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          2,
+          0
+        ],
+        "substitute": [
+          0,
+          3,
+          0
+        ],
+        "cross_role": [
+          1,
+          3,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "00-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          1,
+          2,
+          1
+        ],
+        "substitute": [
+          1,
+          3,
+          1
+        ],
+        "cross_role": [
+          2,
+          3,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "01-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          1,
+          0
+        ],
+        "substitute": [
+          0,
+          2,
+          0
+        ],
+        "cross_role": [
+          1,
+          2,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "01-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          0,
+          1
+        ],
+        "substitute": [
+          2,
+          1,
+          1
+        ],
+        "cross_role": [
+          3,
+          1,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "02-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          0,
+          2
+        ],
+        "substitute": [
+          0,
+          1,
+          2
+        ],
+        "cross_role": [
+          1,
+          1,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "02-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          2,
+          3
+        ],
+        "substitute": [
+          2,
+          3,
+          3
+        ],
+        "cross_role": [
+          3,
+          3,
+          3
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "03-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "substitute": [
+          0,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "joint": true
+    },
+    {
+      "key": "03-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          2,
+          2
+        ],
+        "substitute": [
+          2,
+          3,
+          2
+        ],
+        "cross_role": [
+          3,
+          3,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "04-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          0,
+          1
+        ],
+        "substitute": [
+          0,
+          1,
+          1
+        ],
+        "cross_role": [
+          1,
+          1,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "joint": true
+    },
+    {
+      "key": "04-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          0,
+          1,
+          1
+        ],
+        "substitute": [
+          0,
+          2,
+          1
+        ],
+        "cross_role": [
+          1,
+          2,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "05-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          1,
+          1,
+          0
+        ],
+        "substitute": [
+          1,
+          2,
+          0
+        ],
+        "cross_role": [
+          2,
+          2,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "05-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          2,
+          3
+        ],
+        "substitute": [
+          2,
+          3,
+          3
+        ],
+        "cross_role": [
+          3,
+          3,
+          3
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "06-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          3,
+          2
+        ],
+        "substitute": [
+          0,
+          4,
+          2
+        ],
+        "cross_role": [
+          1,
+          4,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "06-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          1,
+          3
+        ],
+        "substitute": [
+          2,
+          2,
+          3
+        ],
+        "cross_role": [
+          3,
+          2,
+          3
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "07-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          1,
+          2,
+          1
+        ],
+        "substitute": [
+          1,
+          3,
+          1
+        ],
+        "cross_role": [
+          2,
+          2,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "07-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          1,
+          2,
+          2
+        ],
+        "substitute": [
+          1,
+          3,
+          2
+        ],
+        "cross_role": [
+          2,
+          3,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "08-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          1,
+          1,
+          1
+        ],
+        "substitute": [
+          1,
+          2,
+          1
+        ],
+        "cross_role": [
+          2,
+          2,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "08-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          0,
+          0
+        ],
+        "substitute": [
+          2,
+          1,
+          0
+        ],
+        "cross_role": [
+          3,
+          1,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "09-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          1,
+          2,
+          1
+        ],
+        "substitute": [
+          1,
+          3,
+          1
+        ],
+        "cross_role": [
+          2,
+          3,
+          1
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "09-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          2,
+          2,
+          2
+        ],
+        "substitute": [
+          2,
+          3,
+          2
+        ],
+        "cross_role": [
+          3,
+          3,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "10-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          1,
+          1,
+          2
+        ],
+        "substitute": [
+          1,
+          2,
+          2
+        ],
+        "cross_role": [
+          2,
+          2,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "10-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          1,
+          3,
+          2
+        ],
+        "substitute": [
+          1,
+          4,
+          2
+        ],
+        "cross_role": [
+          2,
+          4,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "11-prior",
+      "style": "prior",
+      "errors": {
+        "translation": [
+          0,
+          1,
+          2
+        ],
+        "substitute": [
+          0,
+          2,
+          2
+        ],
+        "cross_role": [
+          1,
+          2,
+          2
+        ]
+      },
+      "statuses": {
+        "translation": "refusal",
+        "substitute": "refusal",
+        "cross_role": "refusal"
+      },
+      "joint": false
+    },
+    {
+      "key": "11-panel",
+      "style": "panel",
+      "errors": {
+        "translation": [
+          1,
+          0,
+          0
+        ],
+        "substitute": [
+          1,
+          1,
+          0
+        ],
+        "cross_role": [
+          1,
+          1,
+          0
+        ]
+      },
+      "statuses": {
+        "translation": "correct",
+        "substitute": "correct",
+        "cross_role": "correct"
+      },
+      "joint": true
+    }
+  ]
+}
