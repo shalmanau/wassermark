@@ -33,4 +33,6 @@ def test_all_questions_and_scores(arch):
                 for event in t.values():
                     assert t['worst']['pass']<=event['pass']<=4
                     assert event['CFLER']<=event['CF']<=event['pass']
+                    assert event['stable_CFLER']<=event['stable_CF']<=event['original_and_edit']
+                    assert event['original_and_edit']<=min(t['clean']['pass'],event['pass'])
                 assert t['clean']['CFLER']<=data['quality']['both']['CFLER']

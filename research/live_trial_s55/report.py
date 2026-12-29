@@ -60,9 +60,12 @@ def tests(items):
                 scope={}
                 for edit in template[view]:
                     hit=[row[view][edit]<=alpha for row in data]
-                    scope[edit]={'pass':sum(hit),**{r:sum(h and criterion(v['both'],r)
-                                                          for h,v in zip(hit,items,strict=True))
-                                                for r in ('CF','CFLER')}}
+                    stable=[success and r[view]["clean"]<=alpha for r,success in zip(data,hit,strict=True)]
+                    scope[edit]={'pass':sum(hit),'original_and_edit':sum(stable)}
+                    for required in ("CF","CFLER"):
+                        quality=[criterion(v["both"],required) for v in items]
+                        scope[edit][required]=sum(h and q for h,q in zip(hit,quality,strict=True))
+                        scope[edit]["stable_"+required]=sum(h and q for h,q in zip(stable,quality,strict=True))
                 values[view][str(alpha)]=scope
         results[name]=values
     return results
