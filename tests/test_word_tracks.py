@@ -87,3 +87,10 @@ def test_certify(race,mode):
     for token in ('длинно'*2048,'token'*4096):
         cert=reader.certify(' '.join(base))
         assert reader.detect(' '.join(base[:2]+[token]+base[2:]))<=cert.insertion
+
+
+def test_protect_legacy_readers(race):
+    from wassermark.local_certificate import LocalCertificate
+    for reader in (HeadReader,LocalCertificate):
+        with pytest.raises(ValueError):
+            reader(race)

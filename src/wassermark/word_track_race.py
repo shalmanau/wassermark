@@ -10,6 +10,8 @@ from .local_race import BOS, VOCAB, LocalRace
 
 
 class TrackRace(LocalRace):
+    version = 2  # Three-component addresses are incompatible with v1 readers.
+
     def __init__(self,tokenizer,key):
         super().__init__(tokenizer,key)
         # A tokenized ordinary space has this internal byte encoding in the
