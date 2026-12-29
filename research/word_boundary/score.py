@@ -23,14 +23,15 @@ EDIT=("clean","insert","replace","delete")
 LEX=re.compile("[a-zа-яё]+",re.I)
 
 
-def variations(t):
+def variations(t,lang="ru"):
     terms=list(LEX.finditer(t))
     first={"clean":t,"retype":lexical_text(t).upper().replace(' ','   ')}
     if not terms:
         return dict(first,**{v:'' for v in EDIT[1:]})
     m=terms[len(terms)//2]
     a,b=t[:m.start()],t[m.end():]
-    new="действительно" if m[0].lower()!="действительно" else "обычно"
+    first_word,other=("действительно","обычно") if lang=="ru" else ("actually","usually")
+    new=first_word if m[0].lower()!=first_word else other
     d=dict(first,insert=a+new+" "+t[m.start():],replace=a+new+b,delete=a+b)
     original=words(t)
     i=len(original)//2
@@ -48,9 +49,10 @@ def clock_ms(call):
 
 
 class Readers:
-    def __init__(self,tok,key):
+    def __init__(self,tok,key,native=None,lang="ru"):
         secret=np.random.default_rng([8,key]).bytes(32)
-        self.tok=tok
+        self.tok=tok if native is None else native
+        self.lang=lang
         self.race=TrackRace(tok,secret)
         self.kgw=KGW(key)
         self.clock=AdjacentRace(secret,np.random.default_rng(42))
@@ -60,7 +62,7 @@ class Readers:
         return self.tok.encode(t,add_special_tokens=False).ids
 
     def read(self,t,ids,arm):
-        vs=variations(t)
+        vs=variations(t,self.lang)
         scores={}
         if arm in ("plain","kgw"):
             f=self.kgw.detect
@@ -101,8 +103,8 @@ def paired(a,b,name,corrections):
     return dict(gain=gain,loss=loss,p=p,adjusted=min(1.,corrections*p))
 
 
-def analyze(data):
-    costs=json.loads((HERE/'calibration.json').read_bytes())['summary']['thresholds']
+def analyze(data,*,calibrate=True,models=1):
+    costs=json.loads((HERE/'calibration.json').read_bytes())['summary']['thresholds'] if calibrate else None
     results={}
     for arm in ARMS:
         block=[r for r in data if r['arm']==arm]
@@ -117,6 +119,8 @@ def analyze(data):
         by_level={}
         vectors={}
         for rule in RULES:
+            if not calibrate and rule=="calibrated":
+                continue
             label="rim1" if rule=="calibrated" else rule
             def metrics(r):
                 score=r["scores"][label]
@@ -139,9 +143,9 @@ def analyze(data):
             by_level[rule]=info
         for other in ("kgw","clockmark","rim3"):
             tests,n=(("worst","quality_worst"),4) if other=="rim3" else (("all","quality_all"),8)
-            by_level["vs_"+other]={m:paired(vectors['rim1'],vectors[other],m,n) for m in tests}
+            by_level["vs_"+other]={m:paired(vectors['rim1'],vectors[other],m,n*models) for m in tests}
         results[str(level)]=by_level
-    for method in ('rim1','calibrated'):
+    for method in (('rim1','calibrated') if calibrate else ('rim1',)):
         z=results["0.01"][method]
         results["gate_"+method]=bool(z["clean"]>=8 and z["worst"]>=5 and z["quality_worst"]>=4 and
                  results["0.001"][method]["quality_worst"]>=2 and results['tracks']['quality']>=results['plain']['quality']-2)
