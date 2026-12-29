@@ -30,19 +30,26 @@ def words(text):
     return frozenset(c.TOKENS.findall(c.normalize(text)))
 
 
+_CANDIDATES = words(_CUES)
+
+
 @lru_cache(maxsize=1)
 def cues():
     rows=tuple((j,j,j) for j in range(event_extra.Q))+((None,None,None),)
     excluded=set(c.vocabulary()[1]) | set(event_extra.aliases())
     for lang in ("en","ru"):
         excluded.update(words(event_extra.render(rows,lang)))
-    return words(_CUES)-excluded
+    return _CANDIDATES-excluded
 
 
 def _request(text,*,reserve=False):
     if not isinstance(text,str):
         raise TypeError("Provide plain text")
     vocabulary=words(text)
+    # The validated set only removes words. Avoid loading all city aliases for
+    # prose that cannot meet the two-distinct-cue requirement even before removal.
+    if len(_CANDIDATES & vocabulary)<2:
+        return None
     count=len(cues() & vocabulary)
     if count<2:
         return None
