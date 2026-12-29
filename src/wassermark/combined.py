@@ -166,8 +166,14 @@ class Scores:
 
 
 class CombinedReader:
-    def __init__(self, tokenizer, key: CombinedKey):
-        self.prose = ProsePayload(tokenizer,key.prose)
+    def __init__(self, tokenizer, key: CombinedKey, *, fast_scores=False):
+        """Enable the bounded, cold-start law explicitly. Keep R5's default for replay."""
+        law = None
+        if fast_scores:
+            from .score_powers import PowerLaw
+            from .walsh_clock import WEIGHTS
+            law = PowerLaw(WEIGHTS)
+        self.prose = ProsePayload(tokenizer,key.prose,score_law=law)
         self.order = WideList(key.order)
         self.examples = key.examples
         self.editorial = SentenceBytes(key.editorial,alpha=.001,sync=False,symbol_bits=8)

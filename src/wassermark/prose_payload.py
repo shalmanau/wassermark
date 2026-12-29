@@ -42,9 +42,10 @@ def select(candidates: dict[int, Decoding], *, alpha=.001):
 class ProsePayload:
     """No model or reference text is needed. The vocabulary and key must match."""
 
-    def __init__(self, tokenizer, key: bytes):
+    def __init__(self, tokenizer, key: bytes, *, score_law=None):
         self.local = LocalRace(tokenizer, key)
         self.classes = LocalClasses(tokenizer)
+        self.score_law = score_law
         self.encoders = {b:WalshLocal(self.classes,key,bits=b) for b in (8,16)}
 
     def candidates(self, text: str):
@@ -64,7 +65,8 @@ class ProsePayload:
         for b, reader in self.encoders.items():
             symbols, rows = reader.tables(hist)
             values = scores(symbols, rows, b)
-            answer[b] = decide(values,units=n,types=n,count_words=len(terms))
+            answer[b] = decide(values,units=n,types=n,count_words=len(terms),
+                               score_law=self.score_law)
         return answer
 
     def detect(self, text: str, *, alpha=.001):

@@ -128,10 +128,16 @@ class Decoding:
         return self.guess if self.p <= alpha else None
 
 
-def decide(values, *, units, types, count_words, single=False):
+def decide(values, *, units, types, count_words, single=False, score_law=None):
     best = int(values.argmax())
     s = int(values[best])
-    p = min(1., len(values)*tail(units, s, single)) if count_words >= MIN_WORDS and units else 1.
+    p = 1.
+    if count_words >= MIN_WORDS and units:
+        # A custom law only describes the full 32-symbol score. The sign-only
+        # ablation always uses its own binomial law.
+        upper = (tail(units, s, single) if single or score_law is None
+                 else score_law.sf(units, s))
+        p = min(1., len(values)*upper)
     return Decoding(best, p, int(np.count_nonzero(values == s)), units, types)
 
 
