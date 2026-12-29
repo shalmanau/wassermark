@@ -102,7 +102,7 @@ class SenderCheck:
         # predecessors and tokenizer boundary effects are all retained.
         events, rows = {}, []
         loc = self.prose.local
-        for j, raw in enumerate(_texts(text, terms)):
+        for raw in _texts(text, terms):
             ids = loc.ids(raw)
             if not ids or len(ids) > 4096:
                 raise ValueError("expected one to 4096 lexical tokens per variant")
@@ -125,6 +125,10 @@ class SenderCheck:
                                    score_law=self.prose.score_law)
         return select(candidates, alpha=.01)
 
+    def _values(self, rows, gains, tables, count):
+        for j, row in enumerate(rows):
+            yield self._evaluate(row, count-int(j != 0), gains, tables)
+
     def audit(self, text):
         """Full check including cases in which the initial message was wrong."""
         if not isinstance(text, str):
@@ -141,8 +145,8 @@ class SenderCheck:
         tables = {b: encoder.tables(hist) for b, encoder in self.prose.encoders.items()}
         auxiliary = copy(self.r5) if self.r5 is not None else None
         results = []
-        for j, (raw, row) in enumerate(zip(_texts(text, terms), rows, strict=True)):
-            parsed = self._evaluate(row, len(terms)-int(j != 0), gains, tables)
+        readings = self._values(rows, gains, tables, len(terms))
+        for raw, parsed in zip(_texts(text, terms), readings, strict=True):
             combined = None
             if auxiliary is not None:
                 auxiliary.prose = _Once(raw, parsed)
@@ -155,7 +159,8 @@ class SenderCheck:
         _require(bits, value, alpha)
         if profile == "S5":
             hit = self.prose.detect(text, alpha=alpha)
-            engine = SenderCheck(self.prose, transform=self.transform)
+            engine = copy(self)
+            engine.r5 = None
         elif profile == "R5" and self.r5 is not None:
             hit = self.r5.detect(text, alpha=alpha)
             engine = self

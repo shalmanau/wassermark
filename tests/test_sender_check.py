@@ -77,3 +77,48 @@ def test_actual_reader():
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(os.environ["WM_QWEN_TOKENIZER"])
     compare(tok, "Многократно повторяется первый вопрос. Первый вопрос повторяется снова и снова.")
+
+
+def test_delta_dense_projection():
+    import numpy as np
+    from wassermark.sender_delta import event_weights
+    from wassermark.walsh_clock import scores
+    rng = np.random.default_rng(21002)
+    for bits in (8,16):
+        for n in (1, 21):
+            syms = rng.integers(32,size=n,dtype=np.uint16)
+            labels = rng.integers(1<<bits,size=(n,5),dtype=np.uint16)
+            labels[0,:] = 0
+            matrix = event_weights(syms,labels,bits)
+            assert matrix.dtype==np.uint8
+            assert np.array_equal(matrix.sum(axis=0),scores(syms,labels,bits))
+            assert np.array_equal(matrix[-1],scores(syms[-1:],labels[-1:],bits))
+
+
+def test_changed_event_path():
+    from wassermark.sender_delta import FastSenderCheck
+    reader = CombinedReader(Toy(),CombinedKey.demo(3643))
+    text = "one one two one three one two four five six"
+    expected = SenderCheck(reader).audit(text)
+    for cap in (0, 96<<20):
+        accel = FastSenderCheck(reader,cache_bytes=cap,verify=True)
+        assert not accel.pinned
+        assert accel.audit(text)==expected
+    with pytest.raises(ValueError):
+        FastSenderCheck(reader,cache_bytes=-1)
+
+
+@pytest.mark.skipif("WM_QWEN_TOKENIZER" not in os.environ, reason="external tokenizer not configured")
+def test_pinned_deletions():
+    from tokenizers import Tokenizer
+    from wassermark.sender_delta import FastSenderCheck
+    tok = Tokenizer.from_file(os.environ["WM_QWEN_TOKENIZER"])
+    for fast in (True,False):
+        reader = CombinedReader(tok, CombinedKey.demo(3671),fast_scores=fast)
+        accel = FastSenderCheck(reader,verify=True)
+        assert accel.pinned
+        for raw in ("Ещё и ещё раз повторяй повторяй ещё и ещё длиннопредлинное слово",
+                    "Σ A abcdefg А рядом комбинация latinский смешанных букв латиницы, кириллицы и Ё.",
+                    "The cat on the mat and the dog on the mat and the cat",
+                    "Ель Ель Ель Ель Ель Ель Ель Ель"):
+            assert accel.audit(raw)==SenderCheck(reader).audit(raw)

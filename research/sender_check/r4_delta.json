@@ -1,0 +1,890 @@
+{
+  "source": "4f0c588da48245fd31a32d88473d9871dc942b0d54ec89da0193a6c4f6f1a16a",
+  "reference": "3beda19b771caa9fff1b550bd9139578c231362bb7c603bb47b7f14867d87049",
+  "seed": 21002,
+  "warm_n": 363,
+  "rss_before_kib": 558540,
+  "rss_peak_kib": 568844,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "ms": {
+    "direct": {
+      "median": 843.8784515,
+      "p90": 1306.9393070000003,
+      "maximum": 1544.293116
+    },
+    "cached_cpp": {
+      "median": 222.5001135,
+      "p90": 294.14159980000005,
+      "maximum": 382.053927
+    },
+    "delta": {
+      "median": 52.058036,
+      "p90": 70.35705160000002,
+      "maximum": 84.707916
+    },
+    "combined": {
+      "median": 966.9909755,
+      "p90": 1360.2337855000003,
+      "maximum": 2145.302693
+    },
+    "combined_delta": {
+      "median": 102.0018675,
+      "p90": 131.07723049999998,
+      "maximum": 298.867809
+    }
+  },
+  "speed": {
+    "direct/delta": {
+      "median": 16.37793370617952,
+      "p90": 20.156146559386336,
+      "maximum": 31.59429667066635
+    },
+    "cached_cpp/delta": {
+      "median": 4.006907554352157,
+      "p90": 5.38323038180049,
+      "maximum": 6.445682559215321
+    },
+    "combined/combined_delta": {
+      "median": 9.529301270255596,
+      "p90": 11.95600850329724,
+      "maximum": 16.869237156518206
+    }
+  },
+  "words": {
+    "median": 135.5,
+    "p90": 178.0,
+    "maximum": 192.0
+  },
+  "bytes": {
+    "median": 27435264.0,
+    "p90": 31290675.2,
+    "maximum": 41514752.0
+  },
+  "init": {
+    "median": 229.879831,
+    "p90": 319.5450281,
+    "maximum": 534.652009
+  },
+  "checked": 446135552,
+  "gate": true,
+  "goal": true,
+  "records": [
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 0,
+      "words": 110,
+      "events": 367,
+      "bytes": 24145664,
+      "checked": 7302912,
+      "init": 214.378069,
+      "ms": {
+        "direct": 575.962064,
+        "cached_cpp": 141.777543,
+        "combined": 734.078478,
+        "delta": 47.44797,
+        "combined_delta": 77.819111
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 0,
+      "words": 128,
+      "events": 447,
+      "bytes": 29409024,
+      "checked": 8487168,
+      "init": 207.862718,
+      "ms": {
+        "direct": 722.40832,
+        "delta": 52.197442,
+        "cached_cpp": 180.88082,
+        "combined_delta": 95.048245,
+        "combined": 1014.489596
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 0,
+      "words": 122,
+      "events": 398,
+      "bytes": 26185216,
+      "checked": 8092416,
+      "init": 326.69554,
+      "ms": {
+        "combined_delta": 112.147069,
+        "cached_cpp": 245.449977,
+        "direct": 759.331065,
+        "combined": 850.058936,
+        "delta": 45.927386
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 0,
+      "words": 113,
+      "events": 378,
+      "bytes": 24869376,
+      "checked": 7500288,
+      "init": 523.270718,
+      "ms": {
+        "direct": 815.875346,
+        "delta": 43.737249,
+        "combined": 690.302861,
+        "cached_cpp": 158.825099,
+        "combined_delta": 81.842077
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 0,
+      "words": 178,
+      "events": 426,
+      "bytes": 28027392,
+      "checked": 11776768,
+      "init": 232.042829,
+      "ms": {
+        "delta": 66.157361,
+        "combined_delta": 125.438818,
+        "cached_cpp": 264.539341,
+        "combined": 1336.805623,
+        "direct": 806.213726
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 0,
+      "words": 134,
+      "events": 312,
+      "bytes": 20527104,
+      "checked": 8881920,
+      "init": 232.658329,
+      "ms": {
+        "direct": 624.477216,
+        "combined": 1315.334119,
+        "delta": 75.880427,
+        "combined_delta": 95.408372,
+        "cached_cpp": 227.020013
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 0,
+      "words": 192,
+      "events": 461,
+      "bytes": 30330112,
+      "checked": 12697856,
+      "init": 231.778296,
+      "ms": {
+        "delta": 76.928091,
+        "combined_delta": 298.867809,
+        "cached_cpp": 262.22199,
+        "direct": 1544.293116,
+        "combined": 2145.302693
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 0,
+      "words": 178,
+      "events": 423,
+      "bytes": 27830016,
+      "checked": 11776768,
+      "init": 215.805804,
+      "ms": {
+        "cached_cpp": 297.685186,
+        "combined": 1608.512956,
+        "direct": 1459.140129,
+        "combined_delta": 134.846395,
+        "delta": 46.183656
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 1,
+      "words": 135,
+      "events": 469,
+      "bytes": 30856448,
+      "checked": 8947712,
+      "init": 250.243072,
+      "ms": {
+        "cached_cpp": 382.053927,
+        "direct": 1456.041575,
+        "delta": 68.1706,
+        "combined": 885.346943,
+        "combined_delta": 92.833415
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 1,
+      "words": 113,
+      "events": 400,
+      "bytes": 26316800,
+      "checked": 7500288,
+      "init": 222.986751,
+      "ms": {
+        "direct": 636.026698,
+        "cached_cpp": 135.524951,
+        "combined_delta": 69.750589,
+        "delta": 43.688256,
+        "combined": 959.975082
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 1,
+      "words": 125,
+      "events": 417,
+      "bytes": 27435264,
+      "checked": 8289792,
+      "init": 225.049309,
+      "ms": {
+        "cached_cpp": 262.868376,
+        "direct": 1268.089764,
+        "delta": 47.249206,
+        "combined_delta": 92.429394,
+        "combined": 1111.022966
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 1,
+      "words": 125,
+      "events": 445,
+      "bytes": 29277440,
+      "checked": 8289792,
+      "init": 266.845209,
+      "ms": {
+        "combined_delta": 87.588927,
+        "delta": 52.138345,
+        "combined": 932.005557,
+        "cached_cpp": 233.812532,
+        "direct": 1060.840686
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 1,
+      "words": 180,
+      "events": 441,
+      "bytes": 29014272,
+      "checked": 11908352,
+      "init": 227.462526,
+      "ms": {
+        "cached_cpp": 250.187551,
+        "combined": 1030.151538,
+        "direct": 1007.713448,
+        "combined_delta": 131.34847,
+        "delta": 84.707916
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 1,
+      "words": 179,
+      "events": 431,
+      "bytes": 28356352,
+      "checked": 11842560,
+      "init": 279.228871,
+      "ms": {
+        "cached_cpp": 289.732233,
+        "delta": 65.031962,
+        "combined": 1465.249878,
+        "combined_delta": 123.737866,
+        "direct": 1252.769783
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 1,
+      "words": 157,
+      "events": 386,
+      "bytes": 25395712,
+      "checked": 10395136,
+      "init": 259.799773,
+      "ms": {
+        "delta": 45.450068,
+        "combined": 996.104052,
+        "combined_delta": 94.116376,
+        "direct": 841.34155,
+        "cached_cpp": 213.696486
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 1,
+      "words": 156,
+      "events": 386,
+      "bytes": 25395712,
+      "checked": 10329344,
+      "init": 220.257454,
+      "ms": {
+        "direct": 773.15498,
+        "delta": 49.078578,
+        "combined_delta": 92.745543,
+        "cached_cpp": 201.652479,
+        "combined": 992.892404
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 2,
+      "words": 132,
+      "events": 465,
+      "bytes": 30593280,
+      "checked": 8750336,
+      "init": 239.28098,
+      "ms": {
+        "combined_delta": 103.985188,
+        "combined": 840.011208,
+        "delta": 52.258764,
+        "cached_cpp": 196.537754,
+        "direct": 885.339217
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 2,
+      "words": 129,
+      "events": 456,
+      "bytes": 30001152,
+      "checked": 8552960,
+      "init": 534.652009,
+      "ms": {
+        "cached_cpp": 356.506399,
+        "combined": 806.9778,
+        "direct": 795.53957,
+        "delta": 65.126561,
+        "combined_delta": 108.358884
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 2,
+      "words": 136,
+      "events": 477,
+      "bytes": 31382784,
+      "checked": 9013504,
+      "init": 229.005304,
+      "ms": {
+        "direct": 833.951624,
+        "cached_cpp": 247.02331,
+        "combined": 1048.594725,
+        "delta": 57.663577,
+        "combined_delta": 107.827185
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 2,
+      "words": 117,
+      "events": 391,
+      "bytes": 25724672,
+      "checked": 7763456,
+      "init": 224.235691,
+      "ms": {
+        "delta": 44.259363,
+        "direct": 653.558345,
+        "combined": 700.34703,
+        "cached_cpp": 160.789231,
+        "combined_delta": 77.825331
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 2,
+      "words": 167,
+      "events": 411,
+      "bytes": 27040512,
+      "checked": 11053056,
+      "init": 227.699759,
+      "ms": {
+        "combined_delta": 110.743538,
+        "delta": 61.095545,
+        "direct": 846.415353,
+        "combined": 1004.593605,
+        "cached_cpp": 225.06964
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 2,
+      "words": 143,
+      "events": 341,
+      "bytes": 22435072,
+      "checked": 9474048,
+      "init": 235.864224,
+      "ms": {
+        "direct": 687.447884,
+        "combined": 765.244252,
+        "delta": 45.460083,
+        "combined_delta": 80.37401,
+        "cached_cpp": 218.255285
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 2,
+      "words": 172,
+      "events": 417,
+      "bytes": 27435264,
+      "checked": 11382016,
+      "init": 279.306596,
+      "ms": {
+        "direct": 1050.913005,
+        "cached_cpp": 345.924711,
+        "combined_delta": 189.200065,
+        "delta": 66.565753,
+        "combined": 965.610519
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 2,
+      "words": 157,
+      "events": 384,
+      "bytes": 25264128,
+      "checked": 10395136,
+      "init": 404.818812,
+      "ms": {
+        "cached_cpp": 208.699777,
+        "delta": 51.977727,
+        "combined": 823.473147,
+        "direct": 852.837292,
+        "combined_delta": 95.275575
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 3,
+      "words": 160,
+      "events": 631,
+      "bytes": 41514752,
+      "checked": 10592512,
+      "init": 226.706485,
+      "ms": {
+        "delta": 75.458772,
+        "combined_delta": 145.120208,
+        "cached_cpp": 329.030111,
+        "direct": 1469.873992,
+        "combined": 1239.736728
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 3,
+      "words": 128,
+      "events": 475,
+      "bytes": 31251200,
+      "checked": 8487168,
+      "init": 238.891303,
+      "ms": {
+        "combined": 1642.531303,
+        "cached_cpp": 236.997225,
+        "direct": 904.711969,
+        "combined_delta": 130.960985,
+        "delta": 66.850839
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 3,
+      "words": 156,
+      "events": 575,
+      "bytes": 37830400,
+      "checked": 10329344,
+      "init": 219.145245,
+      "ms": {
+        "combined": 1414.899498,
+        "cached_cpp": 291.795012,
+        "direct": 1037.654519,
+        "delta": 62.043592,
+        "combined_delta": 126.563695
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 3,
+      "words": 149,
+      "events": 589,
+      "bytes": 38751488,
+      "checked": 9868800,
+      "init": 220.039561,
+      "ms": {
+        "combined_delta": 120.758788,
+        "direct": 1358.550258,
+        "combined": 1250.952744,
+        "delta": 75.857574,
+        "cached_cpp": 292.62292
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 3,
+      "words": 170,
+      "events": 399,
+      "bytes": 26251008,
+      "checked": 11250432,
+      "init": 212.212255,
+      "ms": {
+        "delta": 50.146793,
+        "combined": 1166.766795,
+        "direct": 859.704999,
+        "combined_delta": 106.170378,
+        "cached_cpp": 222.897828
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 3,
+      "words": 165,
+      "events": 402,
+      "bytes": 26448384,
+      "checked": 10921472,
+      "init": 195.889575,
+      "ms": {
+        "combined": 919.052182,
+        "combined_delta": 96.522264,
+        "cached_cpp": 215.637964,
+        "direct": 954.364678,
+        "delta": 47.790929
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 3,
+      "words": 164,
+      "events": 397,
+      "bytes": 26119424,
+      "checked": 10855680,
+      "init": 221.241303,
+      "ms": {
+        "cached_cpp": 230.625897,
+        "direct": 872.78569,
+        "delta": 47.594638,
+        "combined": 946.666476,
+        "combined_delta": 104.857442
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 3,
+      "words": 184,
+      "events": 444,
+      "bytes": 29211648,
+      "checked": 12171520,
+      "init": 217.416022,
+      "ms": {
+        "combined": 1139.880915,
+        "combined_delta": 112.840559,
+        "delta": 54.139292,
+        "cached_cpp": 248.219935,
+        "direct": 1053.858319
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 4,
+      "words": 96,
+      "events": 376,
+      "bytes": 24737792,
+      "checked": 6381824,
+      "init": 226.43998,
+      "ms": {
+        "combined": 622.322392,
+        "cached_cpp": 131.258105,
+        "delta": 38.135563,
+        "combined_delta": 64.72046,
+        "direct": 513.956019
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 4,
+      "words": 85,
+      "events": 331,
+      "bytes": 21777152,
+      "checked": 5658112,
+      "init": 216.464079,
+      "ms": {
+        "cached_cpp": 107.647789,
+        "delta": 33.077804,
+        "direct": 488.542988,
+        "combined_delta": 57.460036,
+        "combined": 477.190206
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 4,
+      "words": 124,
+      "events": 486,
+      "bytes": 31974912,
+      "checked": 8224000,
+      "init": 218.448261,
+      "ms": {
+        "direct": 747.515455,
+        "delta": 50.648587,
+        "cached_cpp": 187.268182,
+        "combined_delta": 91.195866,
+        "combined": 818.431663
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 4,
+      "words": 116,
+      "events": 452,
+      "bytes": 29737984,
+      "checked": 7697664,
+      "init": 218.152053,
+      "ms": {
+        "cached_cpp": 170.79766,
+        "combined_delta": 121.886019,
+        "delta": 55.948885,
+        "combined": 711.583825,
+        "direct": 667.571825
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 4,
+      "words": 175,
+      "events": 438,
+      "bytes": 28816896,
+      "checked": 11579392,
+      "init": 316.480523,
+      "ms": {
+        "combined_delta": 108.47834,
+        "combined": 974.322049,
+        "direct": 971.229393,
+        "delta": 65.978555,
+        "cached_cpp": 233.692865
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 4,
+      "words": 166,
+      "events": 406,
+      "bytes": 26711552,
+      "checked": 10987264,
+      "init": 224.364824,
+      "ms": {
+        "combined": 1057.804778,
+        "direct": 944.335991,
+        "combined_delta": 103.172483,
+        "cached_cpp": 213.557941,
+        "delta": 56.477398
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 4,
+      "words": 172,
+      "events": 424,
+      "bytes": 27895808,
+      "checked": 11382016,
+      "init": 280.095491,
+      "ms": {
+        "direct": 1284.820328,
+        "combined_delta": 114.513128,
+        "delta": 50.312979,
+        "combined": 968.371432,
+        "cached_cpp": 243.162886
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 4,
+      "words": 168,
+      "events": 398,
+      "bytes": 26185216,
+      "checked": 11118848,
+      "init": 245.14872,
+      "ms": {
+        "combined_delta": 104.812604,
+        "delta": 52.742891,
+        "combined": 934.106233,
+        "direct": 939.523727,
+        "cached_cpp": 269.633242
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "plain",
+      "question": 5,
+      "words": 133,
+      "events": 469,
+      "bytes": 30856448,
+      "checked": 8816128,
+      "init": 235.257605,
+      "ms": {
+        "cached_cpp": 222.102399,
+        "direct": 943.55466,
+        "delta": 52.939162,
+        "combined": 938.019414,
+        "combined_delta": 100.831252
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "presence",
+      "question": 5,
+      "words": 119,
+      "events": 430,
+      "bytes": 28290560,
+      "checked": 7895040,
+      "init": 256.385801,
+      "ms": {
+        "combined": 1034.376504,
+        "cached_cpp": 158.96092,
+        "combined_delta": 87.019453,
+        "direct": 737.346906,
+        "delta": 44.059026
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "8",
+      "question": 5,
+      "words": 119,
+      "events": 460,
+      "bytes": 30264320,
+      "checked": 7895040,
+      "init": 217.266058,
+      "ms": {
+        "direct": 742.735188,
+        "delta": 47.272711,
+        "combined": 833.537391,
+        "combined_delta": 92.450576,
+        "cached_cpp": 192.374272
+      }
+    },
+    {
+      "model": "ar4",
+      "arm": "16",
+      "question": 5,
+      "words": 105,
+      "events": 363,
+      "bytes": 23882496,
+      "checked": 6973952,
+      "init": 216.284728,
+      "ms": {
+        "delta": 39.261423,
+        "combined": 661.836947,
+        "combined_delta": 67.703134,
+        "cached_cpp": 144.509914,
+        "direct": 641.850548
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "plain",
+      "question": 5,
+      "words": 97,
+      "events": 234,
+      "bytes": 15395328,
+      "checked": 6447616,
+      "init": 260.775782,
+      "ms": {
+        "delta": 31.896753,
+        "direct": 443.641264,
+        "cached_cpp": 193.78963,
+        "combined": 968.640825,
+        "combined_delta": 57.420547
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "presence",
+      "question": 5,
+      "words": 155,
+      "events": 383,
+      "bytes": 25198336,
+      "checked": 10263552,
+      "init": 389.257329,
+      "ms": {
+        "combined": 1214.08502,
+        "delta": 52.419542,
+        "combined_delta": 108.830643,
+        "cached_cpp": 198.829433,
+        "direct": 811.055216
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "8",
+      "question": 5,
+      "words": 79,
+      "events": 180,
+      "bytes": 11842560,
+      "checked": 5263360,
+      "init": 232.934169,
+      "ms": {
+        "combined": 357.216572,
+        "combined_delta": 38.681783,
+        "delta": 21.242906,
+        "direct": 356.678754,
+        "cached_cpp": 73.839641
+      }
+    },
+    {
+      "model": "fast",
+      "arm": "16",
+      "question": 5,
+      "words": 70,
+      "events": 164,
+      "bytes": 10789888,
+      "checked": 4671232,
+      "init": 230.754358,
+      "ms": {
+        "combined_delta": 31.702816,
+        "direct": 292.076951,
+        "delta": 19.817043,
+        "combined": 302.368268,
+        "cached_cpp": 64.044448
+      }
+    }
+  ]
+}
