@@ -113,7 +113,8 @@ def contrasts(groups):
                     for req in ('','CFLER'):
                         def bits(rows):
                             def hit(x):
-                                return x['score']['measures'][x['row']['arm']]['values'][edit]<=alpha
+                                p=x['score']['measures'][x['row']['arm']]['values']
+                                return max(p['clean'],p[edit])<=alpha
                             return {x['row']['id']:hit(x) and criterion(x['both'],req) for x in rows}
                         t[f"{alpha}.{edit}.{req or 'raw'}"]=difference(bits(a),bits(b))
         output[l+'-'+r]=t
@@ -155,4 +156,4 @@ if __name__=="__main__":
         if arm in ('plain','pivot'):
             for view in ('values','calibrated'):
                 t=q['measures']['pivot'][view]
-                print(view,[[t[str(alpha)][k]['pass'] for k in ('clean','replace','insert','delete','worst')] for alpha in LEVELS])
+                print(view,[[t[str(alpha)][k]['original_and_edit'] for k in ('clean','replace','insert','delete','worst')] for alpha in LEVELS])

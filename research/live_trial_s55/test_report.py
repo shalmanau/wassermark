@@ -36,3 +36,17 @@ def test_all_questions_and_scores(arch):
                     assert event['stable_CFLER']<=event['stable_CF']<=event['original_and_edit']
                     assert event['original_and_edit']<=min(t['clean']['pass'],event['pass'])
                 assert t['clean']['CFLER']<=data['quality']['both']['CFLER']
+
+
+def test_paired_contrasts_always_require_detection_before_edit():
+    result=report('ar4',["gate","complete","compare"])
+    assert result==read(HERE/"report_ar4_compare.json")
+    for pair,values in result["contrasts"].items():
+        left,right=pair.split("-")
+        for key,row in values.items():
+            if "." not in key:
+                continue
+            alpha,edit,requirement=key.rsplit(".",2)
+            stat="stable_CFLER" if requirement=="CFLER" else "original_and_edit"
+            l,r=(result["arms"][arm]["measures"][arm]["values"][alpha][edit][stat] for arm in [left,right])
+            assert l-r==row["left_only"]-row["right_only"]
