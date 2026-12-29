@@ -75,3 +75,9 @@ def test_directed_bounds_and_corrupt_certificate():
         evaluate(dict(data['certificate'],star='0.5'))
     with pytest.raises(AssertionError):
         evaluate(dict(data['certificate'],s='1'))
+
+
+def test_equal_positive_shares_do_not_extend_to_all_r():
+    def f(p):
+        return 1-(1-p**4)**12
+    assert f(F(49,100))+f(F(51,100))>2*f(F(1,2))>f(F(1))
