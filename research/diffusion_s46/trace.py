@@ -224,7 +224,12 @@ def compare(x, full, sample):
 def documents(root):
     meta = json.loads((root/"run.json").read_bytes())
     cpu = meta.get("experiment")=="S49-C"
-    paths = [root/"answers.jsonl"] if (root/"answers.jsonl").exists() else [root/"ar.jsonl",root/"fast.jsonl"]
+    if meta.get("experiment")=="S49-D":
+        paths = [root/"fast.jsonl"]
+    elif (root/"answers.jsonl").exists():
+        paths = [root/"answers.jsonl"]
+    else:
+        paths = [root/"ar.jsonl",root/"fast.jsonl"]
     for path in paths:
         rows = [json.loads(s) for s in path.read_bytes().splitlines() if s.strip()]
         expected = 48 if path.name=="answers.jsonl" and not cpu else 12
