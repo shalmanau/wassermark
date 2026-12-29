@@ -62,3 +62,18 @@ def test_assignment_audit():
     for k,v in (("id",2),("seed",0),("index",2),("plan",[]),("tokens",2),("text","other"),("partial",True)):
         with pytest.raises(ValueError):
             verify_row("ar06",Tokenizer(),job,dict(row,**{k:v}))
+
+
+def test_all_published_writers():
+    from .assess import HERE,collect
+    rows=collect(HERE/"writer")
+    assert len(rows)==12 and len(load("writer_ru")["ru"])==12
+    summary=analyze(rows,load("writer_quality"),load("writer_scores"))
+    assert summary==load("writer_summary")
+    assert all(not result["passed"] for result in summary.values())
+    for key,n in (("fast",1),("ar06",3)):
+        result=summary[key]
+        assert result["factual"]==0
+        assert result["read"]["cosine"]["100/hard/clean"]["ok"]==0
+        assert result["read"]["cosine"]["100/reserve/clean"]["ok"]==n
+        assert all(cell["wrong"]==0 for algorithm in result["read"].values() for cell in algorithm.values())

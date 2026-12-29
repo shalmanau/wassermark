@@ -235,15 +235,16 @@ def analyze(rows,quality,scores):
     return groups
 
 
-def main(models,dest,blind,stage):
+def main(models,dest,blind,stage,encoders=None):
     rows=collect(dest,models)
     if stage=="blind":
         prepare(rows,blind)
         return
     if stage=="read":
-        tr=translate(rows,models)
+        encoders=encoders or models
+        tr=translate(rows,encoders)
         save(HERE/"writer_ru.json",tr)
-        save(HERE/"writer_scores.json",measure(rows,tr,models))
+        save(HERE/"writer_scores.json",measure(rows,tr,encoders))
         return
     quality=grades(rows,blind)
     save(HERE/"writer_quality.json",quality)
@@ -258,5 +259,6 @@ if __name__=="__main__":
     cli.add_argument("models",type=Path)
     cli.add_argument("dest",type=Path)
     cli.add_argument("blind",type=Path)
+    cli.add_argument("--encoders",type=Path,help="Directory containing minilm and en-ru if separate from author tokenizers")
     cli.add_argument("stage",choices=("blind","read","finish"))
     main(**vars(cli.parse_args()))
