@@ -83,6 +83,11 @@ python -m research.payload_wide.cli decode "$ROOT/list.txt" --key 2027 --alpha 0
 | Исправление пропущенной, лишней или произвольной фразы | [S9b](sentence_sync/README.md), [масштабирование на ASSET](asset_transfer/README.md) |
 | Слова и массивы до 8 байтов, контроль по рангу | [S12](sentence_bytes/README.md), [теория](sentence_bytes/THEORY.md) |
 | Упорядочение ответов Qwen двух архитектур | [Q2](assignment/q2/README.md), [Q3](assignment/q3/README.md) |
+| Один автономный читатель, метка или 1–8 байтов | [Установка и команды](combined/README.md), [R6](combined6/POSITIVE.md), [R7b](combined7/ROUTED.md) |
+| Обычный ответ без перемены сюжета и проверка отправителем | [R4](ordinary_prose/RESULTS.md), [S21](sender_check/DELTA_RESULTS.md) |
+| Примеры с расчётами и редактирование | [S16](paired_examples/SCREEN.md), [S16-G](paired_examples/RESULTS.md), [S16-E](rewriter4/RESULTS.md) |
+| Выбор вымышленных сущностей | [S17-R](paired_entities/RS_RESULTS.md), [S17-E](paired_entities/EDITS.md), [S17-G](paired_entities/PAIRED.md), [S23](aligned_entities/PLAN.md) |
+| Игры на соответствие, перевод и распознавание с листа | [S19](relation_payload/README.md), [границы гарантии](relation_payload/FIXED.md), [S19b](relation_picnic/PLAN.md) |
 | Два байта в порядке фраз, пропуски и перевод | [S4](payload_wide/README.md) |
 
 Тестирование всех установленных модулей — `python -m pytest -q`. Учесть, что отдельные эксперименты зависят от сетевых весов и оборудования. Параметры CUDA и контрольные суммы указаны в каталогах. Никогда не загружать локальные ключи в бандл ноутбука. После записи всех ответов зарегистрированных пилотов для анализа сверить идентификаторы источников, точную версию модели и токенизацию. При несовпадении Plain не объединять его как общий контроль.
