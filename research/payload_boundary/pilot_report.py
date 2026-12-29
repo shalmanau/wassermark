@@ -154,6 +154,7 @@ def render(z, meta, neg):
         "d=research/payload_boundary",
         "python -m research.payload_boundary.pilot ../scratch/qwen/Qwen3-0.6B/tokenizer.json /tmp/s38g",
         "cmp /tmp/s38g/gpu_results.json \"$d/gpu_results.json\"",
+        "python -m research.payload_boundary.verify_pilot ../scratch/qwen/Qwen3-0.6B/tokenizer.json \"$d\"",
         "python -m research.payload_boundary.pilot_report \"$d\" /tmp/S38-G.md",
         "```",""]
     return "\n".join(lines)

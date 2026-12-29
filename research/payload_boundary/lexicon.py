@@ -72,7 +72,7 @@ def summarize(lex,picks,details):
         good = [d for d in details if d["passed"][a]]
         summary[a] = dict(origin=sum(not d["fail"].get(a,{}).get("original") for d in details),
                           correct=len(good),strict=sum(d["strict"] for d in good),
-                          bits={b:sum(d["bits"]==b for d in good) for b in (8,16)},
+                          bits={str(b):sum(d["bits"]==b for d in good) for b in (8,16)},
                           with_c2=sum(d["c2"][a] for d in good),
                           cases=sum(d["tested"] for d in good))
     return dict(summary=summary,lexicon=lex,details=details)

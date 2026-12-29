@@ -1,0 +1,1027 @@
+{
+  "summary": {
+    "changes": 35,
+    "types": 31,
+    "n": 36,
+    "tested": 23906,
+    "0.01": {
+      "origin": 12,
+      "correct": 7,
+      "strict": 1,
+      "bits": {
+        "8": 6,
+        "16": 1
+      },
+      "with_c2": 6,
+      "cases": 22870
+    },
+    "0.001": {
+      "origin": 11,
+      "correct": 2,
+      "strict": 0,
+      "bits": {
+        "8": 1,
+        "16": 1
+      },
+      "with_c2": 2,
+      "cases": 6910
+    }
+  },
+  "lexicon": [
+    "активно",
+    "вглубь",
+    "внезапного",
+    "выделяют",
+    "задержка",
+    "заметить",
+    "небольших",
+    "непосредственно",
+    "обычных",
+    "окончательного",
+    "особо",
+    "падает",
+    "переносит",
+    "помещении",
+    "помогает",
+    "постепенно",
+    "предметов",
+    "приблизительно",
+    "производят",
+    "промежуток",
+    "раскат",
+    "распространяется",
+    "самопроизвольно",
+    "снижается",
+    "стремительно",
+    "тусклый",
+    "увеличивается",
+    "уменьшения",
+    "устранить",
+    "формируя",
+    "холодной"
+  ],
+  "details": [
+    {
+      "index": 0,
+      "group": "R4-Qwen",
+      "question": 0,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3781,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "group": "R4-Qwen",
+      "question": 0,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3503,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "group": "R4-Qwen",
+      "question": 1,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": true,
+        "0.001": true
+      },
+      "size": 3873,
+      "tested": 3873,
+      "passed": {
+        "0.01": true,
+        "0.001": true
+      },
+      "fail": {}
+    },
+    {
+      "index": 3,
+      "group": "R4-Qwen",
+      "question": 1,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3874,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "group": "R4-Qwen",
+      "question": 2,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 4213,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "group": "R4-Qwen",
+      "question": 2,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3625,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "group": "R4-Qwen",
+      "question": 3,
+      "bits": 8,
+      "strict": true,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 4834,
+      "tested": 75,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 0,
+          "word": "внезапного",
+          "why": "refused"
+        },
+        "0.01": {
+          "original": false,
+          "position": 2,
+          "word": "переносит",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "group": "R4-Qwen",
+      "question": 3,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 4619,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "group": "R4-Qwen",
+      "question": 4,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3844,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "group": "R4-Qwen",
+      "question": 4,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3595,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "group": "R4-Qwen",
+      "question": 5,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3687,
+      "tested": 522,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 16,
+          "word": "активно",
+          "why": "refused"
+        },
+        "0.01": {
+          "original": false,
+          "position": 16,
+          "word": "увеличивается",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "group": "R4-Qwen",
+      "question": 5,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3253,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "group": "D4d-cool",
+      "question": 0,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 1395,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "group": "D4d-cool",
+      "question": 0,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2728,
+      "tested": 2728,
+      "passed": {
+        "0.01": true,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 1,
+          "word": "активно",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "group": "D4d-fixed",
+      "question": 0,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 1240,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "group": "D4d-fixed",
+      "question": 0,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 1984,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "group": "D4d-cool",
+      "question": 1,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 1736,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "group": "D4d-cool",
+      "question": 1,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 1766,
+      "tested": 6,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.01": {
+          "original": false,
+          "position": 0,
+          "word": "заметить",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "group": "D4d-fixed",
+      "question": 1,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2883,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "group": "D4d-fixed",
+      "question": 1,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": true,
+        "0.001": false
+      },
+      "size": 3129,
+      "tested": 3129,
+      "passed": {
+        "0.01": true,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 1,
+          "word": "приблизительно",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "group": "D4d-cool",
+      "question": 2,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2912,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "group": "D4d-cool",
+      "question": 2,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3192,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "group": "D4d-fixed",
+      "question": 2,
+      "bits": 16,
+      "strict": true,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2913,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "group": "D4d-fixed",
+      "question": 2,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": true,
+        "0.001": false
+      },
+      "size": 3314,
+      "tested": 3314,
+      "passed": {
+        "0.01": true,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 23,
+          "word": "задержка",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "group": "D4d-cool",
+      "question": 3,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2697,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "group": "D4d-cool",
+      "question": 3,
+      "bits": 8,
+      "strict": true,
+      "c2": {
+        "0.01": true,
+        "0.001": false
+      },
+      "size": 3348,
+      "tested": 3348,
+      "passed": {
+        "0.01": true,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 2,
+          "word": "заметить",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "group": "D4d-fixed",
+      "question": 3,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2108,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 27,
+      "group": "D4d-fixed",
+      "question": 3,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3285,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 28,
+      "group": "D4d-cool",
+      "question": 4,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2355,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 29,
+      "group": "D4d-cool",
+      "question": 4,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": true,
+        "0.001": true
+      },
+      "size": 3441,
+      "tested": 3441,
+      "passed": {
+        "0.01": true,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 6,
+          "word": "снижается",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 30,
+      "group": "D4d-fixed",
+      "question": 4,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": true,
+        "0.001": true
+      },
+      "size": 3037,
+      "tested": 3037,
+      "passed": {
+        "0.01": true,
+        "0.001": true
+      },
+      "fail": {}
+    },
+    {
+      "index": 31,
+      "group": "D4d-fixed",
+      "question": 4,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2294,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 32,
+      "group": "D4d-cool",
+      "question": 5,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3254,
+      "tested": 157,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 0,
+          "word": "снижается",
+          "why": "refused"
+        },
+        "0.01": {
+          "original": false,
+          "position": 5,
+          "word": "вглубь",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 33,
+      "group": "D4d-cool",
+      "question": 5,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 3161,
+      "tested": 276,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.001": {
+          "original": false,
+          "position": 0,
+          "word": "уменьшения",
+          "why": "refused"
+        },
+        "0.01": {
+          "original": false,
+          "position": 8,
+          "word": "уменьшения",
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 34,
+      "group": "D4d-fixed",
+      "question": 5,
+      "bits": 16,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2477,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    },
+    {
+      "index": 35,
+      "group": "D4d-fixed",
+      "question": 5,
+      "bits": 8,
+      "strict": false,
+      "c2": {
+        "0.01": false,
+        "0.001": false
+      },
+      "size": 2416,
+      "tested": 0,
+      "passed": {
+        "0.01": false,
+        "0.001": false
+      },
+      "fail": {
+        "0.01": {
+          "original": true,
+          "why": "refused"
+        },
+        "0.001": {
+          "original": true,
+          "why": "refused"
+        }
+      }
+    }
+  ]
+}
