@@ -1,0 +1,3272 @@
+{
+  "passed": false,
+  "languages": {
+    "en-ru": {
+      "sent": 47,
+      "quality": 39,
+      "quality_by_criterion": [
+        47,
+        39,
+        47
+      ],
+      "quality_ci": [
+        0.6737069760427918,
+        0.9105016181506271
+      ],
+      "joint": 30,
+      "recognized": [
+        38,
+        29,
+        41,
+        39,
+        36,
+        43,
+        42
+      ],
+      "avg_words": 12.914893617021276,
+      "counts": {
+        "before": {
+          "result": {
+            "correct": 47,
+            "unavailable": 1
+          },
+          "correct": 47,
+          "ci": [
+            0.8893038394068478,
+            0.9994726847465103
+          ],
+          "by_bits": [
+            16,
+            16,
+            15
+          ]
+        },
+        "primary": {
+          "result": {
+            "refusal": 10,
+            "correct": 37,
+            "unavailable": 1
+          },
+          "correct": 37,
+          "ci": [
+            0.6268797526841396,
+            0.8796698331742108
+          ],
+          "by_bits": [
+            12,
+            13,
+            12
+          ]
+        },
+        "secondary": {
+          "result": {
+            "refusal": 8,
+            "correct": 39,
+            "unavailable": 1
+          },
+          "correct": 39,
+          "ci": [
+            0.6737069760427918,
+            0.9105016181506271
+          ],
+          "by_bits": [
+            13,
+            14,
+            12
+          ]
+        },
+        "ablation": {
+          "result": {
+            "refusal": 17,
+            "correct": 30,
+            "unavailable": 1
+          },
+          "correct": 30,
+          "ci": [
+            0.4735057606467759,
+            0.7604775965434142
+          ],
+          "by_bits": [
+            11,
+            9,
+            10
+          ]
+        },
+        "found": {
+          "result": {
+            "refusal": 15,
+            "correct": 32,
+            "unavailable": 1
+          },
+          "correct": 32,
+          "ci": [
+            0.5158916795538282,
+            0.7960402644190009
+          ],
+          "by_bits": [
+            14,
+            8,
+            10
+          ]
+        }
+      },
+      "gain": 7,
+      "loss": 0,
+      "p": 0.015625,
+      "bonferroni": 0.03125,
+      "gates": {
+        "coverage": true,
+        "quality": false,
+        "own": true,
+        "transfer": true,
+        "no_wrong": true,
+        "progress": true
+      },
+      "passed": false
+    },
+    "ru-en": {
+      "sent": 47,
+      "quality": 39,
+      "quality_by_criterion": [
+        45,
+        39,
+        47
+      ],
+      "quality_ci": [
+        0.6737069760427918,
+        0.9105016181506271
+      ],
+      "joint": 34,
+      "recognized": [
+        38,
+        29,
+        44,
+        42,
+        42,
+        45,
+        39
+      ],
+      "avg_words": 9.0,
+      "counts": {
+        "before": {
+          "result": {
+            "correct": 47,
+            "unavailable": 1
+          },
+          "correct": 47,
+          "ci": [
+            0.8893038394068478,
+            0.9994726847465103
+          ],
+          "by_bits": [
+            16,
+            16,
+            15
+          ]
+        },
+        "primary": {
+          "result": {
+            "correct": 41,
+            "refusal": 6,
+            "unavailable": 1
+          },
+          "correct": 41,
+          "ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "by_bits": [
+            15,
+            13,
+            13
+          ]
+        },
+        "secondary": {
+          "result": {
+            "correct": 41,
+            "refusal": 6,
+            "unavailable": 1
+          },
+          "correct": 41,
+          "ci": [
+            0.722361659977972,
+            0.939295530633386
+          ],
+          "by_bits": [
+            15,
+            13,
+            13
+          ]
+        },
+        "ablation": {
+          "result": {
+            "correct": 38,
+            "refusal": 9,
+            "unavailable": 1
+          },
+          "correct": 38,
+          "ci": [
+            0.6500897597426735,
+            0.895309316967094
+          ],
+          "by_bits": [
+            13,
+            12,
+            13
+          ]
+        },
+        "found": {
+          "result": {
+            "correct": 37,
+            "refusal": 10,
+            "unavailable": 1
+          },
+          "correct": 37,
+          "ci": [
+            0.6268797526841396,
+            0.8796698331742108
+          ],
+          "by_bits": [
+            12,
+            12,
+            13
+          ]
+        }
+      },
+      "gain": 3,
+      "loss": 0,
+      "p": 0.25,
+      "bonferroni": 0.5,
+      "gates": {
+        "coverage": true,
+        "quality": false,
+        "own": true,
+        "transfer": true,
+        "no_wrong": true
+      },
+      "passed": false
+    }
+  },
+  "decisions": [
+    {
+      "id": 0,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "verb": 7,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 1,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 2,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 5,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 6,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 12,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 7,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 8,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 9,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 10,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 13,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "verb": 11,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 14,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 15,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 16,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 17,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 18,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 19,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 20,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 21,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 22,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 23,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 24,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 25,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "101",
+      "words": 12,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 26,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 27,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "verb": 1,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 28,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 29,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 30,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 7,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 31,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 32,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 33,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 34,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "refusal"
+    },
+    {
+      "id": 35,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 11,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 36,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 37,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 38,
+      "lang": "en",
+      "issued": false,
+      "bits": 16
+    },
+    {
+      "id": 39,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 40,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "refusal",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 41,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 42,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 43,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "refusal"
+    },
+    {
+      "id": 44,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "101",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 45,
+      "lang": "en",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 12,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 6,
+      "primary": "refusal",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 46,
+      "lang": "en",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 12,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 47,
+      "lang": "en",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 13,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 0,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "001",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 7,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 1,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 2,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 3,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 4,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 5,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 6,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "refusal"
+    },
+    {
+      "id": 7,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "refusal"
+    },
+    {
+      "id": 8,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 9,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 10,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 11,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 12,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 13,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 11,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 14,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 15,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 16,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 17,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 18,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 19,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 20,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 21,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 22,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 23,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 24,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 25,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 26,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 27,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 1,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 28,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 29,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 2,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 30,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "001",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 7,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 31,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "verb": 1,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 32,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 33,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 34,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 35,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 11,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 36,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 4,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "refusal"
+    },
+    {
+      "id": 37,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 38,
+      "lang": "ru",
+      "issued": false,
+      "bits": 16
+    },
+    {
+      "id": 39,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 10,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 40,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "verb": 8,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "correct"
+    },
+    {
+      "id": 41,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "recognized": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "verb": 0,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    },
+    {
+      "id": 42,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 12,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 43,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 44,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "101",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 0,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 45,
+      "lang": "ru",
+      "issued": true,
+      "bits": 0,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 6,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 46,
+      "lang": "ru",
+      "issued": true,
+      "bits": 8,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recognized": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verb": 5,
+      "primary": "correct",
+      "secondary": "correct",
+      "ablation": "correct",
+      "found": "correct"
+    },
+    {
+      "id": 47,
+      "lang": "ru",
+      "issued": true,
+      "bits": 16,
+      "grade": "111",
+      "words": 9,
+      "before": "correct",
+      "shape": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "recognized": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "verb": 3,
+      "primary": "refusal",
+      "secondary": "refusal",
+      "ablation": "refusal",
+      "found": "refusal"
+    }
+  ]
+}
