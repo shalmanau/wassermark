@@ -1,0 +1,349 @@
+{
+  "sha256": "07037ba601d19cd9c36df66b6ea6470f607f868bb361ca7e05cbf3ace4dfdd2e",
+  "docs": 450,
+  "counts": {
+    "append": {
+      "0.001": {
+        "S26b": {
+          "correct": 69,
+          "miss": 3,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 72,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 69,
+          "miss": 3,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 72,
+          "quiet": 18
+        }
+      },
+      "0.01": {
+        "S26b": {
+          "correct": 69,
+          "miss": 3,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 72,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 69,
+          "miss": 3,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 72,
+          "quiet": 18
+        }
+      }
+    },
+    "rewrite": {
+      "0.001": {
+        "S26b": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        }
+      },
+      "0.01": {
+        "S26b": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 64,
+          "miss": 8,
+          "quiet": 18
+        }
+      }
+    },
+    "privacy": {
+      "0.001": {
+        "S26b": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        }
+      },
+      "0.01": {
+        "S26b": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 60,
+          "miss": 12,
+          "quiet": 18
+        }
+      }
+    },
+    "ru": {
+      "0.001": {
+        "S26b": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "S37": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "R10c": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        }
+      },
+      "0.01": {
+        "S26b": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "S37": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "R10c": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "miss": 6,
+          "correct": 66,
+          "quiet": 18
+        }
+      }
+    },
+    "en": {
+      "0.001": {
+        "S26b": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        }
+      },
+      "0.01": {
+        "S26b": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "S37": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "R10c": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        },
+        "R10c+S37": {
+          "correct": 71,
+          "miss": 1,
+          "quiet": 18
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "id": 75,
+      "alpha": 0.001,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0006042183612957824,
+      "bits": 8
+    },
+    {
+      "id": 75,
+      "alpha": 0.01,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0006042183612957824,
+      "bits": 8
+    },
+    {
+      "id": 85,
+      "alpha": 0.001,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0007233319216929559,
+      "bits": 16
+    },
+    {
+      "id": 85,
+      "alpha": 0.01,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0007233319216929559,
+      "bits": 16
+    },
+    {
+      "id": 100,
+      "alpha": 0.001,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0007233319216929559,
+      "bits": 16
+    },
+    {
+      "id": 100,
+      "alpha": 0.01,
+      "arm": "append",
+      "states": [
+        "miss",
+        "correct",
+        "miss",
+        "correct"
+      ],
+      "fee_event": 1.9141889829576688e-08,
+      "fee_combined": 0.0007233319216929559,
+      "bits": 16
+    }
+  ],
+  "profiles": {
+    "EventCosts": 29
+  },
+  "timings": {
+    "r10c": {
+      "n": 450,
+      "median_us": 1774.1405,
+      "p95_us": 6893.697599999992,
+      "mean_us": 2548.796233333334
+    },
+    "r10c_extra": {
+      "n": 450,
+      "median_us": 285.62850000000003,
+      "p95_us": 589.3283999999996,
+      "mean_us": 316.15262
+    },
+    "r10c_extra_on_profile": {
+      "n": 29,
+      "median_us": 429.908,
+      "p95_us": 630.1759999999999,
+      "mean_us": 452.5295172413793
+    },
+    "s37_no_lex": {
+      "n": 450,
+      "median_us": 110.979,
+      "p95_us": 651.2286,
+      "mean_us": 204.20074444444444
+    }
+  },
+  "exceptions": [],
+  "passed": true
+}

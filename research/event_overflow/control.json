@@ -1,0 +1,498 @@
+{
+  "seeds": {
+    "636911": {
+      "positives": {
+        "profile": {
+          "2": {
+            "states": {
+              "S26b": {
+                "miss": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "miss": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 500,
+            "refusals": 0
+          },
+          "3": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "4": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "5": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "6": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          }
+        },
+        "exceptions": []
+      },
+      "negatives": {
+        "n": 6000,
+        "hits": {
+          "0.001": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 1,
+            "R10c+S37": 1
+          },
+          "0.01": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 1,
+            "R10c+S37": 1
+          }
+        },
+        "tests": [
+          {
+            "detector": "S37",
+            "level": 0.001,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.001,
+            "count": 1,
+            "p_greater": 0.997528677882984,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "S37",
+            "level": 0.01,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.01,
+            "count": 1,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          }
+        ],
+        "routes": {
+          "EventCosts": 6000
+        },
+        "changed_previous": 0,
+        "new_alarms": []
+      }
+    },
+    "636919": {
+      "positives": {
+        "profile": {
+          "2": {
+            "states": {
+              "S26b": {
+                "miss": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "miss": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 500,
+            "refusals": 0
+          },
+          "3": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "4": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "5": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "6": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          }
+        },
+        "exceptions": []
+      },
+      "negatives": {
+        "n": 6000,
+        "hits": {
+          "0.001": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 4,
+            "R10c+S37": 4
+          },
+          "0.01": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 4,
+            "R10c+S37": 4
+          }
+        },
+        "tests": [
+          {
+            "detector": "S37",
+            "level": 0.001,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.001,
+            "count": 4,
+            "p_greater": 0.8489300107514578,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "S37",
+            "level": 0.01,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.01,
+            "count": 4,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          }
+        ],
+        "routes": {
+          "EventCosts": 6000
+        },
+        "changed_previous": 0,
+        "new_alarms": []
+      }
+    },
+    "636929": {
+      "positives": {
+        "profile": {
+          "2": {
+            "states": {
+              "S26b": {
+                "miss": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "miss": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 500,
+            "refusals": 0
+          },
+          "3": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "4": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "5": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          },
+          "6": {
+            "states": {
+              "S26b": {
+                "correct": 500
+              },
+              "S37": {
+                "correct": 500
+              },
+              "R10c": {
+                "correct": 500
+              },
+              "R10c+S37": {
+                "correct": 500
+              }
+            },
+            "routes": {
+              "EventCosts": 500
+            },
+            "changes": 0,
+            "refusals": 0
+          }
+        },
+        "exceptions": []
+      },
+      "negatives": {
+        "n": 6000,
+        "hits": {
+          "0.001": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 1,
+            "R10c+S37": 1
+          },
+          "0.01": {
+            "S26b": 0,
+            "S37": 0,
+            "R10c": 1,
+            "R10c+S37": 1
+          }
+        },
+        "tests": [
+          {
+            "detector": "S37",
+            "level": 0.001,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.001,
+            "count": 1,
+            "p_greater": 0.997528677882984,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "S37",
+            "level": 0.01,
+            "count": 0,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          },
+          {
+            "detector": "R10c+S37",
+            "level": 0.01,
+            "count": 1,
+            "p_greater": 1.0,
+            "bonferroni": 1.0
+          }
+        ],
+        "routes": {
+          "EventCosts": 6000
+        },
+        "changed_previous": 0,
+        "new_alarms": []
+      }
+    }
+  },
+  "passed": true,
+  "cpu_s": 67.199846493
+}
