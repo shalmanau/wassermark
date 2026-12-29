@@ -190,3 +190,29 @@ def test_single_id_partition_recomputes_prefix_counts_and_discrete_bounds():
             assert min(1.,256*tail(h,int(v[2])))<=z["p"]
             assert v[2]-max(np.delete(v,2))>=z["margin"]
     assert observed_shift
+
+
+def test_verify_signed_tail_zero_blocks_mixed_losses_and_weights():
+    from research.payload_boundary.verify_pilot import signed_tail
+    assert signed_tail([0]*12)==1
+    assert signed_tail([1]*12)==1/4096
+    # The observed sum 2 has one all-positive and two one-unit-loss sign patterns.
+    assert signed_tail([2,1,-1,0])==3/8
+    assert signed_tail([-2,-2])==1
+
+
+def test_s38_lexicon_normalizes_deduplicates_and_excludes_identity():
+    from research.payload_boundary.lexicon import lexicon, case_count
+    rows = [SimpleNamespace(text="лес тут",natural=changed)
+            for changed in ("лЁд тут","ЛЕД ТУТ","лес там","лес и")]
+    vocab,picks = lexicon(ByteToy(),rows)
+    assert vocab==["лед","там"]
+    assert picks=={0:"лед",1:"лед",2:"там"}
+    assert case_count(["лед","там","лед","лес"],vocab)==5
+
+
+def test_s38_lexicon_rejects_missing_or_double_edits():
+    from research.payload_boundary.lexicon import lexicon
+    for new in ("лес тут","лед там"):
+        with pytest.raises(ValueError):
+            lexicon(ByteToy(),[SimpleNamespace(text="лес тут",natural=new)])
