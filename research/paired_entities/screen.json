@@ -1,0 +1,338 @@
+{
+  "table_sha256": "0b9ca6d23ab59a5c775b6a21549a1b97659eed325196f133ec3d87cabf03b02e",
+  "latin_slots": 65793,
+  "methods": {
+    "RS": {
+      "levels": {
+        "0.001": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "correct": 432
+          },
+          "replace": {
+            "correct": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "correct": 432
+          },
+          "double": {
+            "correct": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        },
+        "0.01": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "correct": 432
+          },
+          "replace": {
+            "correct": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "correct": 432
+          },
+          "double": {
+            "correct": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        }
+      },
+      "n": {
+        "base": 72,
+        "ru": 72,
+        "delete": 432,
+        "replace": 432,
+        "insert": 432,
+        "unknown": 432,
+        "double": 1080,
+        "lost_event": 144,
+        "wrong_owner": 72
+      },
+      "times_ms": [
+        0.250221,
+        0.44293414999999986
+      ],
+      "setup_ms": [
+        0.006404,
+        0.009530399999999996
+      ],
+      "gate": true
+    },
+    "Latin": {
+      "levels": {
+        "0.001": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "correct": 432
+          },
+          "replace": {
+            "correct": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "correct": 432
+          },
+          "double": {
+            "correct": 1070,
+            "refusal": 10
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        },
+        "0.01": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "correct": 432
+          },
+          "replace": {
+            "correct": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "correct": 432
+          },
+          "double": {
+            "correct": 1070,
+            "refusal": 10
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        }
+      },
+      "n": {
+        "base": 72,
+        "ru": 72,
+        "delete": 432,
+        "replace": 432,
+        "insert": 432,
+        "unknown": 432,
+        "double": 1080,
+        "lost_event": 144,
+        "wrong_owner": 72
+      },
+      "times_ms": [
+        0.281888,
+        0.44101049999999986
+      ],
+      "setup_ms": [
+        184.5156345,
+        289.64579059999994
+      ],
+      "gate": true
+    },
+    "Direct": {
+      "levels": {
+        "0.001": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "refusal": 432
+          },
+          "replace": {
+            "refusal": 332,
+            "wrong": 100
+          },
+          "insert": {
+            "refusal": 432
+          },
+          "unknown": {
+            "refusal": 432
+          },
+          "double": {
+            "refusal": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        },
+        "0.01": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "refusal": 432
+          },
+          "replace": {
+            "refusal": 332,
+            "wrong": 100
+          },
+          "insert": {
+            "refusal": 432
+          },
+          "unknown": {
+            "refusal": 432
+          },
+          "double": {
+            "refusal": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        }
+      },
+      "n": {
+        "base": 72,
+        "ru": 72,
+        "delete": 432,
+        "replace": 432,
+        "insert": 432,
+        "unknown": 432,
+        "double": 1080,
+        "lost_event": 144,
+        "wrong_owner": 72
+      },
+      "times_ms": [
+        0.13021850000000001,
+        0.19197514999999987
+      ],
+      "setup_ms": [
+        0.0076665,
+        0.011343699999999995
+      ],
+      "gate": false
+    },
+    "Full": {
+      "levels": {
+        "0.001": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "refusal": 432
+          },
+          "replace": {
+            "refusal": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "refusal": 432
+          },
+          "double": {
+            "refusal": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        },
+        "0.01": {
+          "base": {
+            "correct": 72
+          },
+          "ru": {
+            "correct": 72
+          },
+          "delete": {
+            "refusal": 432
+          },
+          "replace": {
+            "refusal": 432
+          },
+          "insert": {
+            "correct": 432
+          },
+          "unknown": {
+            "refusal": 432
+          },
+          "double": {
+            "refusal": 1080
+          },
+          "lost_event": {
+            "refusal": 144
+          },
+          "wrong_owner": {
+            "correct": 72
+          }
+        }
+      },
+      "n": {
+        "base": 72,
+        "ru": 72,
+        "delete": 432,
+        "replace": 432,
+        "insert": 432,
+        "unknown": 432,
+        "double": 1080,
+        "lost_event": 144,
+        "wrong_owner": 72
+      },
+      "times_ms": [
+        0.24778699999999998,
+        0.33349314999999985
+      ],
+      "setup_ms": [
+        0.0067399999999999995,
+        0.009389699999999999
+      ],
+      "gate": false
+    }
+  }
+}
