@@ -1,0 +1,3261 @@
+{
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "nltk": "3.9.2"
+  },
+  "python": "3.12.14",
+  "params": {
+    "mask_interval": 3,
+    "score_threshold": 0.01
+  },
+  "block": 32,
+  "limit": 256,
+  "plan": "6fabe0d83c35fb3b198787f8d5627e6c3e1e5e53ef7d435ef214f31a124896a2",
+  "upstream": "6ceebe8a244e4ff65ce65267351522c037fdb62a2d7a588791fe975f22583225",
+  "stopwords": "f6d005956f407dbc6ea32e5ff0c7e8e6f71488d3239b9023efdc7fc139d6375b",
+  "model": {
+    "config.json": "adee8b3e344bcb8379f44d0b3577c267d52881341e05d973c43e49974778dfff",
+    "model.safetensors": "26ebb6db2a68593c54c74902d7a74f332da66297693f965cc9f1b0af4abf3894",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "45cc9f974145661db6bc020795839d1dc371adc19a9c78b910393209b4fe5efc",
+    "tokenizer_config.json": "74aab51b71a8d116c035464df96c600770f9844696b8965e397b2b1649010686",
+    "vocab.txt": "f056a69b097422652053bf87565c35543e5d81540ca4b7dddd28de4157a969e0"
+  },
+  "load_seconds": 10.192139701000997,
+  "load_cpu": 9.704165432,
+  "rows": [
+    {
+      "id": "wiki-4538051",
+      "source": "03fbbbf06e085fb92bb32013a9d5ff5f8aa456343a2ee2a207f1c636ec6cf02a",
+      "split": "test",
+      "words": 309,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            55
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.910499,
+          "cpu": 0.910521
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            55
+          ],
+          "words": 32,
+          "seconds": 0.783881,
+          "cpu": 0.736554
+        },
+        "success": true,
+        "output": "6f4dd77f3978121688102b5257c2bcdc41417530a871c53969f6fcce10fd41c3",
+        "raw": "ee357848d416d2e77ebec131e48b794d476dd3b8805b30c1c9479396bb5a3056",
+        "words": 309
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            55
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.781964,
+          "cpu": 0.781971
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            55
+          ],
+          "words": 32,
+          "seconds": 0.683754,
+          "cpu": 0.683811
+        },
+        "success": true,
+        "output": "78f7004398bb6c11d90602c10138888c11249e378ca9ba141cdf1c5a71d05b36",
+        "raw": "bddf07cf31ef63254cfed4d16e3f3ed8dca3df3d710d85cb1cb2b96aa72aafa7",
+        "words": 309
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            55,
+            26,
+            46
+          ],
+          "capacity": [
+            18,
+            10,
+            18
+          ],
+          "formatted": 1,
+          "words": 82,
+          "seconds": 1.802659,
+          "cpu": 1.768842
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            55,
+            26,
+            46
+          ],
+          "words": 82,
+          "seconds": 2.102237,
+          "cpu": 2.041363
+        },
+        "success": true,
+        "output": "c8a7d1784ed48d065fb85792f1c910d2dcf098dbf7cd83edab9721e13d9e3d96",
+        "raw": "97600ab8b1e771f7f85c4d68e97b5f2a0dcbf9133dc04d4673c8fd71ada15550",
+        "words": 309
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "capacity": [
+            18,
+            10,
+            18,
+            19
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 3.913369,
+          "cpu": 3.741878
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "words": 114,
+          "seconds": 2.832018,
+          "cpu": 2.783084
+        },
+        "success": true,
+        "output": "db3aac40073c3ea999759b6640c34a947e342a49cc0f68354e0d1bcaa5d8c989",
+        "raw": "ec396e7bd6f9f9460d3ec6bc8a99149c7f9802f34b72d5e750044962f4c2a167",
+        "words": 309
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "capacity": [
+            18,
+            10,
+            18,
+            19
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 2.217288,
+          "cpu": 2.180603
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "words": 114,
+          "seconds": 2.150483,
+          "cpu": 2.119998
+        },
+        "success": true,
+        "output": "148b94f0cfa986504282280a044607cb6b96518cad357ccc721cf00986cb46a0",
+        "raw": "bf5323d2923eb96dc13091485b2e9d4df86890fcfc7acec46de7f062b5bb8ac4",
+        "words": 309
+      }
+    },
+    {
+      "id": "wiki-4542480",
+      "source": "d93fe9163c740940c2ff33f58048e20ee117b8ac470b1acdaad86fd355422019",
+      "split": "test",
+      "words": 278,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            61
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 1.130482,
+          "cpu": 1.050315
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1010100001101011",
+          "sizes": [
+            60
+          ],
+          "words": 32,
+          "seconds": 0.672435,
+          "cpu": 0.672435
+        },
+        "success": false,
+        "output": "d99a4e98962caff953375aed5e45f503dd4be2e95b227ac5bb41bfa9a8c93ed5",
+        "raw": "d99a4e98962caff953375aed5e45f503dd4be2e95b227ac5bb41bfa9a8c93ed5",
+        "words": 278
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            61
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 0.677437,
+          "cpu": 0.677457
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101010110001100",
+          "sizes": [
+            60
+          ],
+          "words": 32,
+          "seconds": 0.754147,
+          "cpu": 0.721111
+        },
+        "success": false,
+        "output": "2fc1ef9dbecc306ea7668b225d924c6681fdec6175daa93980a8eec1e0a654e9",
+        "raw": "2fc1ef9dbecc306ea7668b225d924c6681fdec6175daa93980a8eec1e0a654e9",
+        "words": 278
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            61,
+            32,
+            52
+          ],
+          "capacity": [
+            18,
+            5,
+            16
+          ],
+          "formatted": 2,
+          "words": 80,
+          "seconds": 1.522461,
+          "cpu": 1.522445
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "11010100101111011101000010110000",
+          "sizes": [
+            60,
+            32,
+            52
+          ],
+          "words": 80,
+          "seconds": 1.697212,
+          "cpu": 1.643764
+        },
+        "success": false,
+        "output": "76c56f8ea93d0af990a4080741680627173f8612e74fb3d08c6ff73afad137d7",
+        "raw": "d69bda80cb8acea5561f9636e9efe19308c2de1612b43fda30bbb6ad9d1ded17",
+        "words": 278
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            61,
+            32,
+            52,
+            56,
+            35
+          ],
+          "capacity": [
+            18,
+            5,
+            16,
+            16,
+            19
+          ],
+          "formatted": 4,
+          "words": 136,
+          "seconds": 3.090044,
+          "cpu": 3.016067
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101010010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            60,
+            32,
+            52,
+            56,
+            35
+          ],
+          "words": 136,
+          "seconds": 2.686944,
+          "cpu": 2.648673
+        },
+        "success": false,
+        "output": "f9d33584a0379ed9420f8fe28d7ad31077a5512f5cb85a23e3363734a4e07912",
+        "raw": "eca3ee351dbe6540ffcf92903ba955f9282aba0a4a48b24cb819f0f0e7953ec4",
+        "words": 278
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            61,
+            32,
+            52,
+            56,
+            35
+          ],
+          "capacity": [
+            18,
+            5,
+            16,
+            16,
+            19
+          ],
+          "formatted": 4,
+          "words": 136,
+          "seconds": 3.080262,
+          "cpu": 3.030883
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0011001001101100101011001011100010101010000110010010110100111000",
+          "sizes": [
+            60,
+            32,
+            52,
+            56,
+            35
+          ],
+          "words": 136,
+          "seconds": 2.743431,
+          "cpu": 2.681456
+        },
+        "success": false,
+        "output": "8ae0d9488f68540915ed8a4c42fc2d94f80b09a82c4008fd69db3428d4d1addd",
+        "raw": "35dae50fa41fb13e82b9a84864b2b20b8d8eb3b737d73c21f248e92ed02072fb",
+        "words": 278
+      }
+    },
+    {
+      "id": "wiki-4547130",
+      "source": "0bde635122daacceb9567b25dcdffc15c53bc541d0d31e897900b918f9adcbfc",
+      "split": "test",
+      "words": 254,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.630729,
+          "cpu": 0.630626
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 0.927615,
+          "cpu": 0.926714
+        },
+        "success": true,
+        "output": "319ec8ee0f0bae26fd267e356f09d59d50dce04cee9a34d599ed78cc4ae9ab2c",
+        "raw": "1d164bc7c098a3bcf34a20955ace0dcc3a770a8cfe0503008f3eade4229fc70c",
+        "words": 254
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.5588,
+          "cpu": 0.520094
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 0.440704,
+          "cpu": 0.440601
+        },
+        "success": true,
+        "output": "6248c7af68338629b094f2064c82b769bc63647caff0cbaebd1dd31dee20c4e9",
+        "raw": "098a7c574f9243359e847897b0c6e84866c1295d26fb1ff2a174765c79272ba6",
+        "words": 254
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            41,
+            28,
+            49
+          ],
+          "capacity": [
+            18,
+            9,
+            20
+          ],
+          "formatted": 2,
+          "words": 84,
+          "seconds": 1.766226,
+          "cpu": 1.733962
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            41,
+            28,
+            48
+          ],
+          "words": 84,
+          "seconds": 1.524777,
+          "cpu": 1.524425
+        },
+        "success": true,
+        "output": "55dd4a908d7fbf4e0ad24e90284b4fb42cfad7c0eae207f7c9588353fea53e3f",
+        "raw": "b74945474ca5c58eefdf2f48fa68652d869b00ada8325fb9324871950981b5e4",
+        "words": 254
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            28,
+            49,
+            48,
+            53
+          ],
+          "capacity": [
+            18,
+            9,
+            20,
+            15,
+            19
+          ],
+          "formatted": 3,
+          "words": 145,
+          "seconds": 2.984622,
+          "cpu": 2.891016
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "110100001010000011010000101",
+          "sizes": [
+            41,
+            28,
+            48
+          ],
+          "words": 84,
+          "seconds": 1.274838,
+          "cpu": 1.274824
+        },
+        "success": false,
+        "output": "963b6d4c1826cc0a515daf882d14646b025bab97f7c1348a9f28bac0fa84472d",
+        "raw": "6e4eccab5b81f87588ebe8da23905c87cb4bf88d12b75c39497ea48b39e52bb9",
+        "words": 254
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            28,
+            49,
+            48,
+            53
+          ],
+          "capacity": [
+            18,
+            9,
+            20,
+            15,
+            19
+          ],
+          "formatted": 3,
+          "words": 145,
+          "seconds": 2.705469,
+          "cpu": 2.636903
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "001101100111011101011001011",
+          "sizes": [
+            41,
+            28,
+            48
+          ],
+          "words": 84,
+          "seconds": 1.444694,
+          "cpu": 1.444687
+        },
+        "success": false,
+        "output": "8e1c2ea2543b27835d1e3be0cab9615d54ab221d25836d5c866baa99385b3f9e",
+        "raw": "9157afd15034124a61643df83d4532a36ca269711865e67e0368158f342df7c0",
+        "words": 254
+      }
+    },
+    {
+      "id": "wiki-4551881",
+      "source": "0930f083623e3b8f630f5326517955ccaa14f7fefab78dcd289046e1cae5e985",
+      "split": "test",
+      "words": 278,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            42,
+            35
+          ],
+          "capacity": [
+            14,
+            11
+          ],
+          "formatted": 1,
+          "words": 51,
+          "seconds": 1.102026,
+          "cpu": 1.069552
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            42,
+            35
+          ],
+          "words": 51,
+          "seconds": 1.088286,
+          "cpu": 1.088296
+        },
+        "success": true,
+        "output": "4d083ff638856784a63bfc987b29df8774352220673ee2c0f1a83c6c51efc2c5",
+        "raw": "f3d0e61c81f867d09b2f96c2c887292796ac55ad709a25a718f80c1019fa4897",
+        "words": 278
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            42,
+            35
+          ],
+          "capacity": [
+            14,
+            11
+          ],
+          "formatted": 1,
+          "words": 51,
+          "seconds": 0.981296,
+          "cpu": 0.937384
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            42,
+            35
+          ],
+          "words": 51,
+          "seconds": 0.895987,
+          "cpu": 0.895991
+        },
+        "success": true,
+        "output": "3736b3316884478d17ab98dc1b801051aa0eb31ab72489725dac09fc8589a985",
+        "raw": "bfbec382a62fe67807e1eef792a53c9f303a2cb6b34c5312621c9e1c2df4a9f3",
+        "words": 278
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            42,
+            35,
+            42
+          ],
+          "capacity": [
+            14,
+            11,
+            22
+          ],
+          "formatted": 2,
+          "words": 83,
+          "seconds": 1.540243,
+          "cpu": 1.497258
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            42,
+            35,
+            42
+          ],
+          "words": 83,
+          "seconds": 1.465253,
+          "cpu": 1.429518
+        },
+        "success": true,
+        "output": "b804b3dbe330cec15cbc543c28836e36a81321db7686fa30051247c99d764989",
+        "raw": "fc068cb378e2f2ce89db3e069f09c76b363830c9c7cc22986a250bebfa85b11d",
+        "words": 278
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "capacity": [
+            14,
+            11,
+            22,
+            20
+          ],
+          "formatted": 3,
+          "words": 115,
+          "seconds": 2.057416,
+          "cpu": 2.011636
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "words": 115,
+          "seconds": 2.174263,
+          "cpu": 2.144556
+        },
+        "success": true,
+        "output": "e07e53dd391b33dc13c45c4219cc873d288cc9316b1f6b55db26635823528b0f",
+        "raw": "dde23ed8fab63fbb2bb2ceb677796dc6043ad54629f65e12b7f4b7a2ffb9d3d0",
+        "words": 278
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "capacity": [
+            14,
+            11,
+            22,
+            20
+          ],
+          "formatted": 3,
+          "words": 115,
+          "seconds": 2.390676,
+          "cpu": 2.349798
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "words": 115,
+          "seconds": 2.019635,
+          "cpu": 1.987606
+        },
+        "success": true,
+        "output": "c691b398d93cf52db6cda45cce40140bf566b51ef4e3665e0e94d5c0c77167f9",
+        "raw": "26c57f1319ae30f6739cff130e609e4cb56b04766dc7027b25b3223a84ad3af6",
+        "words": 278
+      }
+    },
+    {
+      "id": "wiki-4555919",
+      "source": "59001a581d6ad100ae5438d2cad7f2e45da1cb15b7855d02fb8199eb2bb6aaba",
+      "split": "test",
+      "words": 245,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            19
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.454952,
+          "cpu": 0.454642
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 0.469046,
+          "cpu": 0.469063
+        },
+        "success": true,
+        "output": "df98ea586868fdc820ea607470ebee3ede02adc28b7ea766198de0dbb9d476c6",
+        "raw": "994b6bcdc441b4083bc8d58ded0520a011ced583943babac1ccc16eebea390f9",
+        "words": 245
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            19
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.438368,
+          "cpu": 0.43775
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 0.710252,
+          "cpu": 0.680059
+        },
+        "success": true,
+        "output": "d576a1bfd3a9e42a649d1697079a7a9611a79801e6be57322a64095b356bc406",
+        "raw": "b8694f84e25b895dddf19609c7d8ab7a5e0b86b390ca018ec90139222cfc2c87",
+        "words": 245
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            41,
+            49
+          ],
+          "capacity": [
+            19,
+            18
+          ],
+          "formatted": 2,
+          "words": 62,
+          "seconds": 0.987519,
+          "cpu": 0.986947
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            41,
+            49
+          ],
+          "words": 62,
+          "seconds": 1.237189,
+          "cpu": 1.206284
+        },
+        "success": true,
+        "output": "1c380d7a5d8143bf382c682ccce97242cf7e09ef7212edea17fd6118535bf557",
+        "raw": "a9cde75ec93e991387c6b2618a634e2491d826645a669db31106ebe8f4dce0f9",
+        "words": 245
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "capacity": [
+            19,
+            18,
+            22,
+            17
+          ],
+          "formatted": 4,
+          "words": 117,
+          "seconds": 2.014771,
+          "cpu": 1.969737
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "words": 117,
+          "seconds": 2.022243,
+          "cpu": 1.994747
+        },
+        "success": true,
+        "output": "1b0b2cd35baed2786bf2e946315b5e65a97427649e9bcf818e1910f2d5ddc8e1",
+        "raw": "c8ae177c6190939401e29b29ffe1fc68c1c2ff7bd09148a9e8916e50458d3656",
+        "words": 245
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "capacity": [
+            19,
+            18,
+            22,
+            17
+          ],
+          "formatted": 4,
+          "words": 117,
+          "seconds": 2.277784,
+          "cpu": 2.235061
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "words": 117,
+          "seconds": 2.091153,
+          "cpu": 2.059549
+        },
+        "success": true,
+        "output": "264a6e34fd819bd658173c5b3b06c9ec2e7aa0e2109da82dafcf27d6c7c01e00",
+        "raw": "7db493d30b82bdbb572dbc545a73be65055b5d1a933b62b61252b7c1818a3c34",
+        "words": 245
+      }
+    },
+    {
+      "id": "wiki-4560119",
+      "source": "4128d6abab55da43dc42c4e9f937ce73c16012755da073a7fba6cfc219da4344",
+      "split": "test",
+      "words": 194,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            39
+          ],
+          "capacity": [
+            29
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.431399,
+          "cpu": 0.431385
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            39
+          ],
+          "words": 32,
+          "seconds": 0.479723,
+          "cpu": 0.479741
+        },
+        "success": true,
+        "output": "69ad326d0cf2e1dcfa0547ef5998c226b420ff56d4551b26b3ff378d25faba8d",
+        "raw": "a6f0fa40e4846e691a176c6d9a0e278c5d60709dd3ab71885307f12502b8d42d",
+        "words": 194
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            39
+          ],
+          "capacity": [
+            29
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.444078,
+          "cpu": 0.444089
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            39
+          ],
+          "words": 32,
+          "seconds": 0.689865,
+          "cpu": 0.609374
+        },
+        "success": true,
+        "output": "67e9d3f671d33b6aaf89912dfedd3a270689e382ba0994c98cf2733851e41ede",
+        "raw": "a86ed8ba9c711ec424907de3dba9a3484bdf5401f9699bcaa2138fd8b3e0a0eb",
+        "words": 194
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            39,
+            39
+          ],
+          "capacity": [
+            29,
+            25
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 0.891838,
+          "cpu": 0.891834
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            39,
+            39
+          ],
+          "words": 64,
+          "seconds": 0.94607,
+          "cpu": 0.915366
+        },
+        "success": true,
+        "output": "defba59e7ff2919fc376d06d1abc8a147572483ce6410be2d4ae935c5d4130b6",
+        "raw": "4dc1ad560dd1345b096ebd32e99d53f09cb1124771450598a7bc27e515c7d90b",
+        "words": 194
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "capacity": [
+            29,
+            25,
+            11
+          ],
+          "formatted": 1,
+          "words": 80,
+          "seconds": 1.214826,
+          "cpu": 1.214844
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "words": 80,
+          "seconds": 1.30876,
+          "cpu": 1.279261
+        },
+        "success": true,
+        "output": "addbbd481dc084b84ff26c1b0fefe04368a48f4da101205025ba1573faf34828",
+        "raw": "2c48226c07368c3e2166b521a43ac27e8e6035b60d0990394095ea8a5269d438",
+        "words": 194
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "capacity": [
+            29,
+            25,
+            11
+          ],
+          "formatted": 1,
+          "words": 80,
+          "seconds": 1.947061,
+          "cpu": 1.868222
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "words": 80,
+          "seconds": 1.326483,
+          "cpu": 1.218333
+        },
+        "success": true,
+        "output": "eea5f7a3903668fdb4fca2b2a9a2c5bacecfe895f51f9eff163e69e6c4720e96",
+        "raw": "0d2603eb06c558fbbbdd74ed4be961c9e380fb70bd790f5c64c352de00d56457",
+        "words": 194
+      }
+    },
+    {
+      "id": "wiki-4564658",
+      "source": "d453a76708bba363466a0f6575cb1e8d0376121d17523d954ec8336bb1046c28",
+      "split": "test",
+      "words": 251,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            57
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 1.563567,
+          "cpu": 1.283384
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0100100001101110",
+          "sizes": [
+            53
+          ],
+          "words": 32,
+          "seconds": 1.140953,
+          "cpu": 0.858743
+        },
+        "success": false,
+        "output": "333e91592ddda8a9cb0da81b62d04a07448c296629320821ec00f86aac17eb01",
+        "raw": "333e91592ddda8a9cb0da81b62d04a07448c296629320821ec00f86aac17eb01",
+        "words": 251
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            57
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 2.734949,
+          "cpu": 1.47829
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "",
+          "sizes": [
+            53
+          ],
+          "words": 32,
+          "seconds": 1.464221,
+          "cpu": 1.092291
+        },
+        "success": false,
+        "output": "f9307fa4cee87b3af052eea526537df071fc4ee2b28696e6cfd2e84eee32cba0",
+        "raw": "f9307fa4cee87b3af052eea526537df071fc4ee2b28696e6cfd2e84eee32cba0",
+        "words": 251
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            57,
+            23,
+            39
+          ],
+          "capacity": [
+            23,
+            6,
+            21
+          ],
+          "formatted": 2,
+          "words": 75,
+          "seconds": 4.226707,
+          "cpu": 3.038498
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "11010100101101010011000010110000",
+          "sizes": [
+            53,
+            23,
+            39
+          ],
+          "words": 75,
+          "seconds": 4.242385,
+          "cpu": 3.354737
+        },
+        "success": false,
+        "output": "e416b20382fb1eda19f7f70dd05a2746c676b80f1e6ad989cd4682ae2ebab290",
+        "raw": "8a82d319806c346fb637af6e4dc28ebd49acb48a1faa9190757d22e043cb4d38",
+        "words": 251
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            57,
+            23,
+            39,
+            45
+          ],
+          "capacity": [
+            23,
+            6,
+            21,
+            17
+          ],
+          "formatted": 3,
+          "words": 107,
+          "seconds": 3.327839,
+          "cpu": 2.600173
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101010010100000101100001011010111010000101110101101000010110000",
+          "sizes": [
+            53,
+            23,
+            39,
+            45
+          ],
+          "words": 107,
+          "seconds": 4.826098,
+          "cpu": 3.858547
+        },
+        "success": false,
+        "output": "fbcc799630735a1fb31d89fa97ebfe43fc6fa09d2f46ae1655fecc9fb4797939",
+        "raw": "40199def86eabd1cf92d21ed1343756b7be5aba76d5dd667a8fa6f6505c34a4f",
+        "words": 251
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            57,
+            23,
+            39,
+            45
+          ],
+          "capacity": [
+            23,
+            6,
+            21,
+            17
+          ],
+          "formatted": 3,
+          "words": 107,
+          "seconds": 5.881166,
+          "cpu": 4.649049
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "",
+          "sizes": [
+            53
+          ],
+          "words": 32,
+          "seconds": 1.06883,
+          "cpu": 0.868507
+        },
+        "success": false,
+        "output": "6cbbc394b1be6b46e9811b6adea04dfbaac1d98ade7659d1258859db72690a60",
+        "raw": "0596bc5ca47b0c1c341e9c6468bb7b93bb46dcd05bb50ce392f5466019b0120a",
+        "words": 251
+      }
+    },
+    {
+      "id": "wiki-4569017",
+      "source": "a1f36138710f15d36ebc73d2dcfcd177d6dfc8a03828c2286ecfa9ef89ec3831",
+      "split": "test",
+      "words": 292,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            22
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.390189,
+          "cpu": 1.103008
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 2.179776,
+          "cpu": 1.715946
+        },
+        "success": true,
+        "output": "1deb2a57b694f38b1bf5bf9ce6eb071ba13e281217e8f40be7016f2ef6e2073c",
+        "raw": "500afa893909f0bd2a6c2653d52b82cdbd924d6f2a9c425dda7540d5b5094608",
+        "words": 292
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            41
+          ],
+          "capacity": [
+            22
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.923995,
+          "cpu": 1.544923
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            41
+          ],
+          "words": 32,
+          "seconds": 1.396621,
+          "cpu": 1.126507
+        },
+        "success": true,
+        "output": "0b0f2f164dcb8034e77dc5e39bd2ac15a7807e8b764b39f3603a459f2fed1020",
+        "raw": "05020f9e1e198d0a2c091acac324556da671d45ffbb753b9b335c2bc0644a83f",
+        "words": 292
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            41,
+            48
+          ],
+          "capacity": [
+            22,
+            21
+          ],
+          "formatted": 2,
+          "words": 64,
+          "seconds": 2.187616,
+          "cpu": 1.780162
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            41,
+            48
+          ],
+          "words": 64,
+          "seconds": 3.0508,
+          "cpu": 2.435668
+        },
+        "success": true,
+        "output": "ca24f40ee17e57b8abc58730434e03e76d74e22aabad3151ef20cc84eab0f35e",
+        "raw": "3ed0b8b1092b9c901d588c65d7a9a00275d45e616cf394b20a3ba31d2f521baf",
+        "words": 292
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "capacity": [
+            22,
+            21,
+            22
+          ],
+          "formatted": 3,
+          "words": 96,
+          "seconds": 4.223288,
+          "cpu": 3.363455
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "words": 96,
+          "seconds": 3.334131,
+          "cpu": 2.636789
+        },
+        "success": true,
+        "output": "05130e599e501831e5f6e5c295f790a7c5ad8436e7a5c0485cb9b1a65d06d2d8",
+        "raw": "a0bc803bdfdd6e3506949ea25679895f16147979f5053f8802d35e278eb8a68a",
+        "words": 292
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "capacity": [
+            22,
+            21,
+            22
+          ],
+          "formatted": 3,
+          "words": 96,
+          "seconds": 3.138313,
+          "cpu": 2.490277
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "words": 96,
+          "seconds": 2.321642,
+          "cpu": 1.855803
+        },
+        "success": true,
+        "output": "a61da4046c4b705554e2c12dd12e1db78cea52b3c8368db6fcb90f0d7410bf35",
+        "raw": "9d4077db79dfeb6bd45810d28979565dda07ea7087b095ce8b4dbefd5ada1ee8",
+        "words": 292
+      }
+    },
+    {
+      "id": "wiki-4573580",
+      "source": "0e751d92d46523ee7600373467ae533f9d31591839afd8fb4c2680bc50567cc6",
+      "split": "test",
+      "words": 282,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            47,
+            50
+          ],
+          "capacity": [
+            12,
+            17
+          ],
+          "formatted": 2,
+          "words": 64,
+          "seconds": 1.790849,
+          "cpu": 1.405213
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            47,
+            50
+          ],
+          "words": 64,
+          "seconds": 1.615983,
+          "cpu": 1.271236
+        },
+        "success": true,
+        "output": "93d6984eabe9c653b30264564893401c8a1a7415093c2bb779b54837c17449ac",
+        "raw": "6a683128a8f3c75adeda2e309fcebba58fe6c11469b0f209b2bbaa34f2975bd5",
+        "words": 282
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            47,
+            50
+          ],
+          "capacity": [
+            12,
+            17
+          ],
+          "formatted": 2,
+          "words": 64,
+          "seconds": 1.771921,
+          "cpu": 1.397474
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            47,
+            50
+          ],
+          "words": 64,
+          "seconds": 1.409649,
+          "cpu": 1.155368
+        },
+        "success": true,
+        "output": "1ebbd4732f22a57a376908386fb252dba2316720ff1f7896d8e59f233f7a8e8f",
+        "raw": "2d76b8c411341830c831726f857e3b7953334c41be3553c8ccf3500e714ab24e",
+        "words": 282
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            47,
+            50,
+            22
+          ],
+          "capacity": [
+            12,
+            17,
+            5
+          ],
+          "formatted": 2,
+          "words": 78,
+          "seconds": 3.119533,
+          "cpu": 2.36538
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            47,
+            50,
+            22
+          ],
+          "words": 78,
+          "seconds": 3.708465,
+          "cpu": 2.94586
+        },
+        "success": true,
+        "output": "81e567a3088bc34160933e2307407c594663f0490015437775cb1769f81807c4",
+        "raw": "ad4c59e7b6c5ce277e2f6de55dc7f8df1da55169030e6d376a0994cc13b1319c",
+        "words": 282
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "capacity": [
+            12,
+            17,
+            5,
+            13,
+            10,
+            6,
+            16
+          ],
+          "formatted": 3,
+          "words": 183,
+          "seconds": 6.955497,
+          "cpu": 5.543943
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "words": 183,
+          "seconds": 7.457712,
+          "cpu": 5.905328
+        },
+        "success": true,
+        "output": "f140abb959c6a2c2fec0f64395455038e69fe31a8c0ed514add87a88c1d57587",
+        "raw": "29c7c29ef87ae5abd31a23b74c00d5cd313ad7f8ed4e4034576e9896c0945b28",
+        "words": 282
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "capacity": [
+            12,
+            17,
+            5,
+            13,
+            10,
+            6,
+            16
+          ],
+          "formatted": 3,
+          "words": 183,
+          "seconds": 6.338098,
+          "cpu": 5.027616
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "words": 183,
+          "seconds": 7.311471,
+          "cpu": 5.78184
+        },
+        "success": true,
+        "output": "349546eec21c1a539374a65e4421ac6e0aff154a28dcd58978fae26e1217e8d6",
+        "raw": "b7fae57cd352d4ac38a48ceb9da87b5d5b3e7f3dd602745ced287eb5d726e8cc",
+        "words": 282
+      }
+    },
+    {
+      "id": "wiki-4579011",
+      "source": "a3571218e9d00174ea0a8cfd8ddee930a4fb4f31620ea8b9f5e01f6db19b2555",
+      "split": "test",
+      "words": 309,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            53
+          ],
+          "capacity": [
+            21
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.014481,
+          "cpu": 0.812923
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            53
+          ],
+          "words": 32,
+          "seconds": 0.909515,
+          "cpu": 0.708505
+        },
+        "success": true,
+        "output": "a5081d9c5622e8dc4842aad56d0353d53590c201b92faf8cf1ca395784c24091",
+        "raw": "a79f203126602d9e2027f6558dfd560b07fa874c1c06ddd022013dee0d0d9046",
+        "words": 309
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            53
+          ],
+          "capacity": [
+            21
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.561926,
+          "cpu": 1.1932
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            53
+          ],
+          "words": 32,
+          "seconds": 1.400355,
+          "cpu": 1.091241
+        },
+        "success": true,
+        "output": "7b4eb3326ccd89dea939f2c90ff92dbc015a6c67c3738199e7954a6d701b4a00",
+        "raw": "9b913c0d6b9687d5bd21d1a277c37f5653b94e9b86369c6a8d3a351491455fb9",
+        "words": 309
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            53,
+            29,
+            46
+          ],
+          "capacity": [
+            21,
+            6,
+            19
+          ],
+          "formatted": 3,
+          "words": 77,
+          "seconds": 3.400304,
+          "cpu": 2.672722
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            53,
+            29,
+            46
+          ],
+          "words": 77,
+          "seconds": 2.759561,
+          "cpu": 2.1514
+        },
+        "success": true,
+        "output": "63a5b4b8afd7c457a0e786f1169865fad7ef4de0575e6fa495cc8de480d231ee",
+        "raw": "be89935cd0d49a49a7b559a1cb90eaf5dadf100fc4274b2da33a43c46c15d77f",
+        "words": 309
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "capacity": [
+            21,
+            6,
+            19,
+            11,
+            18
+          ],
+          "formatted": 5,
+          "words": 129,
+          "seconds": 5.445058,
+          "cpu": 4.210238
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "words": 129,
+          "seconds": 5.911882,
+          "cpu": 4.576845
+        },
+        "success": true,
+        "output": "e45b93b272a771683f8d2414c5fbb6d370c8b2758b9bfe725956f56803ad78c1",
+        "raw": "0f9b97dfc8467008c61c5fcb7e139f4dbd93eac19d13114857d3fca58d188cc6",
+        "words": 309
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "capacity": [
+            21,
+            6,
+            19,
+            11,
+            18
+          ],
+          "formatted": 5,
+          "words": 129,
+          "seconds": 4.44889,
+          "cpu": 3.512583
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "words": 129,
+          "seconds": 4.965326,
+          "cpu": 3.872285
+        },
+        "success": true,
+        "output": "6bcc751566abe91a9900e0854da0a1818ec50326df75dd44aed6075b1c02e992",
+        "raw": "373902f1bc09f03369599b8ca3c44f29c625a2747fcfba0a42b11e0a957fdc20",
+        "words": 309
+      }
+    },
+    {
+      "id": "wiki-4583934",
+      "source": "067731f268566d5dd1eea49610d23c687416e6c168490855142703922d2e957a",
+      "split": "test",
+      "words": 187,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            32
+          ],
+          "capacity": [
+            22
+          ],
+          "formatted": 0,
+          "words": 28,
+          "seconds": 1.520992,
+          "cpu": 1.160864
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            32
+          ],
+          "words": 28,
+          "seconds": 1.283139,
+          "cpu": 1.090219
+        },
+        "success": true,
+        "output": "012e940b56331691eff6f886bf0df78466a5166ee90590c2b9ed7e1092cdd4e6",
+        "raw": "012e940b56331691eff6f886bf0df78466a5166ee90590c2b9ed7e1092cdd4e6",
+        "words": 187
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            32
+          ],
+          "capacity": [
+            22
+          ],
+          "formatted": 0,
+          "words": 28,
+          "seconds": 0.989072,
+          "cpu": 0.958248
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            32
+          ],
+          "words": 28,
+          "seconds": 0.553404,
+          "cpu": 0.55023
+        },
+        "success": true,
+        "output": "db9ef4ca69ed57c0225e1f83795d64e3c6f42f7222bf7464a9bca027e9d44d7f",
+        "raw": "db9ef4ca69ed57c0225e1f83795d64e3c6f42f7222bf7464a9bca027e9d44d7f",
+        "words": 187
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            32,
+            49
+          ],
+          "capacity": [
+            22,
+            23
+          ],
+          "formatted": 0,
+          "words": 60,
+          "seconds": 1.168815,
+          "cpu": 1.121276
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "11010000101101001101000010010000",
+          "sizes": [
+            32,
+            47
+          ],
+          "words": 60,
+          "seconds": 1.119275,
+          "cpu": 1.117825
+        },
+        "success": false,
+        "output": "e8856bf6a9d08c9bb3e8b3fa15ef397b4085fa1cbf2f1595b602272fcc637fc1",
+        "raw": "e8856bf6a9d08c9bb3e8b3fa15ef397b4085fa1cbf2f1595b602272fcc637fc1",
+        "words": 187
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            32,
+            49,
+            42
+          ],
+          "capacity": [
+            22,
+            23,
+            28
+          ],
+          "formatted": 1,
+          "words": 92,
+          "seconds": 1.373138,
+          "cpu": 1.373131
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000010100000110100001001110010100001010000101101000010110000",
+          "sizes": [
+            32,
+            47,
+            42
+          ],
+          "words": 92,
+          "seconds": 1.610622,
+          "cpu": 1.601397
+        },
+        "success": false,
+        "output": "6ff8d0e2feceaca3356474108dc01ba0e2b01df60f062e2323c0649409703122",
+        "raw": "4839f49a0acbb46d1f74359c1ab959d204de94eef4e2d098f672e868d0cfb974",
+        "words": 187
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            32,
+            49,
+            42
+          ],
+          "capacity": [
+            22,
+            23,
+            28
+          ],
+          "formatted": 1,
+          "words": 92,
+          "seconds": 2.463142,
+          "cpu": 2.430176
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0011011001110111010110011101001010101000001010100101101001110000",
+          "sizes": [
+            32,
+            47,
+            42
+          ],
+          "words": 92,
+          "seconds": 3.390566,
+          "cpu": 2.66799
+        },
+        "success": false,
+        "output": "2fd75797b2ac5e7022bffd86b4147856b6394a16a619010aea2624a9bec381c0",
+        "raw": "cfb53675f436a8a96721e556dce55aec054600ebcbaefe204988427679ffec51",
+        "words": 187
+      }
+    },
+    {
+      "id": "wiki-4589044",
+      "source": "132464fa03fee8238d9c8eacd06bfd8ca089664496d4421d777566c0e2ff9f12",
+      "split": "test",
+      "words": 343,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            44
+          ],
+          "capacity": [
+            27
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.750992,
+          "cpu": 0.736753
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            44
+          ],
+          "words": 32,
+          "seconds": 0.900357,
+          "cpu": 0.633476
+        },
+        "success": true,
+        "output": "fa976881711e1746f748e03ead14f23b60a1f653ac5a158f68a238309cee9775",
+        "raw": "bcb331c7e5bd3a2e782e793b28c76ecc77b8255152b884e8967f28777788bedb",
+        "words": 343
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            44
+          ],
+          "capacity": [
+            27
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.924152,
+          "cpu": 0.882497
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            44
+          ],
+          "words": 32,
+          "seconds": 0.820332,
+          "cpu": 0.818488
+        },
+        "success": true,
+        "output": "30dba4f8e4b4213fc91c538f80e633903fff3d174297a6839ceb03f9e80496b8",
+        "raw": "19550c401b4fe775a3a7e8c8fa1e5c929aaa4c8db05080790fca9ba00fcd5fa9",
+        "words": 343
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            44,
+            45
+          ],
+          "capacity": [
+            27,
+            21
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.111775,
+          "cpu": 1.106718
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            44,
+            44
+          ],
+          "words": 64,
+          "seconds": 1.963857,
+          "cpu": 1.956132
+        },
+        "success": true,
+        "output": "24132a9bd96906b56c85573ec6ed31ba0dc86c1f97d00ab466e4f0fdd72f73ba",
+        "raw": "614d69277956e799c2dcb2ed9c3abdd3e78c82be17f143369b4739ca88170ace",
+        "words": 343
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            44,
+            45,
+            44
+          ],
+          "capacity": [
+            27,
+            21,
+            24
+          ],
+          "formatted": 2,
+          "words": 93,
+          "seconds": 2.091344,
+          "cpu": 2.015186
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000010100000110100001011010111010000101111001101000010110000",
+          "sizes": [
+            44,
+            44,
+            44
+          ],
+          "words": 93,
+          "seconds": 1.57371,
+          "cpu": 1.567515
+        },
+        "success": false,
+        "output": "6d8cf453e6e9257f24382d265f014cb47090ba2f37e77f9d0aed7ed325324976",
+        "raw": "3f370fb25b0602f90ea515f5bce8187cfce0d466fc5137ebe0bcbdb36f9c7890",
+        "words": 343
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            44,
+            45,
+            44
+          ],
+          "capacity": [
+            27,
+            21,
+            24
+          ],
+          "formatted": 2,
+          "words": 93,
+          "seconds": 1.566718,
+          "cpu": 1.499134
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0011011001110111010110010111000101110100001101000101101001110000",
+          "sizes": [
+            44,
+            44,
+            44
+          ],
+          "words": 93,
+          "seconds": 1.911785,
+          "cpu": 1.863654
+        },
+        "success": false,
+        "output": "f7ee90ca0d8414e4230bc4ef2d833e37705eedeb0693082212a03d588ccb9e73",
+        "raw": "91e75ddf0e9f7e242b94e2d5360740b3a32ec7a9811ccd58491f8c162ed9e8e9",
+        "words": 343
+      }
+    },
+    {
+      "id": "wiki-4593431",
+      "source": "de2d3e1dc3d446d79496ce40e52bbec9d76a32dda1f8f29fffdba8c8267cfdd9",
+      "split": "testlong",
+      "words": 582,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            45
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.557183,
+          "cpu": 0.557162
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            45
+          ],
+          "words": 32,
+          "seconds": 0.711195,
+          "cpu": 0.711198
+        },
+        "success": true,
+        "output": "de137328927b24dcaa0d16de722de13347840f8dfcac60e9bc74d39bc8fa7b7b",
+        "raw": "ee87eaa67ddf5ee0c1793600d8cae09f8c42b53f0da5002317363b818e51dd74",
+        "words": 582
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            45
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 1.008675,
+          "cpu": 1.008681
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            45
+          ],
+          "words": 32,
+          "seconds": 0.673637,
+          "cpu": 0.672455
+        },
+        "success": true,
+        "output": "7706c400b99b50c296251afa807dd55b9953ee9ee8fd7e77653c54cfd7e8ab38",
+        "raw": "41d539b80389e5e9611493be1e3e8d40a308deaae4aa75278abb9cba81ae16a4",
+        "words": 582
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            45,
+            40
+          ],
+          "capacity": [
+            23,
+            23
+          ],
+          "formatted": 2,
+          "words": 61,
+          "seconds": 0.934601,
+          "cpu": 0.934607
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            45,
+            40
+          ],
+          "words": 61,
+          "seconds": 1.155704,
+          "cpu": 1.119589
+        },
+        "success": true,
+        "output": "3baa7d739b2098547f94ea7ad081acf1780e8186c5fda48302c01f7908aa68c5",
+        "raw": "4704b221f950bfdd09e5af339936067eb7fb5160a5257c93774bc359a7db9700",
+        "words": 582
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            45,
+            40,
+            42,
+            44
+          ],
+          "capacity": [
+            23,
+            23,
+            14,
+            16
+          ],
+          "formatted": 3,
+          "words": 119,
+          "seconds": 3.213558,
+          "cpu": 3.088608
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            45,
+            40,
+            42,
+            43
+          ],
+          "words": 119,
+          "seconds": 2.544332,
+          "cpu": 2.530812
+        },
+        "success": true,
+        "output": "f7a808e334a823c6cb9a5877f7efc20d66740994c3ee2306f97438783cc2502f",
+        "raw": "026995e8a059f04051b153f6fcee7951ae6fb5ac64aacc5bd1cde4e9e36ccccd",
+        "words": 582
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            45,
+            40,
+            42,
+            44
+          ],
+          "capacity": [
+            23,
+            23,
+            14,
+            16
+          ],
+          "formatted": 3,
+          "words": 119,
+          "seconds": 2.104856,
+          "cpu": 2.098793
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            45,
+            40,
+            42,
+            43
+          ],
+          "words": 119,
+          "seconds": 2.165374,
+          "cpu": 2.135926
+        },
+        "success": true,
+        "output": "1801672c34c0642666acd0849359919d0b1ee6794ae527d1bcbf9aede3dbf112",
+        "raw": "ee42baa6f426844328e0dcc20615f531d14d5a56c70e75360f588962b3c86752",
+        "words": 582
+      }
+    },
+    {
+      "id": "wiki-4604611",
+      "source": "43ff2e75b90affd50b25227d3bd1f749bdadc2c2c9c2148ae51b34804d9b24a6",
+      "split": "testlong",
+      "words": 605,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            50
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 0.560775,
+          "cpu": 0.559847
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0110110011001101",
+          "sizes": [
+            49
+          ],
+          "words": 32,
+          "seconds": 0.690893,
+          "cpu": 0.690898
+        },
+        "success": false,
+        "output": "a98cc902d29dfb2adbc46b9bf7498f75d71b14e42c228b6485854a66a3fd9ff0",
+        "raw": "a98cc902d29dfb2adbc46b9bf7498f75d71b14e42c228b6485854a66a3fd9ff0",
+        "words": 605
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            50
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 0.528596,
+          "cpu": 0.526572
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000101110111",
+          "sizes": [
+            49
+          ],
+          "words": 32,
+          "seconds": 0.549155,
+          "cpu": 0.548448
+        },
+        "success": false,
+        "output": "f4bc18c6a4979653aa549fb57f1984660e523b55df3d489dd9c0fe6d6ad06eca",
+        "raw": "f4bc18c6a4979653aa549fb57f1984660e523b55df3d489dd9c0fe6d6ad06eca",
+        "words": 605
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            50,
+            38
+          ],
+          "capacity": [
+            18,
+            14
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.861284,
+          "cpu": 1.711201
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "11010001000011001101000010110000",
+          "sizes": [
+            49,
+            38
+          ],
+          "words": 64,
+          "seconds": 2.568488,
+          "cpu": 2.469771
+        },
+        "success": false,
+        "output": "3cffa28866a449cf57181b2c99549dbe3f721ea3cf9d76c84201e787e5b4c22f",
+        "raw": "51dcf943cf981f9b7f22325499dde33eb5b8522a9bbb9db9153f0768c2a951c9",
+        "words": 605
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            50,
+            38,
+            17,
+            44
+          ],
+          "capacity": [
+            18,
+            14,
+            12,
+            20
+          ],
+          "formatted": 3,
+          "words": 108,
+          "seconds": 4.054347,
+          "cpu": 4.002109
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000100000000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            49,
+            38,
+            17,
+            44
+          ],
+          "words": 108,
+          "seconds": 2.432132,
+          "cpu": 2.426814
+        },
+        "success": false,
+        "output": "2d63149db67bad38f3cb444fa432c21c3e59aa5d0e5f7dfa7060ddfcf15fba33",
+        "raw": "30f9142712ccb32d5b4db971e94aa126e34d76c96f629ad262da85501755e7fe",
+        "words": 605
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            50,
+            38,
+            17,
+            44
+          ],
+          "capacity": [
+            18,
+            14,
+            12,
+            20
+          ],
+          "formatted": 3,
+          "words": 108,
+          "seconds": 2.283685,
+          "cpu": 2.277053
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "0011011011001111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            49,
+            38,
+            17,
+            44
+          ],
+          "words": 108,
+          "seconds": 3.535685,
+          "cpu": 3.477194
+        },
+        "success": false,
+        "output": "d3452bb8badb99eb3857298f3a0cec19b0b4d359091be68ecb06242687f77a79",
+        "raw": "c67d21fcea335eaf6a5282a84e15b38fc3914c92698094d77aaab3ef978c465e",
+        "words": 605
+      }
+    },
+    {
+      "id": "wiki-4616737",
+      "source": "ff6028e4327b5db34064d66b08c6ba48cf5a82e82dc07a8ad9a9ca46b6476341",
+      "split": "testlong",
+      "words": 583,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            42
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 1.406413,
+          "cpu": 1.328234
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            42
+          ],
+          "words": 32,
+          "seconds": 0.599994,
+          "cpu": 0.599121
+        },
+        "success": true,
+        "output": "f6c7baff52aa5816e4dd1f84db05dd003c682b97f45837b4c01259137bbe2ab8",
+        "raw": "f6c7baff52aa5816e4dd1f84db05dd003c682b97f45837b4c01259137bbe2ab8",
+        "words": 583
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            42
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 0,
+          "words": 32,
+          "seconds": 0.509113,
+          "cpu": 0.5083
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            42
+          ],
+          "words": 32,
+          "seconds": 0.476047,
+          "cpu": 0.476059
+        },
+        "success": true,
+        "output": "3970868630bb6130d59576f50986b09d3b0a405a96471ceb5518edc53a59f6cc",
+        "raw": "3970868630bb6130d59576f50986b09d3b0a405a96471ceb5518edc53a59f6cc",
+        "words": 583
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            42,
+            46
+          ],
+          "capacity": [
+            18,
+            16
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.284265,
+          "cpu": 1.281081
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            42,
+            46
+          ],
+          "words": 64,
+          "seconds": 1.342781,
+          "cpu": 1.338929
+        },
+        "success": true,
+        "output": "1c073ee053aeb70322db0371e850d6cfc78da95d58cd013369ffd10b799e44c1",
+        "raw": "f50b6ee6b26fe0852af0c5d88b010c9d671d9fc6440c6f70a52e823e4ca543f1",
+        "words": 583
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "capacity": [
+            18,
+            16,
+            3,
+            21,
+            19
+          ],
+          "formatted": 3,
+          "words": 134,
+          "seconds": 5.41429,
+          "cpu": 5.32195
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "words": 134,
+          "seconds": 2.628487,
+          "cpu": 2.605114
+        },
+        "success": true,
+        "output": "e45db1051f36cfbbc9071b26a9d368b9bd4d00a339532e76328720a8b8266a25",
+        "raw": "6e32460619f7cb516cecc82fbcef1d295422f3070821c3ff39c3d698fd9b3e92",
+        "words": 583
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "capacity": [
+            18,
+            16,
+            3,
+            21,
+            19
+          ],
+          "formatted": 3,
+          "words": 134,
+          "seconds": 3.036605,
+          "cpu": 2.962129
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "words": 134,
+          "seconds": 2.118317,
+          "cpu": 2.110787
+        },
+        "success": true,
+        "output": "a0af3fe89e69b29a7bfed9cea4eb909293e52433c2124f273014dbf9d329de61",
+        "raw": "a5db708c8cdb0b591c16f51d70eca3c2deb71f06429ce431b7ce15f020e4cdc4",
+        "words": 583
+      }
+    },
+    {
+      "id": "wiki-4627809",
+      "source": "1ca69a9cecaa72def8de1e97f3d49bbceabe1cbc9c700588b24eebf049de1fc1",
+      "split": "testlong",
+      "words": 592,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            54
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.735056,
+          "cpu": 0.732487
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            54
+          ],
+          "words": 32,
+          "seconds": 0.728709,
+          "cpu": 0.727901
+        },
+        "success": true,
+        "output": "4541441097d623bc55e9cd5a4724c8d4bd81120d176319411bf9214444d4130e",
+        "raw": "0602562ae520011fe0629bdb96cd501dcb640b592f8d5ea0323d972528ec3021",
+        "words": 592
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            54
+          ],
+          "capacity": [
+            18
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.798406,
+          "cpu": 0.798313
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            54
+          ],
+          "words": 32,
+          "seconds": 0.607357,
+          "cpu": 0.605714
+        },
+        "success": true,
+        "output": "5c322565cd1b6c03e64766612b679e80639f77dc83d6755d3f874d5847ed7b96",
+        "raw": "36ad5962656047fcec2339557961ab4abcde7e0ffcf04c0f825e75db8d97b32d",
+        "words": 592
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            54,
+            42
+          ],
+          "capacity": [
+            18,
+            15
+          ],
+          "formatted": 2,
+          "words": 56,
+          "seconds": 1.334995,
+          "cpu": 1.323651
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            54,
+            42
+          ],
+          "words": 56,
+          "seconds": 1.09071,
+          "cpu": 1.087378
+        },
+        "success": true,
+        "output": "2a71223000a5223d7fef84ff3ce3a8241507a1517decf625e35e74d7edc0c55f",
+        "raw": "6feaaaf9b85cc582bf386ed7ff1ccf888add16ecfb58a8f7aea2d9826986cde4",
+        "words": 592
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "capacity": [
+            18,
+            15,
+            21,
+            21
+          ],
+          "formatted": 3,
+          "words": 120,
+          "seconds": 2.977799,
+          "cpu": 2.953725
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "words": 120,
+          "seconds": 2.357562,
+          "cpu": 2.35466
+        },
+        "success": true,
+        "output": "f60d1fa42292c33692a08b6659ecfd6b81e5c9d9658e0fe3d8666f68ffa5ecb9",
+        "raw": "ba28310aed3ff702ea5c941f435a7ea9d2bda8df2a159214815a9448350134bb",
+        "words": 592
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "capacity": [
+            18,
+            15,
+            21,
+            21
+          ],
+          "formatted": 3,
+          "words": 120,
+          "seconds": 3.133387,
+          "cpu": 3.124315
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "words": 120,
+          "seconds": 3.987309,
+          "cpu": 3.870574
+        },
+        "success": true,
+        "output": "148ae69e55292bcdc71fa6a0acfec567ff8b73067ea3eab43f8b87cbc80d90a9",
+        "raw": "e83773d1c0f38747fef6ede3a1b042689203518436f3decac3a53a7a947908ca",
+        "words": 592
+      }
+    },
+    {
+      "id": "wiki-4640865",
+      "source": "7a60463871edbc7ca3c211ad61cbcda8ec02f3ba7d7bbb698b3e412c71819db7",
+      "split": "testlong",
+      "words": 608,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            47,
+            48
+          ],
+          "capacity": [
+            15,
+            22
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 2.519798,
+          "cpu": 2.483141
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            47,
+            48
+          ],
+          "words": 64,
+          "seconds": 1.284898,
+          "cpu": 1.281535
+        },
+        "success": true,
+        "output": "53c99a615aae87eac84c8b7da36a5e14d107cfce34c4a316b7f234490386045a",
+        "raw": "54c50cd5ae13f040279658e3428eb79d82fba793ecf7c0c950ddda7944607475",
+        "words": 608
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            47,
+            48
+          ],
+          "capacity": [
+            15,
+            22
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.825698,
+          "cpu": 1.804976
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            47,
+            48
+          ],
+          "words": 64,
+          "seconds": 1.401169,
+          "cpu": 1.397919
+        },
+        "success": true,
+        "output": "92c8199bf669535075abf14e223c71fda49fa19162963ffe8d4c2581410bf211",
+        "raw": "3f9e8546436ad8d57ba86abb151bf80ae0a16e0bd251e743b4d95e6e9a4eccb0",
+        "words": 608
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            47,
+            48
+          ],
+          "capacity": [
+            15,
+            22
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.0926,
+          "cpu": 1.090945
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "11010000101101001101000010110000",
+          "sizes": [
+            47,
+            48
+          ],
+          "words": 64,
+          "seconds": 1.111421,
+          "cpu": 1.111427
+        },
+        "success": true,
+        "output": "dcf34fac4c7abfa5857e7491dcfaa43e3e842b0fb170167338681d0cbc8f640d",
+        "raw": "20cdb9ae7632ef845937cc731f74c5b7d48379d3676918d042de966a13ede29b",
+        "words": 608
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "capacity": [
+            15,
+            22,
+            14,
+            15
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 2.452113,
+          "cpu": 2.080454
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100000110100001011010111010000101110101101000010110000",
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "words": 114,
+          "seconds": 3.487557,
+          "cpu": 2.753663
+        },
+        "success": true,
+        "output": "621d718eb461a90c3d3b600d97bdea3a2c740a538b4d1fb9a9e9dc0e1790bf8d",
+        "raw": "ca47870766c269c2ecca71347a4139f778ee47de975758897ce382da20b2d976",
+        "words": 608
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "capacity": [
+            15,
+            22,
+            14,
+            15
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 2.125131,
+          "cpu": 2.108411
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0011011001110111010110010111000101010100001100100101101001110000",
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "words": 114,
+          "seconds": 2.244714,
+          "cpu": 2.243
+        },
+        "success": true,
+        "output": "748c2c9b9c6766e3d7b1bd60135e5ff5aa07a8b0a2e9a0ab78d0514f213b3421",
+        "raw": "50b4df64a8453fb4138d45d68e02130aadd36d91867b078b606ffe92bea62645",
+        "words": 608
+      }
+    },
+    {
+      "id": "wiki-4655781",
+      "source": "5dfe798dcd75bbd1d17466291ff7a1357cf049ebf54340e189465f042f124820",
+      "split": "testlong",
+      "words": 596,
+      "hu": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            54
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.683674,
+          "cpu": 0.682764
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "0110100001110101",
+          "sizes": [
+            54
+          ],
+          "words": 32,
+          "seconds": 0.626126,
+          "cpu": 0.62603
+        },
+        "success": true,
+        "output": "374482dafe75cf3e857bca0e5cef0182ca22e6647e3cd3733ac34e8b1653aae6",
+        "raw": "c59ff30c9b538e8f95c8e3514375209f0851147311c0a7c8030044710b546eff",
+        "words": 596
+      },
+      "я": {
+        "tx": {
+          "status": "ok",
+          "written": 16,
+          "sizes": [
+            54
+          ],
+          "capacity": [
+            23
+          ],
+          "formatted": 1,
+          "words": 32,
+          "seconds": 0.706749,
+          "cpu": 0.699194
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000110001111",
+          "sizes": [
+            54
+          ],
+          "words": 32,
+          "seconds": 0.937914,
+          "cpu": 0.936109
+        },
+        "success": true,
+        "output": "e091dbc2ad7ab25e9ad595bc7fb98dec7024dc405cfe9fafa7d86dae52b3bd06",
+        "raw": "da18a3b8b4dbf94ff5b9d13ab2b680debbbb643685b4d684c4983bf83bfae04f",
+        "words": 596
+      },
+      "да": {
+        "tx": {
+          "status": "ok",
+          "written": 32,
+          "sizes": [
+            54,
+            45
+          ],
+          "capacity": [
+            23,
+            22
+          ],
+          "formatted": 1,
+          "words": 64,
+          "seconds": 1.138357,
+          "cpu": 1.135302
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "11010000101101001101000101110000",
+          "sizes": [
+            54,
+            44
+          ],
+          "words": 64,
+          "seconds": 1.217287,
+          "cpu": 1.216231
+        },
+        "success": false,
+        "output": "4ebc01d0cd593e24dd8edc6b9e7db56d8c02c30c62fc7e92f6bad80b00239225",
+        "raw": "5861a3c47b72b74587ce2c0cb17c25150ff5a8c7610081558d65a4f86769bb59",
+        "words": 596
+      },
+      "Река": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            45,
+            34
+          ],
+          "capacity": [
+            23,
+            22,
+            20
+          ],
+          "formatted": 1,
+          "words": 88,
+          "seconds": 1.679268,
+          "cpu": 1.678196
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000010100000110100010111100110000001011101011010000101100000",
+          "sizes": [
+            54,
+            44,
+            34
+          ],
+          "words": 88,
+          "seconds": 2.838777,
+          "cpu": 2.837859
+        },
+        "success": false,
+        "output": "e1e6e28d49c92375704b7a908d8ebaecf8e753b2871c6ec257e216dc0c991f56",
+        "raw": "413e2ff762f6595b1f67298b5eedac9e86326fcb202a74e8d5accc25ba03beef",
+        "words": 596
+      },
+      "6wYqT2Zp": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            45,
+            34
+          ],
+          "capacity": [
+            23,
+            22,
+            20
+          ],
+          "formatted": 1,
+          "words": 88,
+          "seconds": 2.167192,
+          "cpu": 2.166795
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "00110110011101110101100",
+          "sizes": [
+            54,
+            44
+          ],
+          "words": 64,
+          "seconds": 1.253138,
+          "cpu": 1.252539
+        },
+        "success": false,
+        "output": "da27b76fb37044d51e20f8141e34cf81d81b930d4ab27d943c35ec82d5ac2600",
+        "raw": "d0ad20a4f2afb51405cfc88d02c478b176cad0ef1a4cc1a90359504686d5065b",
+        "words": 596
+      }
+    }
+  ],
+  "seconds": 361.4344022240002,
+  "cpu": 325.654871904,
+  "max_rss_kib": 841340
+}

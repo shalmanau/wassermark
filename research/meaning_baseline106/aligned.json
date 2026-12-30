@@ -1,0 +1,1781 @@
+{
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "nltk": "3.9.2"
+  },
+  "python": "3.12.14",
+  "params": {
+    "mask_interval": 3,
+    "score_threshold": 0.01
+  },
+  "block": 32,
+  "limit": 256,
+  "plan": "6fabe0d83c35fb3b198787f8d5627e6c3e1e5e53ef7d435ef214f31a124896a2",
+  "upstream": "6ceebe8a244e4ff65ce65267351522c037fdb62a2d7a588791fe975f22583225",
+  "stopwords": "f6d005956f407dbc6ea32e5ff0c7e8e6f71488d3239b9023efdc7fc139d6375b",
+  "model": {
+    "config.json": "adee8b3e344bcb8379f44d0b3577c267d52881341e05d973c43e49974778dfff",
+    "model.safetensors": "26ebb6db2a68593c54c74902d7a74f332da66297693f965cc9f1b0af4abf3894",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "45cc9f974145661db6bc020795839d1dc371adc19a9c78b910393209b4fe5efc",
+    "tokenizer_config.json": "74aab51b71a8d116c035464df96c600770f9844696b8965e397b2b1649010686",
+    "vocab.txt": "f056a69b097422652053bf87565c35543e5d81540ca4b7dddd28de4157a969e0"
+  },
+  "load_seconds": 19.70817473599891,
+  "load_cpu": 15.591984733,
+  "rows": [
+    {
+      "id": "wiki-4538051",
+      "source": "03fbbbf06e085fb92bb32013a9d5ff5f8aa456343a2ee2a207f1c636ec6cf02a",
+      "split": "test",
+      "words": 309,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "capacity": [
+            18,
+            10,
+            18,
+            19
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 4.954457,
+          "cpu": 4.026557
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            55,
+            26,
+            46,
+            47
+          ],
+          "words": 114,
+          "seconds": 4.71332,
+          "cpu": 3.779708
+        },
+        "success": true,
+        "output": "92b09e230140eadb084dbc4e168beb5d118ac1bf684de9167c3abba125c6f177",
+        "raw": "068dd11e746ace9f013cd09df2e8d15bca4a88c0ffd68b68961fbddc02a7cbf5",
+        "words": 309
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            55,
+            26,
+            46,
+            47,
+            40,
+            55,
+            50,
+            44
+          ],
+          "capacity": [
+            18,
+            10,
+            18,
+            19,
+            23,
+            16,
+            19,
+            19
+          ],
+          "formatted": 6,
+          "words": 236,
+          "seconds": 8.640226,
+          "cpu": 6.856487
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            55,
+            26,
+            46,
+            47,
+            40,
+            55,
+            50,
+            44
+          ],
+          "words": 236,
+          "seconds": 10.994511,
+          "cpu": 8.602419
+        },
+        "success": true,
+        "output": "ac2a90278e19b627d8418df3e4e99a50d0359260a9afddb2333eb60482a14380",
+        "raw": "6229b6f93b249a48dfda9cf2c8d9ddccc0466d85ac61815f544145379ec82018",
+        "words": 309
+      }
+    },
+    {
+      "id": "wiki-4542480",
+      "source": "d93fe9163c740940c2ff33f58048e20ee117b8ac470b1acdaad86fd355422019",
+      "split": "test",
+      "words": 278,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            61,
+            32,
+            52,
+            56,
+            35
+          ],
+          "capacity": [
+            18,
+            5,
+            16,
+            16,
+            19
+          ],
+          "formatted": 4,
+          "words": 136,
+          "seconds": 6.112113,
+          "cpu": 4.809269
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101010010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            60,
+            32,
+            52,
+            56,
+            35
+          ],
+          "words": 136,
+          "seconds": 5.458047,
+          "cpu": 4.357301
+        },
+        "success": false,
+        "output": "cab9399648993cf0992b1c13fcfb69f3b29b02faf661ede4b130ecdea6cdadbd",
+        "raw": "a2ea954a6d3bf2171bc126c8191dc961c433032d2b2dedca8c0d46563002353b",
+        "words": 278
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            61,
+            32,
+            52,
+            56,
+            35,
+            50,
+            26,
+            52,
+            58,
+            49
+          ],
+          "capacity": [
+            18,
+            5,
+            16,
+            16,
+            19,
+            15,
+            7,
+            11,
+            18,
+            19
+          ],
+          "formatted": 9,
+          "words": 278,
+          "seconds": 11.608531,
+          "cpu": 9.735786
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110100001111000011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            60,
+            32,
+            52,
+            56,
+            35,
+            50,
+            26,
+            52,
+            58,
+            49
+          ],
+          "words": 278,
+          "seconds": 9.089094,
+          "cpu": 8.934116
+        },
+        "success": false,
+        "output": "8a5b21cc982aa52536558d8ae4531def3336a3a333824c577e1d46009af80530",
+        "raw": "bbf2e5591b377bf2499771be9c9133f6ad5180ef0365aead5590ba4287b1d494",
+        "words": 278
+      }
+    },
+    {
+      "id": "wiki-4547130",
+      "source": "0bde635122daacceb9567b25dcdffc15c53bc541d0d31e897900b918f9adcbfc",
+      "split": "test",
+      "words": 254,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            28,
+            49,
+            48,
+            53
+          ],
+          "capacity": [
+            18,
+            9,
+            20,
+            15,
+            19
+          ],
+          "formatted": 3,
+          "words": 145,
+          "seconds": 3.545926,
+          "cpu": 3.389278
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "110100001010000111010000101",
+          "sizes": [
+            41,
+            28,
+            48
+          ],
+          "words": 84,
+          "seconds": 1.726718,
+          "cpu": 1.72501
+        },
+        "success": false,
+        "output": "e775e30ecb7e6b0c2da5dd9a4dcd325bc882e6b5748d9fda3834d5a720dc2db4",
+        "raw": "75ddf02ca2aa33b19dea3ac5724ca7cdf0f1a99150f767e9cc959a8dd4c696ec",
+        "words": 254
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            41,
+            28,
+            49,
+            48,
+            53,
+            58,
+            17,
+            48,
+            55
+          ],
+          "capacity": [
+            18,
+            9,
+            20,
+            15,
+            19,
+            12,
+            4,
+            12,
+            19
+          ],
+          "formatted": 4,
+          "words": 252,
+          "seconds": 6.164444,
+          "cpu": 5.963597
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110000001100110011011001100010001111011000110111011000110011011011110001011001001010001100110110001100010110001100110001100111",
+          "sizes": [
+            41,
+            28,
+            48,
+            48,
+            50,
+            54,
+            17,
+            48,
+            52
+          ],
+          "words": 252,
+          "seconds": 5.334568,
+          "cpu": 5.138007
+        },
+        "success": false,
+        "output": "8718ea9a7b136a8bfe6110ff885c40c00e7c158f39e9ea93527ea749b287576a",
+        "raw": "7a40b0328b8a04d420ae21d03c9021dae094d1aaaf35600b7175e0836521650f",
+        "words": 254
+      }
+    },
+    {
+      "id": "wiki-4551881",
+      "source": "0930f083623e3b8f630f5326517955ccaa14f7fefab78dcd289046e1cae5e985",
+      "split": "test",
+      "words": 278,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "capacity": [
+            14,
+            11,
+            22,
+            20
+          ],
+          "formatted": 3,
+          "words": 115,
+          "seconds": 2.171024,
+          "cpu": 2.092671
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            42,
+            35,
+            42,
+            53
+          ],
+          "words": 115,
+          "seconds": 2.270282,
+          "cpu": 2.191514
+        },
+        "success": true,
+        "output": "d32423987ab67ca0487c954d554c5f813fad066f119fd79c0facd10f5f96ae2a",
+        "raw": "1f7de09370e04dfc177385c84f03b4bd24a1f9f813b07ed075b8405cb7a46bdf",
+        "words": 278
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            42,
+            35,
+            42,
+            53,
+            36,
+            49,
+            56,
+            46,
+            47
+          ],
+          "capacity": [
+            14,
+            11,
+            22,
+            20,
+            6,
+            14,
+            21,
+            10,
+            20
+          ],
+          "formatted": 8,
+          "words": 262,
+          "seconds": 6.323078,
+          "cpu": 6.054467
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            42,
+            35,
+            42,
+            53,
+            36,
+            49,
+            56,
+            46,
+            47
+          ],
+          "words": 262,
+          "seconds": 6.101099,
+          "cpu": 5.920726
+        },
+        "success": true,
+        "output": "2b99ef7cc11a7dafe9f9649c47ad02c41f777416a214301018f9c3d6c5b3de16",
+        "raw": "4f3ddd2ed3303d518484c20efe1b13a917502fb70b88e769df9296eb71e170f7",
+        "words": 278
+      }
+    },
+    {
+      "id": "wiki-4555919",
+      "source": "59001a581d6ad100ae5438d2cad7f2e45da1cb15b7855d02fb8199eb2bb6aaba",
+      "split": "test",
+      "words": 245,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "capacity": [
+            19,
+            18,
+            22,
+            17
+          ],
+          "formatted": 4,
+          "words": 117,
+          "seconds": 2.243849,
+          "cpu": 2.147654
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            41,
+            49,
+            46,
+            32
+          ],
+          "words": 117,
+          "seconds": 2.284382,
+          "cpu": 2.249881
+        },
+        "success": true,
+        "output": "56655fa81d4eb6870584e1d3634fd88b242bc7d63f76e91fe933f457047ee6ee",
+        "raw": "ff568cb72df9549f64aee0e318dc8cb1db6ee076450cdf73179343468c9ad698",
+        "words": 245
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            41,
+            49,
+            46,
+            32,
+            63,
+            51,
+            66,
+            49
+          ],
+          "capacity": [
+            19,
+            18,
+            22,
+            17,
+            8,
+            17,
+            15,
+            17
+          ],
+          "formatted": 8,
+          "words": 244,
+          "seconds": 6.461167,
+          "cpu": 6.182033
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            41,
+            49,
+            46,
+            32,
+            63,
+            51,
+            66,
+            49
+          ],
+          "words": 244,
+          "seconds": 5.516705,
+          "cpu": 5.386221
+        },
+        "success": true,
+        "output": "61c5436fa01e363db80e4efec58d5b5b5d616c0b8f0b7a627c41590337724d1c",
+        "raw": "0f27a11bbe85ca4cfa4c16dfc5c34693ad66616b1068414b65585fa7d9d21200",
+        "words": 245
+      }
+    },
+    {
+      "id": "wiki-4560119",
+      "source": "4128d6abab55da43dc42c4e9f937ce73c16012755da073a7fba6cfc219da4344",
+      "split": "test",
+      "words": 194,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "capacity": [
+            29,
+            25,
+            11
+          ],
+          "formatted": 1,
+          "words": 80,
+          "seconds": 1.491303,
+          "cpu": 1.415457
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            39,
+            39,
+            23
+          ],
+          "words": 80,
+          "seconds": 1.167052,
+          "cpu": 1.167038
+        },
+        "success": true,
+        "output": "435259aa8e2921b265c268cfed9cff84933cec65c8cc74df3fb64ce2e188ef42",
+        "raw": "6579af9556d2ad7f0043bad14e213e9507fa524bc8ce54eba8769221c41e92d4",
+        "words": 194
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            39,
+            39,
+            23,
+            44,
+            48,
+            20,
+            39,
+            14
+          ],
+          "capacity": [
+            29,
+            25,
+            11,
+            19,
+            16,
+            3,
+            22,
+            4
+          ],
+          "formatted": 2,
+          "words": 194,
+          "seconds": 3.321486,
+          "cpu": 3.232272
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000100010110001000110001011001100",
+          "sizes": [
+            39,
+            39,
+            23,
+            44,
+            47,
+            18,
+            39,
+            14
+          ],
+          "words": 194,
+          "seconds": 3.351193,
+          "cpu": 3.301377
+        },
+        "success": false,
+        "output": "182b10ebf357b139a90aeeedfdd94ecd6a1d4aa89f6d02cbb06b795ef74fb617",
+        "raw": "8734669aee8046aabf8c6d9fe378968fb70485ec84e215d558bf2c22abe63b2b",
+        "words": 194
+      }
+    },
+    {
+      "id": "wiki-4564658",
+      "source": "d453a76708bba363466a0f6575cb1e8d0376121d17523d954ec8336bb1046c28",
+      "split": "test",
+      "words": 251,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            57,
+            23,
+            39,
+            45
+          ],
+          "capacity": [
+            23,
+            6,
+            21,
+            17
+          ],
+          "formatted": 3,
+          "words": 107,
+          "seconds": 2.327263,
+          "cpu": 2.284198
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101010010100001101100001011111011010000101100101101000010110000",
+          "sizes": [
+            53,
+            23,
+            39,
+            45
+          ],
+          "words": 107,
+          "seconds": 2.052191,
+          "cpu": 2.004111
+        },
+        "success": false,
+        "output": "8ae24746d93ba1009aea247a19143a3b2d9204864d0e1fb4834eda7aa1fee24f",
+        "raw": "5bd8db284ebaa1045c2f30786eadd38f83f5e8fdc5a447e086f8f4fa4029e0a3",
+        "words": 251
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            57,
+            23,
+            39,
+            45,
+            40,
+            10,
+            46,
+            50
+          ],
+          "capacity": [
+            23,
+            6,
+            21,
+            17,
+            22,
+            2,
+            18,
+            24
+          ],
+          "formatted": 6,
+          "words": 208,
+          "seconds": 4.154943,
+          "cpu": 4.062043
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110100001101000010100001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            53,
+            23,
+            39,
+            45,
+            40,
+            10,
+            46,
+            50
+          ],
+          "words": 208,
+          "seconds": 5.780661,
+          "cpu": 4.161087
+        },
+        "success": false,
+        "output": "6ee83ff8e70ecc842fa735862d7c8eb8be54d217869800cda9d01542fa154b88",
+        "raw": "81bfe45ee4cf0174e937265b08ccaf457020ae5f13a55e0e4e8e6614e5cbaf0a",
+        "words": 251
+      }
+    },
+    {
+      "id": "wiki-4569017",
+      "source": "a1f36138710f15d36ebc73d2dcfcd177d6dfc8a03828c2286ecfa9ef89ec3831",
+      "split": "test",
+      "words": 292,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "capacity": [
+            22,
+            21,
+            22
+          ],
+          "formatted": 3,
+          "words": 96,
+          "seconds": 1.646755,
+          "cpu": 1.604567
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            41,
+            48,
+            39
+          ],
+          "words": 96,
+          "seconds": 1.687815,
+          "cpu": 1.631104
+        },
+        "success": true,
+        "output": "5827c561ab1ba140c06ceb00fe5a1ae32f9802add490d4c9316ed2937da2a332",
+        "raw": "5c9b82f9f0dda02f35c97a3e0a443f52000f59556401b6b3522d44b254d68a6c",
+        "words": 292
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            41,
+            48,
+            39,
+            42,
+            22,
+            47,
+            48
+          ],
+          "capacity": [
+            22,
+            21,
+            22,
+            24,
+            12,
+            18,
+            14
+          ],
+          "formatted": 5,
+          "words": 206,
+          "seconds": 3.851148,
+          "cpu": 3.812875
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000100100110",
+          "sizes": [
+            41,
+            48,
+            39,
+            42,
+            22,
+            47,
+            47
+          ],
+          "words": 206,
+          "seconds": 3.635757,
+          "cpu": 3.56342
+        },
+        "success": false,
+        "output": "24fa6c9f62d339cfee524138e7ef456f2476fb7fd6cec4fb4692eb21b5acdd59",
+        "raw": "15fd66df514b834122386114e57449936b2ab29d959083a17a7ca71b68263149",
+        "words": 292
+      }
+    },
+    {
+      "id": "wiki-4573580",
+      "source": "0e751d92d46523ee7600373467ae533f9d31591839afd8fb4c2680bc50567cc6",
+      "split": "test",
+      "words": 282,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "capacity": [
+            12,
+            17,
+            5,
+            13,
+            10,
+            6,
+            16
+          ],
+          "formatted": 3,
+          "words": 183,
+          "seconds": 4.461492,
+          "cpu": 4.369861
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55
+          ],
+          "words": 183,
+          "seconds": 4.023601,
+          "cpu": 3.9491
+        },
+        "success": true,
+        "output": "e5a372a6c335d66cb8153acda4584266ead5fb00475226a70c1dfe332a2cda3d",
+        "raw": "f16fe48b1fc91c4a102253baa041e76af6bff2d69d7a362df9b38fdf79743755",
+        "words": 282
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "short",
+          "written": 125,
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55,
+            53,
+            42,
+            45,
+            9
+          ],
+          "capacity": [
+            12,
+            17,
+            5,
+            13,
+            10,
+            6,
+            16,
+            13,
+            16,
+            15,
+            2
+          ],
+          "formatted": 4,
+          "words": 282,
+          "seconds": 7.885198,
+          "cpu": 7.639686
+        },
+        "rx": {
+          "status": "short",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100",
+          "sizes": [
+            47,
+            50,
+            22,
+            49,
+            54,
+            16,
+            55,
+            53,
+            42,
+            45,
+            9
+          ],
+          "words": 282,
+          "seconds": 6.60435,
+          "cpu": 6.468004
+        },
+        "success": false,
+        "output": "aa7e430fd75be49dafbd5dd7212e29c274153c33540f3838b3e589b8ce989f57",
+        "raw": "1bab20e374faecb9bdb2f47aedd362252ef9240719b7cb3917236b37ace5bd81",
+        "words": 282
+      }
+    },
+    {
+      "id": "wiki-4579011",
+      "source": "a3571218e9d00174ea0a8cfd8ddee930a4fb4f31620ea8b9f5e01f6db19b2555",
+      "split": "test",
+      "words": 309,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "capacity": [
+            21,
+            6,
+            19,
+            11,
+            18
+          ],
+          "formatted": 5,
+          "words": 129,
+          "seconds": 2.811385,
+          "cpu": 2.747433
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48
+          ],
+          "words": 129,
+          "seconds": 2.2811,
+          "cpu": 2.246848
+        },
+        "success": true,
+        "output": "7cdf2ad9a87c0f60dbb4125aa6ab94f00ee142ecd3aa6f8aef17fec592cefc5f",
+        "raw": "8177d31eb53fb59361beb44f8422615098ac9e258c2abe45f48910c77fa5234d",
+        "words": 309
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48,
+            47,
+            53,
+            6,
+            55,
+            49
+          ],
+          "capacity": [
+            21,
+            6,
+            19,
+            11,
+            18,
+            23,
+            19,
+            0,
+            9,
+            22
+          ],
+          "formatted": 9,
+          "words": 259,
+          "seconds": 4.681303,
+          "cpu": 4.607925
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100110011000010100011000110001011000100011000101100110",
+          "sizes": [
+            53,
+            29,
+            46,
+            31,
+            48,
+            46,
+            53,
+            6,
+            55,
+            49
+          ],
+          "words": 259,
+          "seconds": 5.456545,
+          "cpu": 5.384841
+        },
+        "success": false,
+        "output": "9cd3917d248179594d3454500eb23a7542917c1c800e5fd9478cf086c0b155f0",
+        "raw": "5968d5ffa7220d91fb102f9f90b6c3bf94df1c936e68c2f9f335f7f1263b70e2",
+        "words": 309
+      }
+    },
+    {
+      "id": "wiki-4583934",
+      "source": "067731f268566d5dd1eea49610d23c687416e6c168490855142703922d2e957a",
+      "split": "test",
+      "words": 187,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            32,
+            49,
+            42
+          ],
+          "capacity": [
+            22,
+            23,
+            28
+          ],
+          "formatted": 1,
+          "words": 92,
+          "seconds": 1.51664,
+          "cpu": 1.515945
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "1101000010100001110100",
+          "sizes": [
+            32,
+            47
+          ],
+          "words": 60,
+          "seconds": 0.966153,
+          "cpu": 0.92688
+        },
+        "success": false,
+        "output": "5fe793a2b8764299e42de3139506bcc42c4f258a288a917153e48887f5b8d659",
+        "raw": "d50e48f2e012f70dac43d91d7051488ffbb11e07e6d591e235c314cdf09f59bf",
+        "words": 187
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "short",
+          "written": 124,
+          "sizes": [
+            32,
+            49,
+            42,
+            7,
+            54,
+            43,
+            49,
+            7
+          ],
+          "capacity": [
+            22,
+            23,
+            28,
+            0,
+            17,
+            13,
+            18,
+            3
+          ],
+          "formatted": 2,
+          "words": 187,
+          "seconds": 3.579917,
+          "cpu": 3.50798
+        },
+        "rx": {
+          "status": "short",
+          "bits": "001100000011001100110110110001111100100010101111011000110011011001100001011101110110000100011011000110001011000100010010000110",
+          "sizes": [
+            32,
+            47,
+            42,
+            7,
+            52,
+            43,
+            46,
+            7
+          ],
+          "words": 187,
+          "seconds": 3.554254,
+          "cpu": 3.480704
+        },
+        "success": false,
+        "output": "408d2d8ae928978d6005e26557feb9eb1ac2c62ef014f268cc85daaea0e51419",
+        "raw": "ac8733f40c17ff45df53d1912f41b74643aa406db7d9c3340775af0717203494",
+        "words": 187
+      }
+    },
+    {
+      "id": "wiki-4589044",
+      "source": "132464fa03fee8238d9c8eacd06bfd8ca089664496d4421d777566c0e2ff9f12",
+      "split": "test",
+      "words": 343,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            44,
+            45,
+            44
+          ],
+          "capacity": [
+            27,
+            21,
+            24
+          ],
+          "formatted": 2,
+          "words": 93,
+          "seconds": 2.18179,
+          "cpu": 2.136904
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000010100001110100001011111011010000101101001101000010110000",
+          "sizes": [
+            44,
+            44,
+            44
+          ],
+          "words": 93,
+          "seconds": 1.908744,
+          "cpu": 1.847241
+        },
+        "success": false,
+        "output": "3b1b2b0f5f49deea6c548c93855409cad83f80de446969d6ecf1cfbed35e9cc5",
+        "raw": "7856c7eee30ab6f18d8f81bd3f5b1d61afc0c27cb4ba3f9e601cd256db7e8dc9",
+        "words": 343
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            44,
+            45,
+            44,
+            49,
+            54,
+            48
+          ],
+          "capacity": [
+            27,
+            21,
+            24,
+            16,
+            20,
+            20
+          ],
+          "formatted": 2,
+          "words": 189,
+          "seconds": 3.762347,
+          "cpu": 3.726915
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "0011000000110011001101100110001101000110001101110110001100110110011000010110010101100001",
+          "sizes": [
+            44,
+            44,
+            44,
+            48,
+            53
+          ],
+          "words": 157,
+          "seconds": 3.839466,
+          "cpu": 3.751957
+        },
+        "success": false,
+        "output": "d7cdb9faceee2bc18e9b6ebe2ab4b0cacad12413c70b100aa9af4ec4c9e4b14a",
+        "raw": "b07e96fbac91427637d8130379658857a8f3eec3c9b9669997353a303477e2c3",
+        "words": 343
+      }
+    },
+    {
+      "id": "wiki-4593431",
+      "source": "de2d3e1dc3d446d79496ce40e52bbec9d76a32dda1f8f29fffdba8c8267cfdd9",
+      "split": "testlong",
+      "words": 582,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            45,
+            40,
+            42,
+            44
+          ],
+          "capacity": [
+            23,
+            23,
+            14,
+            16
+          ],
+          "formatted": 3,
+          "words": 119,
+          "seconds": 2.612114,
+          "cpu": 2.563696
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            45,
+            40,
+            42,
+            43
+          ],
+          "words": 119,
+          "seconds": 2.57768,
+          "cpu": 2.53504
+        },
+        "success": true,
+        "output": "893df72f43e76abc14e90f4ee946676f64cd48b911bb66ef589f93319babcddf",
+        "raw": "6b83f4922fb2a6d50390a746887eaa28a458dab89c5960ce38385aa55a2126e4",
+        "words": 582
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            45,
+            40,
+            42,
+            44,
+            44,
+            62,
+            50
+          ],
+          "capacity": [
+            23,
+            23,
+            14,
+            16,
+            24,
+            13,
+            17
+          ],
+          "formatted": 5,
+          "words": 209,
+          "seconds": 4.193179,
+          "cpu": 4.126822
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110110111110101011000010011011000110001011000010001100010110011",
+          "sizes": [
+            45,
+            40,
+            42,
+            43,
+            44,
+            61,
+            50
+          ],
+          "words": 209,
+          "seconds": 4.143604,
+          "cpu": 4.066499
+        },
+        "success": false,
+        "output": "970e63b8699911f5afebfef93fda07459f7031da593c4919b496f1acc698fe13",
+        "raw": "63050631608c12d075475e6ac1a2bbf9959979d8552dbad8138d15cae6f8aff5",
+        "words": 582
+      }
+    },
+    {
+      "id": "wiki-4604611",
+      "source": "43ff2e75b90affd50b25227d3bd1f749bdadc2c2c9c2148ae51b34804d9b24a6",
+      "split": "testlong",
+      "words": 605,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            50,
+            38,
+            17,
+            44
+          ],
+          "capacity": [
+            18,
+            14,
+            12,
+            20
+          ],
+          "formatted": 3,
+          "words": 108,
+          "seconds": 2.105826,
+          "cpu": 2.015764
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000100000001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            49,
+            38,
+            17,
+            44
+          ],
+          "words": 108,
+          "seconds": 2.071945,
+          "cpu": 2.007789
+        },
+        "success": false,
+        "output": "3dc1d9b0c2dd4d91e6900fd5b90d4bc4910654bc16db2da88d59320308d6a73b",
+        "raw": "3c392570e0011dfe66f8f322d8acf55cf3c2302d752aa3a71c875f890307ab8a",
+        "words": 605
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            50,
+            38,
+            17,
+            44,
+            42,
+            43,
+            45,
+            17,
+            41
+          ],
+          "capacity": [
+            18,
+            14,
+            12,
+            20,
+            13,
+            19,
+            21,
+            7,
+            24
+          ],
+          "formatted": 6,
+          "words": 243,
+          "seconds": 4.10088,
+          "cpu": 4.006576
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "00110001000001011001101100110001101100110001101110110001100110110011000010110010101100001001101100011000101100010001100010110011",
+          "sizes": [
+            49,
+            38,
+            17,
+            44,
+            42,
+            43,
+            45,
+            17,
+            41
+          ],
+          "words": 243,
+          "seconds": 4.741753,
+          "cpu": 4.654368
+        },
+        "success": false,
+        "output": "8a8b68af75e9a49460fe88c1de0e66a12c8809e66ff3cd70b7d26ff2ecaaab80",
+        "raw": "ef72e476e31326734d960dba80e020b9a7ac21c43b1fdc4dd6f432cbe8f2751e",
+        "words": 605
+      }
+    },
+    {
+      "id": "wiki-4616737",
+      "source": "ff6028e4327b5db34064d66b08c6ba48cf5a82e82dc07a8ad9a9ca46b6476341",
+      "split": "testlong",
+      "words": 583,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "capacity": [
+            18,
+            16,
+            3,
+            21,
+            19
+          ],
+          "formatted": 3,
+          "words": 134,
+          "seconds": 2.366701,
+          "cpu": 2.262708
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39
+          ],
+          "words": 134,
+          "seconds": 2.456364,
+          "cpu": 2.399461
+        },
+        "success": true,
+        "output": "ec66bcdbc332a01d3e6416cf275fefe7e39a91e4ccfb046104b28a9666ba2051",
+        "raw": "e6875fe0c8184cad408e1caa9f2bdf3945a1161befdc12ff718ceb1f2e716b98",
+        "words": 583
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39,
+            13,
+            48,
+            43,
+            55,
+            40
+          ],
+          "capacity": [
+            18,
+            16,
+            3,
+            21,
+            19,
+            2,
+            15,
+            14,
+            11,
+            27
+          ],
+          "formatted": 8,
+          "words": 267,
+          "seconds": 4.835826,
+          "cpu": 4.757658
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            42,
+            46,
+            9,
+            46,
+            39,
+            13,
+            48,
+            43,
+            55,
+            40
+          ],
+          "words": 267,
+          "seconds": 4.999082,
+          "cpu": 4.939284
+        },
+        "success": true,
+        "output": "e7ac4e2dd156416db5d681c40609917cb212cb7765886a1e6a64884b17bf681d",
+        "raw": "1fb453776e586507f8f8dfc1ab593811568ae7c536cfbcd3ae6a9ca19f9dc885",
+        "words": 583
+      }
+    },
+    {
+      "id": "wiki-4627809",
+      "source": "1ca69a9cecaa72def8de1e97f3d49bbceabe1cbc9c700588b24eebf049de1fc1",
+      "split": "testlong",
+      "words": 592,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "capacity": [
+            18,
+            15,
+            21,
+            21
+          ],
+          "formatted": 3,
+          "words": 120,
+          "seconds": 2.765961,
+          "cpu": 2.657401
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            54,
+            42,
+            49,
+            41
+          ],
+          "words": 120,
+          "seconds": 4.954922,
+          "cpu": 4.046518
+        },
+        "success": true,
+        "output": "418a44c66cd5adccbc08822238d005dcde83797b066011556bfe22ea008c78e8",
+        "raw": "683e236d7a47b2a30c9347be407979c275611ec0046e63d9b97a4fa04ae86a2b",
+        "words": 592
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            54,
+            42,
+            49,
+            41,
+            38,
+            45,
+            46
+          ],
+          "capacity": [
+            18,
+            15,
+            21,
+            21,
+            24,
+            19,
+            21
+          ],
+          "formatted": 3,
+          "words": 214,
+          "seconds": 5.949676,
+          "cpu": 5.706894
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            54,
+            42,
+            49,
+            41,
+            38,
+            45,
+            46
+          ],
+          "words": 214,
+          "seconds": 4.656371,
+          "cpu": 4.482841
+        },
+        "success": true,
+        "output": "3c92db23a54e380f7a09442fdac4de63afe6e8601a9ae5c551cd1e48aa28077d",
+        "raw": "5fb72bab7c84332bfc5c4dff92a061e52708035d802e813bbbb40581faaa2ca7",
+        "words": 592
+      }
+    },
+    {
+      "id": "wiki-4640865",
+      "source": "7a60463871edbc7ca3c211ad61cbcda8ec02f3ba7d7bbb698b3e412c71819db7",
+      "split": "testlong",
+      "words": 608,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "capacity": [
+            15,
+            22,
+            14,
+            15
+          ],
+          "formatted": 2,
+          "words": 114,
+          "seconds": 2.207615,
+          "cpu": 2.167103
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "1101000010100001110100001011111011010000101100101101000010110000",
+          "sizes": [
+            47,
+            48,
+            35,
+            37
+          ],
+          "words": 114,
+          "seconds": 2.250701,
+          "cpu": 2.17917
+        },
+        "success": true,
+        "output": "97def4f46459abf4b0f73d9feb46ab907c5fb0d262790f83096d765a01efec56",
+        "raw": "329c200fb525bd530d2518f93126649183462ae3fa7f258081ca21482bf1f68d",
+        "words": 608
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            47,
+            48,
+            35,
+            37,
+            42,
+            14,
+            48,
+            79
+          ],
+          "capacity": [
+            15,
+            22,
+            14,
+            15,
+            20,
+            10,
+            19,
+            16
+          ],
+          "formatted": 5,
+          "words": 220,
+          "seconds": 4.64927,
+          "cpu": 4.537415
+        },
+        "rx": {
+          "status": "ok",
+          "bits": "00110000001100110011011001100011011001100011011101100011001101100110000101100101011000010011011000110001011000100011000101100110",
+          "sizes": [
+            47,
+            48,
+            35,
+            37,
+            42,
+            14,
+            48,
+            79
+          ],
+          "words": 220,
+          "seconds": 5.432768,
+          "cpu": 5.310785
+        },
+        "success": true,
+        "output": "5bedd3680129fd0a0eb975db0fe1ec3d0a45f8833df7ba9d6b219e4243af8efb",
+        "raw": "a80d6d17a92262c939ab932655c690540e17f2755b322dac848ef8dc76de5549",
+        "words": 608
+      }
+    },
+    {
+      "id": "wiki-4655781",
+      "source": "5dfe798dcd75bbd1d17466291ff7a1357cf049ebf54340e189465f042f124820",
+      "split": "testlong",
+      "words": 596,
+      "Сова": {
+        "tx": {
+          "status": "ok",
+          "written": 64,
+          "sizes": [
+            54,
+            45,
+            34
+          ],
+          "capacity": [
+            23,
+            22,
+            20
+          ],
+          "formatted": 1,
+          "words": 88,
+          "seconds": 1.673911,
+          "cpu": 1.617153
+        },
+        "rx": {
+          "status": "wrong",
+          "bits": "1101000010100001110100010110111110000001011001011010000101100000",
+          "sizes": [
+            54,
+            44,
+            34
+          ],
+          "words": 88,
+          "seconds": 1.643773,
+          "cpu": 1.594893
+        },
+        "success": false,
+        "output": "254b70409e0eee396ff1d835b23ee42bd627fd6e95f6671a745dce16b956dcf6",
+        "raw": "6fb1b2c3e635ead8830a856de97a109e82200e9f8560aedef8742cb97c994833",
+        "words": 596
+      },
+      "036cf7c6aea61b1f": {
+        "tx": {
+          "status": "ok",
+          "written": 128,
+          "sizes": [
+            54,
+            45,
+            34,
+            41,
+            68,
+            42,
+            22
+          ],
+          "capacity": [
+            23,
+            22,
+            20,
+            26,
+            7,
+            23,
+            8
+          ],
+          "formatted": 2,
+          "words": 199,
+          "seconds": 3.938931,
+          "cpu": 3.89731
+        },
+        "rx": {
+          "status": "ValueError",
+          "bits": "0011000000110011001101101100011111011000110111011000110011011001100001011001010110000100110101101100110110001000110001011001100",
+          "sizes": [
+            54,
+            44,
+            34,
+            41,
+            67,
+            41,
+            22,
+            55
+          ],
+          "words": 231,
+          "seconds": 4.937646,
+          "cpu": 4.778685
+        },
+        "success": false,
+        "output": "c095bbe06ca177b1b4e5d694bd43bf01bb6cab93c4f124a85e9c662392e6d40e",
+        "raw": "d627fb1c0e6dbe7aadfd8e7d16858428ae12772ce6b9262735f547100e1cf27a",
+        "words": 596
+      }
+    }
+  ],
+  "seconds": 311.7427461149982,
+  "cpu": 289.04305486100003,
+  "max_rss_kib": 864388
+}
