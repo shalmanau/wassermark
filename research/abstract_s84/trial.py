@@ -97,10 +97,10 @@ def attacks(items, transforms):
             yield 'mt_loss',decode(drop(out))
 
 
-def evaluate(work, rows, encode, quick):
+def evaluate(work, rows, encode, quick, modes=("mt","rephrase")):
     docs = {d['id']:d for d in json.loads((work/'corpus.json').read_text())}
     transforms = {} if quick else {t:{x:y for l in ('ru','en')
-        for x,y in json.loads((work/f'{l}-{t}.json').read_text()).items()} for t in ('mt','rephrase')}
+        for x,y in json.loads((work/f'{l}-{t}.json').read_text()).items()} for t in modes}
     for r in rows:
         sentences = docs[r['id']]['sentences']
         original = split(' '.join(sentences))
@@ -108,7 +108,7 @@ def evaluate(work, rows, encode, quick):
         code = book(len(source),r['method']!='plain')
         chosen = [sentences[i] for i in r['ids']]
         out = r['read'] = {}
-        if transforms:
+        if 'rephrase' in transforms:
             r['changed'] = sum(' '.join(t.split())!=' '.join(transforms['rephrase'][t].split())
                                for t in chosen)
         for attack,parts in attacks(chosen,transforms):

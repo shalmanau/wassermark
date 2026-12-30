@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конспект · Wassermark</title>
+<link rel="icon" href="/lab/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lab/style.css">
+<link rel="stylesheet" href="/lab/studio.css">
+<link rel="stylesheet" href="/lab/summary.css">
+<script defer src="/lab/summary.js"></script>
+</head>
+<body>
+<header><div class="top">
+<a class="brand" href="/chat"><img src="/lab/mark.svg" width="33" height="33" alt="">Wassermark</a>
+<nav aria-label="Разделы"><a href="/chat">Чат</a><a href="/encode">Скрыть<span class="nav-long">&nbsp;данные</span></a><a href="/lab/summary.html" class="active" aria-current="page">Конспект</a><a href="/detector">Детектор</a><a href="/how.html"><span class="nav-long">Как это работает</span><span class="nav-short">Метод</span></a><a href="/results.html"><span class="nav-long">Результаты</span><span class="nav-short">Итоги</span></a></nav>
+<a class="local link" href="/how.html#summary-method">О методе</a>
+</div></header>
+<main class="summary-page">
+<h1>Число в конспекте</h1>
+<p class="intro">Число определяет, какие предложения останутся в конспекте. Слова и порядок фраз сохраняются.</p>
+<fieldset class="profiles">
+<legend class="visually-hidden">Способ чтения</legend>
+<div class="modes">
+<label><input type="radio" name="profile" id="reference" checked><span>С исходником</span></label>
+<label><input type="radio" name="profile" id="blind"><span>Без исходника</span></label>
+</div>
+<p id="method"></p>
+</fieldset>
+<noscript>Для работы эксперимента нужен JavaScript.</noscript>
+<div class="workbench">
+<section>
+<div class="heading"><label for="source">Исходная статья</label><button id="sample" class="link">Вернуть пример</button></div>
+<textarea id="source" rows="10" placeholder="Вставьте полную статью"></textarea>
+<div class="params">
+<label>Размер<select id="bits"><option value="4">4 бита</option><option value="8" selected>8 бит</option><option value="16">16 бит</option><option value="32">32 бита</option><option value="64">64 бита</option></select></label>
+<label>Число или буква<input id="value" value="104" maxlength="20" autocomplete="off"></label>
+</div>
+<p class="small" id="hint"></p>
+<label class="dense-mode" id="dense-label"><input id="dense" type="checkbox"> Сохранить больше текста</label>
+<button class="primary" id="write">Создать конспект</button>
+</section>
+<section>
+<div class="heading"><label for="digest">Конспект</label><button id="copy" class="link" disabled>Скопировать</button></div>
+<textarea id="digest" rows="10" placeholder="Создайте конспект или вставьте готовый. Можно поменять слова, перевести текст и проверить, сохранилось ли число."></textarea>
+<div class="tools">
+<button id="translate" class="link" disabled>Перевести</button>
+<button id="remove" class="link" disabled>Убрать предложение</button>
+<button id="undo" class="link" hidden>Вернуть конспект</button>
+</div>
+<button class="primary" id="read" disabled>Прочитать число</button>
+<button class="link search" id="search" type="button" disabled>Найти число в свободном пересказе</button>
+<div id="decoded" role="status" hidden><strong id="answer"></strong><p id="details"></p></div>
+</section>
+</div>
+<p id="progress" role="status"></p><p id="failure" role="alert"></p>
+<p class="caveat">Эксперимент по передаче данных. Сокращение может потерять важные детали. Даже обычный конспект иногда даёт число, поэтому результат не доказывает наличие метки.</p>
+</main>
+</body>
+</html>

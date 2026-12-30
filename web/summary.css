@@ -1,0 +1,35 @@
+.summary-page{max-width:1180px;padding:34px 26px;margin:auto}
+.summary-page h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.8px}
+.intro{max-width:840px;margin:12px 0 24px;color:#425853;font-size:16px}
+.workbench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.workbench section{background:white;border:1px solid var(--hair);border-radius:16px;padding:20px}
+.heading,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+.heading{font-size:17px;font-weight:600;margin-bottom:12px}
+.workbench textarea{min-height:180px;height:clamp(210px,32vh,420px)}
+.params{display:grid;grid-template-columns:1fr 1.6fr;gap:14px;margin-top:16px}
+.params label{font-size:14px;font-weight:600;min-width:0}
+.params input,.params select{margin-top:5px;font-weight:400;height:42px}
+.tools{justify-content:flex-start;margin:16px 0}
+.tools button{font-size:13px}
+.workbench .primary{width:100%;margin-top:15px}
+#read{margin-top:0}
+#decoded,#failure{margin-top:14px;padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
+#decoded{color:var(--green2);background:var(--mint)}
+#decoded[data-match=no]{color:#724c00;background:var(--sand)}
+#details{font-size:13px;margin-top:4px}
+#failure{color:var(--red);background:#fff0eb}
+#progress{color:var(--green);margin-top:12px}
+#failure:empty,#progress:empty{display:none}
+.caveat{color:var(--muted);font-size:14px;margin-top:16px;max-width:850px}
+@media(max-width:790px){.summary-page{max-width:620px;padding:23px 14px}.workbench{grid-template-columns:1fr}.workbench section{padding:14px}.intro{font-size:15px;margin-bottom:16px}.params{gap:9px}.params input,.params select,.workbench textarea{font-size:16px}.heading{font-size:16px}}
+.profiles{display:flex;align-items:center;gap:12px 20px;margin:0 0 20px}
+.profiles .modes{min-width:286px}
+.profiles input{width:100%;height:100%;margin:0}
+#method{font-size:14px;color:#425853;max-width:660px}
+@media(max-width:790px){.profiles{align-items:stretch;flex-direction:column}.profiles .modes{min-width:0}}
+
+.dense-mode{margin-top:12px;font-size:14px;cursor:pointer}
+.dense-mode input{width:16px;height:16px;vertical-align:-3px;margin:0 6px 0 0;accent-color:var(--green)}
+.dense-mode:not([hidden]){display:block}
+.search{margin-top:14px;font-size:14px}
+.summary-page [hidden]{display:none!important}

@@ -118,3 +118,8 @@
 .board-exact ol{padding-left:1.75rem}
 .drawing-edit{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.4;max-width:100%}
 @media(max-width:420px){#event-form .inline-pair{gap:4px}#event-form select{font-size:12px;padding:7px 4px;flex:1 1 74px}}
+/* Fit the six workspace destinations, including the independent summary demo. */
+@media(max-width:970px){nav{gap:14px}.nav-long{display:none}.nav-short{display:inline}}
+@media(max-width:680px){nav{gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}nav a.active::after{left:0;right:0;bottom:0}}
+@media(max-width:395px){nav{gap:5px}nav a{font-size:12px}}
+@media(max-width:345px){nav a{font-size:11px}}

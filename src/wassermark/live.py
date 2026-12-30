@@ -31,6 +31,7 @@ from .prose_token import ProseToken
 from .minilm import MiniLM
 from .live_tools import Detect, Encode, LiveTools, Params, Translation
 from .live_studio import edit_example
+from .live_summary import Summary, process as process_summary
 
 LOG = logging.getLogger('wassermark.server')
 NAMES = {'ar': 'Qwen3 0.6B', 'ar4': 'Qwen3 4B Instruct', 'fast': 'Fast-dLLM v2 1.5B'}
@@ -324,6 +325,10 @@ def app_for(service, docs, *, warm=False):
     @app.get('/api/example')
     def example_text():
         return dict(text=example()[0])
+
+    @app.post('/api/summary')
+    def summary(data: Summary):
+        return process_summary(data, service.semantic().encoder)
 
     @app.post('/api/mark')
     def mark(data: Manual):
