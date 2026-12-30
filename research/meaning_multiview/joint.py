@@ -94,7 +94,7 @@ def assessment(output,mail,key):
     return got.method
 
 
-def constrained(doc,moves,bases,views,mail,*,key=SEED):
+def constrained(doc,moves,bases,views,mail,*,key=SEED,selector=select):
     """Solve then check *all* normalized output texts, including external priorities."""
     if not valid_message(mail):raise ValueError('invalid')
     value,size=serialize(mail)
@@ -108,7 +108,7 @@ def constrained(doc,moves,bases,views,mail,*,key=SEED):
     cap=capacity(options)
     metrics=dict(bits=width,rank=rank,bound=round(cap,3),n=len(moves),payload=mail)
     if basis.reduce(target)[0] or cap+5<width:return metrics,None
-    chosen=select(options,target,width)
+    chosen=selector(options,target,width)
     if chosen is None:return metrics,None
     edits=tuple(sorted((e for i in chosen for e in moves[i].changes),key=lambda e:e.start))
     if not edits:return metrics,None
