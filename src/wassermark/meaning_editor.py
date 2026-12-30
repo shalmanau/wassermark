@@ -1,6 +1,6 @@
 """Experimental local editor for messages inside unabridged prose.
 
-Only the writer loads models. The reader is wassermark.meaning_text.decode.
+Only the writer loads models. The reader is wassermark.meaning_protocol.read.
 The linguistic scores rank plausible edits. They do not prove equivalence.
 """
 from __future__ import annotations
@@ -215,6 +215,25 @@ def allowed(r):
     return accept(r)
 
 
+def worth_scoring(r):
+    """Cheap necessary conditions. No threshold depends on the message."""
+    if r.mode=='lex':
+        return r.meta['shared']+r.meta['syn']>=2 and r.meta['high']>=1 and r.meta['q']>=.68
+    if r.mode=='order':
+        return r.edit.cost<=2.3 and not r.edit.kind.endswith('-local')
+    return r.mode=='strict'
+
+
+def upper_bound(edits):
+    """At most one choice per start, even before checking other collisions."""
+    from collections import Counter
+    return sum(math.log2(k+1) for k in Counter(e.start for e in edits).values())
+
+
+def _progress(stage):
+    pass
+
+
 class Editor:
     def __init__(self, path, *, seconds=120, threads=2):
         self.path=Path(path)
@@ -230,7 +249,8 @@ class Editor:
                 self.models=Models(self.path,threads=self.threads)
             return self.models
 
-    def inspect(self,text, *, deadline=None, max_pairs=230, include_grammar=True):
+    def inspect(self,text, *, deadline=None, max_pairs=230, include_grammar=True,
+                practical=False, progress=_progress, minimum=None, fixed=()):
         deadline=deadline or time.monotonic()+self.seconds
         models=self.load()
         proposals=[]
@@ -243,11 +263,21 @@ class Editor:
         finally:
             models.graph.parse.cache_clear()
         if proposals:
-            rankable=[r for r in proposals if r.mode!='grammar']
+            rankable=[r for r in proposals if r.mode!='grammar' and (not practical or worth_scoring(r))]
+            if practical:progress("Проверяю грамматику и порядок слов…")
             models.compare(rankable,deadline)
             queue=[r for r in rankable if shortlist(r)]
             queue.sort(key=lambda r:(r.mode!='strict',r.edit.cost*.25-r.fluency))
-            models.conditional(queue[:max_pairs],deadline)
+            queue=queue[:max_pairs]
+            if minimum is not None and time.monotonic()<deadline:
+                bound=upper_bound([*fixed,*(r.edit for r in queue)])
+                if bound+5<minimum:
+                    from .meaning_app import CannotWrite
+                    raise CannotWrite(f"Для сообщения пока мало вариантов. До проверки смысла нашли правок "
+                        f"примерно на {_bits(math.floor(bound))}. Для записи нужно {_bits(minimum)}. "
+                        "Сократите сообщение или добавьте текст.")
+            if practical:progress("Сравниваю варианты фраз в контексте…")
+            models.conditional(queue,deadline)
         return proposals
 
     def fast_edits(self,text,deadline):
@@ -266,39 +296,39 @@ class Editor:
             from .meaning_subject import subject_edits
             yield from subject_edits(text,model_dir=self.path/'parser')
 
-    def hide(self,text,message,*,short=False):
+    def hide(self,text,message,*,short=False,progress=_progress):
         from .meaning_app import CannotWrite
-        from .meaning_short import WIDTH,write_short,supported
+        from .meaning_short import WIDTH,supported
+        from .meaning_protocol import protected,choose
         if language(text) not in ('ru','en'):
             raise CannotWrite("Сейчас можно обработать связный текст на русском или английском языке.")
         if short and not supported(message):
             raise CannotWrite("Для этого режима введите одну русскую или латинскую букву либо цифру.")
         until=time.monotonic()+self.seconds
+        need=WIDTH if short else width_for(message)
+        progress("Ищу подходящие формулировки…")
         edits=list(self.fast_edits(text,until))
-        quick=encode(text,message,edits) if edits else None
-        if quick and quick.protected and quick.edits:
-            return quick
+        packet=protected(text,message,edits)
+        if packet:return packet
+        quick=encode(text,message,edits,protect=False) if edits else None
         if quick:
             # When a compact record already fits, spend a bounded amount
             # of additional time looking for protection, not more changes.
             until=min(until,time.monotonic()+19)
-        records=self.inspect(text,deadline=until,include_grammar=False)
+        progress("Проверяю, какие ещё фразы можно изменить…")
+        records=self.inspect(text,deadline=until,include_grammar=False,practical=True,
+                             minimum=need,progress=progress,fixed=edits)
         edits.extend(ed for r in records if (ed:=allowed(r)) is not None)
         if not edits:
             if time.monotonic()>=until:
                 raise CannotWrite("Не хватило времени на проверку. Текст оставлен без изменений.")
             raise CannotWrite("Не нашлось подходящих правок без заметного риска для смысла. Исходный текст сохранён.")
-        if quick:
-            packet=encode(text,message,edits,protect=True) or quick
-        else:
-            packet=encode(text,message,edits)
-        if packet is not None and packet.edits:
-            return packet
-        if short:
-            packet=write_short(text,message,edits)
-            if packet is not None:return packet
+        progress("Подбираю сочетание правок и проверяю чтение…")
+        packet=protected(text,message,edits)
+        if packet:return packet
+        packet=choose(text,message,edits,short=short,compact=quick)
+        if packet:return packet
         cap=estimate(text,edits)
-        need=WIDTH if short else width_for(message)
         if cap<need:
             suffix=" Добавьте ещё несколько абзацев." if len(message)==1 else " Сократите сообщение или добавьте текст."
             if not short and supported(message) and cap>=WIDTH-1:

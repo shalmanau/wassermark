@@ -6,14 +6,16 @@ import asyncio
 import json
 from pathlib import Path
 import threading
+import re
 from typing import Protocol
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_text import decode, valid_message, width_for, words, Encoded
+from .meaning_text import valid_message, width_for, words, Encoded
 
-from .meaning_short import WIDTH as SHORT_WIDTH, supported, tentative
+from .meaning_short import WIDTH as SHORT_WIDTH, supported
+from .meaning_protocol import read, Conflict
 
 STATIC = Path(__file__).with_name("studio")
 LIMIT = 30_000
@@ -92,28 +94,32 @@ def app_for(writer: Writer):
     def icon():
         return FileResponse(STATIC/"mark.svg",media_type="image/svg+xml")
 
-    def render(text, message, short):
+    def render(text, message, short, progress=None):
         if not lock.acquire(False):
             return response("Сейчас обрабатывается другой текст. Попробуйте чуть позже.",status=409)
         try:
-            packet = writer.hide(text,message,short=True) if short else writer.hide(text,message)
+            if progress is not None:
+                packet=writer.hide(text,message,short=short,progress=progress)
+            else:
+                packet=writer.hide(text,message,short=True) if short else writer.hide(text,message)
             if packet is None:
                 return response("Для этого сообщения мало равноценных формулировок. Сократите сообщение или добавьте текст.")
             if len(packet.text)>LIMIT:
                 return response("После правки текст слишком длинный. Немного сократите его.")
-            if short and packet.width==SHORT_WIDTH and not packet.protected and packet.edits:
-                if tentative(packet.text)!=message:
-                    return response("Проверка чтения не прошла. Исходный текст сохранён.")
-                return response("Знак записан с короткой проверкой. Изменение слова может его стереть. Перечитайте текст.",
-                                True,text=packet.text,protected=False,short=True)
-            verification=decode(packet.text)
-            if (not verification or verification.message!=message or verification.corrected
-                    or verification.protected!=packet.protected or not packet.edits):
+            verification=read(packet.text)
+            if (not verification or isinstance(verification,Conflict) or verification.message!=message
+                    or verification.corrected or (verification.method=='A')!=packet.protected
+                    or (verification.tentative and not short) or not packet.edits
+                    or packet.text==text or words(text)==words(packet.text)):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
-            detail="Готово. Сообщение проверено. Перечитайте изменённые фразы перед отправкой."
-            if not packet.protected:
-                detail="Готово. Сообщение проверено, но при замене слова может потеряться. Перечитайте текст."
-            return response(detail,True,text=packet.text,protected=packet.protected)
+            detail={
+                "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+                "B":"Готово. Сообщение проверено, но при замене слова может потеряться. Перечитайте текст.",
+                "C":"Знак записан с короткой проверкой. Изменение слова может его стереть. Перечитайте текст.",
+                "D":"Готово. Часть слов можно менять без потери сообщения. Перечитайте текст.",
+                "D-short":"Знак записан с короткой проверкой. Он выдерживает часть правок. Перечитайте текст.",
+            }[verification.method]
+            return response(detail,True,text=packet.text,protected=packet.protected,short=verification.tentative)
         except CannotWrite as exc:
             return response(str(exc))
         except Exception:
@@ -121,6 +127,25 @@ def app_for(writer: Writer):
             return response("Не удалось обработать текст. Исходник остался без изменений.",status=503)
         finally:
             lock.release()
+
+    async def stream(text,message,short):
+        # A non-persistent response keeps the client informed over slow links.
+        # Only generic stages are reported, then the ordinary verified result.
+        from .meaning_editor import Editor
+        stopped=threading.Event()
+        current=["Подготавливаю текст…"]
+        def progress(stage):
+            if stopped.is_set():raise CannotWrite("Запрос прерван.")
+            current[0]=stage
+        callback=progress if isinstance(writer,Editor) else None
+        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback))
+        try:
+            while not task.done():
+                yield (json.dumps(dict(pending=current[0]),ensure_ascii=False)+"\n").encode()
+                await asyncio.wait((task,),timeout=2.)
+            yield task.result().body+b"\n"
+        finally:
+            stopped.set()
 
     @app.post("/api/{action}")
     async def operation(action: str, request: Request):
@@ -130,10 +155,12 @@ def app_for(writer: Writer):
         try:
             data=json.loads(await request.body())
             limit=768
-            short=False
+            short=hex64=False
             if action=="hide" and isinstance(data,dict):
                 short=data.pop("short",False)
-                if type(short) is not bool or (short and "max_bits" in data):raise ValueError
+                hex64=data.pop("hex64",False)
+                if (type(short) is not bool or type(hex64) is not bool or (short and hex64)
+                        or ((short or hex64) and "max_bits" in data)):raise ValueError
                 limit=data.pop("max_bits",768)
                 if type(limit) is not int or limit not in (8,16,32,64,128,256,512,768):
                     raise ValueError
@@ -151,22 +178,28 @@ def app_for(writer: Writer):
         if len(text)>LIMIT:
             return response("Текст слишком длинный. Оставьте до 30 000 знаков.")
         if action=="reveal":
-            recovered=await asyncio.to_thread(decode,text)
+            recovered=await asyncio.to_thread(read,text)
+            if isinstance(recovered,Conflict):
+                return response("Найдены два разных сообщения. Нельзя надёжно выбрать одно. Проверьте копию текста.",
+                                ambiguous=True)
             if not recovered:
-                candidate=await asyncio.to_thread(tentative,text)
-                if candidate is not None:
-                    # Keep tentative findings separate, including in the API.
-                    return response("Возможный знак с короткой проверкой. Случайное совпадение встречалось примерно в 1 тексте из 130.",
-                                    possible=candidate,short=True)
                 return response("Не удалось подтвердить сообщение. Возможно, текст изменили.")
+            if recovered.tentative:
+                return response("Найден возможный знак. Короткая проверка допускает случайные совпадения.",
+                                possible=recovered.message,short=True)
             note = "Сообщение восстановлено с исправлением ошибки." if recovered.corrected else "Сообщение извлечено."
             return response(note,True,message=recovered.message,corrected=recovered.corrected)
         message=data["message"]
+        if hex64 and not re.fullmatch(r"[a-fA-F0-9]{16}",message):
+            return response("Для 64 бит в HEX введите ровно 16 знаков от 0 до 9 и от A до F.")
         if len(message.encode("utf8"))*8>limit:
             return response(f"Сообщение превышает лимит в {limit} бит. Сократите его или увеличьте лимит.")
         ok,detail=preflight(text,message,short=short)
         if not ok:
             return response(detail)
+        if request.headers.get("accept")=="application/x-ndjson":
+            return StreamingResponse(stream(text,message,short),media_type="application/x-ndjson",
+                                     headers={"X-Accel-Buffering":"no"})
         return await asyncio.to_thread(render,text,message,short)
 
     @app.get("/{old:path}")

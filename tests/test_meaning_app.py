@@ -88,3 +88,19 @@ def test_description_and_draft_size_limit():
     assert packet['ok']
     # Neither the declared maximum nor the message length is needed on input.
     assert c.post('/api/reveal',json=dict(text=packet['text']),headers=HEADERS).json()['message']=="Ж"
+
+
+def test_hex_and_streaming():
+    import json
+    c=TestClient(app_for(Writer()),headers=HEADERS)
+    for invalid in ('','0'*15,'h'*16,'0'*17,'0x12345678901234'):
+        result=c.post('/api/hide',json=dict(text=EXAMPLE,message=invalid,hex64=True))
+        assert not result.json()['ok'] and 'HEX' in result.json()['detail']
+    for kwargs in (dict(hex64=1),dict(hex64=True,short=True),dict(hex64=True,max_bits=128)):
+        assert c.post('/api/hide',json=dict(text=EXAMPLE,message='1'*16,**kwargs)).status_code==400
+    result=c.post('/api/hide',json=dict(text=EXAMPLE,message='Ф'),headers={'Accept':'application/x-ndjson'})
+    assert result.headers['content-type'].startswith('application/x-ndjson')
+    lines=list(map(json.loads,result.text.splitlines()))
+    assert lines[-1]['ok'] and 'message' not in lines[-1]
+    assert all(list(line)==['pending'] for line in lines[:-1])
+    assert c.post('/api/reveal',json=dict(text=lines[-1]['text'])).json()['message']=='Ф'
