@@ -103,3 +103,23 @@ def test_neighbouring_full_sentences_only_share_a_link_in_compact_mode():
         if safe:
             new=_Profile(_pieces(apply(text,[a,b])),safe,SEED)
             assert profile.value()^left[2]^right[2]==new.value()
+
+
+def test_boundary_edit_requires_real_words_and_compact_profile():
+    s='Пошёл дождь. Стало холодно.'
+    start=s.index('дождь')
+    end=s.index('Стало')+len('Стало')
+    p=_pieces(s)
+    profile=_Profile(p,False,SEED)
+    assert profile.delta(Edit(start,end,'дождь, стало',kind='fusion-join')) is None
+    proposal=Edit(start,end,'дождь, и стало',kind='fusion-join')
+    assert _Profile(p,True,SEED).delta(proposal) is None
+    assert profile.delta(Edit(start,end,'дождь, и стало')) is None
+    t=apply(s,[proposal])
+    other=_Profile(_pieces(t),False,SEED)
+    delta=profile.delta(proposal)[2]
+    assert profile.value()^delta==other.value()
+    rev=Edit(start,start+len(proposal.text),s[start:end],kind='fusion-split')
+    assert apply(t,[rev])==s
+    assert other.delta(rev)[2]==delta
+    assert _Profile(_pieces(t),True,SEED).delta(rev) is None

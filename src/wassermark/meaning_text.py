@@ -196,8 +196,13 @@ class _Profile:
         p = self.p
         a = bisect_left(p.starts,edit.start)
         b = bisect_left(p.ends,edit.end)+1
-        if (b<=a or b>len(p.tokens) or edit.start!=p.starts[a] or edit.end!=p.ends[b-1]
-                or p.groups[a]!=p.groups[b-1] or END_RE.search(edit.text)):
+        if b<=a or b>len(p.tokens) or edit.start!=p.starts[a] or edit.end!=p.ends[b-1]:
+            return None
+        # The compact reader is insensitive to boundaries. Only explicit
+        # sentence fusion and splitting proposals may cross them. Both must
+        # also change spoken words. Never project these onto one safe group.
+        if (p.groups[a]!=p.groups[b-1] or END_RE.search(edit.text)) and (
+                self.protected or edit.kind not in ('fusion-join','fusion-split')):
             return None
         replacement = words(edit.text)
         if not replacement or replacement==p.tokens[a:b]:
