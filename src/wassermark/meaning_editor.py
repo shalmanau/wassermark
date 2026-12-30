@@ -344,7 +344,17 @@ class Editor:
         if packet:return packet
         packet=guarded(text,edits,lambda bank:choose(text,message,bank,short=short,compact=quick))
         if packet:return packet
-        cap=estimate(text,edits)
+        # S132 can preserve an entire user-visible span but release its
+        # unchanged outer links. Try this only after all older successes.
+        from .meaning_boundary import bound,plan
+        cap=bound(text,edits)
+        if cap+5>=need:
+            def joined(bank):
+                return (plan(text,message,bank,protect=True) or
+                        plan(text,message,bank,protect=False))
+            packet=guarded(text,edits,joined)
+            if packet:return packet
+        cap=max(cap,estimate(text,edits))
         if cap<need:
             suffix=" Добавьте ещё несколько абзацев." if len(message)==1 else " Сократите сообщение или добавьте текст."
             if not short and supported(message) and cap>=WIDTH-1:
