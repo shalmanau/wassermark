@@ -1,0 +1,1990 @@
+{
+  "module": "fdafa616ce2adec3170b2e9b7c63eac7aa8cfe3dc28703584a2fe64a812d169d",
+  "style": "cost",
+  "keys": [
+    "SEED",
+    "SEED/test-1",
+    "SEED/test-2"
+  ],
+  "rows": [
+    {
+      "id": "wiki-4462917",
+      "group": "profile",
+      "words": 244,
+      "text_sha256": "1d203db7820e6b5af281e6e0b266e49cf7625d69c20f0f470bfb84f0ecffc557",
+      "edits_sha256": "6720e56c55aa99aa86e82adef26b3c77f46ae061054b52c25458212eb3668d5a",
+      "count": 15,
+      "sites": 8,
+      "by_kind": {
+        "subject_pronoun_front": 1,
+        "subject_surname_front": 1,
+        "subject_zero": 1,
+        "subject_surname": 5,
+        "subject_clause": 1,
+        "subject_pronoun": 4,
+        "subject_full": 1,
+        "subject_title": 1
+      },
+      "cpu_ms": 424.202,
+      "bits": {
+        "subject": 11.6618,
+        "joint": 24.2765,
+        "bank": 14.4919
+      },
+      "pronoun_bits": 5.0,
+      "without_front": 10.9248,
+      "repeats": 0,
+      "variants": [
+        {
+          "start": 90,
+          "end": 112,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "d5eeedc0290f07a0"
+        },
+        {
+          "start": 90,
+          "end": 112,
+          "kind": "subject_surname_front",
+          "cost": 5.7,
+          "digest": "440759acf16525e6"
+        },
+        {
+          "start": 102,
+          "end": 112,
+          "kind": "subject_zero",
+          "cost": 1.0,
+          "digest": "f535f2bcf927b87a"
+        },
+        {
+          "start": 102,
+          "end": 112,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "18a38d2254ed04ee"
+        },
+        {
+          "start": 141,
+          "end": 148,
+          "kind": "subject_clause",
+          "cost": 3.75,
+          "digest": "a2b8e15d1c9d6faf"
+        },
+        {
+          "start": 263,
+          "end": 265,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "fc814824945f6e2d"
+        },
+        {
+          "start": 263,
+          "end": 265,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "4444bfddca86b112"
+        },
+        {
+          "start": 376,
+          "end": 387,
+          "kind": "subject_full",
+          "cost": 2.7,
+          "digest": "52c5c375dbaa1e2d"
+        },
+        {
+          "start": 443,
+          "end": 449,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "4cc5115652363c2f"
+        },
+        {
+          "start": 443,
+          "end": 449,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "cc7afec70b181600"
+        },
+        {
+          "start": 684,
+          "end": 694,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "cc6b3896c7d0cd1a"
+        },
+        {
+          "start": 684,
+          "end": 694,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "fbf2a8ec77f10746"
+        },
+        {
+          "start": 781,
+          "end": 796,
+          "kind": "subject_title",
+          "cost": 1.5,
+          "digest": "ac320e69aa0442ca"
+        },
+        {
+          "start": 942,
+          "end": 951,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "93d3360040a82af6"
+        },
+        {
+          "start": 942,
+          "end": 951,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "6129d8f3a4105b61"
+        }
+      ],
+      "writes": {
+        "subject": [
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              2,
+              7,
+              11,
+              14
+            ],
+            "subject": 4,
+            "cost": 13.1,
+            "repeats": 0,
+            "digest": "602d2e295aa07e825d93ce12f58fe217521d721ff490c265e4fb5f169354df26"
+          }
+        ],
+        "joint": [
+          {
+            "key": 0,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              2,
+              3,
+              25,
+              27,
+              10,
+              29,
+              12
+            ],
+            "subject": 3,
+            "cost": 10.7885,
+            "repeats": 1,
+            "digest": "2acf2734e08b81520c4a68d7d5c020f6997175d73e58527848e17948989104b1"
+          },
+          {
+            "key": 0,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              1,
+              26,
+              10,
+              29,
+              12
+            ],
+            "subject": 2,
+            "cost": 9.73,
+            "repeats": 0,
+            "digest": "25368d8a17522d635fb0b7c970c5ca745c7482e896a42495d9419cd2a9b62403"
+          },
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              2,
+              25,
+              29,
+              12
+            ],
+            "subject": 2,
+            "cost": 5.8285,
+            "repeats": 1,
+            "digest": "e6adb59a1366c766af65d27da35e0f38a71f986a2d8eab339f35cebe7e7f2ac2"
+          },
+          {
+            "key": 1,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              24,
+              6,
+              9,
+              14,
+              16
+            ],
+            "subject": 1,
+            "cost": 7.8441,
+            "repeats": 0,
+            "digest": "30eb095e1b12a40187eeb673075ad0e93191d92ff4872b150bfe08cd5f6ecdf5"
+          },
+          {
+            "key": 1,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              1,
+              3,
+              6,
+              8,
+              10,
+              30,
+              14,
+              16
+            ],
+            "subject": 1,
+            "cost": 9.9678,
+            "repeats": 1,
+            "digest": "bc7623a5d82f0817d92da57293ee4737abda094e6381a4a362628ed7379d12fb"
+          },
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              6,
+              29,
+              13,
+              14,
+              16
+            ],
+            "subject": 1,
+            "cost": 6.23,
+            "repeats": 0,
+            "digest": "5a3ed78b0079e9eb704e2fc7fc10e2f6e3b0912d45985ebaa90c875b7e427991"
+          },
+          {
+            "key": 2,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              22,
+              2,
+              24,
+              6,
+              7,
+              10,
+              13
+            ],
+            "subject": 2,
+            "cost": 10.8035,
+            "repeats": 0,
+            "digest": "99f0f13f573324b32359a1c08fa554245fa8dbe94f141a8ce74e5289b37ea906"
+          },
+          {
+            "key": 2,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              19,
+              22,
+              1,
+              6,
+              7,
+              29,
+              30,
+              11,
+              13
+            ],
+            "subject": 4,
+            "cost": 11.15,
+            "repeats": 1,
+            "digest": "041347c619e1efd87ae1f4989a2d256ebbef13b130bbe1157ce4b2e3f42d1e55"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              19,
+              1,
+              6
+            ],
+            "subject": 1,
+            "cost": 3.19,
+            "repeats": 0,
+            "digest": "da67e7f64d3fe1e527559e0986f957bdefd6354a49c5f8ae9fbadc48b6210abe"
+          }
+        ],
+        "bank": [
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              4,
+              6,
+              7,
+              10,
+              11
+            ],
+            "subject": 0,
+            "cost": 7.912,
+            "repeats": 0,
+            "digest": "2bf62189e2f51424747d4fa2df58b1459646dbf1b86ac976cd4299639824dfec"
+          }
+        ]
+      },
+      "bank_count": 17
+    },
+    {
+      "id": "wiki-4462964",
+      "group": "profile",
+      "words": 237,
+      "text_sha256": "ae592c8d86824f4a2ee7a9535cccf916c2508b8668f348649021e781df2f75e9",
+      "edits_sha256": "30ed5324717b574b2c05a353d9e3295dd5642649a68a2ccf22fc1598d3a0a7b5",
+      "count": 32,
+      "sites": 14,
+      "by_kind": {
+        "subject_pronoun": 11,
+        "subject_surname": 10,
+        "subject_pronoun_front": 3,
+        "subject_surname_front": 2,
+        "subject_zero": 4,
+        "subject_title": 1,
+        "subject_full": 1
+      },
+      "cpu_ms": 667.675,
+      "bits": {
+        "subject": 23.3236,
+        "joint": 31.5459,
+        "bank": 12.585
+      },
+      "pronoun_bits": 13.7549,
+      "without_front": 21.4346,
+      "repeats": 0,
+      "variants": [
+        {
+          "start": 59,
+          "end": 66,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "df2e669f7a83907e"
+        },
+        {
+          "start": 59,
+          "end": 66,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "18a38d2254ed04ee"
+        },
+        {
+          "start": 109,
+          "end": 137,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "897c9a51d57feb49"
+        },
+        {
+          "start": 109,
+          "end": 137,
+          "kind": "subject_surname_front",
+          "cost": 2.7,
+          "digest": "b9ab7b0491b9fe88"
+        },
+        {
+          "start": 126,
+          "end": 137,
+          "kind": "subject_zero",
+          "cost": 1.0,
+          "digest": "aaa52eb6da840c59"
+        },
+        {
+          "start": 126,
+          "end": 137,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "9033c60445538ef5"
+        },
+        {
+          "start": 207,
+          "end": 217,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "f535f2bcf927b87a"
+        },
+        {
+          "start": 207,
+          "end": 217,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "18a38d2254ed04ee"
+        },
+        {
+          "start": 327,
+          "end": 335,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "8f5de9d00bac153e"
+        },
+        {
+          "start": 327,
+          "end": 335,
+          "kind": "subject_surname",
+          "cost": 1.7,
+          "digest": "4f953fe09b8c6b18"
+        },
+        {
+          "start": 412,
+          "end": 422,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "cc6b3896c7d0cd1a"
+        },
+        {
+          "start": 412,
+          "end": 422,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "fbf2a8ec77f10746"
+        },
+        {
+          "start": 549,
+          "end": 564,
+          "kind": "subject_title",
+          "cost": 1.5,
+          "digest": "ac320e69aa0442ca"
+        },
+        {
+          "start": 720,
+          "end": 731,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "e02796d13d353ed4"
+        },
+        {
+          "start": 1172,
+          "end": 1200,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "cb38cd0a2fcf6c20"
+        },
+        {
+          "start": 1191,
+          "end": 1200,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "778dd4cb66d20a65"
+        },
+        {
+          "start": 1191,
+          "end": 1200,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "8e8f0cbea3a12ee7"
+        },
+        {
+          "start": 1311,
+          "end": 1328,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "e03ea3c61983c849"
+        },
+        {
+          "start": 1311,
+          "end": 1328,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "95ac12e5f0d896f1"
+        },
+        {
+          "start": 1355,
+          "end": 1374,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "ebb407a1459d2a0a"
+        },
+        {
+          "start": 1355,
+          "end": 1374,
+          "kind": "subject_surname_front",
+          "cost": 5.7,
+          "digest": "e36a9481b3c7e7bf"
+        },
+        {
+          "start": 1367,
+          "end": 1374,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "c966bf27c12f00f3"
+        },
+        {
+          "start": 1367,
+          "end": 1374,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "18a38d2254ed04ee"
+        },
+        {
+          "start": 1402,
+          "end": 1412,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "cc6b3896c7d0cd1a"
+        },
+        {
+          "start": 1402,
+          "end": 1412,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "fbf2a8ec77f10746"
+        },
+        {
+          "start": 1464,
+          "end": 1475,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "aaa52eb6da840c59"
+        },
+        {
+          "start": 1464,
+          "end": 1475,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "9033c60445538ef5"
+        },
+        {
+          "start": 1492,
+          "end": 1500,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "02b2482232003112"
+        },
+        {
+          "start": 1492,
+          "end": 1500,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "27d4cfaf49e5e03f"
+        },
+        {
+          "start": 1492,
+          "end": 1500,
+          "kind": "subject_full",
+          "cost": 5.7,
+          "digest": "7c2f9be1061b8a6b"
+        },
+        {
+          "start": 1543,
+          "end": 1552,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "3e68c0623a2c03f9"
+        },
+        {
+          "start": 1543,
+          "end": 1552,
+          "kind": "subject_surname",
+          "cost": 1.7,
+          "digest": "f705da4c9ac05b45"
+        }
+      ],
+      "writes": {
+        "subject": [
+          {
+            "key": 0,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              5,
+              10,
+              23,
+              30
+            ],
+            "subject": 5,
+            "cost": 5.75,
+            "repeats": 1,
+            "digest": "aac6d122e15fcc1bb47bc2cbc7623417d266c5ee13dca36301b3d8f55ac2c5d1"
+          },
+          {
+            "key": 0,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              5,
+              8,
+              11,
+              12,
+              14,
+              23,
+              26
+            ],
+            "subject": 7,
+            "cost": 15.95,
+            "repeats": 1,
+            "digest": "38023b7fdf64d9916acddc0948151c9529f47d90dfc67b23f60279077def1dbd"
+          },
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              9,
+              10,
+              15,
+              18,
+              26,
+              27
+            ],
+            "subject": 7,
+            "cost": 8.6,
+            "repeats": 1,
+            "digest": "462b1b94c2f253f15713fd4f2e8116ee7535084a20fb291a31643012b904d3be"
+          },
+          {
+            "key": 1,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              4,
+              9,
+              19,
+              23
+            ],
+            "subject": 4,
+            "cost": 9.0,
+            "repeats": 2,
+            "digest": "3ff938493d38e15c29adba45f72b97a91b5910fa045d8013c9447e5a908a8dc9"
+          },
+          {
+            "key": 1,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              8,
+              15,
+              18,
+              19,
+              23,
+              25,
+              28,
+              30
+            ],
+            "subject": 8,
+            "cost": 19.1,
+            "repeats": 2,
+            "digest": "1c17e990d157080a899592db0f30554b8c99d951e7d2fc04b9992bd5b619c6fc"
+          },
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              4,
+              8,
+              10,
+              15,
+              23,
+              26
+            ],
+            "subject": 6,
+            "cost": 6.75,
+            "repeats": 2,
+            "digest": "0e5548d00aef93707e50698bc02167c20fd4f6a78fe8861be8365af633838729"
+          },
+          {
+            "key": 2,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              1,
+              5,
+              9,
+              10,
+              25,
+              31
+            ],
+            "subject": 6,
+            "cost": 13.9,
+            "repeats": 1,
+            "digest": "087b2dcd67860db9fcfc44d016ce8aeb6a8fcbc2c1d7b3150f8ca24c39728791"
+          },
+          {
+            "key": 2,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              3,
+              9,
+              15,
+              18,
+              21,
+              26,
+              28,
+              31
+            ],
+            "subject": 8,
+            "cost": 15.4,
+            "repeats": 0,
+            "digest": "c63d19fdfab72e912e55b8892ebf988e23aa13d085bf1bb980bd930869447e65"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              8,
+              15,
+              18,
+              31
+            ],
+            "subject": 5,
+            "cost": 6.3,
+            "repeats": 1,
+            "digest": "e7580ab8bab70a5b6f33f585f93e51afefbe9389b43752434df3203923c38845"
+          }
+        ],
+        "joint": [
+          {
+            "key": 0,
+            "message": "5",
+            "width": 28,
+            "protected": true,
+            "selected": [
+              13,
+              17,
+              19,
+              22,
+              3,
+              8,
+              44,
+              12
+            ],
+            "subject": 5,
+            "cost": 13.4375,
+            "repeats": 1,
+            "digest": "11ec78ceaba61c55860988c374b8c75330f3cb3f20d94f1df3628cf40718648a"
+          },
+          {
+            "key": 0,
+            "message": "h",
+            "width": 30,
+            "protected": true,
+            "selected": [
+              13,
+              17,
+              23,
+              25,
+              4,
+              5,
+              6,
+              8,
+              36,
+              39,
+              44,
+              12
+            ],
+            "subject": 7,
+            "cost": 15.85,
+            "repeats": 1,
+            "digest": "ae47bd53a47fc674657321ad4a99b64672216329d9c6deb9eae5256036f6a431"
+          },
+          {
+            "key": 0,
+            "message": "hu",
+            "width": 25,
+            "protected": false,
+            "selected": [
+              13,
+              23,
+              3,
+              4,
+              30,
+              34,
+              36,
+              10,
+              38
+            ],
+            "subject": 6,
+            "cost": 16.3025,
+            "repeats": 1,
+            "digest": "27b961ea7c9cc3258d65c53eb2da1b6a7f0de69b9e410525658e99b4dc85f069"
+          },
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              1,
+              21,
+              23,
+              6,
+              43
+            ],
+            "subject": 3,
+            "cost": 6.375,
+            "repeats": 2,
+            "digest": "b363c5257866f295f2349ff31dc38300e4d15dd8c048093b853ec59cf5095ac0"
+          },
+          {
+            "key": 1,
+            "message": "5",
+            "width": 28,
+            "protected": true,
+            "selected": [
+              14,
+              17,
+              20,
+              2,
+              4,
+              5,
+              32,
+              37,
+              38
+            ],
+            "subject": 6,
+            "cost": 28.19,
+            "repeats": 1,
+            "digest": "5f5e8de97a5a2f298daa60fb5d2b71191a026ef58d51bac186cff9749f78df01"
+          },
+          {
+            "key": 1,
+            "message": "h",
+            "width": 30,
+            "protected": true,
+            "selected": [
+              0,
+              18,
+              19,
+              22,
+              4,
+              28,
+              30,
+              34,
+              10,
+              39,
+              40,
+              43
+            ],
+            "subject": 9,
+            "cost": 20.04,
+            "repeats": 2,
+            "digest": "67b73d0e44a2e3a9313566217fd3d21a36a061a110a95e795621c7d9f3512e61"
+          },
+          {
+            "key": 1,
+            "message": "hu",
+            "width": 25,
+            "protected": false,
+            "selected": [
+              17,
+              21,
+              3,
+              25,
+              6,
+              37,
+              11
+            ],
+            "subject": 4,
+            "cost": 13.8438,
+            "repeats": 1,
+            "digest": "82dc70819c51f8ac790f20bca894ec9b8c461cb7e259d1c5d5bd6965748fe442"
+          },
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              17,
+              5,
+              36,
+              12
+            ],
+            "subject": 2,
+            "cost": 4.69,
+            "repeats": 1,
+            "digest": "f48b2f0d5d6fb65bfeef87e8c5a32dbaf66663f7d9df23dfbaf4469d822702ac"
+          },
+          {
+            "key": 2,
+            "message": "5",
+            "width": 28,
+            "protected": true,
+            "selected": [
+              0,
+              13,
+              19,
+              2,
+              3,
+              4,
+              5,
+              33,
+              37,
+              10,
+              43
+            ],
+            "subject": 5,
+            "cost": 25.3425,
+            "repeats": 1,
+            "digest": "37733d19231e88768a4433ae8298a20e706e235d9c64246bd4dd518dc4fc5fc3"
+          },
+          {
+            "key": 2,
+            "message": "h",
+            "width": 30,
+            "protected": true,
+            "selected": [
+              14,
+              18,
+              20,
+              22,
+              23,
+              4,
+              28,
+              9,
+              10,
+              38,
+              11
+            ],
+            "subject": 7,
+            "cost": 24.7164,
+            "repeats": 1,
+            "digest": "11cd7e9863c1dc807c9598ce36825af87e9c4f9705920bf6920212e2399ec635"
+          },
+          {
+            "key": 2,
+            "message": "hu",
+            "width": 25,
+            "protected": false,
+            "selected": [
+              13,
+              18,
+              22,
+              23,
+              3,
+              7,
+              10,
+              38,
+              43,
+              12
+            ],
+            "subject": 6,
+            "cost": 15.5761,
+            "repeats": 1,
+            "digest": "d43cdaa5266cac4af0bf1ff82f96dc65d2a66eccb7486cb9e780a8aeaaec19fc"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              13,
+              18,
+              5,
+              31,
+              40
+            ],
+            "subject": 4,
+            "cost": 5.87,
+            "repeats": 1,
+            "digest": "ee645f219668779b943be67a6610623947f3d73f69fc7ffa3a4fab2e887f3eb6"
+          }
+        ],
+        "bank": [
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              3,
+              5,
+              6,
+              10
+            ],
+            "subject": 0,
+            "cost": 7.6275,
+            "repeats": 0,
+            "digest": "13f7950db52240ec7e6e46e50a60f49b1ce4542390a756bc6f3590abbee99c07"
+          }
+        ]
+      },
+      "bank_count": 13
+    },
+    {
+      "id": "wiki-4463057",
+      "group": "profile",
+      "words": 212,
+      "text_sha256": "90dc5ed26207dc6054a135b5e7a89d1e1cdb50750fa5ab4cfd2697509167a596",
+      "edits_sha256": "82f0080e4935c0aa01166b285822a7ac9c57c06628bd9a3fc6ae73c859f87cbe",
+      "count": 16,
+      "sites": 9,
+      "by_kind": {
+        "subject_pronoun": 8,
+        "subject_pronoun_front": 1,
+        "subject_surname_front": 1,
+        "subject_zero": 2,
+        "subject_title": 1,
+        "subject_surname": 3
+      },
+      "cpu_ms": 433.343,
+      "bits": {
+        "subject": 12.6618,
+        "joint": 17.7993,
+        "bank": 8.0
+      },
+      "pronoun_bits": 9.1699,
+      "without_front": 11.9248,
+      "repeats": 0,
+      "variants": [
+        {
+          "start": 142,
+          "end": 149,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "a2b8e15d1c9d6faf"
+        },
+        {
+          "start": 161,
+          "end": 190,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "897c9a51d57feb49"
+        },
+        {
+          "start": 161,
+          "end": 190,
+          "kind": "subject_surname_front",
+          "cost": 2.7,
+          "digest": "a29baafec4cc6b2c"
+        },
+        {
+          "start": 178,
+          "end": 190,
+          "kind": "subject_zero",
+          "cost": 1.0,
+          "digest": "aaa52eb6da840c59"
+        },
+        {
+          "start": 178,
+          "end": 190,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "9033c60445538ef5"
+        },
+        {
+          "start": 346,
+          "end": 364,
+          "kind": "subject_title",
+          "cost": 1.5,
+          "digest": "abaa99ca5f0fc66d"
+        },
+        {
+          "start": 448,
+          "end": 457,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "93d3360040a82af6"
+        },
+        {
+          "start": 448,
+          "end": 457,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "217895bd65a5703e"
+        },
+        {
+          "start": 521,
+          "end": 542,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "2fdae41affc6d9e5"
+        },
+        {
+          "start": 904,
+          "end": 921,
+          "kind": "subject_zero",
+          "cost": 1.0,
+          "digest": "3bf5844b03b18beb"
+        },
+        {
+          "start": 904,
+          "end": 921,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "6050d58ceb7a9cdb"
+        },
+        {
+          "start": 1358,
+          "end": 1370,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "9033c60445538ef5"
+        },
+        {
+          "start": 1386,
+          "end": 1394,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "cdcab4da0d5bea59"
+        },
+        {
+          "start": 1386,
+          "end": 1394,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "155e2aebb06ba622"
+        },
+        {
+          "start": 1473,
+          "end": 1482,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "3e68c0623a2c03f9"
+        },
+        {
+          "start": 1473,
+          "end": 1482,
+          "kind": "subject_surname",
+          "cost": 1.7,
+          "digest": "8f279d5b0d1ad053"
+        }
+      ],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 0,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              16,
+              4,
+              19,
+              5,
+              20,
+              24
+            ],
+            "subject": 4,
+            "cost": 14.0129,
+            "repeats": 0,
+            "digest": "cfeb35e98170aaf4957747a5bd1320e62ce25a35343110e43d004eb6f133a12a"
+          },
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              9,
+              14,
+              2,
+              18,
+              5,
+              7,
+              23
+            ],
+            "subject": 4,
+            "cost": 10.2429,
+            "repeats": 1,
+            "digest": "b6477a9d8c594582e5395e1bb6e943b633ace095938374cf923442943d5906d8"
+          },
+          {
+            "key": 1,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              9,
+              11,
+              1,
+              14,
+              16,
+              3,
+              4,
+              19,
+              6
+            ],
+            "subject": 5,
+            "cost": 17.8454,
+            "repeats": 0,
+            "digest": "08146a7d040af94818701c35b9683e35690d3923b83616eea189dec632724ff3"
+          },
+          {
+            "key": 1,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              13,
+              1,
+              3,
+              5,
+              21
+            ],
+            "subject": 2,
+            "cost": 6.74,
+            "repeats": 1,
+            "digest": "c3e7420cd3a5d97cd47121603449a4e169c0719b9d21e4a88378f12d9ec0f969"
+          },
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              14,
+              3,
+              19,
+              6,
+              24
+            ],
+            "subject": 3,
+            "cost": 7.5825,
+            "repeats": 0,
+            "digest": "8eb80593afb3b32e8320e0a1d1fb2fc5841c6d97d32b20c4e1e48078099d547a"
+          },
+          {
+            "key": 2,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              11,
+              3,
+              18,
+              5,
+              8
+            ],
+            "subject": 2,
+            "cost": 8.4794,
+            "repeats": 0,
+            "digest": "93fa356f97c478bf4cce6c517f2a24fd364cbbe44a7b16c74a2ea627b7e603cd"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              12,
+              14,
+              2,
+              5,
+              6
+            ],
+            "subject": 2,
+            "cost": 7.4485,
+            "repeats": 0,
+            "digest": "afa1509962e1d3315accecd8094ebf1a3ced3321280ab9c2f47b3358f0d5c495"
+          }
+        ],
+        "bank": []
+      },
+      "bank_count": 9
+    },
+    {
+      "id": "wiki-4463076",
+      "group": "other",
+      "words": 350,
+      "text_sha256": "0b6280ccab335236d5e45dccdd6354a3cbc90f57b06da0a322a44a500ced5960",
+      "edits_sha256": "b0dfb7ab0590ef47086647216a4ee106d6d0220c2f4edcaf1787fc8979321836",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 194.775,
+      "bits": {
+        "subject": 0.0,
+        "joint": 9.0,
+        "bank": 9.0
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 0,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [],
+        "bank": []
+      },
+      "bank_count": 9
+    },
+    {
+      "id": "wiki-4463078",
+      "group": "profile",
+      "words": 316,
+      "text_sha256": "3e84bae4bd4dff098ab4e9b65427a52cc343cde05ce0edb1b8eeb851054cb7d5",
+      "edits_sha256": "b40f0b8efe5d99befbf162175bc88c62b9d6d9892ff559130b3582fefd4e9fb9",
+      "count": 9,
+      "sites": 6,
+      "by_kind": {
+        "subject_pronoun": 5,
+        "subject_pronoun_front": 2,
+        "subject_surname": 1,
+        "subject_zero": 1
+      },
+      "cpu_ms": 295.65,
+      "bits": {
+        "subject": 7.7549,
+        "joint": 19.0,
+        "bank": 13.0
+      },
+      "pronoun_bits": 6.0,
+      "without_front": 6.585,
+      "repeats": 0,
+      "variants": [
+        {
+          "start": 136,
+          "end": 143,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "a2b8e15d1c9d6faf"
+        },
+        {
+          "start": 174,
+          "end": 196,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "7a78b8740421131a"
+        },
+        {
+          "start": 193,
+          "end": 196,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "9033c60445538ef5"
+        },
+        {
+          "start": 317,
+          "end": 344,
+          "kind": "subject_pronoun_front",
+          "cost": 5.15,
+          "digest": "41ae6cb4cfab5e97"
+        },
+        {
+          "start": 337,
+          "end": 344,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "c966bf27c12f00f3"
+        },
+        {
+          "start": 619,
+          "end": 628,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "93d3360040a82af6"
+        },
+        {
+          "start": 619,
+          "end": 628,
+          "kind": "subject_surname",
+          "cost": 4.7,
+          "digest": "217895bd65a5703e"
+        },
+        {
+          "start": 1662,
+          "end": 1672,
+          "kind": "subject_pronoun",
+          "cost": 1.15,
+          "digest": "fbbbc2b14951fe64"
+        },
+        {
+          "start": 1762,
+          "end": 1768,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "aaa52eb6da840c59"
+        }
+      ],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 0,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              13,
+              17,
+              19,
+              11,
+              12
+            ],
+            "subject": 3,
+            "cost": 12.3247,
+            "repeats": 0,
+            "digest": "708de9e9dbe596e041af2c7ad95888943be09076564a85f2f07e7af7262fbb19"
+          },
+          {
+            "key": 0,
+            "message": "h",
+            "width": 19,
+            "protected": false,
+            "selected": [
+              0,
+              13,
+              16,
+              3,
+              18,
+              7,
+              21,
+              9,
+              10,
+              12
+            ],
+            "subject": 4,
+            "cost": 21.3589,
+            "repeats": 1,
+            "digest": "6420f1a8b8bce5b0903e1e3e576f6af8e9b03cead6024903925a362562e53857"
+          },
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              17,
+              3,
+              4,
+              8,
+              11
+            ],
+            "subject": 1,
+            "cost": 7.3952,
+            "repeats": 0,
+            "digest": "0f3e597c55cd4245dc652ef7f12d8d3e0cedccc3c9171da01ff39b2bf82f324f"
+          },
+          {
+            "key": 1,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              13,
+              15,
+              3,
+              5,
+              8,
+              21,
+              9,
+              11,
+              12
+            ],
+            "subject": 3,
+            "cost": 16.8347,
+            "repeats": 0,
+            "digest": "5cd3943fa3277f24618375aaaa363e721fbc3d75ce03c477b3c2764a52c3bb4f"
+          },
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              13,
+              15,
+              2,
+              3,
+              4,
+              5
+            ],
+            "subject": 2,
+            "cost": 8.456,
+            "repeats": 0,
+            "digest": "d5ad2cd3cb3e4ffa280ae144e2573079cae68d944e469a36594db7c150b97f07"
+          },
+          {
+            "key": 2,
+            "message": "5",
+            "width": 17,
+            "protected": false,
+            "selected": [
+              0,
+              13,
+              2,
+              3,
+              18,
+              5,
+              7,
+              11,
+              12
+            ],
+            "subject": 2,
+            "cost": 14.6981,
+            "repeats": 1,
+            "digest": "4172a55bdcef767498ee2ec306d9a1c09303964d7fc84feda2226baf661d3c4f"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              1,
+              3,
+              18,
+              7,
+              10
+            ],
+            "subject": 1,
+            "cost": 7.9084,
+            "repeats": 1,
+            "digest": "38777c1eb71392969f94c914f6843cb51ac707b35667b2ef98585ef052bf00ac"
+          }
+        ],
+        "bank": []
+      },
+      "bank_count": 13
+    },
+    {
+      "id": "wiki-4463106",
+      "group": "other",
+      "words": 245,
+      "text_sha256": "2102d4f1ac52c363692ad93c8e16eb864a1b3b5f375e9b5735b44f7c10b9be5f",
+      "edits_sha256": "ec0d97ae3d4a829cd9f23f6c8f59b43cc86bb3623d6c9c29a6b5cc6b203053ee",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 187.743,
+      "bits": {
+        "subject": 0.0,
+        "joint": 5.3219,
+        "bank": 5.3219
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 0,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [],
+        "bank": []
+      },
+      "bank_count": 7
+    },
+    {
+      "id": "ru-98",
+      "group": "news",
+      "words": 222,
+      "text_sha256": "fba65a2d738dd9511bd18ecee9c8288442d44bab563bdd698de3793cb4795888",
+      "edits_sha256": "5e92bd2a45b149aa7c99a609fa79aa5bdc5c07e487dac5aa96ed22751009529c",
+      "count": 1,
+      "sites": 1,
+      "by_kind": {
+        "subject_zero": 1
+      },
+      "cpu_ms": 239.632,
+      "bits": {
+        "subject": 1.0,
+        "joint": 13.0,
+        "bank": 12.585
+      },
+      "pronoun_bits": 1.0,
+      "without_front": 1.0,
+      "repeats": 1,
+      "variants": [
+        {
+          "start": 967,
+          "end": 977,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "e5ee8c00eb20b62c"
+        }
+      ],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "subject": 0,
+            "cost": 7.1035,
+            "repeats": 1,
+            "digest": "be70038e07caaefd93b681a2a5fe78c1e504892c97f62b5d74d836034bfcfc46"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "subject": 0,
+            "cost": 9.6085,
+            "repeats": 1,
+            "digest": "0422ca6a0fcddd7d79485800bca003b39620aa057950219b2e1bee8696423187"
+          }
+        ],
+        "bank": [
+          {
+            "key": 1,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "subject": 0,
+            "cost": 7.1035,
+            "repeats": 1,
+            "digest": "be70038e07caaefd93b681a2a5fe78c1e504892c97f62b5d74d836034bfcfc46"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "subject": 0,
+            "cost": 9.6085,
+            "repeats": 1,
+            "digest": "0422ca6a0fcddd7d79485800bca003b39620aa057950219b2e1bee8696423187"
+          }
+        ]
+      },
+      "bank_count": 13
+    },
+    {
+      "id": "ru-438",
+      "group": "news",
+      "words": 240,
+      "text_sha256": "c44012a783f995cf4489c6b13eeb8d1aa46b3ef094ff40376149c0830ad1d8b8",
+      "edits_sha256": "b2499266214c27eb36feca85ec3215a8c0ce8615742e85fda4dafd9bd013e4f6",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 213.789,
+      "bits": {
+        "subject": 0.0,
+        "joint": 8.585,
+        "bank": 8.585
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 1,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [],
+        "bank": []
+      },
+      "bank_count": 9
+    },
+    {
+      "id": "ru-788",
+      "group": "news",
+      "words": 252,
+      "text_sha256": "53449e19b625a2c49588c6763a959b691f7eb61acba21ec26bbf16abea45e9b3",
+      "edits_sha256": "76fbbb4ee9fba7d38b5bffbc6197a4095cb3863c62fdafa6b559e924b23bc6fe",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 214.789,
+      "bits": {
+        "subject": 0.0,
+        "joint": 11.585,
+        "bank": 11.585
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 0,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [],
+        "bank": []
+      },
+      "bank_count": 12
+    },
+    {
+      "id": "ru-921",
+      "group": "news",
+      "words": 586,
+      "text_sha256": "550ca4f89f623551220a23e076f02ae828f50cf0b9af65cd6fcbe41dff10467d",
+      "edits_sha256": "fee73dacc27bad667ba2ce13ee46f423a70a7e4b38e36f8469e2c9e141295e3c",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 272.842,
+      "bits": {
+        "subject": 0.0,
+        "joint": 11.7549,
+        "bank": 11.7549
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 1,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1
+            ],
+            "subject": 0,
+            "cost": 4.7927,
+            "repeats": 1,
+            "digest": "a13652a024429dda91d0a2217b613d0b83963131faf4a8d4499dd080e7e08089"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              1,
+              2,
+              4,
+              6,
+              5,
+              8,
+              10
+            ],
+            "subject": 0,
+            "cost": 13.6869,
+            "repeats": 1,
+            "digest": "8e038d5bd08517d5ec019402ff5266a1958965910367e2bcd9b321597029a872"
+          }
+        ],
+        "bank": [
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              1
+            ],
+            "subject": 0,
+            "cost": 4.7927,
+            "repeats": 1,
+            "digest": "a13652a024429dda91d0a2217b613d0b83963131faf4a8d4499dd080e7e08089"
+          },
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              1,
+              2,
+              4,
+              6,
+              5,
+              8,
+              10
+            ],
+            "subject": 0,
+            "cost": 13.6869,
+            "repeats": 1,
+            "digest": "8e038d5bd08517d5ec019402ff5266a1958965910367e2bcd9b321597029a872"
+          }
+        ]
+      },
+      "bank_count": 13
+    },
+    {
+      "id": "ru-1633",
+      "group": "news",
+      "words": 334,
+      "text_sha256": "4fa9c91e6f2d9da91476b91feb7656482a759a843c956b8ddea03ed0f32c383e",
+      "edits_sha256": "30a21ed1f4994e47c2718e5ebb9b481dd6f18af7bbe15fa7df6bda8b4295da26",
+      "count": 1,
+      "sites": 1,
+      "by_kind": {
+        "subject_zero": 1
+      },
+      "cpu_ms": 377.742,
+      "bits": {
+        "subject": 1.0,
+        "joint": 11.1699,
+        "bank": 10.1699
+      },
+      "pronoun_bits": 1.0,
+      "without_front": 1.0,
+      "repeats": 1,
+      "variants": [
+        {
+          "start": 801,
+          "end": 807,
+          "kind": "subject_zero",
+          "cost": 3.5,
+          "digest": "ff13de896146db55"
+        }
+      ],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              11,
+              4,
+              5,
+              6,
+              9
+            ],
+            "subject": 1,
+            "cost": 9.5712,
+            "repeats": 1,
+            "digest": "0a171e44d5b4493b1472c61caa4a5976dac87707752ff24c34c91905aebba16d"
+          }
+        ],
+        "bank": [
+          {
+            "key": 2,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "subject": 0,
+            "cost": 12.9249,
+            "repeats": 1,
+            "digest": "e293dcc4884b4808df65e63fd0b9c0554d247508be8bc2608751e793cf1dace7"
+          }
+        ]
+      },
+      "bank_count": 11
+    },
+    {
+      "id": "ru-2216",
+      "group": "news",
+      "words": 324,
+      "text_sha256": "e6b3d9ae8a25ae5b3469407ba397d50801cbd59c8386f6c11e83dfd84e2e456b",
+      "edits_sha256": "8a15056e6a60eba064a598d3c98e4e9158ed229e87b249a27f847a4d02a84d52",
+      "count": 0,
+      "sites": 0,
+      "by_kind": {},
+      "cpu_ms": 176.157,
+      "bits": {
+        "subject": 0.0,
+        "joint": 10.585,
+        "bank": 10.585
+      },
+      "pronoun_bits": 0.0,
+      "without_front": 0.0,
+      "repeats": 0,
+      "variants": [],
+      "writes": {
+        "subject": [],
+        "joint": [
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              5,
+              6,
+              8,
+              9,
+              11,
+              10
+            ],
+            "subject": 0,
+            "cost": 9.4468,
+            "repeats": 0,
+            "digest": "f21dcdc0fa1ee31c8312e8d5438b3268905eae734a3ba3596bf783671233154c"
+          }
+        ],
+        "bank": [
+          {
+            "key": 0,
+            "message": "short",
+            "width": 14,
+            "protected": false,
+            "selected": [
+              0,
+              5,
+              6,
+              8,
+              9,
+              11,
+              10
+            ],
+            "subject": 0,
+            "cost": 9.4468,
+            "repeats": 0,
+            "digest": "f21dcdc0fa1ee31c8312e8d5438b3268905eae734a3ba3596bf783671233154c"
+          }
+        ]
+      },
+      "bank_count": 12
+    }
+  ]
+}
