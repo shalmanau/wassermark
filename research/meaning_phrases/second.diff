@@ -1,0 +1,25 @@
+--- meaning_phrases.py
++++ before.py
+@@ -152 +152,7 @@
+-    return edge["sources"] >= 2 and sim["purity"] >= .20 and not _protected(source, target)
++    if _protected(source, target):
++        return False
++    if edge["sources"] >= 2:
++        return sim["purity"] >= .20
++    return (edge["verification"][2] == 2 and edge["h"] >= 20 and rank == 1
++            and sim["purity"] >= .25 and sim["balance"] >= .15 and sim["reciprocal"] >= .25
++            and morphology >= .85 and lexical >= .50)
+@@ -255,7 +260,0 @@
+-def _verbal_scope(tree: _Tree, head: _Node) -> bool:
+-    """Reject degree adverbs and ambiguous readings in conditionals or questions."""
+-    governor = tree[head.head]
+-    return (governor.pos == "VERB" and governor.rel not in ("ccomp", "advcl", "acl:relcl")
+-            and not any(n.head == head.head and n.rel == "mark" for n in tree))
+-
+-
+@@ -342,2 +340,0 @@
+-        if not edge.raw["multi"]:
+-            safe = safe and _verbal_scope(tree, old)
+@@ -357,2 +353,0 @@
+-        if not edge.raw["multi"]:
+-            safe = safe and _verbal_scope(second, new)

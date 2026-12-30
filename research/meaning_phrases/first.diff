@@ -1,0 +1,82 @@
+--- meaning_phrases.py
++++ before.py
+@@ -136,2 +136,2 @@
+-    """Prune the graph before calling the parser. Thresholds fitted on S84."""
+-    source, target = edge["u"], edge["v"]
++    if _protected(edge["u"], edge["v"]):
++        return False
+@@ -139,5 +139,2 @@
+-    morphology = min(sim["left"][0], sim["right"][0])
+-    lexical = min(sim["lw"][1], sim["rw"][1])
+-    rank = max(edge["ranks"])
+-    if (not edge["sources"] or edge["mean"] < .69 or edge["h"] < 5
+-            or rank > 3 or sim["balance"] < .08 or sim["purity"] < .08 or morphology < .80):
++    if (edge["mean"] < .70 or edge["h"] < 3 or max(edge["ranks"]) > 3
++            or sim["balance"] < .08 or sim["purity"] < .08):
+@@ -145,8 +142,4 @@
+-    if edge["multi"]:
+-        # A particle can be part of a larger unit. Never remove a protected
+-        # standalone expression by replacing it with a longer one, or vice versa.
+-        if any(" " not in w and _protected(w, "") for w in (source, target)):
+-            return False
+-        return lexical >= .60 and (edge["sources"] >= 2 or (
+-            sim["reciprocal"] >= .25 and sim["balance"] >= .20))
+-    return edge["sources"] >= 2 and sim["purity"] >= .20 and not _protected(source, target)
++    if edge["sources"]:
++        return True
++    return (edge["multi"] and edge["baseline"] and max(edge["ranks"]) == 1
++            and sim["exact"] >= .12 and sim["reciprocal"] >= .25)
+@@ -202,8 +195,4 @@
+-    shared = (_similar(edge.raw) and observations["native_punct"] >= 2
+-              and observations["native_l"] and observations["native_r"])
+-    observations["similar"] = bool(shared and observations["edge_punct"])
+-    # The unedited corpus can supply missing punctuation evidence in a
+-    # high-support edge. The diagnostic "similar" gate above stays unchanged.
+-    sim = edge.raw["sim"]
+-    backed = (edge.raw["sources"] >= 2 and min(sim["lw"][1], sim["rw"][1]) >= .80
+-              and observations["native_slot"] >= 2 and observations["native_punct"] >= 20)
++    observations["similar"] = bool(
++        _similar(edge.raw) and observations["native_punct"] >= 2 and observations["edge_punct"]
++        and observations["native_l"] and observations["native_r"]
++    )
+@@ -211,2 +200,2 @@
+-        shared and (observations["edge_punct"] or backed) and _verified(edge.raw) and (
+-            observations["edge_slot"] or observations["native_slot"]
++        observations["similar"] and _verified(edge.raw) and (
++            observations["edge_slot"] or observations["native_slot"] >= 2
+@@ -240,3 +229 @@
+-    governor = tree[head.head]
+-    if ("Degree=Cmp" in governor.feats or "Degree=Sup" in governor.feats
+-            or "PronType=Int" in head.feats or "PronType=Rel" in head.feats):
++    if "Degree=Cmp" in tree[head.head].feats or "Degree=Sup" in tree[head.head].feats:
+@@ -245,3 +231,0 @@
+-        # Do not replace only one part of a fixed construction or its head.
+-        if not start <= i < stop and start <= n.head < stop and n.rel != "punct":
+-            return False
+@@ -255,7 +238,0 @@
+-def _verbal_scope(tree: _Tree, head: _Node) -> bool:
+-    """Reject degree adverbs and ambiguous readings in conditionals or questions."""
+-    governor = tree[head.head]
+-    return (governor.pos == "VERB" and governor.rel not in ("ccomp", "advcl", "acl:relcl")
+-            and not any(n.head == head.head and n.rel == "mark" for n in tree))
+-
+-
+@@ -263,6 +240,6 @@
+-    if not edge.raw["multi"]:
+-        return source.rel == target.rel == "advmod" and source.pos == target.pos == "ADV"
+-    if {source.rel, target.rel} <= {"advmod", "obl", "discourse"}:
+-        return True
+-    return (source.rel == target.rel and source.rel in ("cc", "mark", "case")
+-            and edge.raw["sources"] >= 2)
++    if source.rel != target.rel:
++        return False
++    if edge.raw["multi"]:
++        return source.rel in ("advmod", "mark", "cc", "case", "discourse", "parataxis")
++    return (source.pos == target.pos and source.pos in ("ADV", "ADP", "SCONJ", "CCONJ", "PART")
++            and (source.pos in ("ADV", "PART") or edge.raw["sources"] >= 2))
+@@ -342,2 +318,0 @@
+-        if not edge.raw["multi"]:
+-            safe = safe and _verbal_scope(tree, old)
+@@ -357,2 +331,0 @@
+-        if not edge.raw["multi"]:
+-            safe = safe and _verbal_scope(second, new)
