@@ -1,0 +1,239 @@
+[
+  {
+    "mode": "exact",
+    "alpha": 0.001,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 38,
+    "rate": 0.0012666666666666666,
+    "p": 0.0009765625,
+    "interval": [
+      0.0009230331034889435,
+      0.001738008114525555
+    ],
+    "reasons": {
+      "outside": 29961,
+      "clean": 38,
+      "frame": 1
+    }
+  },
+  {
+    "mode": "exact",
+    "alpha": 0.001,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 36,
+    "rate": 0.0012,
+    "p": 0.0009765625,
+    "interval": [
+      0.0008669585483085096,
+      0.001660766407337056
+    ],
+    "reasons": {
+      "outside": 29963,
+      "clean": 36,
+      "frame": 1
+    }
+  },
+  {
+    "mode": "exact",
+    "alpha": 0.01,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 237,
+    "rate": 0.0079,
+    "p": 0.0078125,
+    "interval": [
+      0.006959294675614522,
+      0.00896671464810878
+    ],
+    "reasons": {
+      "outside": 29756,
+      "clean": 237,
+      "frame": 7
+    }
+  },
+  {
+    "mode": "exact",
+    "alpha": 0.01,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 233,
+    "rate": 0.0077666666666666665,
+    "p": 0.0078125,
+    "interval": [
+      0.006834383235941048,
+      0.008824993563044389
+    ],
+    "reasons": {
+      "outside": 29757,
+      "clean": 233,
+      "frame": 10
+    }
+  },
+  {
+    "mode": "sub",
+    "alpha": 0.001,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 18,
+    "rate": 0.0006,
+    "p": 0.00074005126953125,
+    "interval": [
+      0.0003795777633352587,
+      0.0009483008309899126
+    ],
+    "reasons": {
+      "outside": 29980,
+      "substitution": 18,
+      "frame": 2
+    }
+  },
+  {
+    "mode": "sub",
+    "alpha": 0.001,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 22,
+    "rate": 0.0007333333333333333,
+    "p": 0.00074005126953125,
+    "interval": [
+      0.0004843538140651724,
+      0.0011101573049978643
+    ],
+    "reasons": {
+      "outside": 29978,
+      "substitution": 21,
+      "clean": 1
+    }
+  },
+  {
+    "mode": "sub",
+    "alpha": 0.01,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 181,
+    "rate": 0.006033333333333333,
+    "p": 0.00592041015625,
+    "interval": [
+      0.005218055285189435,
+      0.006975098692203751
+    ],
+    "reasons": {
+      "outside": 29812,
+      "substitution": 178,
+      "clean": 3,
+      "frame": 7
+    }
+  },
+  {
+    "mode": "sub",
+    "alpha": 0.01,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 164,
+    "rate": 0.0054666666666666665,
+    "p": 0.00592041015625,
+    "interval": [
+      0.0046932676829359804,
+      0.006366698064321278
+    ],
+    "reasons": {
+      "outside": 29831,
+      "substitution": 161,
+      "frame": 5,
+      "clean": 3
+    }
+  },
+  {
+    "mode": "sync",
+    "alpha": 0.001,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 8,
+    "rate": 0.0002666666666666667,
+    "p": 0.0005550384521484375,
+    "interval": [
+      0.0001351326128506049,
+      0.0005261646696299031
+    ],
+    "reasons": {
+      "outside": 29992,
+      "deletion": 6,
+      "substitution": 2
+    }
+  },
+  {
+    "mode": "sync",
+    "alpha": 0.001,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 7,
+    "rate": 0.00023333333333333333,
+    "p": 0.0005550384521484375,
+    "interval": [
+      0.00011303323252170109,
+      0.0004816059187743406
+    ],
+    "reasons": {
+      "outside": 29992,
+      "substitution": 2,
+      "insertion": 2,
+      "deletion": 3,
+      "frame": 1
+    }
+  },
+  {
+    "mode": "sync",
+    "alpha": 0.01,
+    "law": "fixed_key_fair_bits",
+    "length": 96,
+    "n": 30000,
+    "hits": 95,
+    "rate": 0.0031666666666666666,
+    "p": 0.0044403076171875,
+    "interval": [
+      0.0025913737208505126,
+      0.0038691809746785673
+    ],
+    "reasons": {
+      "outside": 29903,
+      "deletion": 42,
+      "substitution": 38,
+      "insertion": 15,
+      "frame": 2
+    }
+  },
+  {
+    "mode": "sync",
+    "alpha": 0.01,
+    "law": "fixed_bits_random_key",
+    "length": 96,
+    "n": 30000,
+    "hits": 109,
+    "rate": 0.0036333333333333335,
+    "p": 0.0044403076171875,
+    "interval": [
+      0.003013120905503666,
+      0.004380647626607943
+    ],
+    "reasons": {
+      "outside": 29889,
+      "insertion": 30,
+      "clean": 2,
+      "deletion": 44,
+      "substitution": 33,
+      "frame": 2
+    }
+  }
+]
