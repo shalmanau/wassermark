@@ -1,0 +1,773 @@
+[
+  {
+    "id": "ru-2382",
+    "n": 20,
+    "words": 417,
+    "guards": [
+      13,
+      15,
+      17,
+      18
+    ],
+    "full": 22,
+    "source_options": 39,
+    "spans": 39,
+    "projected": {
+      "A": {
+        "count": 38,
+        "bits": 22.1737
+      },
+      "A+": {
+        "count": 38,
+        "bits": 25.585
+      },
+      "B": {
+        "count": 39,
+        "bits": 22.2668
+      },
+      "raw": {
+        "count": 39,
+        "bits": 26.0
+      },
+      "set": {
+        "count": 39,
+        "bits": 26.0
+      },
+      "min1": {
+        "count": 39,
+        "bits": 26.0
+      },
+      "min2": {
+        "count": 39,
+        "bits": 26.0
+      }
+    },
+    "written": {
+      "5": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 17,
+          "edits": 6,
+          "cost": 8.1
+        },
+        "raw": {
+          "width": 19,
+          "edits": 5,
+          "cost": 7.37
+        },
+        "C0": {
+          "width": 19,
+          "edits": 6,
+          "cost": 7.59
+        },
+        "C1": {
+          "width": 21,
+          "edits": 6,
+          "cost": 7.74
+        },
+        "C3": {
+          "width": 23,
+          "edits": 10,
+          "cost": 14.8
+        },
+        "C7": {
+          "width": 24,
+          "edits": 11,
+          "cost": 15.71
+        }
+      },
+      "h": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 19,
+          "edits": 5,
+          "cost": 6.77
+        },
+        "raw": {
+          "width": 21,
+          "edits": 7,
+          "cost": 9.31
+        },
+        "C0": {
+          "width": 21,
+          "edits": 6,
+          "cost": 7.62
+        },
+        "C1": {
+          "width": 23,
+          "edits": 6,
+          "cost": 7.62
+        },
+        "C3": {
+          "width": 25,
+          "edits": 6,
+          "cost": 7.62
+        },
+        "C7": {
+          "width": 26,
+          "edits": 6,
+          "cost": 7.62
+        }
+      },
+      "Я": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 20,
+          "edits": 8,
+          "cost": 11.84
+        },
+        "raw": {
+          "width": 22,
+          "edits": 8,
+          "cost": 10.73
+        },
+        "C0": {
+          "width": 22,
+          "edits": 7,
+          "cost": 9.4
+        },
+        "C1": {
+          "width": 24,
+          "edits": 7,
+          "cost": 9.4
+        },
+        "C3": {
+          "width": 26,
+          "edits": 7,
+          "cost": 9.4
+        },
+        "C7": {
+          "width": 27,
+          "edits": 7,
+          "cost": 9.4
+        }
+      },
+      "hu": {
+        "A": null,
+        "A+": null,
+        "B": null,
+        "raw": null,
+        "C0": null,
+        "C1": null,
+        "C3": null,
+        "C7": null
+      }
+    },
+    "attacks": {
+      "double": {
+        "direct": 12
+      },
+      "substitute": {
+        "direct": 7,
+        "miss": 5
+      },
+      "insert": {
+        "direct": 10,
+        "miss": 2
+      },
+      "delete": {
+        "direct": 8,
+        "miss": 3,
+        "wrong": 1
+      },
+      "repeat_word": {
+        "direct": 12
+      },
+      "replace_word": {
+        "miss": 11,
+        "direct": 1
+      },
+      "delete_word": {
+        "miss": 12
+      },
+      "swap": {
+        "direct": 12
+      }
+    },
+    "attacked_message": "5"
+  },
+  {
+    "id": "ru-3029",
+    "n": 17,
+    "words": 228,
+    "guards": [
+      12,
+      18,
+      20,
+      21
+    ],
+    "full": 22,
+    "source_options": 45,
+    "spans": 45,
+    "projected": {
+      "A": {
+        "count": 42,
+        "bits": 24.0597
+      },
+      "A+": {
+        "count": 42,
+        "bits": 28.7549
+      },
+      "B": {
+        "count": 45,
+        "bits": 25.2872
+      },
+      "raw": {
+        "count": 45,
+        "bits": 30.0
+      },
+      "set": {
+        "count": 45,
+        "bits": 30.0
+      },
+      "min1": {
+        "count": 44,
+        "bits": 29.585
+      },
+      "min2": {
+        "count": 45,
+        "bits": 30.0
+      }
+    },
+    "written": {
+      "5": {
+        "A": null,
+        "A+": {
+          "width": 28,
+          "edits": 9,
+          "cost": 12.42
+        },
+        "B": {
+          "width": 17,
+          "edits": 5,
+          "cost": 6.59
+        },
+        "raw": {
+          "width": 18,
+          "edits": 5,
+          "cost": 6.23
+        },
+        "C0": {
+          "width": 18,
+          "edits": 6,
+          "cost": 6.99
+        },
+        "C1": {
+          "width": 24,
+          "edits": 7,
+          "cost": 9.43
+        },
+        "C3": {
+          "width": 26,
+          "edits": 7,
+          "cost": 9.43
+        },
+        "C7": {
+          "width": 27,
+          "edits": 7,
+          "cost": 9.43
+        }
+      },
+      "h": {
+        "A": null,
+        "A+": {
+          "width": 30,
+          "edits": 13,
+          "cost": 17.14
+        },
+        "B": {
+          "width": 19,
+          "edits": 5,
+          "cost": 6.35
+        },
+        "raw": {
+          "width": 20,
+          "edits": 7,
+          "cost": 8.74
+        },
+        "C0": {
+          "width": 20,
+          "edits": 5,
+          "cost": 7.1
+        },
+        "C1": {
+          "width": 26,
+          "edits": 9,
+          "cost": 12.12
+        },
+        "C3": {
+          "width": 28,
+          "edits": 11,
+          "cost": 14.33
+        },
+        "C7": {
+          "width": 29,
+          "edits": 11,
+          "cost": 14.33
+        }
+      },
+      "Я": {
+        "A": null,
+        "A+": {
+          "width": 31,
+          "edits": 7,
+          "cost": 9.04
+        },
+        "B": {
+          "width": 20,
+          "edits": 6,
+          "cost": 7.86
+        },
+        "raw": {
+          "width": 21,
+          "edits": 7,
+          "cost": 8.74
+        },
+        "C0": {
+          "width": 21,
+          "edits": 6,
+          "cost": 7.65
+        },
+        "C1": {
+          "width": 27,
+          "edits": 10,
+          "cost": 12.79
+        },
+        "C3": {
+          "width": 29,
+          "edits": 10,
+          "cost": 12.79
+        },
+        "C7": {
+          "width": 30,
+          "edits": 10,
+          "cost": 12.79
+        }
+      },
+      "hu": {
+        "A": null,
+        "A+": null,
+        "B": null,
+        "raw": {
+          "width": 26,
+          "edits": 9,
+          "cost": 11.55
+        },
+        "C0": {
+          "width": 26,
+          "edits": 10,
+          "cost": 13.12
+        },
+        "C1": null,
+        "C3": null,
+        "C7": null
+      }
+    },
+    "attacks": {
+      "double": {
+        "direct": 12
+      },
+      "substitute": {
+        "miss": 4,
+        "direct": 8
+      },
+      "insert": {
+        "miss": 5,
+        "direct": 7
+      },
+      "delete": {
+        "miss": 4,
+        "direct": 8
+      },
+      "repeat_word": {
+        "direct": 12
+      },
+      "replace_word": {
+        "miss": 12
+      },
+      "delete_word": {
+        "miss": 10,
+        "direct": 2
+      },
+      "swap": {
+        "direct": 12
+      }
+    },
+    "attacked_message": "5"
+  },
+  {
+    "id": "ru-3546",
+    "n": 26,
+    "words": 349,
+    "guards": [
+      14,
+      16,
+      18,
+      19
+    ],
+    "full": 22,
+    "source_options": 45,
+    "spans": 43,
+    "projected": {
+      "A": {
+        "count": 42,
+        "bits": 23.8055
+      },
+      "A+": {
+        "count": 42,
+        "bits": 28.0
+      },
+      "B": {
+        "count": 43,
+        "bits": 24.427
+      },
+      "raw": {
+        "count": 43,
+        "bits": 29.0
+      },
+      "set": {
+        "count": 43,
+        "bits": 29.0
+      },
+      "min1": {
+        "count": 42,
+        "bits": 28.585
+      },
+      "min2": {
+        "count": 43,
+        "bits": 29.0
+      }
+    },
+    "written": {
+      "5": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 17,
+          "edits": 5,
+          "cost": 6.32
+        },
+        "raw": {
+          "width": 20,
+          "edits": 7,
+          "cost": 7.93
+        },
+        "C0": {
+          "width": 20,
+          "edits": 6,
+          "cost": 7.14
+        },
+        "C1": {
+          "width": 22,
+          "edits": 7,
+          "cost": 8.05
+        },
+        "C3": {
+          "width": 24,
+          "edits": 7,
+          "cost": 8.05
+        },
+        "C7": {
+          "width": 25,
+          "edits": 7,
+          "cost": 8.05
+        }
+      },
+      "h": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 19,
+          "edits": 5,
+          "cost": 6.44
+        },
+        "raw": {
+          "width": 22,
+          "edits": 7,
+          "cost": 8.65
+        },
+        "C0": {
+          "width": 22,
+          "edits": 7,
+          "cost": 8.2
+        },
+        "C1": {
+          "width": 24,
+          "edits": 7,
+          "cost": 8.2
+        },
+        "C3": {
+          "width": 26,
+          "edits": 7,
+          "cost": 8.89
+        },
+        "C7": {
+          "width": 27,
+          "edits": 7,
+          "cost": 8.89
+        }
+      },
+      "Я": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 20,
+          "edits": 5,
+          "cost": 6.32
+        },
+        "raw": {
+          "width": 23,
+          "edits": 7,
+          "cost": 8.05
+        },
+        "C0": {
+          "width": 23,
+          "edits": 6,
+          "cost": 7.05
+        },
+        "C1": {
+          "width": 25,
+          "edits": 6,
+          "cost": 7.05
+        },
+        "C3": {
+          "width": 27,
+          "edits": 11,
+          "cost": 13.52
+        },
+        "C7": {
+          "width": 28,
+          "edits": 11,
+          "cost": 13.85
+        }
+      },
+      "hu": {
+        "A": null,
+        "A+": null,
+        "B": null,
+        "raw": {
+          "width": 28,
+          "edits": 13,
+          "cost": 16.03
+        },
+        "C0": {
+          "width": 28,
+          "edits": 12,
+          "cost": 15.0
+        },
+        "C1": null,
+        "C3": null,
+        "C7": null
+      }
+    },
+    "attacks": {
+      "double": {
+        "direct": 12
+      },
+      "substitute": {
+        "miss": 5,
+        "direct": 7
+      },
+      "insert": {
+        "direct": 10,
+        "miss": 2
+      },
+      "delete": {
+        "direct": 10,
+        "miss": 2
+      },
+      "repeat_word": {
+        "direct": 12
+      },
+      "replace_word": {
+        "miss": 11,
+        "wrong": 1
+      },
+      "delete_word": {
+        "miss": 10,
+        "direct": 2
+      },
+      "swap": {
+        "direct": 12
+      }
+    },
+    "attacked_message": "5"
+  },
+  {
+    "id": "ru-3633",
+    "n": 24,
+    "words": 345,
+    "guards": [
+      13,
+      17,
+      19,
+      20
+    ],
+    "full": 22,
+    "source_options": 42,
+    "spans": 36,
+    "projected": {
+      "A": {
+        "count": 35,
+        "bits": 22.5951
+      },
+      "A+": {
+        "count": 35,
+        "bits": 24.1699
+      },
+      "B": {
+        "count": 36,
+        "bits": 23.0102
+      },
+      "raw": {
+        "count": 36,
+        "bits": 24.585
+      },
+      "set": {
+        "count": 36,
+        "bits": 24.585
+      },
+      "min1": {
+        "count": 34,
+        "bits": 23.7549
+      },
+      "min2": {
+        "count": 35,
+        "bits": 24.1699
+      }
+    },
+    "written": {
+      "5": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 17,
+          "edits": 4,
+          "cost": 4.69
+        },
+        "raw": {
+          "width": 19,
+          "edits": 6,
+          "cost": 6.93
+        },
+        "C0": {
+          "width": 19,
+          "edits": 5,
+          "cost": 6.32
+        },
+        "C1": {
+          "width": 23,
+          "edits": 7,
+          "cost": 8.2
+        },
+        "C3": {
+          "width": 25,
+          "edits": 7,
+          "cost": 9.34
+        },
+        "C7": {
+          "width": 26,
+          "edits": 7,
+          "cost": 9.34
+        }
+      },
+      "h": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 19,
+          "edits": 6,
+          "cost": 6.93
+        },
+        "raw": {
+          "width": 21,
+          "edits": 6,
+          "cost": 7.11
+        },
+        "C0": {
+          "width": 21,
+          "edits": 7,
+          "cost": 8.56
+        },
+        "C1": {
+          "width": 25,
+          "edits": 7,
+          "cost": 8.56
+        },
+        "C3": null,
+        "C7": null
+      },
+      "Я": {
+        "A": null,
+        "A+": null,
+        "B": {
+          "width": 20,
+          "edits": 7,
+          "cost": 8.95
+        },
+        "raw": {
+          "width": 22,
+          "edits": 6,
+          "cost": 6.78
+        },
+        "C0": {
+          "width": 22,
+          "edits": 6,
+          "cost": 7.68
+        },
+        "C1": {
+          "width": 26,
+          "edits": 8,
+          "cost": 10.46
+        },
+        "C3": null,
+        "C7": null
+      },
+      "hu": {
+        "A": null,
+        "A+": null,
+        "B": null,
+        "raw": null,
+        "C0": null,
+        "C1": null,
+        "C3": null,
+        "C7": null
+      }
+    },
+    "attacks": {
+      "double": {
+        "direct": 12
+      },
+      "substitute": {
+        "direct": 8,
+        "miss": 4
+      },
+      "insert": {
+        "direct": 10,
+        "miss": 2
+      },
+      "delete": {
+        "direct": 10,
+        "miss": 2
+      },
+      "repeat_word": {
+        "direct": 12
+      },
+      "replace_word": {
+        "miss": 11,
+        "direct": 1
+      },
+      "delete_word": {
+        "direct": 1,
+        "miss": 11
+      },
+      "swap": {
+        "direct": 12
+      }
+    },
+    "attacked_message": "5"
+  }
+]

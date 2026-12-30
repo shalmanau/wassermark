@@ -1,0 +1,1149 @@
+{
+  "local": {
+    "ru-98": {
+      "n": 186,
+      "raw": {
+        "bits": 110.8575,
+        "options": 186
+      },
+      "set": {
+        "bits": 110.5355,
+        "options": 185
+      },
+      "min1": {
+        "bits": 66.3008,
+        "options": 86
+      },
+      "min2": {
+        "bits": 96.0055,
+        "options": 149
+      }
+    },
+    "ru-438": {
+      "n": 244,
+      "raw": {
+        "bits": 130.0405,
+        "options": 244
+      },
+      "set": {
+        "bits": 130.0405,
+        "options": 244
+      },
+      "min1": {
+        "bits": 79.1162,
+        "options": 111
+      },
+      "min2": {
+        "bits": 109.7255,
+        "options": 186
+      }
+    },
+    "ru-788": {
+      "n": 216,
+      "raw": {
+        "bits": 118.6703,
+        "options": 216
+      },
+      "set": {
+        "bits": 118.0068,
+        "options": 213
+      },
+      "min1": {
+        "bits": 79.1351,
+        "options": 106
+      },
+      "min2": {
+        "bits": 102.5169,
+        "options": 170
+      }
+    },
+    "ru-921": {
+      "n": 282,
+      "raw": {
+        "bits": 173.6658,
+        "options": 281
+      },
+      "set": {
+        "bits": 170.3503,
+        "options": 275
+      },
+      "min1": {
+        "bits": 114.6487,
+        "options": 146
+      },
+      "min2": {
+        "bits": 146.0856,
+        "options": 214
+      }
+    },
+    "ru-1633": {
+      "n": 269,
+      "raw": {
+        "bits": 156.6417,
+        "options": 269
+      },
+      "set": {
+        "bits": 156.3787,
+        "options": 268
+      },
+      "min1": {
+        "bits": 103.3451,
+        "options": 141
+      },
+      "min2": {
+        "bits": 135.799,
+        "options": 211
+      }
+    },
+    "ru-2216": {
+      "n": 226,
+      "raw": {
+        "bits": 127.534,
+        "options": 225
+      },
+      "set": {
+        "bits": 127.3965,
+        "options": 224
+      },
+      "min1": {
+        "bits": 82.0577,
+        "options": 114
+      },
+      "min2": {
+        "bits": 112.1182,
+        "options": 176
+      }
+    }
+  },
+  "messages": {
+    "min1_0": {
+      "ru-2382": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 3
+          },
+          "substitute": {
+            "direct": 8,
+            "wrong_exact": 1,
+            "miss": 3
+          },
+          "substitute_repeated": {
+            "direct": 2,
+            "miss": 1
+          },
+          "insert": {
+            "miss": 1,
+            "direct": 11
+          },
+          "insert_repeated": {
+            "miss": 1,
+            "direct": 2
+          },
+          "delete": {
+            "direct": 11,
+            "miss": 1
+          },
+          "delete_repeated": {
+            "direct": 2,
+            "miss": 1
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "repeat_word_repeated": {
+            "direct": 3
+          },
+          "replace_word": {
+            "miss": 12
+          },
+          "replace_word_repeated": {
+            "miss": 3
+          },
+          "delete_word": {
+            "miss": 9,
+            "direct": 3
+          },
+          "delete_word_repeated": {
+            "miss": 3
+          },
+          "swap": {
+            "direct": 12
+          },
+          "swap_repeated": {
+            "direct": 3
+          }
+        }
+      },
+      "ru-3029": {
+        "messages": [
+          "5",
+          "h",
+          "Я",
+          "hu"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 11,
+            "miss": 1
+          },
+          "insert": {
+            "direct": 11,
+            "miss": 1
+          },
+          "delete": {
+            "direct": 11,
+            "miss": 1
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "direct": 6,
+            "miss": 6
+          },
+          "swap": {
+            "wrong_sentence": 1,
+            "direct": 11
+          },
+          "double_repeated": {
+            "direct": 1
+          },
+          "substitute_repeated": {
+            "direct": 1
+          },
+          "insert_repeated": {
+            "direct": 1
+          },
+          "delete_repeated": {
+            "direct": 1
+          },
+          "repeat_word_repeated": {
+            "direct": 1
+          },
+          "replace_word_repeated": {
+            "miss": 1
+          },
+          "delete_word_repeated": {
+            "direct": 1
+          },
+          "swap_repeated": {
+            "direct": 1
+          }
+        }
+      },
+      "ru-3546": {
+        "messages": [
+          "5",
+          "h",
+          "Я",
+          "hu"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 10,
+            "miss": 2
+          },
+          "insert": {
+            "direct": 11,
+            "miss": 1
+          },
+          "delete": {
+            "direct": 12
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "direct": 4,
+            "miss": 8
+          },
+          "delete_word": {
+            "direct": 2,
+            "miss": 10
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 3
+          },
+          "substitute_repeated": {
+            "direct": 2,
+            "miss": 1
+          },
+          "insert_repeated": {
+            "direct": 2,
+            "miss": 1
+          },
+          "delete_repeated": {
+            "direct": 3
+          },
+          "repeat_word_repeated": {
+            "direct": 3
+          },
+          "replace_word_repeated": {
+            "miss": 2,
+            "direct": 1
+          },
+          "delete_word_repeated": {
+            "miss": 3
+          },
+          "swap_repeated": {
+            "direct": 3
+          }
+        }
+      },
+      "ru-3633": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 3
+          },
+          "substitute": {
+            "miss": 6,
+            "direct": 6
+          },
+          "substitute_repeated": {
+            "miss": 3
+          },
+          "insert": {
+            "direct": 11,
+            "miss": 1
+          },
+          "insert_repeated": {
+            "direct": 3
+          },
+          "delete": {
+            "miss": 4,
+            "direct": 8
+          },
+          "delete_repeated": {
+            "miss": 3
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "repeat_word_repeated": {
+            "direct": 3
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "replace_word_repeated": {
+            "miss": 3
+          },
+          "delete_word": {
+            "miss": 9,
+            "direct": 3
+          },
+          "delete_word_repeated": {
+            "miss": 2,
+            "direct": 1
+          },
+          "swap": {
+            "direct": 12
+          },
+          "swap_repeated": {
+            "direct": 3
+          }
+        }
+      }
+    },
+    "min1_7": {
+      "ru-2382": {
+        "messages": [
+          "5",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 3
+          },
+          "substitute": {
+            "direct": 11,
+            "miss": 1
+          },
+          "substitute_repeated": {
+            "direct": 3
+          },
+          "insert": {
+            "list": 1,
+            "miss": 1,
+            "direct": 10
+          },
+          "insert_repeated": {
+            "list": 1,
+            "direct": 2
+          },
+          "delete": {
+            "direct": 11,
+            "miss": 1
+          },
+          "delete_repeated": {
+            "direct": 3
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "repeat_word_repeated": {
+            "direct": 3
+          },
+          "replace_word": {
+            "miss": 9,
+            "direct": 3
+          },
+          "replace_word_repeated": {
+            "miss": 3
+          },
+          "delete_word": {
+            "miss": 12
+          },
+          "delete_word_repeated": {
+            "miss": 3
+          },
+          "swap": {
+            "direct": 12
+          },
+          "swap_repeated": {
+            "direct": 3
+          }
+        }
+      },
+      "ru-3029": {
+        "messages": [
+          "5",
+          "h"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 9,
+            "miss": 2,
+            "list": 1
+          },
+          "insert": {
+            "direct": 9,
+            "miss": 3
+          },
+          "delete": {
+            "direct": 10,
+            "miss": 2
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 10,
+            "direct": 1,
+            "list": 1
+          },
+          "delete_word": {
+            "miss": 12
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 3
+          },
+          "substitute_repeated": {
+            "direct": 2,
+            "list": 1
+          },
+          "insert_repeated": {
+            "direct": 3
+          },
+          "delete_repeated": {
+            "direct": 2,
+            "miss": 1
+          },
+          "repeat_word_repeated": {
+            "direct": 3
+          },
+          "replace_word_repeated": {
+            "miss": 3
+          },
+          "delete_word_repeated": {
+            "miss": 3
+          },
+          "swap_repeated": {
+            "direct": 3
+          }
+        }
+      },
+      "ru-3546": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 10,
+            "list": 1,
+            "miss": 1
+          },
+          "insert": {
+            "direct": 9,
+            "list": 2,
+            "miss": 1
+          },
+          "delete": {
+            "direct": 12
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "direct": 1,
+            "miss": 11
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 5
+          },
+          "substitute_repeated": {
+            "direct": 4,
+            "list": 1
+          },
+          "insert_repeated": {
+            "list": 2,
+            "direct": 3
+          },
+          "delete_repeated": {
+            "direct": 5
+          },
+          "repeat_word_repeated": {
+            "direct": 5
+          },
+          "replace_word_repeated": {
+            "miss": 5
+          },
+          "delete_word_repeated": {
+            "miss": 5
+          },
+          "swap_repeated": {
+            "direct": 5
+          }
+        }
+      },
+      "ru-3633": {
+        "messages": [
+          "5"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "miss": 2,
+            "direct": 10
+          },
+          "insert": {
+            "direct": 11,
+            "miss": 1
+          },
+          "delete": {
+            "miss": 2,
+            "direct": 10
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "miss": 12
+          },
+          "swap": {
+            "direct": 11,
+            "wrong_exact": 1
+          },
+          "double_repeated": {
+            "direct": 1
+          },
+          "substitute_repeated": {
+            "direct": 1
+          },
+          "insert_repeated": {
+            "direct": 1
+          },
+          "delete_repeated": {
+            "direct": 1
+          },
+          "repeat_word_repeated": {
+            "direct": 1
+          },
+          "replace_word_repeated": {
+            "miss": 1
+          },
+          "delete_word_repeated": {
+            "miss": 1
+          },
+          "swap_repeated": {
+            "direct": 1
+          }
+        }
+      }
+    },
+    "min2_0": {
+      "ru-2382": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 7,
+            "miss": 5
+          },
+          "insert": {
+            "direct": 10,
+            "miss": 2
+          },
+          "delete": {
+            "direct": 8,
+            "miss": 3,
+            "wrong_sentence": 1
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "miss": 12
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 6
+          },
+          "substitute_repeated": {
+            "miss": 3,
+            "direct": 3
+          },
+          "insert_repeated": {
+            "direct": 5,
+            "miss": 1
+          },
+          "delete_repeated": {
+            "miss": 3,
+            "wrong_sentence": 1,
+            "direct": 2
+          },
+          "repeat_word_repeated": {
+            "direct": 6
+          },
+          "replace_word_repeated": {
+            "direct": 1,
+            "miss": 5
+          },
+          "delete_word_repeated": {
+            "miss": 6
+          },
+          "swap_repeated": {
+            "direct": 6
+          }
+        }
+      },
+      "ru-3029": {
+        "messages": [
+          "5",
+          "h",
+          "Я",
+          "hu"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 6
+          },
+          "substitute": {
+            "miss": 4,
+            "direct": 8
+          },
+          "substitute_repeated": {
+            "miss": 2,
+            "direct": 4
+          },
+          "insert": {
+            "miss": 5,
+            "direct": 7
+          },
+          "insert_repeated": {
+            "miss": 1,
+            "direct": 5
+          },
+          "delete": {
+            "miss": 4,
+            "direct": 8
+          },
+          "delete_repeated": {
+            "miss": 2,
+            "direct": 4
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "repeat_word_repeated": {
+            "direct": 6
+          },
+          "replace_word": {
+            "miss": 12
+          },
+          "replace_word_repeated": {
+            "miss": 6
+          },
+          "delete_word": {
+            "miss": 10,
+            "direct": 2
+          },
+          "delete_word_repeated": {
+            "miss": 4,
+            "direct": 2
+          },
+          "swap": {
+            "direct": 12
+          },
+          "swap_repeated": {
+            "direct": 6
+          }
+        }
+      },
+      "ru-3546": {
+        "messages": [
+          "5",
+          "h",
+          "Я",
+          "hu"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "miss": 5,
+            "direct": 7
+          },
+          "insert": {
+            "direct": 10,
+            "miss": 2
+          },
+          "delete": {
+            "direct": 10,
+            "miss": 2
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "wrong_exact": 1
+          },
+          "delete_word": {
+            "miss": 10,
+            "direct": 2
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 2
+          },
+          "substitute_repeated": {
+            "direct": 1,
+            "miss": 1
+          },
+          "insert_repeated": {
+            "direct": 2
+          },
+          "delete_repeated": {
+            "direct": 2
+          },
+          "repeat_word_repeated": {
+            "direct": 2
+          },
+          "replace_word_repeated": {
+            "miss": 1,
+            "wrong_exact": 1
+          },
+          "delete_word_repeated": {
+            "miss": 2
+          },
+          "swap_repeated": {
+            "direct": 2
+          }
+        }
+      },
+      "ru-3633": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 8,
+            "miss": 4
+          },
+          "insert": {
+            "direct": 10,
+            "miss": 2
+          },
+          "delete": {
+            "direct": 10,
+            "miss": 2
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "direct": 1,
+            "miss": 11
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 6
+          },
+          "substitute_repeated": {
+            "miss": 4,
+            "direct": 2
+          },
+          "insert_repeated": {
+            "direct": 5,
+            "miss": 1
+          },
+          "delete_repeated": {
+            "direct": 4,
+            "miss": 2
+          },
+          "repeat_word_repeated": {
+            "direct": 6
+          },
+          "replace_word_repeated": {
+            "miss": 5,
+            "direct": 1
+          },
+          "delete_word_repeated": {
+            "miss": 6
+          },
+          "swap_repeated": {
+            "direct": 6
+          }
+        }
+      }
+    },
+    "min2_7": {
+      "ru-2382": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 4
+          },
+          "substitute": {
+            "direct": 8,
+            "miss": 3,
+            "list": 1
+          },
+          "substitute_repeated": {
+            "direct": 3,
+            "list": 1
+          },
+          "insert": {
+            "direct": 11,
+            "miss": 1
+          },
+          "insert_repeated": {
+            "direct": 4
+          },
+          "delete": {
+            "direct": 9,
+            "miss": 2,
+            "list": 1
+          },
+          "delete_repeated": {
+            "direct": 3,
+            "list": 1
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "repeat_word_repeated": {
+            "direct": 4
+          },
+          "replace_word": {
+            "miss": 10,
+            "direct": 2
+          },
+          "replace_word_repeated": {
+            "miss": 4
+          },
+          "delete_word": {
+            "miss": 10,
+            "direct": 2
+          },
+          "delete_word_repeated": {
+            "miss": 4
+          },
+          "swap": {
+            "direct": 12
+          },
+          "swap_repeated": {
+            "direct": 4
+          }
+        }
+      },
+      "ru-3029": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "miss": 4,
+            "direct": 8
+          },
+          "insert": {
+            "direct": 10,
+            "miss": 2
+          },
+          "delete": {
+            "direct": 11,
+            "miss": 1
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 12
+          },
+          "delete_word": {
+            "miss": 12
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 1
+          },
+          "substitute_repeated": {
+            "direct": 1
+          },
+          "insert_repeated": {
+            "direct": 1
+          },
+          "delete_repeated": {
+            "direct": 1
+          },
+          "repeat_word_repeated": {
+            "direct": 1
+          },
+          "replace_word_repeated": {
+            "miss": 1
+          },
+          "delete_word_repeated": {
+            "miss": 1
+          },
+          "swap_repeated": {
+            "direct": 1
+          }
+        }
+      },
+      "ru-3546": {
+        "messages": [
+          "5",
+          "h",
+          "Я"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 7,
+            "miss": 5
+          },
+          "insert": {
+            "direct": 11,
+            "list": 1
+          },
+          "delete": {
+            "direct": 9,
+            "miss": 3
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "delete_word": {
+            "miss": 11,
+            "direct": 1
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 2
+          },
+          "substitute_repeated": {
+            "direct": 2
+          },
+          "insert_repeated": {
+            "direct": 1,
+            "list": 1
+          },
+          "delete_repeated": {
+            "direct": 2
+          },
+          "repeat_word_repeated": {
+            "direct": 2
+          },
+          "replace_word_repeated": {
+            "direct": 1,
+            "miss": 1
+          },
+          "delete_word_repeated": {
+            "miss": 2
+          },
+          "swap_repeated": {
+            "direct": 2
+          }
+        }
+      },
+      "ru-3633": {
+        "messages": [
+          "5"
+        ],
+        "attacks": {
+          "double": {
+            "direct": 12
+          },
+          "substitute": {
+            "direct": 5,
+            "miss": 7
+          },
+          "insert": {
+            "direct": 9,
+            "miss": 3
+          },
+          "delete": {
+            "direct": 8,
+            "miss": 4
+          },
+          "repeat_word": {
+            "direct": 12
+          },
+          "replace_word": {
+            "miss": 12
+          },
+          "delete_word": {
+            "direct": 1,
+            "miss": 11
+          },
+          "swap": {
+            "direct": 12
+          },
+          "double_repeated": {
+            "direct": 1
+          },
+          "substitute_repeated": {
+            "direct": 1
+          },
+          "insert_repeated": {
+            "direct": 1
+          },
+          "delete_repeated": {
+            "direct": 1
+          },
+          "repeat_word_repeated": {
+            "direct": 1
+          },
+          "replace_word_repeated": {
+            "miss": 1
+          },
+          "delete_word_repeated": {
+            "miss": 1
+          },
+          "swap_repeated": {
+            "direct": 1
+          }
+        }
+      }
+    }
+  }
+}
