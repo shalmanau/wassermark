@@ -48,8 +48,14 @@ def sentences(text):
     for line in _LINE.finditer(text):
         s=line.group()
         start=0
+        locked=iter(_LOCKED.finditer(s))
+        region=next(locked,None)
         for match in _END.finditer(s):
             end=match.end()
+            while region and region.end()<=match.start():
+                region=next(locked,None)
+            if region and region.start()<=match.start() and end<region.end():
+                continue
             if end<len(s) and re.search(r"\b(?:[А-ЯЁA-Z]|г|им|ул|др|тд|проф|гр|руб|тыс|гг|Mr|Mrs|Dr|Prof)\.$",s[start:end]):
                 continue
             crop=s[start:end].strip()
@@ -91,26 +97,67 @@ def local_edit(s,t,offset,kind,cost):
     return Edit(offset+a,offset+b,v,cost,kind)
 
 
+def grammar(s,offset,folder,lang):
+    from .meaning_constructions import construction_edits
+    if lang!='ru' or _PROSE.search(s) or s.startswith(('—','–','-','«','"')):
+        return
+    for q in construction_edits(s,lang,model_dir=folder):
+        kind=q.kind.removeprefix('construction-').removeprefix('local-')
+        if kind in {'additive','purpose'}:
+            continue
+        edit=local_edit(s,q.text,offset,q.kind,q.cost)
+        if edit is not None:
+            yield Proposal(s,q.text,edit,offset,'grammar')
+
+
+def _space_view(s):
+    """Provide one space per gap for parsing, retaining original character offsets."""
+    view=[]
+    at=[0]
+    for m in re.finditer(r"\s+|\S",s):
+        v=m.group()
+        view.append(' ' if v.isspace() else v)
+        at.append(m.end())
+    return ''.join(view),at
+
+
+def _restore(s,view,at,q,offset):
+    change=local_edit(view,q.text,0,q.kind,q.cost)
+    if change is None:return
+    left,right=at[change.start],at[change.end]
+    value=change.text
+    original_breaks=re.findall(r"\s+",s[left:right])
+    if len(original_breaks)==len(re.findall(r"\s+",value)):
+        gaps=iter(original_breaks)
+        value=re.sub(r"\s+",lambda m:next(gaps),value)
+    t=s[:left]+value+s[right:]
+    edit=local_edit(s,t,offset,q.kind,q.cost)
+    if edit:
+        return edit,t
+
+
 def _records(s,offset,models,folder,lang):
     from .meaning_syntax import syntax_edits
     from .meaning_permute import permutations
+    yield from grammar(s,offset,folder,lang)
     if (len(s)>620 or not 4<=len(words(s))<=75 or _PROSE.search(s) or
             any(s.count(a)!=s.count(b) for a,b in (('«','»'),('“','”'),('(',')'),('[',']')))
             or s.count('"')%2):
         return
     protected=[m.span() for m in _LOCKED.finditer(s)]
     seen=set()
+    view,at=_space_view(s)
     for mode,candidates in [
-            ('strict',syntax_edits(s,lang,model_dir=folder)),
-            ('order',permutations(s,lang,model_dir=folder) if lang=='ru' else ())]:
+            ('strict',syntax_edits(view,lang,model_dir=folder)),
+            ('order',permutations(view,lang,model_dir=folder) if lang=='ru' else ())]:
         for q in candidates:
-            if q.text in seen:
+            restored=_restore(s,view,at,q,offset)
+            if not restored:
                 continue
-            edit=local_edit(s,q.text,offset,q.kind,q.cost)
-            if edit is None:
-                continue
-            seen.add(q.text)
-            yield Proposal(s,q.text,edit,offset,mode)
+            edit,t=restored
+            if t not in seen:
+                seen.add(t)
+                yield Proposal(s,t,edit,offset,mode)
     if lang!='ru':
         return
     for ed,meta in models.graph.edits(s):
@@ -134,6 +181,8 @@ def shortlist(r):
 
 def accept(r):
     """S93 initial operating point, evaluated separately from the training data."""
+    if r.mode=='grammar':
+        return replace(r.edit,cost=.5+.7*r.edit.cost)
     if not math.isfinite(r.direct) or not math.isfinite(r.reverse):
         return None
     if r.mode=='lex':
@@ -149,6 +198,11 @@ def accept(r):
             return None
         loss=1.2+.49*r.edit.cost-.10*r.direction-.10*r.fluency
     return replace(r.edit,cost=max(.55,loss))
+
+
+def _bits(n):
+    suffix="бита" if n%10 in (2,3,4) and n%100 not in (12,13,14) else "бит"
+    return f"{n} {suffix}"
 
 
 class Editor:
@@ -179,8 +233,9 @@ class Editor:
         finally:
             models.graph.parse.cache_clear()
         if proposals:
-            models.compare(proposals,deadline)
-            queue=[r for r in proposals if shortlist(r)]
+            rankable=[r for r in proposals if r.mode!='grammar']
+            models.compare(rankable,deadline)
+            queue=[r for r in rankable if shortlist(r)]
             queue.sort(key=lambda r:(r.mode!='strict',r.edit.cost*.25-r.fluency))
             models.conditional(queue[:max_pairs],deadline)
         return proposals
@@ -200,8 +255,10 @@ class Editor:
         if packet is not None:
             return packet
         cap=estimate(text,edits)
-        if cap<width_for("а")-4:
-            raise CannotWrite("Для буквы мало подходящих формулировок. Добавьте ещё несколько абзацев.")
-        if cap+2<width_for(message):
-            raise CannotWrite("Сообщение не помещается. Сократите его или добавьте текст.")
+        need=width_for(message)
+        if cap<need:
+            suffix=" Добавьте ещё несколько абзацев." if len(message)==1 else " Сократите сообщение или добавьте текст."
+            info="Оценка за отведённое время" if time.monotonic()>=until else "Оценка ёмкости после отбора правок"
+            raise CannotWrite(f"Сообщение не поместилось. {info} — {_bits(math.floor(cap))}. "
+                f"С упаковкой и проверкой нужно {_bits(need)}."+suffix)
         raise CannotWrite("Не получилось надёжно записать это сообщение. Добавьте текст или сократите сообщение.")
