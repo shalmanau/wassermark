@@ -1,0 +1,288 @@
+{
+  "sample": {
+    "n": 94,
+    "meaning": 79,
+    "grammar": 87,
+    "natural": 24,
+    "joint": 23
+  },
+  "first": {
+    "n": 60,
+    "meaning": 51,
+    "grammar": 56,
+    "natural": 19,
+    "joint": 18
+  },
+  "other": {
+    "n": 34,
+    "meaning": 28,
+    "grammar": 31,
+    "natural": 5,
+    "joint": 5
+  },
+  "all": {
+    "n": 472,
+    "sentences": 139,
+    "at_least_18": 9,
+    "bits": {
+      "ru-98": 20.206,
+      "ru-438": 25.037,
+      "ru-788": 24.018,
+      "ru-921": 26.247,
+      "ru-1633": 19.777,
+      "ru-2216": 20.755,
+      "ru-2382": 16.832,
+      "ru-2512": 13.17,
+      "ru-2875": 13.814,
+      "ru-3029": 21.692,
+      "ru-3546": 31.306,
+      "ru-3633": 19.136
+    }
+  },
+  "auroc": {
+    "negative_cost": {
+      "meaning": 0.4797,
+      "grammar": 0.569,
+      "natural": 0.6649,
+      "joint": 0.6491
+    },
+    "rucola": {
+      "meaning": 0.7021,
+      "grammar": 0.7389,
+      "natural": 0.5464,
+      "joint": 0.564
+    },
+    "rucola_delta": {
+      "meaning": 0.6464,
+      "grammar": 0.6092,
+      "natural": 0.6792,
+      "joint": 0.6822
+    },
+    "t5_delta": {
+      "meaning": 0.6751,
+      "grammar": 0.7635,
+      "natural": 0.8952,
+      "joint": 0.8922
+    }
+  },
+  "gates": {
+    "rucola>=0.9": {
+      "n": 5,
+      "meaning": 4,
+      "grammar": 5,
+      "natural": 0,
+      "joint": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "formal": {
+        "n": 22,
+        "sentences": 12,
+        "at_least_18": 0,
+        "bits": {
+          "ru-98": 3.0,
+          "ru-438": 1.0,
+          "ru-788": 2.0,
+          "ru-921": 0,
+          "ru-1633": 0,
+          "ru-2216": 0,
+          "ru-2382": 0,
+          "ru-2512": 1.0,
+          "ru-2875": 0,
+          "ru-3029": 2.585,
+          "ru-3546": 4.907,
+          "ru-3633": 2.585
+        }
+      }
+    },
+    "rucola_delta>=0": {
+      "n": 32,
+      "meaning": 28,
+      "grammar": 31,
+      "natural": 12,
+      "joint": 12,
+      "precision": 0.375,
+      "recall": 0.5217,
+      "formal": {
+        "n": 132,
+        "sentences": 67,
+        "at_least_18": 0,
+        "bits": {
+          "ru-98": 6.392,
+          "ru-438": 6.585,
+          "ru-788": 11.755,
+          "ru-921": 11.907,
+          "ru-1633": 7.585,
+          "ru-2216": 10.17,
+          "ru-2382": 5.807,
+          "ru-2512": 5.0,
+          "ru-2875": 5.807,
+          "ru-3029": 4.585,
+          "ru-3546": 14.977,
+          "ru-3633": 4.17
+        }
+      }
+    },
+    "t5_delta>=-2.5": {
+      "n": 22,
+      "meaning": 21,
+      "grammar": 22,
+      "natural": 16,
+      "joint": 16,
+      "precision": 0.7273,
+      "recall": 0.6957
+    },
+    "t5_delta>=0": {
+      "n": 11,
+      "meaning": 11,
+      "grammar": 11,
+      "natural": 8,
+      "joint": 8,
+      "precision": 0.7273,
+      "recall": 0.3478
+    }
+  },
+  "by_doc": {
+    "ru-98": {
+      "n": 5,
+      "meaning": 5,
+      "grammar": 5,
+      "natural": 3,
+      "joint": 3
+    },
+    "ru-438": {
+      "n": 11,
+      "meaning": 10,
+      "grammar": 10,
+      "natural": 4,
+      "joint": 4
+    },
+    "ru-788": {
+      "n": 10,
+      "meaning": 10,
+      "grammar": 10,
+      "natural": 4,
+      "joint": 4
+    },
+    "ru-921": {
+      "n": 5,
+      "meaning": 5,
+      "grammar": 5,
+      "natural": 1,
+      "joint": 1
+    },
+    "ru-1633": {
+      "n": 6,
+      "meaning": 3,
+      "grammar": 5,
+      "natural": 0,
+      "joint": 0
+    },
+    "ru-2216": {
+      "n": 11,
+      "meaning": 9,
+      "grammar": 8,
+      "natural": 1,
+      "joint": 1
+    },
+    "ru-2382": {
+      "n": 8,
+      "meaning": 8,
+      "grammar": 8,
+      "natural": 2,
+      "joint": 2
+    },
+    "ru-2512": {
+      "n": 4,
+      "meaning": 3,
+      "grammar": 3,
+      "natural": 2,
+      "joint": 2
+    },
+    "ru-2875": {
+      "n": 4,
+      "meaning": 3,
+      "grammar": 4,
+      "natural": 2,
+      "joint": 2
+    },
+    "ru-3029": {
+      "n": 9,
+      "meaning": 7,
+      "grammar": 9,
+      "natural": 1,
+      "joint": 1
+    },
+    "ru-3546": {
+      "n": 14,
+      "meaning": 12,
+      "grammar": 13,
+      "natural": 2,
+      "joint": 2
+    },
+    "ru-3633": {
+      "n": 7,
+      "meaning": 4,
+      "grammar": 7,
+      "natural": 2,
+      "joint": 1
+    }
+  },
+  "joint_auc_leave_one_doc_out": {
+    "negative_cost": {
+      "ru-98": 0.6688,
+      "ru-438": 0.6505,
+      "ru-788": 0.6895,
+      "ru-921": 0.6404,
+      "ru-1633": 0.6475,
+      "ru-2216": 0.6319,
+      "ru-2382": 0.6264,
+      "ru-2512": 0.6204,
+      "ru-2875": 0.6273,
+      "ru-3029": 0.6573,
+      "ru-3546": 0.6655,
+      "ru-3633": 0.6713
+    },
+    "rucola": {
+      "ru-98": 0.5457,
+      "ru-438": 0.5683,
+      "ru-788": 0.5927,
+      "ru-921": 0.5739,
+      "ru-1633": 0.5485,
+      "ru-2216": 0.5395,
+      "ru-2382": 0.57,
+      "ru-2512": 0.5735,
+      "ru-2875": 0.5756,
+      "ru-3029": 0.5563,
+      "ru-3546": 0.5601,
+      "ru-3633": 0.5664
+    },
+    "rucola_delta": {
+      "ru-98": 0.6406,
+      "ru-438": 0.7492,
+      "ru-788": 0.6891,
+      "ru-921": 0.6723,
+      "ru-1633": 0.6863,
+      "ru-2216": 0.6706,
+      "ru-2382": 0.6549,
+      "ru-2512": 0.6708,
+      "ru-2875": 0.7143,
+      "ru-3029": 0.6739,
+      "ru-3546": 0.6836,
+      "ru-3633": 0.6944
+    },
+    "t5_delta": {
+      "ru-98": 0.8891,
+      "ru-438": 0.8849,
+      "ru-788": 0.8753,
+      "ru-921": 0.8996,
+      "ru-1633": 0.8843,
+      "ru-2216": 0.9098,
+      "ru-2382": 0.8989,
+      "ru-2512": 0.8958,
+      "ru-2875": 0.893,
+      "ru-3029": 0.899,
+      "ru-3546": 0.8805,
+      "ru-3633": 0.8937
+    }
+  }
+}
