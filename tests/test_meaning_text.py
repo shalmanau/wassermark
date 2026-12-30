@@ -87,3 +87,19 @@ def test_reject_invalid_messages():
     text, edits = lattice()
     for message in ('',' ','\x00','\u200b','a'*97):
         assert encode(text,message,edits) is None
+
+
+def test_neighbouring_full_sentences_only_share_a_link_in_compact_mode():
+    text="Светает рано. Вечереет поздно."
+    p=_pieces(text)
+    split=text.index(". ")
+    a=Edit(0,split,'Рано светает')
+    b=Edit(split+2,len(text)-1,'Поздно вечереет')
+    for safe in (True,False):
+        profile=_Profile(p,safe,SEED)
+        left=profile.delta(a)
+        right=profile.delta(b)
+        assert bool(left[1]<=right[0]) is safe
+        if safe:
+            new=_Profile(_pieces(apply(text,[a,b])),safe,SEED)
+            assert profile.value()^left[2]^right[2]==new.value()

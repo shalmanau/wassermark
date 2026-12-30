@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  --bg: #fcfcfa;
+  --fg: #182b28;
+  --ink: #14332d;
+  --muted: #64716e;
+  --hair: #d3dad6;
+  --accent: #096f5e;
+  --hover: #06594b;
+  --paper: #fff;
+  --light: #f0f4f1;
+  --danger: #ac382e;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+* { box-sizing: border-box }
+body,h1,p { margin: 0 }
+main { width: min(736px, 100% - 48px); margin: clamp(32px, 7.6vh, 98px) auto 28px }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 690; letter-spacing: -.9px; color: var(--ink); text-decoration: none }
+.caption { display: flex; align-items: center; min-height: 32px; margin-bottom: 7px; gap: 5px }
+.caption label { margin-right: auto; font-size: 15px; font-weight: 620 }
+#words, #bits { color: var(--muted); font-size: 13px; margin-right: 4px; font-variant-numeric: tabular-nums }
+.field + .field { margin-top: 21px }
+textarea,button { font: inherit; color: inherit; border: 1px solid var(--hair); background: var(--paper); border-radius: 12px; transition: border-color .14s, background-color .14s, box-shadow .14s }
+textarea { display: block; width: 100%; padding: 14px 17px; outline: 0; line-height: 1.65; caret-color: var(--accent) }
+textarea::placeholder { color: #78827f; opacity: 1 }
+textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #13876916 }
+textarea[aria-invalid=true] { border-color: var(--danger) }
+#text { resize: vertical; height: clamp(218px, 36vh, 420px); min-height: 140px }
+#message { resize: none; line-height: 1.5; min-height: 54px; max-height: 150px; overflow-y: auto }
+button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0 24px; min-height: 46px; font-size: 15px; font-weight: 600 }
+button:hover:not(:disabled) { background: var(--light) }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+button:disabled { cursor: default; opacity: .53 }
+.actions { display: flex; gap: 10px; margin-top: 23px }
+.primary { background: var(--accent); color: #fff; border-color: transparent }
+.primary:hover:not(:disabled) { background: var(--hover) }
+.icon { border: 0; background: transparent; width: 32px; min-height: 32px; padding: 0; border-radius: 7px; color: var(--muted) }
+.icon svg { stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
+[hidden] { display: none !important }
+#status { font-size: 14px; color: var(--muted); margin: 14px 0; min-height: 44px; overflow-wrap: anywhere }
+#status[data-kind=bad] { color: var(--danger) }
+#status[data-kind=ok] { color: var(--accent) }
+#status[data-kind=busy]::before { content:""; display: inline-block; vertical-align: -.1em; margin-right: 9px; width: 11px; height: 11px; border: 1.6px solid var(--hair); border-right-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media(prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important } }
+@media(max-width: 550px) {
+  main { width: calc(100% - 36px); margin-top: 27px }
+  .brand { font-size: 21px }
+  .brand img { width: 28px; height: 28px }
+  #text { height: clamp(200px, 34svh, 330px) }
+  .field + .field { margin-top: 15px }
+  textarea { padding: 13px 14px }
+  .actions { margin-top: 18px }
+  .actions button { flex: 1; padding-inline: 8px }
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(24px,4.6vh,54px) }
+a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px }
+header a { font-size: 14px; font-weight: 550; text-decoration: none }
+header a:hover:not(.brand) { text-decoration: underline }
+a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+select { font: inherit; font-size: 13px; font-weight: 550; color: var(--accent); cursor: pointer; border: 0; border-radius: 6px; background: transparent; padding: 5px 1px }
+select:hover { background-color: var(--light) }
+#bits[data-over=true] { color: var(--danger) }
+.about article { max-width: 660px; font-size: 16px; line-height: 1.68 }
+.about h1, .about h2 { color: var(--ink); letter-spacing: -.03em; line-height: 1.24; text-wrap: balance }
+.about h1 { font-size: clamp(27px,4.1vw,34px); outline: none }
+.about h2 { margin: 32px 0 0; font-size: 21px }
+.about p { margin: 12px 0; text-wrap: pretty }
+.about blockquote { margin: 22px 0; padding: 0 0 0 18px; border-left: 3px solid var(--accent); color: var(--ink); font-size: 18px }
+.about blockquote p { margin: 3px 0 }
+.about .foot { margin: 30px 0 48px; font-size: 14px }
+@media(max-width: 550px) {
+  header { margin-bottom: 24px }
+  header a { font-size: 13px }
+  .about h2 { font-size: 20px }
+}
+@media(max-width: 365px) {
+  .brand { font-size: 18px; gap: 6px }
+  .brand img { width: 24px; height: 24px }
+  .caption { flex-wrap: wrap }
+  #bits { font-size: 12px; margin-right: 1px }
+  select { font-size: 12px }
+}

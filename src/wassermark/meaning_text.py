@@ -206,7 +206,10 @@ class _Profile:
         left = p.tokens[a-1] if a and (not self.protected or p.groups[a-1]==i) else ""
         right = p.tokens[b] if b<len(p.tokens) and (not self.protected or p.groups[b]==i) else ""
         x = self._links(left,p.tokens[a:b],right) ^ self._links(left,replacement,right)
-        return a,b+1,self._symbol(i,x)
+        # Two different sentences have separate boundary symbols. The
+        # compact profile has a shared link there and still needs the gap.
+        end = b if self.protected and not right else b+1
+        return a,end,self._symbol(i,x)
 
 
 def valid_message(message):

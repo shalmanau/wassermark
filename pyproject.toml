@@ -17,12 +17,16 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+studio = ["fastapi>=0.116,<1", "uvicorn>=0.34,<1", "torch>=2.6", "transformers==4.57.6", "safetensors>=0.5",
+          "ctranslate2==4.9.5", "sentencepiece>=0.2", "pymorphy3==2.0.6", "pymorphy3-dicts-ru==2.4.417150.4580142",
+          "ufal.udpipe==1.4.0.1"]
 live = ["Pillow>=10.3", "sacremoses==0.1.1", "sentencepiece>=0.2", "fastapi>=0.116,<1", "uvicorn>=0.34,<1", "llama-cpp-python==0.3.38", "torch>=2.6", "transformers==4.57.6", "safetensors>=0.5",
         "pymorphy3==2.0.6", "pymorphy3-dicts-ru==2.4.417150.4580142"]
 research = ["pandas>=2.2,<4", "pyarrow>=16", "torch>=2.6", "transformers==4.57.6", "safetensors>=0.5",
             "sentencepiece>=0.2", "sacremoses==0.1.1", "einops==0.8.1"]
 
 [project.scripts]
+wassermark-studio = "wassermark.meaning_app:main"
 wassermark = "wassermark.cli:main"
 wassermark-text = "wassermark.text_cli:main"
 
@@ -31,7 +35,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 wassermark = ["qwen25.json", "zarya.json", "entities.json", "event_extra.json", "cities.json",
-              "geo_coordinates.json", "grammar_example.json"]
+              "geo_coordinates.json", "grammar_example.json", "studio/index.html", "studio/about.html", "studio/main.js", "studio/main.css", "studio/mark.svg"]
 "wassermark.examples16" = ["names.csv", "countries.csv"]
 
 [tool.pytest.ini_options]

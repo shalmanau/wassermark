@@ -427,7 +427,7 @@ def app_for(service, docs, *, warm=False):
     return app
 
 
-def main():
+def legacy_main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--docs', type=Path, default=Path('docs'))
@@ -443,6 +443,12 @@ def main():
             parser.error('Models and demo keys must be outside the public directory')
     app = app_for(Demo(args.models, args.encoder, args.private), args.docs, warm=True)
     uvicorn.run(app, host=args.host, port=args.port, access_log=False, log_level='warning')
+
+
+def main():
+    """Only serve the two-field tool. Historical experiments remain importable."""
+    from .meaning_app import main as serve
+    serve()
 
 
 if __name__ == '__main__':

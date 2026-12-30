@@ -1,0 +1,90 @@
+"""Public surface contracts. No download or large model needed."""
+import pytest
+pytest.importorskip("fastapi")
+pytest.importorskip("httpx")
+from fastapi.testclient import TestClient
+from wassermark.meaning_app import app_for, preflight
+from wassermark.meaning_text import Edit, encode
+import re
+
+HEADERS={"X-Wassermark":"1"}
+EXAMPLE = " ".join(f"Участник номер {i} показал работу всем коллегам." for i in range(28))
+
+class Writer:
+    def hide(self,text,message):
+        # Only the test writer has fixed alternatives. Real app loads its own editor.
+        edits=[Edit(*found.span(),b) for a,b in (("Участник","Автор"),("показал","представил"))
+               for found in re.finditer(a,text)]
+        return encode(text,message,edits)
+
+
+def test_one_tool_and_no_archived_surface():
+    c=TestClient(app_for(Writer()))
+    home=c.get("/")
+    assert home.status_code==200
+    assert home.text.count("<textarea ")==2 and "<input" not in home.text
+    for name in ('main.js','main.css','mark.svg'):
+        asset=c.get('/'+name)
+        assert asset.status_code==200 and asset.headers['Cache-Control']=='no-store'
+    assert all(w not in c.get('/main.js').text for w in ('localStorage','sessionStorage','indexedDB'))
+    for old in ('/lab/summary.html','/chat','/lab/','/detector','/index.html','/results','/docs'):
+        assert c.get(old).text==home.text
+    assert c.get('/api/live').status_code==404
+    assert c.post('/api/chat',headers=HEADERS,json={}).status_code==404
+
+
+def test_reveal_accepts_only_visible_text_across_instances():
+    c=TestClient(app_for(Writer()))
+    payload=dict(text=EXAMPLE,message="Ж")
+    out=c.post('/api/hide',json=payload,headers=HEADERS)
+    assert out.status_code==200 and out.json()['ok']
+    text=out.json()['text']
+    assert text!=EXAMPLE and "message" not in out.json()
+    class NoneAllowed:
+        def hide(self,*args):raise AssertionError
+    other=TestClient(app_for(NoneAllowed()))
+    assert other.post('/api/reveal',json=payload,headers=HEADERS).status_code==400
+    assert other.post('/api/reveal',json={'text':text,'original':EXAMPLE},headers=HEADERS).status_code==400
+    changed=text.replace('номер','под номером',1)
+    for value in (text,changed):
+        read=other.post('/api/reveal',json={'text':value},headers=HEADERS)
+        assert read.json()['message']=='Ж'
+        assert read.headers['Cache-Control']=='no-store'
+    assert not other.post('/api/reveal',json={'text':EXAMPLE},headers=HEADERS).json()['ok']
+
+
+def test_reject_bad_inputs_and_unverified_result():
+    c=TestClient(app_for(Writer()))
+    payload=dict(text=EXAMPLE,message="Б")
+    assert c.post('/api/hide',json=payload).status_code==403
+    assert c.post('/api/hide',json=payload,headers={**HEADERS,'Sec-Fetch-Site':'cross-site'}).status_code==403
+    assert c.post('/api/reveal',json={'text':'x'*260000},headers=HEADERS).status_code==413
+    for obj in ({'text':99},['a'],{},dict(text='s',message=None),{'text':'s'}):
+        assert c.post('/api/hide',headers=HEADERS,json=obj).status_code==400
+    for text,key in [("два слова","h"),(EXAMPLE,""),(EXAMPLE,"я"*49),("x"*30001,"x")]:
+        assert not preflight(text,key)[0]
+        assert not c.post('/api/hide',headers=HEADERS,json=dict(text=text,message=key)).json()['ok']
+    class WrongMessage:
+        def hide(self,text,message):
+            return Writer().hide(text,"x")
+    other=TestClient(app_for(WrongMessage()))
+    result=other.post('/api/hide',headers=HEADERS,json=payload).json()
+    assert not result['ok'] and 'text' not in result
+
+
+def test_description_and_draft_size_limit():
+    c=TestClient(app_for(Writer()))
+    home=c.get('/').text
+    assert 'href="/about"' in home and 'id="limit"' in home
+    article=c.get('/about',follow_redirects=False)
+    assert article.status_code==200 and 'Над чем мы работаем' in article.text
+    assert '<textarea' not in article.text and 'href="/"' in article.text
+    def write(limit):
+        return c.post('/api/hide',json=dict(text=EXAMPLE,message="Ж",max_bits=limit),headers=HEADERS)
+    for value in (True, 16.0, '8', -1, 0, 12, 769, None, {}):
+        assert write(value).status_code==400
+    assert not write(8).json()['ok']
+    packet=write(16).json()
+    assert packet['ok']
+    # Neither the declared maximum nor the message length is needed on input.
+    assert c.post('/api/reveal',json=dict(text=packet['text']),headers=HEADERS).json()['message']=="Ж"
