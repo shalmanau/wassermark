@@ -1,0 +1,145 @@
+--- meaning_constructions_v3.py
++++ meaning_constructions_v2.py
+@@ -165,15 +165,4 @@
+-    # Nested quotes and parentheticals must remain locked until their outer
+-    # delimiter closes. Reject ill-formed boundaries rather than guessing.
+-    closes = {"«": "»", "(": ")", "[": "]", "{": "}", "“": "”", "„": "“", "‘": "’", '"': '"'}
+-    stack = []
+-    locked = set()
+-    for i, w in enumerate(words):
+-        if stack or _QUOTES.fullmatch(w):
+-            locked.add(i)
+-        if stack and w == stack[-1]:
+-            stack.pop()
+-        elif w in closes:
+-            stack.append(closes[w])
+-        elif _QUOTES.fullmatch(w):
+-            return None
+-    return None if stack else locked
++    quotes = [i for i, w in enumerate(words) if _QUOTES.fullmatch(w)]
++    if len(quotes) % 2:
++        return None
++    return {j for a, b in zip(quotes[::2], quotes[1::2], strict=True) for j in range(a, b+1)}
+@@ -187,2 +176 @@
+-        separated = i and words[i] == "но" and i+1 < len(tree) and words[i+1] == ","
+-        if not left or i+1 >= len(tree) or (tree[i+1].pos == "PUNCT" and not separated):
++        if not left or i+1 >= len(tree) or tree[i+1].pos == "PUNCT":
+@@ -191 +179 @@
+-            if t.pos not in ("CCONJ", "ADV") or (i and t.rel not in ("cc", "parataxis")):
++            if t.pos not in ("CCONJ", "ADV") or (i and t.rel != "cc"):
+@@ -199,2 +186,0 @@
+-            continue
+-        if i and "не" in words[:i]:
+@@ -290,3 +276 @@
+-                    and 0 <= purpose.head < i and tree[purpose.head].pos == "VERB"
+-                    and (i == purpose.head+1 or tree[i-1].head == purpose.head
+-                         and _feat(tree[i-1], "Case") in ("Ins", "Loc"))):
++                    and purpose.head >= 0 and tree[purpose.head].pos == "VERB"):
+@@ -295 +279 @@
+-        if words[i:i+2] == ("в", "ходе"):
++        if words[i:i+2] in (("в", "ходе"), ("во", "время")):
+@@ -299 +283,2 @@
+-                yield _Rule(i, i+2, "во время", "event", 1.25)
++                value = "в ходе" if words[i] == "во" else "во время"
++                yield _Rule(i, i+2, value, "event", 1.25)
+@@ -435 +420 @@
+-    if any(n.word.casefold() in ("между", "не", "ни", "или", "либо", "последовательно", "соответственно",
++    if any(n.word.casefold() in ("между", "ни", "или", "либо", "последовательно", "соответственно",
+@@ -548,7 +533,4 @@
+-    # Subset of the S96 inventory, frames attested in original sentences.
+-    # Exclude думать and other predicates that contrast topic and belief.
+-    governors = {
+-        "говорить", "говориться", "рассказать", "рассказывать", "знать", "забывать",
+-        "забыть", "напомнить", "объявить", "писать", "помнить", "сказать", "слышать",
+-        "сообщить", "сообщать", "узнать", "упоминать", "заявить", "заявлять",
+-    }
++    # S96 NMT inventory, both frames observed at least 20 times in originals.
++    # Exclude cognitive predicates such as думать, for which topic and belief
++    # are not interchangeable, and verbs requiring an explicit preposition.
++    governors = {"говорить", "говориться", "рассказать", "рассказывать", "знать", "забывать"}
+@@ -566,2 +548,2 @@
+-        if (tree[j].rel != "mark" or v <= j or tree[v].pos not in ("VERB", "ADJ")
+-                or not any("VerbForm=Fin" in n.feats for n in (tree[v], *(tree[k] for k in _children(tree, v, "aux"))))):
++        if (tree[j].rel != "mark" or v <= j or tree[v].pos != "VERB"
++                or "VerbForm=Fin" not in tree[v].feats):
+@@ -605,73 +586,0 @@
+-def _legal_basis(tree: _Tree):
+-    """Dat after согласно, instrumental after в соответствии с."""
+-    norms = {
+-        "договор", "закон", "законодательство", "инструкция", "конституция", "норма", "план",
+-        "положение", "поручение", "постановление", "правило", "приказ", "пункт", "регламент",
+-        "распоряжение", "решение", "требование", "указ", "условие",
+-    }
+-    for i, t in enumerate(tree):
+-        short = t.word.casefold() == "согласно"
+-        long = _text(tree, i, i+3).casefold() == "в соответствии с"
+-        if not (short or long):
+-            continue
+-        first = i+(1 if short else 3)
+-        noun = first
+-        while noun < len(tree) and noun-first <= 2 and tree[noun].pos == "ADJ":
+-            noun += 1
+-        if (noun >= len(tree) or tree[noun].pos != "NOUN" or tree[noun].lemma not in norms
+-                or _children(tree, noun, "conj")):
+-            continue
+-        if any(tree[j].head != noun for j in range(first, noun)):
+-            continue
+-        if any(_feat(tree[j], "Case") != ("Dat" if short else "Ins") for j in range(first, noun+1)):
+-            continue
+-        forms = [_change_case(tree[j], "ablt" if short else "datv") for j in range(first, noun+1)]
+-        if all(forms):
+-            phrase = ("в соответствии с " if short else "согласно ") + " ".join(forms)
+-            yield _Rule(i, noun+1, phrase, "legal-basis", 0.9,
+-                        lambda ts, a, b, goal=("Ins" if short else "Dat"):
+-                            ts[b-1].pos == "NOUN" and _feat(ts[b-1], "Case") == goal)
+-
+-
+-def _approximate(tree: _Tree):
+-    """Switch an approximate count from a preposition to an adverb."""
+-    for i, t in enumerate(tree):
+-        if (i+2 >= len(tree) or t.word.casefold() != "около" or t.rel != "case"
+-                or not re.fullmatch(r"[1-9][0-9]{0,8}", tree[i+1].word)
+-                or tree[i+2].pos != "NOUN" or _feat(tree[i+2], "Case") != "Gen"
+-                or (i and tree[i-1].pos in ("ADP", "PART"))):
+-            continue
+-        n = int(tree[i+1].word)
+-        # Work only in a simple nominal count without overt case agreement
+-        # on other modifiers. Exclude 1 endings that can trigger verbal agreement.
+-        if (n % 10 == 1 and n % 100 != 11 or t.head not in (i+1, i+2)
+-                or any(c.head == i+2 and _role(c) in ("amod", "det", "conj") for c in tree)):
+-            continue
+-        few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
+-        old = tree[i+2]
+-        form = _inflect(old.word, {"NOUN", "gent", "plur"},
+-                        {"NOUN", "gent", "sing" if few else "plur"})
+-        if form:
+-            phrase = f"примерно {tree[i+1].word} {form}"
+-            yield _Rule(i, i+3, phrase, "approximate", 1.0,
+-                        lambda ts, a, b: ts[b-1].pos == "NOUN" and "Case=Gen" in ts[b-1].feats)
+-
+-
+-def _purpose_clause(tree: _Tree):
+-    """Alternate explicit and bare goal marking in adverbial clauses."""
+-    for i, n in enumerate(tree):
+-        if i < 1 or n.word.casefold() != "чтобы" or n.rel != "mark" or n.head <= i:
+-            continue
+-        verb = tree[n.head]
+-        if verb.pos != "VERB" or "VerbForm=Inf" not in verb.feats:
+-            continue
+-        if i >= 3 and _text(tree, i-3, i) == "для того ,":
+-            if verb.rel == "acl" and verb.head == i-2:
+-                yield _Rule(i-3, i+1, ", чтобы", "goal-short", 0.85)
+-        elif tree[i-1].word == "," and verb.rel == "advcl" and verb.head >= 0:
+-            if tree[verb.head].pos == "VERB" and not any(
+-                p.pos == "PART" and p.head in (verb.head, n.head) for p in tree
+-            ):
+-                yield _Rule(i-1, i+1, "для того, чтобы", "goal-full", 1.25)
+-
+-
+@@ -685 +594 @@
+-                         "example", "time-approx", "additive-intro", "event", "deictic", "legal-basis"):
++                         "example", "time-approx", "additive-intro", "event", "deictic"):
+@@ -717,3 +625,0 @@
+-    yield from _legal_basis(tree)
+-    yield from _approximate(tree)
+-    yield from _purpose_clause(tree)

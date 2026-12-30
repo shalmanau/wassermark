@@ -1,0 +1,42 @@
+--- meaning_constructions_v7.py
++++ meaning_constructions_v6.py
+@@ -142,15 +141,0 @@
+-    # Reuse unchanged token sequences verbatim, including any nonbreaking
+-    # spaces between them. Never generate an alternative from spacing alone.
+-    original = spans[rule.a:rule.b]
+-    proposed = tuple(_TOKEN.finditer(value))
+-    prefix = 0
+-    limit = min(len(original), len(proposed))
+-    while prefix < limit and original[prefix].group() == proposed[prefix].group():
+-        prefix += 1
+-    suffix = 0
+-    while suffix < limit-prefix and original[-1-suffix].group() == proposed[-1-suffix].group():
+-        suffix += 1
+-    if suffix > 1:
+-        value = value[:proposed[-suffix].start()] + sentence[original[-suffix].start():original[-1].end()]
+-    if prefix > 1:
+-        value = sentence[original[0].start():original[prefix-1].end()] + value[proposed[prefix-1].end():]
+@@ -654 +639,2 @@
+-        if short and tree[v].head == i and tree[v].rel == "ccomp":
++        if (short and tree[v].head == i and tree[v].rel == "ccomp"
++                and t.lemma[:5] != tree[v].lemma[:5]):
+@@ -940,15 +926 @@
+-    if locked is None:
+-        return ()
+-    calendar_only = len(words) > 90
+-    for j, w in enumerate(words[:-1]):
+-        if j in locked or w not in (".", "?", "!"):
+-            continue
+-        if w != "." or not j:
+-            return ()
+-        prev, following = words[j-1], words[j+1]
+-        initial = len(prev) == 1 and prev.isupper() and following[0].isupper()
+-        abbreviation = prev in ("г", "гг", "им", "ул", "проф", "гр", "руб", "тыс")
+-        if not initial and not (abbreviation and not following[0].isupper()):
+-            return ()
+-        calendar_only = True
+-    if calendar_only and not any(re.fullmatch(r"[12][0-9]{3}(?:-м|-му|-го)?", w) for w in words):
++    if locked is None or any(w in (".", "?", "!") and j not in locked for j, w in enumerate(words[:-1])):
+@@ -967 +939 @@
+-    rules = _years(tree) if calendar_only else _rules(tree)
++    rules = _rules(tree) if len(tree) <= 90 else _years(tree)

@@ -1,0 +1,121 @@
+--- meaning_constructions_v5.py
++++ meaning_constructions_v4.py
+@@ -75,5 +75 @@
+-    lemmas = {p.normal_form for p in analyses if p.is_known and {current, pos, *number} <= p.tag.grammemes}
+-    if len(lemmas) != 1:
+-        return None
+-    if any(p.is_known and p.normal_form in lemmas and {target, pos, *number} <= p.tag.grammemes
+-           for p in analyses):
++    if any(p.is_known and {target, pos, *number} <= p.tag.grammemes for p in analyses):
+@@ -143,6 +138,0 @@
+-def _anchors(tree: _Tree, start: int, stop: int) -> set[int]:
+-    """External governors of changed words, aligned to the omitted interval."""
+-    return {t.head if t.head < start else t.head-(stop-start)
+-            for t in tree[start:stop] if t.pos != "PUNCT" and not start <= t.head < stop}
+-
+-
+@@ -247,5 +237 @@
+-        # A standalone ordinal may refer to a numbered object. Only restore
+-        # the missing noun after an explicit calendar marker.
+-        if (m[2] == suffix and tree[i-1].pos == "NOUN"
+-                and tree[i-1].lemma not in ("начало", "конец", "середина")
+-                and (i+1 == len(tree) or tree[i+1].pos not in ("NOUN", "PROPN", "NUM", "ADJ"))):
++        if m[2] == suffix and (i+1 == len(tree) or tree[i+1].pos not in ("NOUN", "PROPN", "NUM", "ADJ")):
+@@ -286,19 +271,0 @@
+-
+-
+-def _lower_limit(tree: _Tree):
+-    """Both lower bounds are inclusive. Require stable numeral agreement."""
+-    for i, t in enumerate(tree):
+-        source = _text(tree, i, i+2).casefold()
+-        if (source not in ("не менее", "как минимум") or i+3 >= len(tree)
+-                or i and tree[i-1].pos in ("PART", "ADP")
+-                or not re.fullmatch(r"[1-9][0-9]{0,8}", tree[i+2].word)):
+-            continue
+-        n = int(tree[i+2].word)
+-        noun = tree[i+3]
+-        if (n % 10 in (1, 2, 3, 4) and n % 100 not in (11, 12, 13, 14)
+-                or noun.pos != "NOUN" or _feat(noun, "Number") != "Plur"
+-                or _feat(noun, "Case") != "Gen" or _role(noun) not in ("nsubj", "obj")
+-                or any(x.head == noun.head and x.pos == "PART" for x in tree[:i])):
+-            continue
+-        target = "как минимум" if source == "не менее" else "не менее"
+-        yield _Rule(i, i+2, target, "lower-limit", 1.0)
+@@ -335,12 +302,4 @@
+-        if words[i:i+2] == ("в", "результате") or words[i] == "вследствие":
+-            noun = i+2 if words[i] == "в" else i+1
+-            if (t.head not in (i+1, noun) or tree[noun].pos != "NOUN"
+-                    or "Case=Gen" not in tree[noun].feats or tree[t.head].rel != "obl"):
+-                continue
+-            predicate = tree[t.head].head
+-            # Exclude instrumental readings under participles. In these
+-            # contexts a result may describe the method of obtaining data.
+-            if predicate >= 0 and ("VerbForm=Fin" in tree[predicate].feats
+-                                   or _children(tree, predicate, "aux")):
+-                value = "вследствие" if words[i] == "в" else "в результате"
+-                yield _Rule(i, noun, value, "cause", 0.95)
++        if words[i:i+2] == ("в", "результате") and tree[i+2].pos == "NOUN" and "Case=Gen" in tree[i+2].feats:
++            yield _Rule(i, i+2, "вследствие", "cause", 0.95)
++        elif words[i] == "вследствие" and tree[i+1].pos == "NOUN" and "Case=Gen" in tree[i+1].feats:
++            yield _Rule(i, i+1, "в результате", "cause", 0.95)
+@@ -353,10 +312,5 @@
+-            if (not i+2 <= t.head <= i+4 or tree[t.head].rel != "obl"
+-                    or tree[t.head].lemma not in ("час", "день", "месяц", "год", "неделя", "десятилетие", "век")):
+-                continue
+-            parent = tree[t.head].head
+-            if (parent < 0 or "VerbForm=Fin" not in tree[parent].feats
+-                    or "Aspect=Imp" not in tree[parent].feats
+-                    or any(k.head == parent and (k.rel in ("xcomp", "ccomp") or k.pos == "PART") for k in tree)):
+-                continue
+-            value = "на протяжении" if words[i] == "в" else "в течение"
+-            yield _Rule(i, i+2, value, "duration", 1.25)
++            tail = tree[i+2:i+5]
++            if (any(n.lemma in ("час", "день", "месяц", "год", "неделя", "десятилетие", "век") for n in tail)
++                    and any(n.head >= 0 and "Aspect=Imp" in tree[n.head].feats for n in tail)):
++                value = "на протяжении" if words[i] == "в" else "в течение"
++                yield _Rule(i, i+2, value, "duration", 1.25)
+@@ -389,2 +343 @@
+-                or any("VerbForm=Conv" in n.feats for n in tree)
+-                or any(n.head == v and (n.rel in ("conj", "iobj", "ccomp", "xcomp", "advcl")
++                or any(n.head == v and (n.rel in ("conj", "iobj", "ccomp", "xcomp")
+@@ -449,5 +401,0 @@
+-        if "Tense=Pres" in t.feats:
+-            parent = tree[t.head].head
+-            if (parent < 0 or "Tense=Pres" not in tree[parent].feats
+-                    or "VerbForm=Fin" not in tree[parent].feats):
+-                continue
+@@ -475,0 +424,3 @@
++            parent = tree[t.head].head
++            if parent < 0 or "Tense=Past" in tree[parent].feats:
++                continue
+@@ -509 +460 @@
+-                    or any(n.head in (right.head, t.head) and _role(n) in ("det", "case", "nummod", "flat", "acl")
++                    or any(n.head in (right.head, t.head) and n.rel in ("det", "case", "nummod", "flat")
+@@ -529 +480 @@
+-        if (antecedent.pos != "NOUN" or "Case=Loc" not in antecedent.feats
++        if (antecedent.pos not in ("NOUN", "PROPN") or "Case=Loc" not in antecedent.feats
+@@ -623,2 +574 @@
+-        if (short and tree[v].head == i and tree[v].rel == "ccomp"
+-                and t.lemma[:5] != tree[v].lemma[:5]):
++        if short and tree[v].head == i and tree[v].rel == "ccomp" and t.lemma != tree[v].lemma:
+@@ -709,2 +659 @@
+-        if (_feat(old, "Number") != "Plur" or old.lemma in ("час", "минута", "секунда")
+-                or _role(old) not in ("nsubj", "obj")):
++        if _feat(old, "Number") != "Plur" or old.lemma in ("час", "минута", "секунда"):
+@@ -815 +764 @@
+-        if not 2 <= b-a <= 5 or any(
++        if not 2 <= b-a <= 7 or any(
+@@ -828,2 +777 @@
+-              and _role(n) in ("nsubj", "obj") and n.head > b and b+1 < len(tree)
+-              and tree[b].word == "," and tree[b+1].pos not in ("CCONJ", "SCONJ", "PUNCT")):
++              and (b == len(tree) or tree[b].word in (",", ".", "!"))):
+@@ -832 +780,2 @@
+-                yield _Rule(a-2, b+1, f"{phrase} {noun}", "part-before", 1.6,
++                stop = b + int(b < len(tree) and tree[b].word == ",")
++                yield _Rule(a-2, stop, f"{phrase} {noun}", "part-before", 1.6,
+@@ -840 +788,0 @@
+-    yield from _lower_limit(tree)
+@@ -901,2 +849 @@
+-        same_heads = _anchors(tree, rule.a, rule.b) == _anchors(parsed, rule.a, end)
+-        stable = same_heads and _outside(tree, parsed, rule.a, rule.b, end)
++        stable = _outside(tree, parsed, rule.a, rule.b, end)

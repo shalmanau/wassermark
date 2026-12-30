@@ -1,0 +1,117 @@
+--- meaning_constructions_v6.py
++++ meaning_constructions_v5.py
+@@ -23,8 +22,0 @@
+-_SPACES = " \u00a0\u202f"
+-_SPACING = str.maketrans({ch: " " for ch in _SPACES})
+-
+-
+-def _hazard(text: str) -> bool:
+-    # Normalize for validation alone. Original offsets, protected spans and
+-    # untouched source characters, including nonbreaking spaces, stay intact.
+-    return bool(_HAZARD.search(text.translate(_SPACING)))
+@@ -145,2 +137,2 @@
+-        left = left.rstrip(_SPACES)
+-    elif left[-1] not in _SPACES + "(«":
++        left = left.rstrip(" ")
++    elif not left.endswith(" ") and left[-1] not in "(«":
+@@ -188 +179,0 @@
+-    closes.update({"'": "'", "‹": "›"})
+@@ -192 +183 @@
+-        if stack or w in closes or _QUOTES.fullmatch(w):
++        if stack or _QUOTES.fullmatch(w):
+@@ -198 +189 @@
+-        elif _QUOTES.fullmatch(w) or w == "›":
++        elif _QUOTES.fullmatch(w):
+@@ -221 +212 @@
+-        if i and ("не" in words[:i] or tree[0].pos == "ADV" and tree[0].rel in ("advmod", "parataxis")):
++        if i and "не" in words[:i]:
+@@ -313,4 +304 @@
+-        yield _Rule(i, i+4, target + " " + _text(tree, i+2, i+4), "lower-limit", 1.0,
+-                    lambda ts, a, b, role=_role(noun):
+-                        _role(ts[b-1]) == role and ts[b-1].pos == "NOUN"
+-                        and _feat(ts[b-1], "Case") == "Gen")
++        yield _Rule(i, i+2, target, "lower-limit", 1.0)
+@@ -613 +601 @@
+-    """Finite declaratives governed by attested verbs of speech."""
++    """Finite declaratives governed by attested verbs of speech and knowledge."""
+@@ -617,2 +605,3 @@
+-        "говорить", "говориться", "рассказать", "рассказывать", "напомнить", "объявить",
+-        "писать", "сказать", "сообщить", "сообщать", "упоминать", "заявить", "заявлять",
++        "говорить", "говориться", "рассказать", "рассказывать", "знать", "забывать",
++        "забыть", "напомнить", "объявить", "писать", "помнить", "сказать", "слышать",
++        "сообщить", "сообщать", "узнать", "упоминать", "заявить", "заявлять",
+@@ -633,5 +621,0 @@
+-            continue
+-        # A parser may label an interrogative or relative что as a conjunction
+-        # even when it fills an argument slot. Demand an explicit subject.
+-        if (not _children(tree, v, "nsubj") or tree[v].lemma in governors
+-                or any(x.lemma == "что" for x in tree[max(0, i-4):i])):
+@@ -652,2 +636 @@
+-        if (words[i:i+4] == ("в", "том", "числе", "и") and i+4 < len(tree)
+-                and "и" not in words[i+4:i+8]):
++        if words[i:i+4] == ("в", "том", "числе", "и") and i+4 < len(tree):
+@@ -655,2 +638 @@
+-        if (words[i:i+3] == ("а", "также", "и") and i+3 < len(tree)
+-                and "и" not in words[i+3:i+7]):
++        if words[i:i+3] == ("а", "также", "и") and i+3 < len(tree):
+@@ -693 +675 @@
+-        while noun < len(tree) and noun-first <= 2 and tree[noun].pos in ("ADJ", "DET"):
++        while noun < len(tree) and noun-first <= 2 and tree[noun].pos == "ADJ":
+@@ -852,37 +833,0 @@
+-
+-
+-def _nominal_predicate(tree: _Tree):
+-    """Elide a present copula only in a two-NP definition.
+-
+-    The reverse direction can incorrectly turn a historical job title into a
+-    current one. Never infer present tenure from a dash alone.
+-    """
+-    if len(tree) > 18 or tree[-1].word != ".":
+-        return
+-    heads = [i for i, t in enumerate(tree) if t.rel == "root" and t.lemma == "являться"
+-             and t.word in ("является", "являются") and "Tense=Pres" in t.feats]
+-    if len(heads) != 1:
+-        return
+-    v = heads[0]
+-    subjects = _children(tree, v, "nsubj")
+-    predicates = _children(tree, v, "obl")
+-    if len(subjects) != 1 or len(predicates) != 1:
+-        return
+-    a, b = subjects[0], predicates[0]
+-    if (not a < v < b or _feat(tree[a], "Case") != "Nom" or _feat(tree[b], "Case") != "Ins"
+-            or tree[a].pos not in ("NOUN", "PROPN", "PRON") or tree[b].pos != "NOUN"
+-            or _subtree(tree, a) != tuple(range(v)) or any(
+-                n.pos not in ("NOUN", "PROPN", "ADJ", "DET", "PRON") for n in tree[:v])):
+-        return
+-    result = _np(tree, b, "nomn")
+-    if not result or result[0] != tuple(range(v+1, len(tree)-1)):
+-        return
+-
+-    def valid(ts, start, end):
+-        if (ts[a].word != tree[a].word or ts[b].pos != "NOUN"
+-                or any(_feat(ts[k], "Case") != "Nom" for k in (a, b))):
+-            return False
+-        return (ts[a].head == -1 and ts[b].head == a and _role(ts[b]) in ("nsubj", "appos")
+-                or ts[b].head == -1 and ts[a].head == b and _role(ts[a]) == "nsubj")
+-
+-    yield _Rule(0, len(tree)-1, _text(tree, 0, v) + " — " + result[1], "nominal", 1.1, valid)
+@@ -910 +854,0 @@
+-    yield from _nominal_predicate(tree)
+@@ -919 +863 @@
+-            or sentence.strip() != sentence or _hazard(sentence)):
++            or sentence.strip() != sentence or _HAZARD.search(sentence)):
+@@ -923 +867 @@
+-    if not 3 <= len(words) <= 140 or words[-1] == "?":
++    if not 3 <= len(words) <= 90 or words[-1] == "?":
+@@ -937,4 +881 @@
+-    # Very long clauses are expensive to reparse. Keep the calendar rule
+-    # available while excluding wider changes of syntactic structure.
+-    rules = _rules(tree) if len(tree) <= 90 else _years(tree)
+-    for rule in sorted(rules, key=lambda r: (r.cost, r.a, r.b, r.output)):
++    for rule in sorted(_rules(tree), key=lambda r: (r.cost, r.a, r.b, r.output)):
+@@ -945 +886 @@
+-                or _hazard(edited) or len(edited) > 1200):
++                or _HAZARD.search(edited) or len(edited) > 1200):
+@@ -955 +896 @@
+-        if len(new) != len(tree)+end-rule.b or len(new) > 140:
++        if len(new) != len(tree)+end-rule.b or len(new) > 90:

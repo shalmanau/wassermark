@@ -1,0 +1,159 @@
+--- meaning_constructions_v2.py
++++ meaning_constructions_v1.py
+@@ -72,9 +72 @@
+-    analyses = _morphology().parse(t.word)
+-    # Reuse an invariant surface form. An unnecessary round trip can turn a
+-    # marked superlative into another variant of the same adjective.
+-    if any(p.is_known and {target, pos, *number} <= p.tag.grammemes for p in analyses):
+-        if pos == "NOUN" or target != "accs" or not number & {"masc", "plur"}:
+-            return t.word
+-    if "Degree=Sup" in t.feats or t.word.casefold().startswith("наи"):
+-        return None
+-    for parsed in analyses:
++    for parsed in _morphology().parse(t.word):
+@@ -208 +200 @@
+-        if i >= 2 and words[i-2] in ("с", "от", "по") and words[i-1].isdecimal():
++        if i >= 2 and words[i-2] in ("с", "от", "по"):
+@@ -214,4 +206,3 @@
+-        elif (tree[i-1].lemma in ("январь", "февраль", "март", "апрель", "май", "июнь",
+-                                     "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь",
+-                                     "осень", "зима", "весна", "лето")
+-              or (i >= 2 and words[i-2] in ("в", "к") and tree[i-1].lemma in ("начало", "конец", "середина"))):
++        elif (i >= 2 and words[i-2].isdigit() and 1 <= int(words[i-2]) <= 31
++              and tree[i-1].lemma in ("январь", "февраль", "март", "апрель", "май", "июнь",
++                                       "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь")):
+@@ -224,2 +215 @@
+-            if i+2 < len(tree) and (words[i+2] in ("по", "до", "рождения")
+-                                   or tree[i+2].pos == "NOUN" and _feat(tree[i+2], "Case") in ("Loc", "Dat", "Gen")):
++            if i+2 < len(tree) and words[i+2] in ("по", "до", "рождения"):
+@@ -236 +226 @@
+-            or tree[i-1].pos in ("ADP", "PART") or tree[i-1].rel == "fixed"
++            or tree[i-1].pos in ("ADP", "PART")
+@@ -272,17 +261,0 @@
+-        if words[i] == "для" and t.rel == "case" and i < t.head < i+4:
+-            purpose = tree[t.head]
+-            if (purpose.pos == "NOUN" and _feat(purpose, "Case") == "Gen"
+-                    and purpose.lemma.endswith(("ние", "тие", "ация")) and purpose.rel == "obl"
+-                    and purpose.head >= 0 and tree[purpose.head].pos == "VERB"):
+-                yield _Rule(i, i+1, "с целью", "purpose", 1.15)
+-                yield _Rule(i, i+1, "в целях", "purpose", 1.3)
+-        if words[i:i+2] in (("в", "ходе"), ("во", "время")):
+-            head = tree[t.head]
+-            if (t.head > i+1 and head.lemma.endswith(("ние", "тие", "ция", "ство"))
+-                    and "Case=Gen" in head.feats and head.rel == "obl"):
+-                value = "в ходе" if words[i] == "во" else "во время"
+-                yield _Rule(i, i+2, value, "event", 1.25)
+-        if words[i:i+2] == ("в", "результате") and tree[i+2].pos == "NOUN" and "Case=Gen" in tree[i+2].feats:
+-            yield _Rule(i, i+2, "вследствие", "cause", 0.95)
+-        elif words[i] == "вследствие" and tree[i+1].pos == "NOUN" and "Case=Gen" in tree[i+1].feats:
+-            yield _Rule(i, i+1, "в результате", "cause", 0.95)
+@@ -341,2 +314 @@
+-            if (not subj or not obj or subj[0][-1]+1 != v or obj[0][0] != v+1
+-                    or any(tree[k].lemma in ("свой", "себя") for k in obj[0])):
++            if not subj or not obj or subj[0][-1]+1 != v or obj[0][0] != v+1:
+@@ -393,2 +365 @@
+-            elif ("Tense=Pres" in t.feats and "VerbForm=Fin" in t.feats
+-                  and not t.word.casefold().endswith(("ся", "сь"))):
++            elif "Tense=Pres" in t.feats and "VerbForm=Fin" in t.feats:
+@@ -446,2 +417 @@
+-        if (t.word.casefold() == "и" and tree[i-1].pos != "PUNCT"
+-                and left.pos != "VERB"):
++        if t.word.casefold() == "и" and tree[i-1].pos != "PUNCT":
+@@ -531,82 +500,0 @@
+-def _complements(tree: _Tree):
+-    """Finite declaratives governed by attested verbs of speech and knowledge."""
+-    # S96 NMT inventory, both frames observed at least 20 times in originals.
+-    # Exclude cognitive predicates such as думать, for which topic and belief
+-    # are not interchangeable, and verbs requiring an explicit preposition.
+-    governors = {"говорить", "говориться", "рассказать", "рассказывать", "знать", "забывать"}
+-    for i, t in enumerate(tree):
+-        if t.lemma not in governors or t.pos != "VERB" or "VerbForm=Fin" not in t.feats:
+-            continue
+-        if any(n.head == i and n.pos == "PART" for n in tree):
+-            continue
+-        short = _text(tree, i+1, i+3) == ", что"
+-        long = _text(tree, i+1, i+5) == "о том , что"
+-        if not (short or long):
+-            continue
+-        j = i+2 if short else i+4
+-        v = tree[j].head
+-        if (tree[j].rel != "mark" or v <= j or tree[v].pos != "VERB"
+-                or "VerbForm=Fin" not in tree[v].feats):
+-            continue
+-        if short and tree[v].head == i and tree[v].rel == "ccomp":
+-            yield _Rule(i, j+1, t.word + " о том, что", "complement-full", 1.25,
+-                        lambda ts, a, b: ts[b-1].rel == "mark" and ts[ts[b-1].head].head == a+2)
+-        elif long and tree[v].head == i+2 and tree[v].rel == "acl" and tree[i+2].head == i:
+-            yield _Rule(i, j+1, t.word + ", что", "complement-short", 0.85,
+-                        lambda ts, a, b: ts[b-1].rel == "mark" and ts[ts[b-1].head].rel == "ccomp")
+-
+-
+-def _supplements(tree: _Tree):
+-    """Optional focus marker on an existing additive connector, or a time."""
+-    words = tuple(t.word.casefold() for t in tree)
+-    for i, t in enumerate(tree):
+-        if words[i:i+4] == ("в", "том", "числе", "и") and i+4 < len(tree):
+-            yield _Rule(i, i+4, _text(tree, i, i+3), "additive-short", 0.65)
+-        if words[i:i+3] == ("а", "также", "и") and i+3 < len(tree):
+-            yield _Rule(i, i+3, _text(tree, i, i+2), "additive-short", 0.7)
+-        if words[i:i+3] == ("в", "настоящее", "время") and t.rel == "case":
+-            if tree[i+2].rel == "obl" and i+3 < len(tree) and "Case=Gen" not in tree[i+3].feats:
+-                yield _Rule(i, i+3, "сейчас", "deictic", 0.9)
+-        if words[i] == "около" and i+1 < len(tree) and re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", words[i+1]):
+-            yield _Rule(i, i+1, "примерно в", "time-approx", 0.65)
+-        if (words[i:i+2] == ("примерно", "в") and i+2 < len(tree)
+-                and re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", words[i+2])):
+-            yield _Rule(i, i+2, "около", "time-approx", 0.65)
+-        if i and tree[i-1].word != ",":
+-            continue
+-        if words[i:i+2] == ("например", ","):
+-            yield _Rule(i, i+1, "к примеру", "example", 0.8)
+-        elif words[i:i+3] == ("к", "примеру", ","):
+-            yield _Rule(i, i+2, "например", "example", 0.8)
+-        if words[i:i+3] == ("кроме", "того", ","):
+-            yield _Rule(i, i+2, "помимо этого", "additive-intro", 0.85)
+-        elif words[i:i+3] == ("помимо", "этого", ","):
+-            yield _Rule(i, i+2, "кроме того", "additive-intro", 0.85)
+-
+-
+-def _local_check(tree: _Tree, parsed: _Tree, rule: _Rule, end: int) -> bool:
+-    """Fallback only for unambiguous functional slots, never for a role change."""
+-    if rule.kind in ("year-case", "year-full"):
+-        # In a year ellipsis the parser often treats the ordinal as an adjective
+-        # of the following noun. The rule independently licenses calendar use.
+-        return True
+-    if rule.kind not in ("source", "adversative", "bound", "cause", "duration", "purpose",
+-                         "example", "time-approx", "additive-intro", "event", "deictic"):
+-        return False
+-    for i, n in enumerate(tree):
+-        if rule.a <= i < rule.b:
+-            continue
+-        j = i if i < rule.a else i + end-rule.b
+-        u = parsed[j]
+-        important = ("root", "nsubj", "obj", "iobj", "ccomp", "xcomp")
+-        if rule.kind == "bound" and i in (rule.b, rule.b+1) and {n.rel, u.rel} <= {"nsubj", "obl"}:
+-            continue
+-        if n.pos not in ("VERB", "AUX") and _role(n) not in important and _role(u) not in important:
+-            continue
+-        if n.pos != u.pos or (_role(n) in important or _role(u) in important) and _role(n) != _role(u):
+-            return False
+-        if (n.head < rule.a or n.head >= rule.b) and u.head != (n.head if n.head < rule.a else n.head+end-rule.b):
+-            return False
+-    return True
+-
+-
+@@ -624,2 +511,0 @@
+-    yield from _complements(tree)
+-    yield from _supplements(tree)
+@@ -670,4 +556 @@
+-        if not parsed:
+-            continue
+-        stable = _outside(tree, parsed, rule.a, rule.b, end)
+-        if not stable and not _local_check(tree, parsed, rule, end):
++        if not parsed or not _outside(tree, parsed, rule.a, rule.b, end):
+@@ -677,3 +560,2 @@
+-        kind = ("construction-" if stable else "construction-local-") + rule.kind
+-        output.append(SyntaxEdit(value, kind, round(rule.cost + (0 if stable else 0.45), 3)))
+-    return tuple(sorted(output, key=lambda e: (e.cost, e.text)))
++        output.append(SyntaxEdit(value, "construction-"+rule.kind, rule.cost))
++    return tuple(output)

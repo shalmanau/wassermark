@@ -1,0 +1,134 @@
+--- meaning_constructions_v4.py
++++ meaning_constructions_v3.py
+@@ -154,3 +154 @@
+-        if t.rel != updated.rel and not (a <= t.head < b and {t.rel, updated.rel} in (
+-            {"acl", "ccomp"}, {"acl", "advcl"},
+-        )):
++        if t.rel != updated.rel and not (a <= t.head < b and {t.rel, updated.rel} == {"acl", "ccomp"}):
+@@ -159 +157 @@
+-                and parsed[updated.head].pos != "VERB" and t.rel not in ("ccomp", "advcl")):
++                and parsed[updated.head].pos != "VERB" and t.rel != "ccomp"):
+@@ -358,4 +356,2 @@
+-            if not subj or not obj or any(tree[k].lemma in ("свой", "себя") for k in obj[0]):
+-                continue
+-            left, right = sorted((subj[0], obj[0]))
+-            if left[-1]+1 != v or right[0] != v+1:
++            if (not subj or not obj or subj[0][-1]+1 != v or obj[0][0] != v+1
++                    or any(tree[k].lemma in ("свой", "себя") for k in obj[0])):
+@@ -373 +369 @@
+-            yield _Rule(left[0], right[-1]+1, f"{obj[1]} {aux} {part} {subj[1]}",
++            yield _Rule(subj[0][0], obj[0][-1]+1, f"{obj[1]} {aux} {part} {subj[1]}",
+@@ -466,2 +462 @@
+-                and (left.pos != "VERB" or _children(tree, right.head, "obj")
+-                     and _children(tree, t.head, "obj"))):
++                and left.pos != "VERB"):
+@@ -574 +569 @@
+-        if short and tree[v].head == i and tree[v].rel == "ccomp" and t.lemma != tree[v].lemma:
++        if short and tree[v].head == i and tree[v].rel == "ccomp":
+@@ -590,3 +585,2 @@
+-        if words[i:i+3] == ("в", "настоящее", "время"):
+-            if ((t.rel == "advmod" and tree[i+2].rel == "fixed" or tree[i+2].rel == "obl")
+-                    and i+3 < len(tree) and "Case=Gen" not in tree[i+3].feats):
++        if words[i:i+3] == ("в", "настоящее", "время") and t.rel == "case":
++            if tree[i+2].rel == "obl" and i+3 < len(tree) and "Case=Gen" not in tree[i+3].feats:
+@@ -658,4 +652,2 @@
+-        # Do not reinflect invariant counting forms such as «25 человек».
+-        if _feat(old, "Number") != "Plur" or old.lemma in ("час", "минута", "секунда"):
+-            continue
+-        form = _inflect(old.word, {"NOUN", "gent", "plur"}, {"NOUN", "gent", "sing"}) if few else old.word
++        form = _inflect(old.word, {"NOUN", "gent", "plur"},
++                        {"NOUN", "gent", "sing" if few else "plur"})
+@@ -676,10 +668,8 @@
+-        if i >= 4 and _text(tree, i-3, i) == "для того ,":
+-            if (verb.rel in ("acl", "advcl") and verb.head == i-2 and tree[i-2].head == i-4
+-                    and tree[i-4].pos == "VERB" and tree[i-2].rel == "obl"):
+-                yield _Rule(i-4, i+1, tree[i-4].word + ", чтобы", "goal-short", 0.85,
+-                            lambda ts, a, b: ts[b-1].rel == "mark" and ts[ts[b-1].head].head == a)
+-        elif (i >= 2 and tree[i-1].word == "," and verb.rel == "advcl" and verb.head == i-2
+-              and tree[verb.head].pos == "VERB" and not any(
+-                  p.pos == "PART" and p.head in (verb.head, n.head) for p in tree)):
+-            yield _Rule(i-2, i+1, tree[i-2].word + " для того, чтобы", "goal-full", 1.25,
+-                        lambda ts, a, b: ts[b-1].rel == "mark" and ts[ts[b-1].head].head == a+2)
++        if i >= 3 and _text(tree, i-3, i) == "для того ,":
++            if verb.rel == "acl" and verb.head == i-2:
++                yield _Rule(i-3, i+1, ", чтобы", "goal-short", 0.85)
++        elif tree[i-1].word == "," and verb.rel == "advcl" and verb.head >= 0:
++            if tree[verb.head].pos == "VERB" and not any(
++                p.pos == "PART" and p.head in (verb.head, n.head) for p in tree
++            ):
++                yield _Rule(i-1, i+1, "для того, чтобы", "goal-full", 1.25)
+@@ -712,71 +701,0 @@
+-
+-
+-def _modified_relative(tree: _Tree):
+-    """Preserve an intervening adverb or negation in either direction."""
+-    for v, t in enumerate(tree):
+-        if (t.pos != "VERB" or _role(t) != "acl" or t.head < 0 or t.head >= v or v < 3
+-                or tree[t.head].pos not in ("NOUN", "PROPN") or not (agr := _agreement(tree[t.head]))
+-                or "Tense=Past" not in t.feats or any(n.head == v and n.rel in (
+-                    "conj", "cc", "mark", "aux", "aux:pass") for n in tree)):
+-            continue
+-        adverb = tree[v-1]
+-        if (adverb.rel != "advmod" or adverb.head != v or _subtree(tree, v-1) != (v-1,)
+-                or adverb.pos != "ADV" and adverb.word != "не"):
+-            continue
+-        number, modifiers = agr
+-        if (t.rel == "acl:relcl" and tree[v-3].word == "," and tree[v-2].lemma == "который"
+-                and tree[v-2].head == v and tree[v-2].rel == "nsubj" and "Case=Nom" in tree[v-2].feats):
+-            form = _inflect(t.word, {"VERB", "past", "indc"} | number,
+-                            {"PRTF", "past", "actv"} | number | modifiers)
+-            if form and v+1 < len(tree) and tree[v+1].pos != "PUNCT":
+-                yield _Rule(v-2, v+1, f"{adverb.word} {form}", "modified-participle", 1.1,
+-                            lambda ts, a, b: ts[a].head == b-1 and ts[b-1].rel == "acl")
+-        elif t.rel == "acl" and tree[v-2].word == "," and "Voice=Act" in t.feats:
+-            pronoun = _inflect("который", {"ADJF", "nomn"}, {"ADJF", "nomn"} | number)
+-            form = _inflect(t.word, {"PRTF", "past", "actv"} | number | modifiers,
+-                            {"VERB", "past", "indc"} | number)
+-            if form and pronoun:
+-                yield _Rule(v-1, v+1, f"{pronoun} {adverb.word} {form}", "modified-relative", 1.1,
+-                            lambda ts, a, b: ts[a].rel == "nsubj" and ts[a].head == b-1
+-                            and ts[b-1].rel == "acl:relcl")
+-
+-
+-def _part_position(tree: _Tree):
+-    """A full expanded participle can precede a bare noun or follow it with commas."""
+-    for v, t in enumerate(tree):
+-        if (t.rel != "acl" or t.head < 0 or t.pos != "VERB" or "VerbForm=Part" not in t.feats
+-                or "Variant=Short" in t.feats or tree[t.head].pos != "NOUN"):
+-            continue
+-        n = tree[t.head]
+-        if (_feat(t, "Case") != _feat(n, "Case") or _number(t) != _number(n)
+-                or _role(n) not in ("nsubj", "obj", "obl")
+-                or any(k.head == t.head and j != v and k.rel not in ("case", "punct")
+-                       for j,k in enumerate(tree))):
+-            continue
+-        ids = _subtree(tree, v)
+-        if not ids:
+-            continue
+-        a, b = ids[0], ids[-1]+1
+-        if tree[a].word == ",":
+-            a += 1
+-        if tree[b-1].word == ",":
+-            b -= 1
+-        if not 2 <= b-a <= 7 or any(
+-            x.pos in ("PART", "PUNCT", "CCONJ", "SCONJ") or x.rel in ("conj", "acl", "acl:relcl")
+-            and x is not t for x in tree[a:b]
+-        ):
+-            continue
+-        phrase = _text(tree, a, b)
+-        if a == 0:
+-            phrase = phrase[:1].lower()+phrase[1:]
+-        if b == t.head and n.word.islower():
+-            pause = "," if b+1 < len(tree) and tree[b+1].pos != "PUNCT" else ""
+-            yield _Rule(a, b+1, f"{n.word}, {phrase}{pause}", "part-after", 1.5,
+-                        lambda ts, x, y: any(ts[k].head == x and ts[k].rel == "acl" for k in range(x+1,y)))
+-        elif (a >= 2 and t.head == a-2 and tree[a-1].word == ","
+-              and (b == len(tree) or tree[b].word in (",", ".", "!"))):
+-            noun = n.word[:1].lower()+n.word[1:] if t.head == 0 and not n.named else n.word
+-            if noun.islower():
+-                stop = b + int(b < len(tree) and tree[b].word == ",")
+-                yield _Rule(a-2, stop, f"{phrase} {noun}", "part-before", 1.6,
+-                            lambda ts, x, y: any(ts[k].head == y-1 and ts[k].rel == "acl" for k in range(x,y-1)))
+@@ -801,2 +719,0 @@
+-    yield from _modified_relative(tree)
+-    yield from _part_position(tree)
