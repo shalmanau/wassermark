@@ -39,3 +39,15 @@ def test_real_grammar_years_keep_quotes_and_nonclassical_spaces():
     assert proposals
     assert all('«В 1997 году»' in p.t and apply(s,[p.edit])==p.t for p in proposals)
     assert any('1998-м' in p.t for p in proposals)
+
+
+def test_guard_unsupported_order_and_single_dictionary_claims():
+    from wassermark.meaning_editor import Proposal,allowed,accept
+    from wassermark.meaning_text import Edit
+    s='Отличился во время битвы за Днепр.'
+    t='За Днепр отличился во время битвы.'
+    r=Proposal(s,t,local_edit(s,t,0,'permute-local',1),0,'order',fluency=1.,direct=1.,reverse=.5)
+    assert accept(r) and allowed(r) is None
+    r=Proposal('Он ушёл.','Он уехал.',Edit(3,7,'уехал',1.,'lex'),0,'lex',
+               meta={'q':.8,'syn':1,'shared':0},fluency=1.,direct=1.,reverse=.5)
+    assert accept(r) and allowed(r) is None

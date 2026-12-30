@@ -1,0 +1,458 @@
+{
+  "order": {
+    "n": 530,
+    "size": 50,
+    "accepted": 118,
+    "samples": 20,
+    "methods": {
+      "score": {
+        "auc": 0.759935,
+        "ok": 27,
+        "meaning": 40,
+        "cutoffs": null
+      },
+      "direct": {
+        "auc": 0.770919,
+        "ok": 32,
+        "meaning": 47,
+        "cutoffs": null
+      },
+      "difference": {
+        "auc": 0.853135,
+        "ok": 35,
+        "meaning": 46,
+        "cutoffs": null
+      },
+      "large": {
+        "auc": 0.856426,
+        "ok": 33,
+        "meaning": 46,
+        "cutoffs": null
+      },
+      "nli": {
+        "auc": 0.466246,
+        "ok": 9,
+        "meaning": 40,
+        "cutoffs": null
+      },
+      "qwen": {
+        "auc": 0.794327,
+        "ok": 31,
+        "meaning": 47,
+        "cutoffs": null
+      },
+      "norm": {
+        "auc": 0.748416,
+        "ok": 23,
+        "meaning": 46,
+        "cutoffs": null
+      },
+      "ensemble": {
+        "auc": 0.867986,
+        "ok": 40,
+        "meaning": 46,
+        "cutoffs": [
+          [
+            0.5,
+            95,
+            72
+          ],
+          [
+            0.7,
+            56,
+            45
+          ],
+          [
+            0.85,
+            22,
+            18
+          ],
+          [
+            0.9,
+            11,
+            7
+          ]
+        ]
+      },
+      "ensemble_nli_balance": {
+        "auc": 0.861486,
+        "ok": 39,
+        "meaning": 45,
+        "cutoffs": [
+          [
+            0.5,
+            96,
+            72
+          ],
+          [
+            0.7,
+            56,
+            45
+          ],
+          [
+            0.85,
+            20,
+            16
+          ],
+          [
+            0.9,
+            10,
+            7
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens": {
+        "auc": 0.881644,
+        "ok": 39,
+        "meaning": 45,
+        "cutoffs": [
+          [
+            0.5,
+            93,
+            70
+          ],
+          [
+            0.7,
+            55,
+            43
+          ],
+          [
+            0.85,
+            27,
+            22
+          ],
+          [
+            0.9,
+            15,
+            11
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens_nli_balance": {
+        "auc": 0.87607,
+        "ok": 39,
+        "meaning": 45,
+        "cutoffs": [
+          [
+            0.5,
+            94,
+            69
+          ],
+          [
+            0.7,
+            55,
+            43
+          ],
+          [
+            0.85,
+            27,
+            22
+          ],
+          [
+            0.9,
+            15,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "lex": {
+    "n": 1412,
+    "size": 100,
+    "accepted": 306,
+    "samples": 6,
+    "methods": {
+      "t5": {
+        "auc": 0.719858,
+        "ok": 51,
+        "meaning": 81,
+        "cutoffs": null
+      },
+      "back": {
+        "auc": 0.497806,
+        "ok": 12,
+        "meaning": 26,
+        "cutoffs": null
+      },
+      "s93": {
+        "auc": 0.618519,
+        "ok": 29,
+        "meaning": 61,
+        "cutoffs": null
+      },
+      "s94": {
+        "auc": 0.577941,
+        "ok": 29,
+        "meaning": 49,
+        "cutoffs": null
+      },
+      "nli": {
+        "auc": 0.619348,
+        "ok": 34,
+        "meaning": 50,
+        "cutoffs": null
+      },
+      "qwen": {
+        "auc": 0.660796,
+        "ok": 38,
+        "meaning": 69,
+        "cutoffs": null
+      },
+      "norm": {
+        "auc": 0.609634,
+        "ok": 30,
+        "meaning": 52,
+        "cutoffs": null
+      },
+      "ensemble": {
+        "auc": 0.69617,
+        "ok": 40,
+        "meaning": 76,
+        "cutoffs": [
+          [
+            0.5,
+            30,
+            9
+          ],
+          [
+            0.7,
+            0,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_nli_balance": {
+        "auc": 0.710359,
+        "ok": 41,
+        "meaning": 78,
+        "cutoffs": [
+          [
+            0.5,
+            38,
+            14
+          ],
+          [
+            0.7,
+            0,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens": {
+        "auc": 0.69081,
+        "ok": 36,
+        "meaning": 75,
+        "cutoffs": [
+          [
+            0.5,
+            38,
+            11
+          ],
+          [
+            0.7,
+            0,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens_nli_balance": {
+        "auc": 0.707386,
+        "ok": 36,
+        "meaning": 78,
+        "cutoffs": [
+          [
+            0.5,
+            47,
+            16
+          ],
+          [
+            0.7,
+            0,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "beams": {
+    "n": 80,
+    "size": 30,
+    "accepted": 34,
+    "samples": 6,
+    "methods": {
+      "score": {
+        "auc": 0.657928,
+        "ok": 17,
+        "meaning": 19,
+        "cutoffs": null
+      },
+      "nli": {
+        "auc": 0.544757,
+        "ok": 11,
+        "meaning": 15,
+        "cutoffs": null
+      },
+      "qwen": {
+        "auc": 0.620844,
+        "ok": 16,
+        "meaning": 18,
+        "cutoffs": null
+      },
+      "norm": {
+        "auc": 0.515985,
+        "ok": 14,
+        "meaning": 16,
+        "cutoffs": null
+      },
+      "ensemble": {
+        "auc": 0.577366,
+        "ok": 16,
+        "meaning": 18,
+        "cutoffs": [
+          [
+            0.5,
+            21,
+            10
+          ],
+          [
+            0.7,
+            1,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_nli_balance": {
+        "auc": 0.569693,
+        "ok": 14,
+        "meaning": 17,
+        "cutoffs": [
+          [
+            0.5,
+            26,
+            13
+          ],
+          [
+            0.7,
+            1,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens": {
+        "auc": 0.545396,
+        "ok": 16,
+        "meaning": 18,
+        "cutoffs": [
+          [
+            0.5,
+            26,
+            13
+          ],
+          [
+            0.7,
+            2,
+            0
+          ],
+          [
+            0.85,
+            1,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      },
+      "ensemble_qwen_norm_tokens_nli_balance": {
+        "auc": 0.575448,
+        "ok": 16,
+        "meaning": 18,
+        "cutoffs": [
+          [
+            0.5,
+            24,
+            14
+          ],
+          [
+            0.7,
+            3,
+            0
+          ],
+          [
+            0.85,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

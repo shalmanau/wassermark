@@ -205,6 +205,16 @@ def _bits(n):
     return f"{n} {suffix}"
 
 
+def allowed(r):
+    """Apply the stricter S106 operating point on top of the frozen v2 score."""
+    if r.mode=='lex':
+        if r.meta['shared']+r.meta['syn']<2 or r.reverse < -2.0:
+            return None
+    if r.mode=='order' and r.edit.kind.endswith('-local'):
+        return None
+    return accept(r)
+
+
 class Editor:
     def __init__(self, path, *, seconds=120, threads=2):
         self.path=Path(path)
@@ -252,6 +262,9 @@ class Editor:
                 if r.edit.kind.endswith('-relative-present') and ',' in s[r.edit.end-offset:]:
                     continue
                 yield accept(r)
+        if language(text)=='ru' and time.monotonic()<deadline:
+            from .meaning_subject import subject_edits
+            yield from subject_edits(text,model_dir=self.path/'parser')
 
     def hide(self,text,message,*,short=False):
         from .meaning_app import CannotWrite
@@ -270,7 +283,7 @@ class Editor:
             # of additional time looking for protection, not more changes.
             until=min(until,time.monotonic()+19)
         records=self.inspect(text,deadline=until,include_grammar=False)
-        edits.extend(ed for r in records if (ed:=accept(r)) is not None)
+        edits.extend(ed for r in records if (ed:=allowed(r)) is not None)
         if not edits:
             if time.monotonic()>=until:
                 raise CannotWrite("Не хватило времени на проверку. Текст оставлен без изменений.")
