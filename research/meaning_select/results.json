@@ -1,0 +1,2863 @@
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cases": [
+    {
+      "name": "primary",
+      "law": "random",
+      "groups": 40,
+      "options": 3,
+      "bits": 24,
+      "capacity": 80.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 30,
+          "attempts": 30,
+          "mean_cost": 1.28,
+          "mean_changes": 8.2,
+          "wall_median_ms": 63.845696000000004,
+          "wall_p95_ms": 130.347127,
+          "wall_max_ms": 134.360336,
+          "cpu_median_ms": 63.8377185
+        },
+        "single": {
+          "ok": 30,
+          "attempts": 30,
+          "mean_cost": 2.0,
+          "mean_changes": 11.733333333333333,
+          "wall_median_ms": 1.0228535,
+          "wall_p95_ms": 3.897601,
+          "wall_max_ms": 4.368573,
+          "cpu_median_ms": 1.020601,
+          "common": 30,
+          "mean_saving": 0.72
+        },
+        "prefix": {
+          "ok": 30,
+          "attempts": 30,
+          "mean_cost": 1.5,
+          "mean_changes": 9.933333333333334,
+          "wall_median_ms": 23.159416999999998,
+          "wall_p95_ms": 59.289683,
+          "wall_max_ms": 113.730247,
+          "cpu_median_ms": 23.153852,
+          "common": 30,
+          "mean_saving": 0.22000000000000003
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 84.243455,
+            "cpu_ms": 84.232077,
+            "n": 9,
+            "cost": 1.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.858321,
+            "cpu_ms": 0.856232,
+            "n": 11,
+            "cost": 1.5
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 11.861087,
+            "cpu_ms": 11.852515,
+            "n": 10,
+            "cost": 1.4000000000000001
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 1,
+          "select": {
+            "ok": true,
+            "wall_ms": 64.050633,
+            "cpu_ms": 64.043148,
+            "n": 6,
+            "cost": 1.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.933122,
+            "cpu_ms": 0.930142,
+            "n": 11,
+            "cost": 1.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 13.194657,
+            "cpu_ms": 13.189452,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 2,
+          "select": {
+            "ok": true,
+            "wall_ms": 134.360336,
+            "cpu_ms": 134.354689,
+            "n": 7,
+            "cost": 1.5
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 2.16945,
+            "cpu_ms": 2.165026,
+            "n": 7,
+            "cost": 1.5
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 21.970288,
+            "cpu_ms": 21.95461,
+            "n": 7,
+            "cost": 1.5
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 3,
+          "select": {
+            "ok": true,
+            "wall_ms": 49.494153,
+            "cpu_ms": 49.485595,
+            "n": 11,
+            "cost": 1.1
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.011617,
+            "cpu_ms": 1.006665,
+            "n": 15,
+            "cost": 3.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 16.659782,
+            "cpu_ms": 16.653767,
+            "n": 11,
+            "cost": 1.1
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 4,
+          "select": {
+            "ok": true,
+            "wall_ms": 90.805274,
+            "cpu_ms": 90.799172,
+            "n": 9,
+            "cost": 1.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.059577,
+            "cpu_ms": 1.054977,
+            "n": 10,
+            "cost": 2.2
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 30.266386,
+            "cpu_ms": 30.259437,
+            "n": 9,
+            "cost": 2.1
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 5,
+          "select": {
+            "ok": true,
+            "wall_ms": 58.081427,
+            "cpu_ms": 58.074553,
+            "n": 10,
+            "cost": 1.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.978809,
+            "cpu_ms": 0.975129,
+            "n": 16,
+            "cost": 3.2
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 22.169352,
+            "cpu_ms": 22.164343,
+            "n": 10,
+            "cost": 1.8
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 6,
+          "select": {
+            "ok": true,
+            "wall_ms": 56.967209,
+            "cpu_ms": 56.960178,
+            "n": 9,
+            "cost": 1.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.229167,
+            "cpu_ms": 1.223427,
+            "n": 13,
+            "cost": 2.9
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 27.873056,
+            "cpu_ms": 27.866893,
+            "n": 10,
+            "cost": 2.2
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 7,
+          "select": {
+            "ok": true,
+            "wall_ms": 78.323976,
+            "cpu_ms": 78.306445,
+            "n": 9,
+            "cost": 1.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.119757,
+            "cpu_ms": 1.115758,
+            "n": 13,
+            "cost": 1.7000000000000002
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 28.366222,
+            "cpu_ms": 28.359324,
+            "n": 13,
+            "cost": 1.7000000000000002
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 8,
+          "select": {
+            "ok": true,
+            "wall_ms": 63.640759,
+            "cpu_ms": 63.632289,
+            "n": 8,
+            "cost": 1.2
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.276146,
+            "cpu_ms": 1.273421,
+            "n": 9,
+            "cost": 1.7
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 18.694723,
+            "cpu_ms": 18.684563,
+            "n": 8,
+            "cost": 1.2
+          }
+        },
+        {
+          "seed": 88011,
+          "rep": 9,
+          "select": {
+            "ok": true,
+            "wall_ms": 59.148406,
+            "cpu_ms": 59.138273,
+            "n": 5,
+            "cost": 0.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 3.57772,
+            "cpu_ms": 3.573007,
+            "n": 12,
+            "cost": 2.0
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 59.289683,
+            "cpu_ms": 59.281746,
+            "n": 12,
+            "cost": 1.2000000000000002
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 84.644683,
+            "cpu_ms": 84.636634,
+            "n": 9,
+            "cost": 0.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.072476,
+            "cpu_ms": 1.069769,
+            "n": 12,
+            "cost": 1.6
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 22.912584,
+            "cpu_ms": 22.905723,
+            "n": 9,
+            "cost": 0.9
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 1,
+          "select": {
+            "ok": true,
+            "wall_ms": 64.557287,
+            "cpu_ms": 64.553076,
+            "n": 10,
+            "cost": 1.4000000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.890499,
+            "cpu_ms": 0.888019,
+            "n": 10,
+            "cost": 2.2
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 30.111603,
+            "cpu_ms": 30.106295,
+            "n": 10,
+            "cost": 1.4000000000000001
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 2,
+          "select": {
+            "ok": true,
+            "wall_ms": 57.433705,
+            "cpu_ms": 57.428884,
+            "n": 5,
+            "cost": 0.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.926292,
+            "cpu_ms": 1.921735,
+            "n": 14,
+            "cost": 1.8
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 36.389256,
+            "cpu_ms": 36.373869,
+            "n": 8,
+            "cost": 1.2
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 3,
+          "select": {
+            "ok": true,
+            "wall_ms": 111.156483,
+            "cpu_ms": 111.146866,
+            "n": 6,
+            "cost": 1.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 2.945169,
+            "cpu_ms": 2.939907,
+            "n": 13,
+            "cost": 3.3
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 34.9295,
+            "cpu_ms": 34.925588,
+            "n": 6,
+            "cost": 1.8
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 4,
+          "select": {
+            "ok": true,
+            "wall_ms": 97.174288,
+            "cpu_ms": 97.169854,
+            "n": 11,
+            "cost": 1.1
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.941975,
+            "cpu_ms": 0.939536,
+            "n": 11,
+            "cost": 1.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 45.473091,
+            "cpu_ms": 45.468798,
+            "n": 11,
+            "cost": 1.1
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 5,
+          "select": {
+            "ok": true,
+            "wall_ms": 109.97753,
+            "cpu_ms": 109.970819,
+            "n": 9,
+            "cost": 1.7
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.91848,
+            "cpu_ms": 1.913903,
+            "n": 12,
+            "cost": 2.4
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 31.105398,
+            "cpu_ms": 31.100546,
+            "n": 14,
+            "cost": 2.6
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 6,
+          "select": {
+            "ok": true,
+            "wall_ms": 130.347127,
+            "cpu_ms": 130.341156,
+            "n": 10,
+            "cost": 1.4000000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.844472,
+            "cpu_ms": 0.842221,
+            "n": 11,
+            "cost": 2.3
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 40.141392,
+            "cpu_ms": 40.137139,
+            "n": 10,
+            "cost": 1.8
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 7,
+          "select": {
+            "ok": true,
+            "wall_ms": 75.135438,
+            "cpu_ms": 75.130357,
+            "n": 4,
+            "cost": 1.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.782881,
+            "cpu_ms": 0.781701,
+            "n": 14,
+            "cost": 2.6
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 22.699871,
+            "cpu_ms": 22.69415,
+            "n": 12,
+            "cost": 1.6
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 8,
+          "select": {
+            "ok": true,
+            "wall_ms": 77.467727,
+            "cpu_ms": 77.463214,
+            "n": 10,
+            "cost": 1.4000000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 3.897601,
+            "cpu_ms": 3.893173,
+            "n": 14,
+            "cost": 2.2
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 36.029327,
+            "cpu_ms": 36.023959,
+            "n": 11,
+            "cost": 1.5
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 9,
+          "select": {
+            "ok": true,
+            "wall_ms": 82.520816,
+            "cpu_ms": 82.515207,
+            "n": 10,
+            "cost": 1.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 4.368573,
+            "cpu_ms": 4.3626,
+            "n": 11,
+            "cost": 1.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 30.539867,
+            "cpu_ms": 30.535106,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 68.3891,
+            "cpu_ms": 68.04993,
+            "n": 10,
+            "cost": 1.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.709724,
+            "cpu_ms": 0.708663,
+            "n": 10,
+            "cost": 1.4000000000000001
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 22.546555,
+            "cpu_ms": 22.541322,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 1,
+          "select": {
+            "ok": true,
+            "wall_ms": 46.959617,
+            "cpu_ms": 46.955597,
+            "n": 4,
+            "cost": 1.2
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.839744,
+            "cpu_ms": 0.837985,
+            "n": 10,
+            "cost": 1.8
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 17.761462,
+            "cpu_ms": 17.756685,
+            "n": 10,
+            "cost": 1.8
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 2,
+          "select": {
+            "ok": true,
+            "wall_ms": 42.768114,
+            "cpu_ms": 42.763921,
+            "n": 7,
+            "cost": 1.1
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.660901,
+            "cpu_ms": 0.65993,
+            "n": 14,
+            "cost": 1.8
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 8.47576,
+            "cpu_ms": 8.471674,
+            "n": 7,
+            "cost": 1.1
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 3,
+          "select": {
+            "ok": true,
+            "wall_ms": 41.982369,
+            "cpu_ms": 41.977052,
+            "n": 10,
+            "cost": 1.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.026309,
+            "cpu_ms": 1.025223,
+            "n": 10,
+            "cost": 1.0
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 8.238301,
+            "cpu_ms": 8.233691,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 4,
+          "select": {
+            "ok": true,
+            "wall_ms": 35.572035,
+            "cpu_ms": 35.56708,
+            "n": 10,
+            "cost": 1.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.847796,
+            "cpu_ms": 0.845946,
+            "n": 9,
+            "cost": 2.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 10.646662,
+            "cpu_ms": 10.641297,
+            "n": 10,
+            "cost": 1.8
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 5,
+          "select": {
+            "ok": true,
+            "wall_ms": 55.203265,
+            "cpu_ms": 55.196608,
+            "n": 8,
+            "cost": 1.6
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.019398,
+            "cpu_ms": 1.015979,
+            "n": 17,
+            "cost": 4.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 24.290622,
+            "cpu_ms": 24.286174,
+            "n": 7,
+            "cost": 2.7
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 6,
+          "select": {
+            "ok": true,
+            "wall_ms": 32.736636,
+            "cpu_ms": 32.73197,
+            "n": 8,
+            "cost": 0.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.759767,
+            "cpu_ms": 0.758086,
+            "n": 11,
+            "cost": 1.1
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 13.300233,
+            "cpu_ms": 13.293927,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 7,
+          "select": {
+            "ok": true,
+            "wall_ms": 55.817249,
+            "cpu_ms": 55.791261,
+            "n": 6,
+            "cost": 1.4
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.053249,
+            "cpu_ms": 1.050931,
+            "n": 13,
+            "cost": 1.7000000000000002
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 23.40625,
+            "cpu_ms": 23.401981,
+            "n": 12,
+            "cost": 1.6
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 8,
+          "select": {
+            "ok": true,
+            "wall_ms": 51.333015,
+            "cpu_ms": 51.328592,
+            "n": 8,
+            "cost": 1.2
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 1.130662,
+            "cpu_ms": 1.127345,
+            "n": 11,
+            "cost": 2.3
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 113.730247,
+            "cpu_ms": 113.726026,
+            "n": 13,
+            "cost": 1.7000000000000002
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 9,
+          "select": {
+            "ok": true,
+            "wall_ms": 32.974717,
+            "cpu_ms": 32.969823,
+            "n": 8,
+            "cost": 1.2
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.636636,
+            "cpu_ms": 0.635564,
+            "n": 8,
+            "cost": 1.2
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 7.483181,
+            "cpu_ms": 7.478739,
+            "n": 8,
+            "cost": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "primary",
+      "law": "planted",
+      "groups": 40,
+      "options": 3,
+      "bits": 24,
+      "capacity": 80.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 0.7333333333333334,
+          "mean_changes": 7.333333333333333,
+          "wall_median_ms": 35.778128,
+          "wall_p95_ms": 48.099322,
+          "wall_max_ms": 48.099322,
+          "cpu_median_ms": 35.767258
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 1.2666666666666668,
+          "mean_changes": 11.333333333333334,
+          "wall_median_ms": 0.737454,
+          "wall_p95_ms": 0.818603,
+          "wall_max_ms": 0.818603,
+          "cpu_median_ms": 0.735452,
+          "common": 3,
+          "mean_saving": 0.5333333333333333
+        },
+        "prefix": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 0.7333333333333334,
+          "mean_changes": 7.333333333333333,
+          "wall_median_ms": 15.166757,
+          "wall_p95_ms": 15.219595,
+          "wall_max_ms": 15.219595,
+          "cpu_median_ms": 15.162683,
+          "common": 3,
+          "mean_saving": 0.0
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 27.485157,
+            "cpu_ms": 27.036871,
+            "n": 8,
+            "cost": 0.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.720099,
+            "cpu_ms": 0.718407,
+            "n": 12,
+            "cost": 1.6
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 15.166757,
+            "cpu_ms": 15.162683,
+            "n": 8,
+            "cost": 0.8
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 48.099322,
+            "cpu_ms": 48.090252,
+            "n": 7,
+            "cost": 0.7000000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.818603,
+            "cpu_ms": 0.815101,
+            "n": 10,
+            "cost": 1.0
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 15.219595,
+            "cpu_ms": 15.21481,
+            "n": 7,
+            "cost": 0.7000000000000001
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 35.778128,
+            "cpu_ms": 35.767258,
+            "n": 7,
+            "cost": 0.7000000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.737454,
+            "cpu_ms": 0.735452,
+            "n": 12,
+            "cost": 1.2000000000000002
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 9.880736,
+            "cpu_ms": 9.87608,
+            "n": 7,
+            "cost": 0.7000000000000001
+          }
+        }
+      ]
+    },
+    {
+      "name": "binary",
+      "law": "random",
+      "groups": 32,
+      "options": 1,
+      "bits": 30,
+      "capacity": 32.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 15.9,
+          "mean_changes": 13.333333333333334,
+          "wall_median_ms": 0.192413,
+          "wall_p95_ms": 0.29951,
+          "wall_max_ms": 0.29951,
+          "cpu_median_ms": 0.191665
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 15.9,
+          "mean_changes": 13.333333333333334,
+          "wall_median_ms": 0.171632,
+          "wall_p95_ms": 0.191691,
+          "wall_max_ms": 0.191691,
+          "cpu_median_ms": 0.171094,
+          "common": 3,
+          "mean_saving": 0.0
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.29951,
+            "cpu_ms": 0.258104,
+            "n": 12,
+            "cost": 11.7
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.191691,
+            "cpu_ms": 0.191054,
+            "n": 12,
+            "cost": 11.7
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.188948,
+            "cpu_ms": 0.18801,
+            "n": 14,
+            "cost": 18.4
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.171632,
+            "cpu_ms": 0.171094,
+            "n": 14,
+            "cost": 18.4
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.192413,
+            "cpu_ms": 0.191665,
+            "n": 14,
+            "cost": 17.6
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.16275,
+            "cpu_ms": 0.162201,
+            "n": 14,
+            "cost": 17.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "binary",
+      "law": "planted",
+      "groups": 32,
+      "options": 1,
+      "bits": 30,
+      "capacity": 32.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 22.066666666666666,
+          "mean_changes": 16.333333333333332,
+          "wall_median_ms": 0.241946,
+          "wall_p95_ms": 0.35365,
+          "wall_max_ms": 0.35365,
+          "cpu_median_ms": 0.240237
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 22.833333333333332,
+          "mean_changes": 16,
+          "wall_median_ms": 0.180335,
+          "wall_p95_ms": 0.193815,
+          "wall_max_ms": 0.193815,
+          "cpu_median_ms": 0.177904,
+          "common": 3,
+          "mean_saving": 0.7666666666666669
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.241946,
+            "cpu_ms": 0.240237,
+            "n": 18,
+            "cost": 25.7
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.180335,
+            "cpu_ms": 0.177904,
+            "n": 18,
+            "cost": 25.7
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.35365,
+            "cpu_ms": 0.351983,
+            "n": 18,
+            "cost": 23.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.193815,
+            "cpu_ms": 0.193147,
+            "n": 17,
+            "cost": 26.2
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 0.168458,
+            "cpu_ms": 0.167809,
+            "n": 13,
+            "cost": 16.6
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 0.158113,
+            "cpu_ms": 0.157564,
+            "n": 13,
+            "cost": 16.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "quaternary",
+      "law": "random",
+      "groups": 16,
+      "options": 3,
+      "bits": 31,
+      "capacity": 32.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 2,
+          "attempts": 3,
+          "mean_cost": 15.850000000000001,
+          "mean_changes": 11,
+          "wall_median_ms": 89.025668,
+          "wall_p95_ms": 101.961506,
+          "wall_max_ms": 101.961506,
+          "cpu_median_ms": 89.02103
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.537901,
+          "wall_p95_ms": 1.210509,
+          "wall_max_ms": 1.210509,
+          "cpu_median_ms": 0.535275
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 101.961506,
+            "cpu_ms": 101.92658,
+            "n": 11,
+            "cost": 18.1
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 1.210509,
+            "cpu_ms": 1.111251
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 73.655532,
+            "cpu_ms": 73.63765
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.537901,
+            "cpu_ms": 0.535275
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 89.025668,
+            "cpu_ms": 89.02103,
+            "n": 11,
+            "cost": 13.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.389582,
+            "cpu_ms": 0.388167
+          }
+        }
+      ]
+    },
+    {
+      "name": "quaternary",
+      "law": "planted",
+      "groups": 16,
+      "options": 3,
+      "bits": 31,
+      "capacity": 32.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 11.366666666666667,
+          "mean_changes": 10.333333333333334,
+          "wall_median_ms": 77.521464,
+          "wall_p95_ms": 79.485852,
+          "wall_max_ms": 79.485852,
+          "cpu_median_ms": 77.51577
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.508718,
+          "wall_p95_ms": 0.561045,
+          "wall_max_ms": 0.561045,
+          "cpu_median_ms": 0.505631
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 69.652571,
+            "cpu_ms": 69.630769,
+            "n": 12,
+            "cost": 14.7
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.423373,
+            "cpu_ms": 0.422147
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 77.521464,
+            "cpu_ms": 77.51577,
+            "n": 11,
+            "cost": 13.1
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.508718,
+            "cpu_ms": 0.505631
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 79.485852,
+            "cpu_ms": 79.48054,
+            "n": 8,
+            "cost": 6.3
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.561045,
+            "cpu_ms": 0.558139
+          }
+        }
+      ]
+    },
+    {
+      "name": "adjacent",
+      "law": "random",
+      "groups": 44,
+      "options": 1,
+      "bits": 29,
+      "capacity": 30.774163979564715,
+      "interval": 2,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 14.566666666666666,
+          "mean_changes": 12.666666666666666,
+          "wall_median_ms": 23.31599,
+          "wall_p95_ms": 25.233479,
+          "wall_max_ms": 25.233479,
+          "cpu_median_ms": 23.308492
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.387169,
+          "wall_p95_ms": 0.420428,
+          "wall_max_ms": 0.420428,
+          "cpu_median_ms": 0.385062
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 25.233479,
+            "cpu_ms": 25.227112,
+            "n": 14,
+            "cost": 16.7
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.372598,
+            "cpu_ms": 0.371131
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 22.902842,
+            "cpu_ms": 22.895979,
+            "n": 10,
+            "cost": 12.2
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.387169,
+            "cpu_ms": 0.385062
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 23.31599,
+            "cpu_ms": 23.308492,
+            "n": 14,
+            "cost": 14.8
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.420428,
+            "cpu_ms": 0.418101
+          }
+        }
+      ]
+    },
+    {
+      "name": "adjacent",
+      "law": "planted",
+      "groups": 44,
+      "options": 1,
+      "bits": 29,
+      "capacity": 30.774163979564715,
+      "interval": 2,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 11.633333333333333,
+          "mean_changes": 10.333333333333334,
+          "wall_median_ms": 26.405282,
+          "wall_p95_ms": 26.906128,
+          "wall_max_ms": 26.906128,
+          "cpu_median_ms": 26.400455
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.405906,
+          "wall_p95_ms": 0.474638,
+          "wall_max_ms": 0.474638,
+          "cpu_median_ms": 0.403519
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 26.906128,
+            "cpu_ms": 26.897182,
+            "n": 13,
+            "cost": 15.9
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.474638,
+            "cpu_ms": 0.472011
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 26.405282,
+            "cpu_ms": 26.400455,
+            "n": 8,
+            "cost": 10.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.405906,
+            "cpu_ms": 0.403519
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 23.097158,
+            "cpu_ms": 23.09169,
+            "n": 10,
+            "cost": 8.4
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.370044,
+            "cpu_ms": 0.367345
+          }
+        }
+      ]
+    },
+    {
+      "name": "many_options",
+      "law": "random",
+      "groups": 16,
+      "options": 15,
+      "bits": 24,
+      "capacity": 64.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 0.7000000000000001,
+          "mean_changes": 7,
+          "wall_median_ms": 229.14918,
+          "wall_p95_ms": 265.462298,
+          "wall_max_ms": 265.462298,
+          "cpu_median_ms": 228.293003
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 2.146366,
+          "wall_p95_ms": 5.12136,
+          "wall_max_ms": 5.12136,
+          "cpu_median_ms": 2.14067
+        },
+        "prefix": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 1.0,
+          "mean_changes": 10,
+          "wall_median_ms": 23.944413,
+          "wall_p95_ms": 32.028639,
+          "wall_max_ms": 32.028639,
+          "cpu_median_ms": 23.935984,
+          "common": 3,
+          "mean_saving": 0.3
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 162.291654,
+            "cpu_ms": 162.287229,
+            "n": 8,
+            "cost": 0.8
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 2.146366,
+            "cpu_ms": 2.14067
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 23.944413,
+            "cpu_ms": 23.935984,
+            "n": 9,
+            "cost": 0.9
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 229.14918,
+            "cpu_ms": 228.293003,
+            "n": 7,
+            "cost": 0.7000000000000001
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 1.699389,
+            "cpu_ms": 1.696961
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 32.028639,
+            "cpu_ms": 32.022806,
+            "n": 11,
+            "cost": 1.1
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 265.462298,
+            "cpu_ms": 265.343567,
+            "n": 6,
+            "cost": 0.6000000000000001
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 5.12136,
+            "cpu_ms": 5.113396
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 17.352932,
+            "cpu_ms": 17.345595,
+            "n": 10,
+            "cost": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "many_options",
+      "law": "planted",
+      "groups": 16,
+      "options": 15,
+      "bits": 24,
+      "capacity": 64.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 0.7000000000000001,
+          "mean_changes": 7,
+          "wall_median_ms": 168.573129,
+          "wall_p95_ms": 191.536942,
+          "wall_max_ms": 191.536942,
+          "cpu_median_ms": 168.038251
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 1.72094,
+          "wall_p95_ms": 4.057726,
+          "wall_max_ms": 4.057726,
+          "cpu_median_ms": 1.717651
+        },
+        "prefix": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 0.8,
+          "mean_changes": 8,
+          "wall_median_ms": 13.591222,
+          "wall_p95_ms": 27.602422,
+          "wall_max_ms": 27.602422,
+          "cpu_median_ms": 13.583917,
+          "common": 3,
+          "mean_saving": 0.09999999999999998
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 168.573129,
+            "cpu_ms": 168.038251,
+            "n": 8,
+            "cost": 0.8
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 4.057726,
+            "cpu_ms": 4.052089
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 27.602422,
+            "cpu_ms": 27.596151,
+            "n": 8,
+            "cost": 0.8
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 191.536942,
+            "cpu_ms": 191.527081,
+            "n": 7,
+            "cost": 0.7000000000000001
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 1.72094,
+            "cpu_ms": 1.717651
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 13.591222,
+            "cpu_ms": 13.583917,
+            "n": 10,
+            "cost": 1.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 152.231994,
+            "cpu_ms": 152.224952,
+            "n": 6,
+            "cost": 0.6000000000000001
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 1.715872,
+            "cpu_ms": 1.712934
+          },
+          "prefix": {
+            "ok": true,
+            "wall_ms": 13.322977,
+            "cpu_ms": 13.317231,
+            "n": 6,
+            "cost": 0.6000000000000001
+          }
+        }
+      ]
+    },
+    {
+      "name": "deficit",
+      "law": "random",
+      "groups": 32,
+      "options": 3,
+      "bits": 48,
+      "capacity": 64.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 12.133333333333333,
+          "mean_changes": 19,
+          "wall_median_ms": 76.372655,
+          "wall_p95_ms": 201.95674,
+          "wall_max_ms": 201.95674,
+          "cpu_median_ms": 76.36429
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.881646,
+          "wall_p95_ms": 0.918811,
+          "wall_max_ms": 0.918811,
+          "cpu_median_ms": 0.878575
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 201.95674,
+            "cpu_ms": 201.940739,
+            "n": 20,
+            "cost": 15.3
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.875757,
+            "cpu_ms": 0.871885
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 74.700877,
+            "cpu_ms": 74.695201,
+            "n": 19,
+            "cost": 12.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.881646,
+            "cpu_ms": 0.878575
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 76.372655,
+            "cpu_ms": 76.36429,
+            "n": 18,
+            "cost": 8.5
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.918811,
+            "cpu_ms": 0.914148
+          }
+        }
+      ]
+    },
+    {
+      "name": "deficit",
+      "law": "planted",
+      "groups": 32,
+      "options": 3,
+      "bits": 48,
+      "capacity": 64.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 12.766666666666666,
+          "mean_changes": 19.333333333333332,
+          "wall_median_ms": 80.995881,
+          "wall_p95_ms": 112.732721,
+          "wall_max_ms": 112.732721,
+          "cpu_median_ms": 80.990923
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 0.944179,
+          "wall_p95_ms": 1.049653,
+          "wall_max_ms": 1.049653,
+          "cpu_median_ms": 0.941519
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 80.995881,
+            "cpu_ms": 80.990923,
+            "n": 16,
+            "cost": 10.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.941864,
+            "cpu_ms": 0.936851
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 78.535154,
+            "cpu_ms": 78.527283,
+            "n": 20,
+            "cost": 14.1
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 0.944179,
+            "cpu_ms": 0.941519
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 112.732721,
+            "cpu_ms": 112.727303,
+            "n": 22,
+            "cost": 13.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 1.049653,
+            "cpu_ms": 1.044442
+          }
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "law": "random",
+      "groups": 150,
+      "options": 4,
+      "bits": 100,
+      "capacity": 348.28921423310436,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 5.1,
+          "mean_changes": 40.333333333333336,
+          "wall_median_ms": 76.878128,
+          "wall_p95_ms": 92.306922,
+          "wall_max_ms": 92.306922,
+          "cpu_median_ms": 76.870913
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 7.933333333333334,
+          "mean_changes": 56.666666666666664,
+          "wall_median_ms": 9.640594,
+          "wall_p95_ms": 10.994114,
+          "wall_max_ms": 10.994114,
+          "cpu_median_ms": 9.634942,
+          "common": 3,
+          "mean_saving": 2.833333333333334
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 76.878128,
+            "cpu_ms": 76.870913,
+            "n": 42,
+            "cost": 5.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 8.924721,
+            "cpu_ms": 8.918136,
+            "n": 52,
+            "cost": 8.8
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 75.924245,
+            "cpu_ms": 75.907492,
+            "n": 40,
+            "cost": 4.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 9.640594,
+            "cpu_ms": 9.634942,
+            "n": 63,
+            "cost": 8.3
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 92.306922,
+            "cpu_ms": 92.298058,
+            "n": 39,
+            "cost": 4.7
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 10.994114,
+            "cpu_ms": 10.985528,
+            "n": 55,
+            "cost": 6.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "law": "planted",
+      "groups": 150,
+      "options": 4,
+      "bits": 100,
+      "capacity": 348.28921423310436,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 5.3,
+          "mean_changes": 43.666666666666664,
+          "wall_median_ms": 51.821699,
+          "wall_p95_ms": 77.677252,
+          "wall_max_ms": 77.677252,
+          "cpu_median_ms": 51.817889
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 7.0,
+          "mean_changes": 50,
+          "wall_median_ms": 6.020892,
+          "wall_p95_ms": 6.268797,
+          "wall_max_ms": 6.268797,
+          "cpu_median_ms": 6.017448,
+          "common": 3,
+          "mean_saving": 1.7000000000000002
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 77.677252,
+            "cpu_ms": 77.669408,
+            "n": 46,
+            "cost": 5.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 6.000903,
+            "cpu_ms": 5.996818,
+            "n": 45,
+            "cost": 7.3
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 51.419978,
+            "cpu_ms": 51.415772,
+            "n": 44,
+            "cost": 4.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 6.268797,
+            "cpu_ms": 6.264155,
+            "n": 59,
+            "cost": 7.5
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 51.821699,
+            "cpu_ms": 51.817889,
+            "n": 41,
+            "cost": 5.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 6.020892,
+            "cpu_ms": 6.017448,
+            "n": 46,
+            "cost": 6.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_disjoint",
+      "law": "random",
+      "groups": 2000,
+      "options": 1,
+      "bits": 300,
+      "capacity": 2000.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 12.966666666666667,
+          "mean_changes": 128.33333333333334,
+          "wall_median_ms": 297.696769,
+          "wall_p95_ms": 310.01552,
+          "wall_max_ms": 310.01552,
+          "cpu_median_ms": 297.684566
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 16.03333333333333,
+          "mean_changes": 160.33333333333334,
+          "wall_median_ms": 96.348123,
+          "wall_p95_ms": 133.756752,
+          "wall_max_ms": 133.756752,
+          "cpu_median_ms": 96.341324,
+          "common": 3,
+          "mean_saving": 3.066666666666666
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 240.522832,
+            "cpu_ms": 240.501968,
+            "n": 131,
+            "cost": 13.100000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 133.756752,
+            "cpu_ms": 133.747916,
+            "n": 162,
+            "cost": 16.2
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 297.696769,
+            "cpu_ms": 297.684566,
+            "n": 126,
+            "cost": 13.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 83.956975,
+            "cpu_ms": 83.948375,
+            "n": 152,
+            "cost": 15.200000000000001
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 310.01552,
+            "cpu_ms": 310.000461,
+            "n": 128,
+            "cost": 12.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 96.348123,
+            "cpu_ms": 96.341324,
+            "n": 167,
+            "cost": 16.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_disjoint",
+      "law": "planted",
+      "groups": 2000,
+      "options": 1,
+      "bits": 300,
+      "capacity": 2000.0,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 13.133333333333335,
+          "mean_changes": 130,
+          "wall_median_ms": 328.971911,
+          "wall_p95_ms": 341.041976,
+          "wall_max_ms": 341.041976,
+          "cpu_median_ms": 328.72856
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 14.700000000000001,
+          "mean_changes": 147,
+          "wall_median_ms": 85.462879,
+          "wall_p95_ms": 92.982896,
+          "wall_max_ms": 92.982896,
+          "cpu_median_ms": 85.454973,
+          "common": 3,
+          "mean_saving": 1.5666666666666664
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 341.041976,
+            "cpu_ms": 341.03636,
+            "n": 125,
+            "cost": 12.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 85.462879,
+            "cpu_ms": 85.454973,
+            "n": 141,
+            "cost": 14.100000000000001
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 324.676946,
+            "cpu_ms": 324.587317,
+            "n": 134,
+            "cost": 13.4
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 81.672376,
+            "cpu_ms": 81.667357,
+            "n": 165,
+            "cost": 16.5
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 328.971911,
+            "cpu_ms": 328.72856,
+            "n": 131,
+            "cost": 13.100000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 92.982896,
+            "cpu_ms": 92.975354,
+            "n": 135,
+            "cost": 13.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_grouped",
+      "law": "random",
+      "groups": 500,
+      "options": 4,
+      "bits": 300,
+      "capacity": 1160.9640474436812,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 14.000000000000002,
+          "mean_changes": 130.66666666666666,
+          "wall_median_ms": 465.724858,
+          "wall_p95_ms": 559.6718,
+          "wall_max_ms": 559.6718,
+          "cpu_median_ms": 465.228454
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 17.066666666666666,
+          "mean_changes": 152,
+          "wall_median_ms": 111.918545,
+          "wall_p95_ms": 185.899944,
+          "wall_max_ms": 185.899944,
+          "cpu_median_ms": 111.909047,
+          "common": 3,
+          "mean_saving": 3.066666666666665
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 391.881691,
+            "cpu_ms": 391.107655,
+            "n": 122,
+            "cost": 12.200000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 185.899944,
+            "cpu_ms": 185.89107,
+            "n": 155,
+            "cost": 15.5
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 559.6718,
+            "cpu_ms": 559.669035,
+            "n": 138,
+            "cost": 16.6
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 111.918545,
+            "cpu_ms": 111.909047,
+            "n": 161,
+            "cost": 21.7
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 465.724858,
+            "cpu_ms": 465.228454,
+            "n": 132,
+            "cost": 13.200000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 111.886076,
+            "cpu_ms": 111.882147,
+            "n": 140,
+            "cost": 14.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_grouped",
+      "law": "planted",
+      "groups": 500,
+      "options": 4,
+      "bits": 300,
+      "capacity": 1160.9640474436812,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 14.1,
+          "mean_changes": 131.33333333333334,
+          "wall_median_ms": 339.401064,
+          "wall_p95_ms": 413.170176,
+          "wall_max_ms": 413.170176,
+          "cpu_median_ms": 339.19828
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 15.733333333333334,
+          "mean_changes": 141.33333333333334,
+          "wall_median_ms": 94.818391,
+          "wall_p95_ms": 96.465906,
+          "wall_max_ms": 96.465906,
+          "cpu_median_ms": 94.265369,
+          "common": 3,
+          "mean_saving": 1.633333333333334
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 413.170176,
+            "cpu_ms": 412.33493,
+            "n": 128,
+            "cost": 12.8
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 96.465906,
+            "cpu_ms": 96.452759,
+            "n": 146,
+            "cost": 14.600000000000001
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 339.401064,
+            "cpu_ms": 339.19828,
+            "n": 140,
+            "cost": 16.5
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 94.818391,
+            "cpu_ms": 94.265369,
+            "n": 143,
+            "cost": 19.1
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 305.549007,
+            "cpu_ms": 305.532793,
+            "n": 126,
+            "cost": 13.0
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 87.147341,
+            "cpu_ms": 87.140117,
+            "n": 135,
+            "cost": 13.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_dense",
+      "law": "random",
+      "groups": 200,
+      "options": 10,
+      "bits": 300,
+      "capacity": 691.8863237274594,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 166.854654,
+          "wall_p95_ms": 168.619608,
+          "wall_max_ms": 168.619608,
+          "cpu_median_ms": 166.834013
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 78.318782,
+          "wall_p95_ms": 83.074113,
+          "wall_max_ms": 83.074113,
+          "cpu_median_ms": 78.312154
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 168.619608,
+            "cpu_ms": 168.611633
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 77.096785,
+            "cpu_ms": 77.092042
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 164.555934,
+            "cpu_ms": 164.355161
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 83.074113,
+            "cpu_ms": 83.068348
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 166.854654,
+            "cpu_ms": 166.834013
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 78.318782,
+            "cpu_ms": 78.312154
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_dense",
+      "law": "planted",
+      "groups": 200,
+      "options": 10,
+      "bits": 300,
+      "capacity": 691.8863237274594,
+      "interval": 1,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 167.678365,
+          "wall_p95_ms": 171.422779,
+          "wall_max_ms": 171.422779,
+          "cpu_median_ms": 167.51268
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 76.436835,
+          "wall_p95_ms": 119.46298,
+          "wall_max_ms": 119.46298,
+          "cpu_median_ms": 76.428907
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 171.422779,
+            "cpu_ms": 171.414977
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 76.354163,
+            "cpu_ms": 76.349338
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 157.894501,
+            "cpu_ms": 157.884409
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 76.436835,
+            "cpu_ms": 76.428907
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": false,
+            "wall_ms": 167.678365,
+            "cpu_ms": 167.51268
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 119.46298,
+            "cpu_ms": 119.456879
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_local",
+      "law": "random",
+      "groups": 200,
+      "options": 10,
+      "bits": 300,
+      "capacity": 691.8863237274594,
+      "interval": 1,
+      "local_rank": 6,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 108.8,
+          "mean_changes": 119,
+          "wall_median_ms": 170.604868,
+          "wall_p95_ms": 170.72189,
+          "wall_max_ms": 170.72189,
+          "cpu_median_ms": 170.089498
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 80.381264,
+          "wall_p95_ms": 80.615408,
+          "wall_max_ms": 80.615408,
+          "cpu_median_ms": 80.375028
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 165.910135,
+            "cpu_ms": 165.901437,
+            "n": 121,
+            "cost": 124.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 80.615408,
+            "cpu_ms": 80.607093
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 170.72189,
+            "cpu_ms": 170.712403,
+            "n": 119,
+            "cost": 111.2
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 80.381264,
+            "cpu_ms": 80.375028
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 170.604868,
+            "cpu_ms": 170.089498,
+            "n": 117,
+            "cost": 90.6
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 79.414703,
+            "cpu_ms": 79.407331
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_local",
+      "law": "planted",
+      "groups": 200,
+      "options": 10,
+      "bits": 300,
+      "capacity": 691.8863237274594,
+      "interval": 1,
+      "local_rank": 6,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 115.13333333333334,
+          "mean_changes": 126.66666666666667,
+          "wall_median_ms": 168.381239,
+          "wall_p95_ms": 213.861377,
+          "wall_max_ms": 213.861377,
+          "cpu_median_ms": 168.367701
+        },
+        "single": {
+          "ok": 0,
+          "attempts": 3,
+          "mean_cost": null,
+          "mean_changes": null,
+          "wall_median_ms": 78.065409,
+          "wall_p95_ms": 79.440741,
+          "wall_max_ms": 79.440741,
+          "cpu_median_ms": 78.058817
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 164.181393,
+            "cpu_ms": 164.035267,
+            "n": 131,
+            "cost": 118.1
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 78.065409,
+            "cpu_ms": 78.058817
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 168.381239,
+            "cpu_ms": 168.367701,
+            "n": 127,
+            "cost": 120.4
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 79.440741,
+            "cpu_ms": 79.432838
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 213.861377,
+            "cpu_ms": 213.854381,
+            "n": 122,
+            "cost": 106.9
+          },
+          "single": {
+            "ok": false,
+            "wall_ms": 77.523733,
+            "cpu_ms": 77.518434
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_overlap",
+      "law": "random",
+      "groups": 2000,
+      "options": 1,
+      "bits": 300,
+      "capacity": 1103.319511181255,
+      "interval": 3,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 16.733333333333334,
+          "mean_changes": 136.66666666666666,
+          "wall_median_ms": 283.36957,
+          "wall_p95_ms": 299.026779,
+          "wall_max_ms": 299.026779,
+          "cpu_median_ms": 283.352278
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 19.46666666666667,
+          "mean_changes": 153.33333333333334,
+          "wall_median_ms": 93.932697,
+          "wall_p95_ms": 127.236088,
+          "wall_max_ms": 127.236088,
+          "cpu_median_ms": 93.927448,
+          "common": 3,
+          "mean_saving": 2.733333333333333
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 263.402951,
+            "cpu_ms": 263.264715,
+            "n": 132,
+            "cost": 15.600000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 93.932697,
+            "cpu_ms": 93.927448,
+            "n": 148,
+            "cost": 18.400000000000002
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 299.026779,
+            "cpu_ms": 299.022133,
+            "n": 137,
+            "cost": 17.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 127.236088,
+            "cpu_ms": 127.231158,
+            "n": 160,
+            "cost": 21.2
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 283.36957,
+            "cpu_ms": 283.352278,
+            "n": 141,
+            "cost": 17.3
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 92.971604,
+            "cpu_ms": 92.964609,
+            "n": 152,
+            "cost": 18.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_overlap",
+      "law": "planted",
+      "groups": 2000,
+      "options": 1,
+      "bits": 300,
+      "capacity": 1103.319511181255,
+      "interval": 3,
+      "local_rank": null,
+      "summary": {
+        "select": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 15.8,
+          "mean_changes": 134,
+          "wall_median_ms": 339.106773,
+          "wall_p95_ms": 350.477059,
+          "wall_max_ms": 350.477059,
+          "cpu_median_ms": 339.102157
+        },
+        "single": {
+          "ok": 3,
+          "attempts": 3,
+          "mean_cost": 19.033333333333335,
+          "mean_changes": 151.66666666666666,
+          "wall_median_ms": 88.543083,
+          "wall_p95_ms": 90.318423,
+          "wall_max_ms": 90.318423,
+          "cpu_median_ms": 88.537643,
+          "common": 3,
+          "mean_saving": 3.233333333333333
+        }
+      },
+      "trials": [
+        {
+          "seed": 88011,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 350.477059,
+            "cpu_ms": 350.331287,
+            "n": 139,
+            "cost": 15.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 87.821763,
+            "cpu_ms": 87.814539,
+            "n": 159,
+            "cost": 19.5
+          }
+        },
+        {
+          "seed": 88029,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 339.106773,
+            "cpu_ms": 339.102157,
+            "n": 127,
+            "cost": 15.9
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 88.543083,
+            "cpu_ms": 88.537643,
+            "n": 158,
+            "cost": 21.0
+          }
+        },
+        {
+          "seed": 88043,
+          "rep": 0,
+          "select": {
+            "ok": true,
+            "wall_ms": 301.441523,
+            "cpu_ms": 301.329475,
+            "n": 136,
+            "cost": 15.600000000000001
+          },
+          "single": {
+            "ok": true,
+            "wall_ms": 90.318423,
+            "cpu_ms": 90.314572,
+            "n": 138,
+            "cost": 16.6
+          }
+        }
+      ]
+    }
+  ]
+}
