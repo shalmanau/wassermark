@@ -1,0 +1,127 @@
+{
+  "results": {
+    "fast": {
+      "long4": {
+        "packets": 3,
+        "word": 252,
+        "word_corrected": 252,
+        "group": 252,
+        "group_corrected": 132
+      }
+    },
+    "s90": {
+      "q6": {
+        "packets": 11,
+        "word": 271,
+        "word_corrected": 267,
+        "group": 271,
+        "group_corrected": 271
+      },
+      "mix": {
+        "packets": 11,
+        "word": 271,
+        "word_corrected": 265,
+        "group": 271,
+        "group_corrected": 268
+      },
+      "reserve": {
+        "packets": 12,
+        "word": 288,
+        "word_corrected": 275,
+        "group": 288,
+        "group_corrected": 278
+      }
+    },
+    "s96s99": {
+      "q6": {
+        "packets": 13,
+        "word": 307,
+        "word_corrected": 305,
+        "group": 307,
+        "group_corrected": 307
+      },
+      "mix": {
+        "packets": 14,
+        "word": 342,
+        "word_corrected": 332,
+        "group": 342,
+        "group_corrected": 334
+      },
+      "reserve": {
+        "packets": 20,
+        "word": 460,
+        "word_corrected": 438,
+        "group": 460,
+        "group_corrected": 450
+      }
+    },
+    "joint": {
+      "q6": {
+        "packets": 18,
+        "word": 396,
+        "word_corrected": 390,
+        "group": 396,
+        "group_corrected": 392
+      },
+      "mix": {
+        "packets": 18,
+        "word": 410,
+        "word_corrected": 399,
+        "group": 410,
+        "group_corrected": 407
+      },
+      "reserve": {
+        "packets": 20,
+        "word": 440,
+        "word_corrected": 426,
+        "group": 440,
+        "group_corrected": 431
+      }
+    },
+    "s89": {
+      "q6": {
+        "packets": 3,
+        "word": 60,
+        "word_corrected": 59,
+        "group": 60,
+        "group_corrected": 60
+      },
+      "reserve": {
+        "packets": 4,
+        "word": 86,
+        "word_corrected": 84,
+        "group": 86,
+        "group_corrected": 86
+      },
+      "mix": {
+        "packets": 4,
+        "word": 95,
+        "word_corrected": 92,
+        "group": 95,
+        "group_corrected": 94
+      }
+    }
+  },
+  "ms": {
+    "long4": {
+      "n": 504,
+      "median": 4.3406,
+      "p95": 14.0135
+    },
+    "q6": {
+      "n": 2068,
+      "median": 1.6408,
+      "p95": 5.2964
+    },
+    "mix": {
+      "n": 2236,
+      "median": 1.8271,
+      "p95": 6.3664
+    },
+    "reserve": {
+      "n": 2548,
+      "median": 1.7631,
+      "p95": 5.8233
+    }
+  }
+}
