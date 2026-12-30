@@ -250,7 +250,7 @@ class Editor:
             return self.models
 
     def inspect(self,text, *, deadline=None, max_pairs=230, include_grammar=True,
-                practical=False, progress=_progress, minimum=None, fixed=()):
+                practical=False, progress=_progress, minimum=None, fixed=(), style=False):
         deadline=deadline or time.monotonic()+self.seconds
         models=self.load()
         proposals=[]
@@ -264,6 +264,9 @@ class Editor:
             models.graph.parse.cache_clear()
         if proposals:
             rankable=[r for r in proposals if r.mode!='grammar' and (not practical or worth_scoring(r))]
+            if style:
+                from .meaning_style import eligible
+                rankable=[r for r in rankable if eligible(r,models)]
             if practical:progress("Проверяю грамматику и порядок слов…")
             models.compare(rankable,deadline)
             queue=[r for r in rankable if shortlist(r)]
@@ -307,26 +310,34 @@ class Editor:
         until=time.monotonic()+self.seconds
         need=WIDTH if short else width_for(message)
         progress("Ищу подходящие формулировки…")
-        edits=list(self.fast_edits(text,until))
-        packet=protected(text,message,edits)
+        from .meaning_style import surface,contextual,guarded,conflict
+        edits=surface(text,self.fast_edits(text,until))
+        def secure(bank):
+            return protected(text,message,bank)
+        packet=guarded(text,edits,secure)
         if packet:return packet
         quick=encode(text,message,edits,protect=False) if edits else None
+        if quick and conflict(text,quick):quick=None
         if quick:
             # When a compact record already fits, spend a bounded amount
             # of additional time looking for protection, not more changes.
             until=min(until,time.monotonic()+19)
         progress("Проверяю, какие ещё фразы можно изменить…")
         records=self.inspect(text,deadline=until,include_grammar=False,practical=True,
-                             minimum=need,progress=progress,fixed=edits)
-        edits.extend(ed for r in records if (ed:=allowed(r)) is not None)
+                             minimum=need,progress=progress,fixed=edits,style=True)
+        models=self.load()
+        try:
+            edits.extend(contextual(text,records,models))
+        finally:
+            models.graph.parse.cache_clear()
         if not edits:
             if time.monotonic()>=until:
                 raise CannotWrite("Не хватило времени на проверку. Текст оставлен без изменений.")
             raise CannotWrite("Не нашлось подходящих правок без заметного риска для смысла. Исходный текст сохранён.")
         progress("Подбираю сочетание правок и проверяю чтение…")
-        packet=protected(text,message,edits)
+        packet=guarded(text,edits,secure)
         if packet:return packet
-        packet=choose(text,message,edits,short=short,compact=quick)
+        packet=guarded(text,edits,lambda bank:choose(text,message,bank,short=short,compact=quick))
         if packet:return packet
         cap=estimate(text,edits)
         if cap<need:

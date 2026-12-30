@@ -18,8 +18,8 @@ from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import read, Conflict
 
 STATIC = Path(__file__).with_name("studio")
-LIMIT = 30_000
-REQUEST_LIMIT = 256_000
+LIMIT = 140_000
+REQUEST_LIMIT = 960_000
 
 
 class Writer(Protocol):
@@ -38,7 +38,7 @@ def preflight(text, message, *, short=False):
     if not text.strip() or not words(text):
         return False,"Вставьте связный текст."
     if len(text)>LIMIT:
-        return False,"Текст слишком длинный. Оставьте до 30 000 знаков."
+        return False,"Текст слишком длинный. Оставьте до 140 000 знаков."
     if not valid_message(message):
         return False,"Введите сообщение длиной до 96 байт в UTF-8 без управляющих символов."
     if short and not supported(message):
@@ -176,7 +176,7 @@ def app_for(writer: Writer):
         if not text.strip() or not words(text):
             return response("Вставьте связный текст.")
         if len(text)>LIMIT:
-            return response("Текст слишком длинный. Оставьте до 30 000 знаков.")
+            return response("Текст слишком длинный. Оставьте до 140 000 знаков.",status=413)
         if action=="reveal":
             recovered=await asyncio.to_thread(read,text)
             if isinstance(recovered,Conflict):

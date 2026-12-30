@@ -3,7 +3,7 @@ import pytest
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 from fastapi.testclient import TestClient
-from wassermark.meaning_app import app_for, preflight
+from wassermark.meaning_app import app_for, preflight, LIMIT
 from wassermark.meaning_text import Edit, encode
 import re
 
@@ -61,7 +61,7 @@ def test_reject_bad_inputs_and_unverified_result():
     assert c.post('/api/reveal',json={'text':'x'*260000},headers=HEADERS).status_code==413
     for obj in ({'text':99},['a'],{},dict(text='s',message=None),{'text':'s'}):
         assert c.post('/api/hide',headers=HEADERS,json=obj).status_code==400
-    for text,key in [("два слова","h"),(EXAMPLE,""),(EXAMPLE,"я"*49),("x"*30001,"x")]:
+    for text,key in [("два слова","h"),(EXAMPLE,""),(EXAMPLE,"я"*49),("x"*(LIMIT+1),"x")]:
         assert not preflight(text,key)[0]
         assert not c.post('/api/hide',headers=HEADERS,json=dict(text=text,message=key)).json()['ok']
     class WrongMessage:

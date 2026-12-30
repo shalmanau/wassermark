@@ -50,7 +50,7 @@ function capacityWarning(doc, count, needed) {
 function controls() {
   const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
   byId('words').textContent = n ? wordCount(n) : '';
-  const tooBig = Array.from(text.value).length > 30000;
+  const tooBig = Array.from(text.value).length > 140000;
   const data = message.value;
   const single = sizeLimit.value === 'letter';
   const hex = sizeLimit.value === 'hex';
@@ -77,7 +77,7 @@ function controls() {
   text.setAttribute('aria-invalid', String(tooBig));
   message.setAttribute('aria-invalid', String(used > max || invalid || badSingle || (badHex && !!data)));
   fit();
-  if (tooBig) return 'Текст слишком длинный. Оставьте до 30 000 знаков.';
+  if (tooBig) return 'Текст слишком длинный. Оставьте до 140 000 знаков.';
   if (badHex && data) return 'Для 64 бит нужно 16 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badSingle) return 'Введите одну русскую или латинскую букву либо цифру. Чтобы записать больше, выберите другой размер.';
   if (used > 768) return 'Сообщение слишком длинное. Максимум 768 бит (96 байт) в UTF-8.';

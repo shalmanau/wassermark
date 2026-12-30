@@ -91,3 +91,57 @@ def guarded(text,edits,solve):
         if problem is None:return packet
         options=tuple(x for x in options if x!=problem)
     return None
+
+
+def surface(text,edits):
+    """Practical policy. Avoid nested causal expressions introduced by the editor."""
+    result=[]
+    for e in filtered(text,edits):
+        if e.kind.endswith('-causal') and re.search(
+                r'\b(?:и|а|но|или|либо)\s*,\s*$',text[max(0,e.start-14):e.start],re.I):
+            continue
+        # A parser may call an existing nominative an oblique and then
+        # accept an extra subject after it. Never supply a new actor in
+        # the middle of a sentence with an apparent null subject.
+        if e.kind.startswith(('subject_pronoun','subject_full','subject_surname')):
+            from .meaning_text import words
+            old,new=words(text[e.start:e.end]),words(e.text)
+            if old and len(new)>len(old) and new[-len(old):]==old:
+                prefix=text[max(0,e.start-240):e.start]
+                if prefix.strip() and not re.search(r'(?:[.!?…][»”"]?|[\n\r])\s*$',prefix):continue
+            # A pronoun moved after an adverb can produce marked emphasis.
+            if e.kind=='subject_pronoun' and old and old[0] in _PRS and old[0] in new[1:]:continue
+        result.append(e)
+    return result
+
+
+def eligible(record,models):
+    """Eliminate risky families before the expensive comparison stage."""
+    if record.mode=='lex':
+        # False equivalence of relational adjectives, names and objects
+        # of different kinds was frequent even at high conditional scores.
+        edit=record.edit
+        old=record.s[edit.start-record.offset:edit.end-record.offset]
+        for word in (old,edit.text):
+            choices=models.graph.parse(word.lower())
+            if not choices or choices[0].tag.POS!='ADVB':return False
+        return True
+    if record.mode=='order':
+        return record.edit.kind.endswith('-subject')
+    return record.edit.kind not in ('frames-swap','frame-initial','frame-final')
+
+
+def contextual(text,records,models):
+    from .meaning_editor import allowed
+    candidates=[]
+    synonyms=[]
+    for r in records:
+        e=allowed(r)
+        if e is None or not eligible(r,models):continue
+        if r.mode=='lex':
+            if min(r.direct,r.reverse)>=-1.0 and r.fluency>=-.5:
+                synonyms.append(replace(e,cost=e.cost+1.6))
+        else:
+            if r.mode=='order' and (r.direction<0 or r.fluency<-1):continue
+            candidates.append(e)
+    return [*filtered(text,candidates),*synonyms]
