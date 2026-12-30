@@ -4,7 +4,7 @@ const text = byId('text'), message = byId('message'), statusLine = byId('status'
 const write = byId('write'), read = byId('read'), copy = byId('copy'), undo = byId('undo');
 const sizeLimit = byId('limit'), bits = byId('bits');
 const byteCount = s => new TextEncoder().encode(s).length;
-let busy = false, original = null;
+let busy = false, original = null, extracted = false;
 
 function note(line = '', kind = '') {
   statusLine.textContent = line;
@@ -92,8 +92,15 @@ async function request(path, data, signal) {
   if (!reply.ok) throw new Error(result.detail || 'Запрос не выполнен.');
   return result;
 }
+function clearRecovered() {
+  // A read from a previous document is not a draft for the next document.
+  if (extracted) message.value = '';
+  extracted = false;
+}
 function changed(event) {
+  if (event?.target === message) extracted = false;
   if (event?.target === text) {
+    clearRecovered();
     original = null;
     undo.dataset.back = 'false';
     undo.title = 'Вернуть исходный текст';
@@ -137,12 +144,14 @@ async function act(writing) {
       text.value = result.text;
       text.scrollTop = 0;
       message.value = '';
+      extracted = false;
       undo.dataset.back = 'false';
       undo.title = 'Вернуть исходный текст';
       undo.setAttribute('aria-label',undo.title);
     }
     if (!writing && result.ok) {
       message.value = result.message;
+      extracted = true;
       if (sizeLimit.value === 'letter') {
         if (!/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(result.message)) sizeLimit.value = '0';
       } else if (sizeLimit.value === 'hex') {
@@ -154,6 +163,7 @@ async function act(writing) {
       if (!message.value) {
         sizeLimit.value = 'letter';
         message.value = result.possible;
+        extracted = true;
       }
       note('Возможно, «' + result.possible + '». Короткая проверка допускает случайные совпадения.', 'caution');
       return;
@@ -183,6 +193,7 @@ copy.addEventListener('click', async () => {
 });
 undo.addEventListener('click', () => {
   if (original === null) return;
+  clearRecovered();
   const prev = text.value;
   text.value = original;
   original = prev;
