@@ -1,0 +1,8 @@
+--- train.py
++++ first_train.py
+@@ -56 +56 @@
+-    tables = [Counter() for _ in range(6)]
++    tables = [Counter() for _ in range(5)]
+@@ -68 +68 @@
+-    normalized = [{k: v for k,v in sorted(t.items()) if v >= 2 or i in (0, 3, 5)}
++    normalized = [{k: v for k,v in sorted(t.items()) if v >= 2 or i in (0, 3, 4)}

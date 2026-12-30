@@ -1,0 +1,478 @@
+{
+  "all": {
+    "total": {
+      "pairs": 860,
+      "positions": 307,
+      "segments": 226,
+      "formal_bits": 440.0955,
+      "meaning_risk": 103,
+      "grammar_risk": 41,
+      "style_risk": 627,
+      "reviewed": {
+        "pairs": 216,
+        "positions": 143,
+        "segments": 132,
+        "formal_bits": 174.6635
+      },
+      "precision": 0.2512,
+      "docs": 18,
+      "clean_docs": 0,
+      "words": 5600,
+      "good_per_100": 3.8571
+    },
+    "comparison": {
+      "reference": {
+        "pairs": 806,
+        "positions": 276,
+        "segments": 203,
+        "formal_bits": 399.3994
+      },
+      "overlap": {
+        "pairs": 515,
+        "positions": 230,
+        "segments": 180,
+        "formal_bits": 310.1659,
+        "meaning_risk": 51,
+        "grammar_risk": 28,
+        "style_risk": 384,
+        "reviewed": {
+          "pairs": 124,
+          "positions": 92,
+          "segments": 88,
+          "formal_bits": 106.7581
+        },
+        "precision": 0.2408,
+        "docs": 18,
+        "clean_docs": 0,
+        "words": 5600,
+        "good_per_100": 2.2143
+      },
+      "extra": {
+        "pairs": 345,
+        "positions": 136,
+        "segments": 126,
+        "formal_bits": 210.2234,
+        "meaning_risk": 52,
+        "grammar_risk": 13,
+        "style_risk": 243,
+        "reviewed": {
+          "pairs": 92,
+          "positions": 67,
+          "segments": 66,
+          "formal_bits": 79.8333
+        },
+        "precision": 0.2667,
+        "docs": 18,
+        "clean_docs": 0,
+        "words": 5600,
+        "good_per_100": 1.6429
+      },
+      "changes_over_reference": {
+        "pairs": 92,
+        "positions": 32,
+        "segments": 17,
+        "formal_bits": 40.1484
+      }
+    },
+    "by_votes": {
+      "second": {
+        "pairs": 399,
+        "positions": 184,
+        "segments": 150,
+        "formal_bits": 250.0574,
+        "meaning_risk": 49,
+        "grammar_risk": 28,
+        "style_risk": 303,
+        "reviewed": {
+          "pairs": 91,
+          "positions": 66,
+          "segments": 62,
+          "formal_bits": 76.0964
+        },
+        "precision": 0.2281,
+        "docs": 18,
+        "clean_docs": 0
+      },
+      "second+third": {
+        "pairs": 189,
+        "positions": 103,
+        "segments": 92,
+        "formal_bits": 135.3108,
+        "meaning_risk": 8,
+        "grammar_risk": 1,
+        "style_risk": 125,
+        "reviewed": {
+          "pairs": 61,
+          "positions": 49,
+          "segments": 48,
+          "formal_bits": 55.1716
+        },
+        "precision": 0.3228,
+        "docs": 18,
+        "clean_docs": 0
+      },
+      "third": {
+        "pairs": 272,
+        "positions": 116,
+        "segments": 105,
+        "formal_bits": 170.3761,
+        "meaning_risk": 46,
+        "grammar_risk": 12,
+        "style_risk": 199,
+        "reviewed": {
+          "pairs": 64,
+          "positions": 52,
+          "segments": 51,
+          "formal_bits": 58.0016
+        },
+        "precision": 0.2353,
+        "docs": 18,
+        "clean_docs": 1
+      }
+    },
+    "no_changed_digits": {
+      "pairs": 676,
+      "positions": 288,
+      "segments": 218,
+      "formal_bits": 382.6651,
+      "meaning_risk": 82,
+      "grammar_risk": 32,
+      "style_risk": 497,
+      "reviewed": {
+        "pairs": 165,
+        "positions": 117,
+        "segments": 108,
+        "formal_bits": 137.4151
+      },
+      "precision": 0.2441,
+      "docs": 18,
+      "clean_docs": 0,
+      "words": 5600,
+      "good_per_100": 2.9464
+    },
+    "auroc": {
+      "agreement": {
+        "valid": 0.5418,
+        "meaning": 0.5807
+      },
+      "cost": {
+        "valid": 0.7507,
+        "meaning": 0.4478
+      },
+      "direction": {
+        "valid": 0.8373,
+        "meaning": 0.6364
+      },
+      "s93": {
+        "valid": 0.7487,
+        "meaning": 0.443
+      },
+      "joint": {
+        "valid": 0.8407,
+        "meaning": 0.5352
+      }
+    },
+    "screens": {
+      "s93 >= -1": {
+        "pairs": 318,
+        "positions": 144,
+        "segments": 127,
+        "formal_bits": 204.5186,
+        "meaning_risk": 45,
+        "grammar_risk": 13,
+        "style_risk": 178,
+        "reviewed": {
+          "pairs": 131,
+          "positions": 91,
+          "segments": 86,
+          "formal_bits": 109.361
+        },
+        "precision": 0.4119,
+        "docs": 18,
+        "clean_docs": 0,
+        "words": 5600,
+        "good_per_100": 2.3393
+      },
+      "joint >= -1": {
+        "pairs": 163,
+        "positions": 94,
+        "segments": 86,
+        "formal_bits": 120.0932,
+        "meaning_risk": 18,
+        "grammar_risk": 3,
+        "style_risk": 58,
+        "reviewed": {
+          "pairs": 101,
+          "positions": 70,
+          "segments": 67,
+          "formal_bits": 84.6813
+        },
+        "precision": 0.6196,
+        "docs": 18,
+        "clean_docs": 3,
+        "words": 5600,
+        "good_per_100": 1.8036
+      },
+      "direction >= 0": {
+        "pairs": 102,
+        "positions": 68,
+        "segments": 66,
+        "formal_bits": 83.2663,
+        "meaning_risk": 10,
+        "grammar_risk": 4,
+        "style_risk": 31,
+        "reviewed": {
+          "pairs": 69,
+          "positions": 54,
+          "segments": 53,
+          "formal_bits": 61.5866
+        },
+        "precision": 0.6765,
+        "docs": 17,
+        "clean_docs": 4,
+        "words": 5600,
+        "good_per_100": 1.2321
+      },
+      "direction >= -2.5": {
+        "pairs": 222,
+        "positions": 126,
+        "segments": 117,
+        "formal_bits": 163.4692,
+        "meaning_risk": 14,
+        "grammar_risk": 4,
+        "style_risk": 80,
+        "reviewed": {
+          "pairs": 138,
+          "positions": 94,
+          "segments": 89,
+          "formal_bits": 114.361
+        },
+        "precision": 0.6216,
+        "docs": 18,
+        "clean_docs": 0,
+        "words": 5600,
+        "good_per_100": 2.4643
+      }
+    }
+  },
+  "consensus": {
+    "total": {
+      "pairs": 189,
+      "positions": 103,
+      "segments": 92,
+      "formal_bits": 135.3108,
+      "meaning_risk": 8,
+      "grammar_risk": 1,
+      "style_risk": 125,
+      "reviewed": {
+        "pairs": 61,
+        "positions": 49,
+        "segments": 48,
+        "formal_bits": 55.1716
+      },
+      "precision": 0.3228,
+      "docs": 18,
+      "clean_docs": 0,
+      "words": 5600,
+      "good_per_100": 1.0893
+    },
+    "comparison": {
+      "reference": {
+        "pairs": 806,
+        "positions": 276,
+        "segments": 203,
+        "formal_bits": 399.3994
+      },
+      "overlap": {
+        "pairs": 171,
+        "positions": 95,
+        "segments": 84,
+        "formal_bits": 123.0116,
+        "meaning_risk": 7,
+        "grammar_risk": 1,
+        "style_risk": 117,
+        "reviewed": {
+          "pairs": 51,
+          "positions": 41,
+          "segments": 40,
+          "formal_bits": 46.0016
+        },
+        "precision": 0.2982,
+        "docs": 18,
+        "clean_docs": 0,
+        "words": 5600,
+        "good_per_100": 0.9107
+      },
+      "extra": {
+        "pairs": 18,
+        "positions": 15,
+        "segments": 15,
+        "formal_bits": 16.585,
+        "meaning_risk": 1,
+        "grammar_risk": 0,
+        "style_risk": 8,
+        "reviewed": {
+          "pairs": 10,
+          "positions": 9,
+          "segments": 9,
+          "formal_bits": 9.585
+        },
+        "precision": 0.5556,
+        "docs": 11,
+        "clean_docs": 4,
+        "words": 5600,
+        "good_per_100": 0.1786
+      },
+      "changes_over_reference": {
+        "pairs": 10,
+        "positions": 3,
+        "segments": 3,
+        "formal_bits": 5.2362
+      }
+    },
+    "by_votes": {
+      "second+third": {
+        "pairs": 189,
+        "positions": 103,
+        "segments": 92,
+        "formal_bits": 135.3108,
+        "meaning_risk": 8,
+        "grammar_risk": 1,
+        "style_risk": 125,
+        "reviewed": {
+          "pairs": 61,
+          "positions": 49,
+          "segments": 48,
+          "formal_bits": 55.1716
+        },
+        "precision": 0.3228,
+        "docs": 18,
+        "clean_docs": 0
+      }
+    },
+    "no_changed_digits": {
+      "pairs": 165,
+      "positions": 97,
+      "segments": 86,
+      "formal_bits": 121.3678,
+      "meaning_risk": 7,
+      "grammar_risk": 1,
+      "style_risk": 113,
+      "reviewed": {
+        "pairs": 49,
+        "positions": 40,
+        "segments": 39,
+        "formal_bits": 44.4167
+      },
+      "precision": 0.297,
+      "docs": 18,
+      "clean_docs": 0,
+      "words": 5600,
+      "good_per_100": 0.875
+    },
+    "auroc": {
+      "agreement": {
+        "valid": 0.5,
+        "meaning": 0.5
+      },
+      "cost": {
+        "valid": 0.7189,
+        "meaning": 0.4965
+      },
+      "direction": {
+        "valid": 0.8112,
+        "meaning": 0.5794
+      },
+      "s93": {
+        "valid": 0.7381,
+        "meaning": 0.433
+      },
+      "joint": {
+        "valid": 0.8176,
+        "meaning": 0.48
+      }
+    },
+    "screens": {
+      "s93 >= -1": {
+        "pairs": 61,
+        "positions": 44,
+        "segments": 41,
+        "formal_bits": 51.4346,
+        "meaning_risk": 3,
+        "grammar_risk": 0,
+        "style_risk": 31,
+        "reviewed": {
+          "pairs": 29,
+          "positions": 27,
+          "segments": 26,
+          "formal_bits": 27.7549
+        },
+        "precision": 0.4754,
+        "docs": 16,
+        "clean_docs": 6,
+        "words": 5600,
+        "good_per_100": 0.5179
+      },
+      "joint >= -1": {
+        "pairs": 30,
+        "positions": 26,
+        "segments": 23,
+        "formal_bits": 26.7549,
+        "meaning_risk": 2,
+        "grammar_risk": 0,
+        "style_risk": 9,
+        "reviewed": {
+          "pairs": 21,
+          "positions": 20,
+          "segments": 19,
+          "formal_bits": 20.1699
+        },
+        "precision": 0.7,
+        "docs": 13,
+        "clean_docs": 8,
+        "words": 5600,
+        "good_per_100": 0.375
+      },
+      "direction >= 0": {
+        "pairs": 19,
+        "positions": 17,
+        "segments": 16,
+        "formal_bits": 17.7549,
+        "meaning_risk": 1,
+        "grammar_risk": 0,
+        "style_risk": 5,
+        "reviewed": {
+          "pairs": 14,
+          "positions": 13,
+          "segments": 12,
+          "formal_bits": 13.1699
+        },
+        "precision": 0.7368,
+        "docs": 11,
+        "clean_docs": 8,
+        "words": 5600,
+        "good_per_100": 0.25
+      },
+      "direction >= -2.5": {
+        "pairs": 58,
+        "positions": 43,
+        "segments": 41,
+        "formal_bits": 49.7386,
+        "meaning_risk": 1,
+        "grammar_risk": 0,
+        "style_risk": 19,
+        "reviewed": {
+          "pairs": 39,
+          "positions": 32,
+          "segments": 31,
+          "formal_bits": 35.5098
+        },
+        "precision": 0.6724,
+        "docs": 15,
+        "clean_docs": 5,
+        "words": 5600,
+        "good_per_100": 0.6964
+      }
+    }
+  }
+}

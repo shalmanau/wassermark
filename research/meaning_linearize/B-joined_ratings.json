@@ -1,0 +1,118 @@
+{
+  "total": {
+    "pairs": 135,
+    "positions": 135,
+    "segments": 134,
+    "formal_bits": 134.585,
+    "meaning_risk": 7,
+    "grammar_risk": 2,
+    "style_risk": 8,
+    "reviewed": {
+      "pairs": 123,
+      "positions": 123,
+      "segments": 122,
+      "formal_bits": 122.585
+    },
+    "precision": 0.9111,
+    "docs": 72,
+    "clean_docs": 60,
+    "words": 45414,
+    "good_per_100": 0.2708
+  },
+  "auroc": {
+    "s93": {
+      "all": 0.4248,
+      "meaning": 0.4978
+    },
+    "direction": {
+      "all": 0.7012,
+      "meaning": 0.6987
+    },
+    "joint": {
+      "all": 0.5203,
+      "meaning": 0.5926
+    }
+  },
+  "screens": {
+    "s93 >= -1": {
+      "pairs": 74,
+      "positions": 74,
+      "segments": 73,
+      "formal_bits": 73.585,
+      "meaning_risk": 4,
+      "grammar_risk": 1,
+      "style_risk": 5,
+      "reviewed": {
+        "pairs": 66,
+        "positions": 66,
+        "segments": 65,
+        "formal_bits": 65.585
+      },
+      "precision": 0.8919,
+      "docs": 50,
+      "clean_docs": 42,
+      "words": 45414,
+      "good_per_100": 0.1453
+    },
+    "joint >= -1": {
+      "pairs": 46,
+      "positions": 46,
+      "segments": 45,
+      "formal_bits": 45.585,
+      "meaning_risk": 3,
+      "grammar_risk": 0,
+      "style_risk": 3,
+      "reviewed": {
+        "pairs": 40,
+        "positions": 40,
+        "segments": 39,
+        "formal_bits": 39.585
+      },
+      "precision": 0.8696,
+      "docs": 36,
+      "clean_docs": 30,
+      "words": 45414,
+      "good_per_100": 0.0881
+    },
+    "direction >= 0": {
+      "pairs": 13,
+      "positions": 13,
+      "segments": 13,
+      "formal_bits": 13.0,
+      "meaning_risk": 0,
+      "grammar_risk": 0,
+      "style_risk": 0,
+      "reviewed": {
+        "pairs": 13,
+        "positions": 13,
+        "segments": 13,
+        "formal_bits": 13.0
+      },
+      "precision": 1.0,
+      "docs": 12,
+      "clean_docs": 12,
+      "words": 45414,
+      "good_per_100": 0.0286
+    },
+    "direction >= -2.5": {
+      "pairs": 53,
+      "positions": 53,
+      "segments": 53,
+      "formal_bits": 53.0,
+      "meaning_risk": 0,
+      "grammar_risk": 0,
+      "style_risk": 1,
+      "reviewed": {
+        "pairs": 52,
+        "positions": 52,
+        "segments": 52,
+        "formal_bits": 52.0
+      },
+      "precision": 0.9811,
+      "docs": 40,
+      "clean_docs": 39,
+      "words": 45414,
+      "good_per_100": 0.1145
+    }
+  }
+}

@@ -1,0 +1,35 @@
+--- meaning_linearize.py
++++ fronted_orig.py
+@@ -664,29 +663,0 @@
+-def _unbroken_frame(tree, lo, subj, h):
+-    """Do not extract part of a name, repeated adjunct or plural subject."""
+-    # Adjacent capitals are an unsafe place to split a name, even if a parser
+-    # attaches the surname to an earlier noun or disagrees on the case.
+-    for cut in (lo, subj.start, subj.stop):
+-        if (0 < cut < len(tree) and tree[cut-1].word[:1].isupper() and
+-                tree[cut].word[:1].isupper() and tree[cut-1].pos not in ("ADP", "CCONJ", "SCONJ")):
+-            return False
+-    # The predicate must immediately follow the two full units, up to markers
+-    # and verbal modifiers. An intervening instrumental PP can be a co-agent.
+-    if any(n.pos not in ("ADV", "AUX", "PART") for n in tree[subj.stop:h]):
+-        return False
+-    if subj.stop < h and any(n.pos == "PART" and n.word.lower() != "не"
+-                             for n in tree[subj.stop:h]):
+-        return False
+-    if _feat(tree[h], "Number") == "Plur" and _feat(tree[subj.root], "Number") == "Sing":
+-        return False
+-    if lo and tree[lo-1].word.lower() in ("и", "а", "но"):
+-        joiner = tree[lo-1].word.lower()
+-        if any(t.word.lower() == joiner for t in tree[:lo-1]):
+-            return False
+-    if lo and tree[lo-1].word == "," and any(
+-            t.word.lower() == tree[lo].word.lower() for t in tree[max(0,lo-5):lo-1]):
+-        return False
+-    if any(t.word.lower() in ("его", "её", "ее", "их") for t in tree[lo:subj.start]):
+-        return False
+-    return True
+-
+-
+@@ -727 +698 @@
+-                if not _safe_order(tree,order) or not _unbroken_frame(tree,lo,subj,h):
++                if not _safe_order(tree,order):

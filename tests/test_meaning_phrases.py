@@ -117,6 +117,7 @@ def test_numeric_and_negation_scope():
 
 
 def test_complete_search_and_s96_overlap(tmp_path, monkeypatch):
+    monkeypatch.delenv("WASSERMARK_PHRASES", raising=False)
     raw = _profile()
     raw["forms"] = dict(zip(("сразу", "немедленно"), raw["forms"].values()))
     raw["edges"][0].update(u="сразу", v="немедленно", multi=False, sources=2)
