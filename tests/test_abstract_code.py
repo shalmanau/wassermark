@@ -94,3 +94,24 @@ def test_dense_retrieval_and_rejections():
         query.source = ''
         with pytest.raises(MarkError):
             process(query,enc)
+
+
+def test_drop_mode_needs_no_source_for_reading():
+    pytest.importorskip('pydantic',minversion='2')
+    from wassermark.live_summary import process, Summary
+    from wassermark.live_mark import MarkError
+    source = [f'Sentence number {i}.' for i in range(20)]
+    vectors = dict(zip(source,np.eye(20),strict=True))
+    enc = SimpleNamespace(encode=vectors.__getitem__)
+    successes = []
+    for value in range(16):
+        data = Summary(source=' '.join(source),bits=4,value=str(value),text='',dense=True,blind=True)
+        try:
+            text = process(data,enc)['text']
+        except MarkError:
+            continue
+        assert 17 <= len(split(text)) <= 19
+        actual = process(Summary(source='',bits=4,value='',text=text,blind=True),enc)
+        assert actual['value']==str(value)
+        successes.append(value)
+    assert successes

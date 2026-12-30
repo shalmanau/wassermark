@@ -36,8 +36,12 @@ function letter(n, width) {
 
 function update() {
   const blind = $('blind').checked;
+  const canKeep = (blind && bits.value === '4') || (!blind && bits.value === '8');
+  if (!canKeep) $('dense').checked = false;
   const dense = $('dense').checked;
-  $('method').textContent = blind
+  $('method').textContent = blind && dense
+    ? 'Эксперимент. Убираем до трёх предложений. Для чтения нужны только конспект и 4 бита. Перевод часто меняет число.'
+    : blind
     ? 'Эксперимент. Для чтения достаточно конспекта и размера сообщения. Программа выдаёт число даже для случайного текста. После правок оно может измениться.'
     : dense ? 'Сохраняются все предложения, кроме 1–4. Нужны та же статья и тот же режим при чтении. Потеря фразы может изменить число.'
     : 'Для чтения нужны исходная статья и размер сообщения. Программа ищет в статье фразы с близким смыслом и может восстановить один пропуск.';
@@ -47,7 +51,7 @@ function update() {
   // First lengths with enough subsets in the constant-weight code (abstract_code.Book).
   const minimum = {4:11,8:16,16:25,32:42,64:75}[width];
   const range = 'От 0 до ' + (limit - 1n);
-  const length = dense ? ' Нужно от 11 до 32 предложений.' : blind ? '' : ' Минимум ' + minimum + (minimum === 42 ? ' предложения.' : ' предложений.');
+  const length = dense ? (blind ? ' Нужно 5–40 предложений. Возможны отказы.' : ' Нужно от 11 до 32 предложений.') : blind ? '' : ' Минимум ' + minimum + (minimum === 42 ? ' предложения.' : ' предложений.');
   $('hint').textContent = n !== null && n >= limit
     ? (blind && n > 255n ? 'Для передачи более 8 бит выберите режим с исходником.' : range + '. Увеличьте размер или уменьшите число.')
     : range + label + '.' + length;
@@ -56,7 +60,7 @@ function update() {
   $('undo').hidden = !pristine || pristine === digest.value;
   for (const el of document.querySelectorAll('button,textarea,select,input')) el.disabled = busy;
   for (const o of bits.options) o.disabled = blind && Number(o.value) > 8;
-  $('dense-label').hidden = blind || width !== 8;
+  $('dense-label').hidden = !canKeep;
   $('search').hidden = blind || dense || width !== 8;
   $('search').disabled = busy || empty || !source.value.trim();
   $('read').disabled = busy || empty || (!blind && !source.value.trim());
@@ -88,7 +92,10 @@ async function run(status, fn) {
   try {
     await fn();
   } catch (e) {
-    $('failure').textContent = e instanceof TypeError ? 'Нет связи с сервером.' : e.message;
+    const failed = $('blind').checked && $('dense').checked && e.message.startsWith('Проверка записи');
+    $('failure').textContent = failed
+      ? 'Не удалось передать это число, убрав до трёх предложений. Снимите «Сохранить больше текста», чтобы разрешить более короткий конспект.'
+      : e instanceof TypeError ? 'Нет связи с сервером.' : e.message;
     if (window.innerWidth <= 790) $('failure').scrollIntoView({block:'nearest'});
   } finally {
     busy = false;

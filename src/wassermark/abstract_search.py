@@ -23,8 +23,8 @@ def search(source, observed, encode):
     frequency = Counter(t for terms in units for t in terms)
     items = words(' '.join(observed))
     def score(terms):
-        mass = {t:np.log((len(source)+1)/(frequency[t]+1)) for t in terms}
-        return sum(mass[t] for t in terms & items)/max(1e-8,sum(mass.values()))
+        mass = {t:np.log((len(source)+1)/(frequency[t]+1)) for t in sorted(terms)}
+        return sum(a for t,a in mass.items() if t in items)/max(1e-8,sum(mass.values()))
     def z(a):
         return (a-a.mean())/max(1e-8,a.std())
     lexical = z(np.array(list(map(score,units))))
@@ -33,5 +33,5 @@ def search(source, observed, encode):
     result = dict(regular=regular)
     for name,evidence in [('words',lexical),('meaning',semantic),('both',lexical+semantic)]:
         scores = evidence[ids].sum(axis=1)
-        result[name] = int(scores.argmax())
+        result[name] = int(np.round(scores,10).argmax())
     return result

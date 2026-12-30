@@ -5,7 +5,7 @@ from typing import Literal
 import numpy as np
 from pydantic import Field
 
-from . import abstract_blind, abstract_dense, abstract_search
+from . import abstract_blind, abstract_dense, abstract_search, abstract_drop
 from .abstract_code import book, read, split
 from .live_mark import MarkError
 from .live_tools import Params
@@ -26,7 +26,10 @@ def process(data: Summary, encoder):
     writing = bool(data.value)
     if writing == bool(parts) or (data.blind and not writing and source):
         raise MarkError('Для записи укажите число, для чтения — только конспект и параметры.')
-    if data.dense or data.retelling:
+    if data.dense and data.blind and data.bits == 4 and not data.retelling:
+        if writing and not 5 <= len(source) <= 40:
+            raise MarkError("Для этой записи нужны 5–40 предложений.")
+    elif data.dense or data.retelling:
         if data.blind or data.bits != 8 or (data.retelling and (writing or data.dense)):
             raise MarkError('Для этого способа нужен исходник и ширина 8 бит.')
     if data.blind and data.bits > 8:
@@ -48,7 +51,7 @@ def process(data: Summary, encoder):
             hit = abstract_search.search(source,parts,vectors)
             return dict(text=data.text,value=str(hit['both']),bits=8,capacity=8,
                         n=len(source),k=len(parts),corrected=False)
-        if data.dense:
+        if data.dense and not data.blind:
             table = abstract_dense.codebook(source)
             if writing:
                 if int(data.value) > 255:
@@ -67,7 +70,9 @@ def process(data: Summary, encoder):
                 raise MarkError('Число не помещается в выбранную ширину.')
             ref = vectors(source)
             if writing:
-                if data.blind:
+                if data.blind and data.dense:
+                    ids = abstract_drop.encode(source,ref,int(data.value))
+                elif data.blind:
                     ids = abstract_blind.encode(ref,int(data.value),data.bits,code.k)
                 else:
                     ids = code.select(ref,int(data.value),data.bits)
