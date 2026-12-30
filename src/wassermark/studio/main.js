@@ -22,7 +22,7 @@ function fit() {
 function controls() {
   const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
   byId('words').textContent = n ? wordCount(n) : '';
-  const tooBig = text.value.length > 30000;
+  const tooBig = Array.from(text.value).length > 30000;
   const data = message.value;
   const used = byteCount(data) * 8, max = Number(sizeLimit.value) || 768;
   bits.textContent = used || sizeLimit.value !== '0' ? used + ' бит' : '';
