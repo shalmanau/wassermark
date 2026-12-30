@@ -93,7 +93,7 @@ def guarded(text,edits,solve):
     return None
 
 
-def surface(text,edits):
+def surface_v61(text,edits):
     """Practical policy. Avoid nested causal expressions introduced by the editor."""
     result=[]
     for e in filtered(text,edits):
@@ -113,6 +113,37 @@ def surface(text,edits):
             if e.kind=='subject_pronoun' and old and old[0] in _PRS and old[0] in new[1:]:continue
         result.append(e)
     return result
+
+
+def readable(text,edits):
+    """Avoid moving a time modifier, changing a quote or repeating a connector."""
+    paragraphs=list(_PARAGRAPH.finditer(text))
+    starts=[p.start() for p in paragraphs]
+    speech={j+1 for j,p in enumerate(paragraphs) if p.group().rstrip().endswith(':')}
+    edits=list(edits)
+    kept=[]
+    neighbors={}
+    for e in sorted(edits,key=lambda e:e.start):
+        if bisect_right(starts,e.start)-1 in speech:continue
+        if e.kind.endswith(('-duration','-locative-short')):continue
+        old=text[e.start:e.end]
+        if e.kind.endswith(('-part-after','-part-before','-attributive')) and (
+                re.search(r'\d',old) or e.kind.endswith('-attributive')):continue
+        if e.kind.endswith(('-complement-full','-complement-short')):
+            if re.search(r'\w+(?:ю|у|ем|им)(?:сь|ся)?\b',old,re.I):continue
+        if e.kind.endswith(('-adversative','-complement-full','-causal')):
+            stem=e.kind.rsplit('-',1)[-1]
+            if e.start-neighbors.get(stem,-1000)<360:continue
+            if (e.kind.endswith('-adversative') and 'однако' in e.text.casefold() and
+                    re.search(r'\bоднако\b',text[max(0,e.start-320):e.end+320],re.I)):continue
+            neighbors[stem]=e.start
+        kept.append(e)
+    good=set(kept)
+    return [e for e in edits if e in good]
+
+
+def surface(text,edits):
+    return readable(text,surface_v61(text,edits))
 
 
 def eligible(record,models):
@@ -144,4 +175,4 @@ def contextual(text,records,models):
         else:
             if r.mode=='order' and (r.direction<0 or r.fluency<-1):continue
             candidates.append(e)
-    return [*filtered(text,candidates),*synonyms]
+    return readable(text,[*filtered(text,candidates),*synonyms])

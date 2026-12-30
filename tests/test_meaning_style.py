@@ -35,3 +35,16 @@ def test_do_not_introduce_a_second_subject_after_a_noun_or_reorder_for_emphasis(
     ok=Edit(b,b+4,'Он упал',1.,'subject_pronoun')
     assert surface(s,[bad,ok])==[ok]
     assert not surface('Он дважды позвонил.',[Edit(0,18,'Дважды он позвонил',1.,'subject_pronoun')])
+
+
+def test_preserve_block_quotation_and_time_scope_and_new_connector_repetition():
+    s='Свидетель писал:\n\nЛюди звали, но он не слышал.\nВ 4:30 растущая река разлилась.'
+    a=s.index('но он')
+    b=s.index('В 4:30')
+    assert not surface(s,[Edit(a,a+2,'однако',1.,'construction-adversative'),
+                          Edit(b,b+20,'Река, в 4:30 растущая',2.,'construction-part-after')])
+    s='Он обещал приехать. Однако шёл снег, но вечер был тёплым.'
+    i=s.index('но вечер')
+    assert not surface(s,[Edit(i,i+2,'однако',1.,'construction-local-adversative')])
+    s='С радостью сообщаю, что мы приехали.'
+    assert not surface(s,[Edit(11,18,'сообщаю о том',1.,'construction-complement-full')])

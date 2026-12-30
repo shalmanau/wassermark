@@ -6,6 +6,8 @@ their directory. Matching parses do not establish semantic equivalence.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from functools import lru_cache
 import hashlib
@@ -56,6 +58,21 @@ class _Node:
 _Tree = tuple[_Node, ...]
 
 
+_local_parses = ContextVar("wassermark_request_parses", default=None)
+
+
+@contextmanager
+def parse_session():
+    """Share repeated parses only inside one synchronous rewrite request."""
+    cache = {}
+    handle = _local_parses.set(cache)
+    try:
+        yield cache
+    finally:
+        cache.clear()
+        _local_parses.reset(handle)
+
+
 class _Parser:
     def __init__(self, path: Path, expected_digest: str):
         try:
@@ -73,6 +90,18 @@ class _Parser:
         self.lock = RLock()
 
     def parse(self, words: tuple[str, ...]) -> _Tree:
+        cache = _local_parses.get()
+        if cache is None:
+            return self._parse(words)
+        key = (self, tuple(words))
+        if key in cache:
+            return cache[key]
+        tree = self._parse(key[1])
+        if len(cache) < 2800 and len(words) <= 144:
+            cache[key] = tree
+        return tree
+
+    def _parse(self, words: tuple[str, ...]) -> _Tree:
         from ufal.udpipe import ProcessingError
         error = ProcessingError()
         with self.lock:

@@ -72,7 +72,28 @@ def select_article(data,paraphrases):
     return metrics,nominated,views
 
 
+def enable_blas():
+    """CT2 4.9 targets CUDA 12, even when the image ships PyTorch for 13."""
+    import ctypes
+    import sys
+    try:
+        ctypes.CDLL('libcublas.so.12',mode=ctypes.RTLD_GLOBAL)
+        return
+    except OSError:
+        pass
+    roots=[Path(s)/'nvidia/cublas/lib' for s in sys.path if s]
+    folder=next((s for s in roots if (s/'libcublas.so.12').exists()),None)
+    if not folder:
+        local=ASSETS/'cublas12'
+        subprocess.run([sys.executable,'-m','pip','install','-q','--no-deps','--target',str(local),
+                        'nvidia-cublas-cu12==12.8.4.1'],check=True)
+        folder=local/'nvidia/cublas/lib'
+    for name in ('libcublasLt.so.12','libcublas.so.12'):
+        ctypes.CDLL(str(folder/name),mode=ctypes.RTLD_GLOBAL)
+
+
 def main():
+    enable_blas()
     import ctranslate2
     from research.meaning_gate.run import fetch
     t=time.monotonic()

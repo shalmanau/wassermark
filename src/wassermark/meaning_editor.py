@@ -300,6 +300,11 @@ class Editor:
             yield from subject_edits(text,model_dir=self.path/'parser')
 
     def hide(self,text,message,*,short=False,progress=_progress):
+        from .meaning_syntax import parse_session
+        with parse_session():
+            return self._hide(text,message,short=short,progress=progress)
+
+    def _hide(self,text,message,*,short=False,progress=_progress):
         from .meaning_app import CannotWrite
         from .meaning_short import WIDTH,supported
         from .meaning_protocol import protected,choose
