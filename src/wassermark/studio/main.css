@@ -40,6 +40,7 @@ button:disabled { cursor: default; opacity: .53 }
 .icon svg { stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
 [hidden] { display: none !important }
 #status { font-size: 14px; color: var(--muted); margin: 14px 0; min-height: 44px; overflow-wrap: anywhere }
+#status[data-kind=caution] { color: #88550c }
 #status[data-kind=bad] { color: var(--danger) }
 #status[data-kind=ok] { color: var(--accent) }
 #status[data-kind=busy]::before { content:""; display: inline-block; vertical-align: -.1em; margin-right: 9px; width: 11px; height: 11px; border: 1.6px solid var(--hair); border-right-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite }

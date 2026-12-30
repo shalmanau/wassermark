@@ -21,7 +21,7 @@ def test_analysis_spaces_are_not_a_channel():
     proposal=SyntaxEdit('Он в июле приехал в Москву.','order',1.)
     ed,target=_restore(source,view,at,proposal,len(prefix))
     assert apply(prefix+source,[ed])==prefix+target
-    assert target=='Он  в  июле\u00a0приехал в\u202fМоскву.'
+    assert target=='Он в июле\u00a0приехал в\u202fМоскву.'
     assert not local_edit(source,view,0,'order',1.)
     assert _restore(source,view,at,SyntaxEdit(view,'order',1.),len(prefix)) is None
 

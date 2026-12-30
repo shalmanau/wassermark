@@ -24,15 +24,17 @@ function controls() {
   byId('words').textContent = n ? wordCount(n) : '';
   const tooBig = Array.from(text.value).length > 30000;
   const data = message.value;
+  const single = sizeLimit.value === 'letter';
+  const badSingle = single && data !== '' && !/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(data);
   const used = byteCount(data) * 8, max = Number(sizeLimit.value) || 768;
   bits.textContent = used || sizeLimit.value !== '0' ? used + ' бит' : '';
   bits.title = 'Размер сообщения в UTF-8';
-  bits.dataset.over = String(used > max);
+  bits.dataset.over = String(used > max || badSingle);
   sizeLimit.disabled = busy;
   const invalid = /[\p{C}\p{Z}]/u.test(data.replace(/[ \n]/g, ''));
-  const ready = !!data.trim() && used <= max && !invalid;
+  const ready = !!data.trim() && used <= max && !invalid && !badSingle;
   text.readOnly = message.readOnly = busy;
-  const size = Math.max(16, 11 + Array.from(data).length * 6);
+  const size = single ? 14 : Math.max(16, 11 + Array.from(data).length * 6);
   const tooShort = n < Math.max(8, Math.floor(size / 2));
   write.disabled = busy || !ready || tooShort || tooBig;
   read.disabled = busy || !n || tooBig;
@@ -40,9 +42,10 @@ function controls() {
   copy.disabled = undo.disabled = busy;
   undo.hidden = original === null;
   text.setAttribute('aria-invalid', String(tooBig));
-  message.setAttribute('aria-invalid', String(used > max || invalid));
+  message.setAttribute('aria-invalid', String(used > max || invalid || badSingle));
   fit();
   if (tooBig) return 'Текст слишком длинный. Оставьте до 30 000 знаков.';
+  if (badSingle) return 'Введите одну русскую или латинскую букву либо цифру. Чтобы записать больше, выберите другой размер.';
   if (used > 768) return 'Сообщение слишком длинное. Максимум 768 бит (96 байт) в UTF-8.';
   if (used > max) return 'В сообщении ' + used + ' бит, лимит — ' + max + '. Сократите сообщение или увеличьте лимит.';
   if (invalid) return 'Уберите управляющие символы или нестандартные пробелы из сообщения.';
@@ -69,6 +72,10 @@ function changed(event) {
   }
   const reason = controls();
   note(reason, reason ? 'bad' : '');
+  if (!reason && sizeLimit.value === 'letter') {
+    note('Если места мало, для одного знака допустима менее строгая проверка. Возможно случайное совпадение.', 'caution');
+    return;
+  }
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     if (n < 4 * (11 + Array.from(message.value).length * 6)) {
@@ -87,7 +94,8 @@ async function act(writing) {
     const data = {text: text.value};
     if (writing) {
       data.message = message.value;
-      if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
+      if (sizeLimit.value === 'letter') data.short = true;
+      else if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
     }
     const result = await request(writing ? 'hide' : 'reveal', data, controller.signal);
     if (writing && result.ok) {
@@ -101,10 +109,21 @@ async function act(writing) {
     }
     if (!writing && result.ok) {
       message.value = result.message;
-      if (byteCount(message.value) * 8 > Number(sizeLimit.value)) sizeLimit.value = '0';
+      if (sizeLimit.value === 'letter') {
+        if (!/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(result.message)) sizeLimit.value = '0';
+      } else if (byteCount(message.value) * 8 > Number(sizeLimit.value)) sizeLimit.value = '0';
+    }
+    if (!writing && result.possible) {
+      // A weak match never overwrites a draft or counts as a verified read.
+      if (!message.value) {
+        sizeLimit.value = 'letter';
+        message.value = result.possible;
+      }
+      note('Возможно, «' + result.possible + '». Короткая проверка даёт случайное совпадение примерно в 1 тексте из 130.', 'caution');
+      return;
     }
     const kept = !writing && !result.ok && message.value ? ' В поле осталось введённое вами сообщение.' : '';
-    note(result.detail + kept, result.ok ? 'ok' : 'bad');
+    note(result.detail + kept, result.short ? 'caution' : result.ok ? 'ok' : 'bad');
   } catch (e) {
     note(e.name === 'AbortError' ? 'Проверка заняла слишком долго. Текст сохранён без изменений.' :
       e instanceof TypeError || e instanceof SyntaxError ? 'Нет связи с сервисом. Текст остался в этом окне.' : e.message, 'bad');

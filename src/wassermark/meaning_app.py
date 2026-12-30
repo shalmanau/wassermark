@@ -13,13 +13,15 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
 from .meaning_text import decode, valid_message, width_for, words, Encoded
 
+from .meaning_short import WIDTH as SHORT_WIDTH, supported, tentative
+
 STATIC = Path(__file__).with_name("studio")
 LIMIT = 30_000
 REQUEST_LIMIT = 256_000
 
 
 class Writer(Protocol):
-    def hide(self, text: str, message: str) -> Encoded | None: ...
+    def hide(self, text: str, message: str, *, short: bool = False) -> Encoded | None: ...
 
 
 class CannotWrite(Exception):
@@ -30,14 +32,16 @@ def response(detail, ok=False, status=200, **extra):
     return JSONResponse({"ok":ok,"detail":detail,**extra},status_code=status)
 
 
-def preflight(text, message):
+def preflight(text, message, *, short=False):
     if not text.strip() or not words(text):
         return False,"Вставьте связный текст."
     if len(text)>LIMIT:
         return False,"Текст слишком длинный. Оставьте до 30 000 знаков."
     if not valid_message(message):
         return False,"Введите сообщение длиной до 96 байт в UTF-8 без управляющих символов."
-    size = width_for(message)
+    if short and not supported(message):
+        return False,"Режим «1 знак» принимает одну русскую или латинскую букву либо цифру."
+    size = SHORT_WIDTH if short else width_for(message)
     count = len(words(text))
     if count < max(8,size//2):
         return False,"Для этого сообщения текст слишком короткий. Добавьте ещё несколько предложений."
@@ -88,15 +92,20 @@ def app_for(writer: Writer):
     def icon():
         return FileResponse(STATIC/"mark.svg",media_type="image/svg+xml")
 
-    def render(text, message):
+    def render(text, message, short):
         if not lock.acquire(False):
             return response("Сейчас обрабатывается другой текст. Попробуйте чуть позже.",status=409)
         try:
-            packet = writer.hide(text,message)
+            packet = writer.hide(text,message,short=True) if short else writer.hide(text,message)
             if packet is None:
                 return response("Для этого сообщения мало равноценных формулировок. Сократите сообщение или добавьте текст.")
             if len(packet.text)>LIMIT:
                 return response("После правки текст слишком длинный. Немного сократите его.")
+            if short and packet.width==SHORT_WIDTH and not packet.protected and packet.edits:
+                if tentative(packet.text)!=message:
+                    return response("Проверка чтения не прошла. Исходный текст сохранён.")
+                return response("Знак записан с короткой проверкой. Изменение слова может его стереть. Перечитайте текст.",
+                                True,text=packet.text,protected=False,short=True)
             verification=decode(packet.text)
             if (not verification or verification.message!=message or verification.corrected
                     or verification.protected!=packet.protected or not packet.edits):
@@ -121,7 +130,10 @@ def app_for(writer: Writer):
         try:
             data=json.loads(await request.body())
             limit=768
+            short=False
             if action=="hide" and isinstance(data,dict):
+                short=data.pop("short",False)
+                if type(short) is not bool or (short and "max_bits" in data):raise ValueError
                 limit=data.pop("max_bits",768)
                 if type(limit) is not int or limit not in (8,16,32,64,128,256,512,768):
                     raise ValueError
@@ -141,16 +153,21 @@ def app_for(writer: Writer):
         if action=="reveal":
             recovered=await asyncio.to_thread(decode,text)
             if not recovered:
+                candidate=await asyncio.to_thread(tentative,text)
+                if candidate is not None:
+                    # Keep tentative findings separate, including in the API.
+                    return response("Возможный знак с короткой проверкой. Случайное совпадение встречалось примерно в 1 тексте из 130.",
+                                    possible=candidate,short=True)
                 return response("Не удалось подтвердить сообщение. Возможно, текст изменили.")
             note = "Сообщение восстановлено с исправлением ошибки." if recovered.corrected else "Сообщение извлечено."
             return response(note,True,message=recovered.message,corrected=recovered.corrected)
         message=data["message"]
         if len(message.encode("utf8"))*8>limit:
             return response(f"Сообщение превышает лимит в {limit} бит. Сократите его или увеличьте лимит.")
-        ok,detail=preflight(text,message)
+        ok,detail=preflight(text,message,short=short)
         if not ok:
             return response(detail)
-        return await asyncio.to_thread(render,text,message)
+        return await asyncio.to_thread(render,text,message,short)
 
     @app.get("/{old:path}")
     def redirect(old: str):

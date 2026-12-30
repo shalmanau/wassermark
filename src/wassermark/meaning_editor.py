@@ -126,20 +126,20 @@ def _restore(s,view,at,q,offset):
     if change is None:return
     left,right=at[change.start],at[change.end]
     value=change.text
-    original_breaks=re.findall(r"\s+",s[left:right])
-    if len(original_breaks)==len(re.findall(r"\s+",value)):
-        gaps=iter(original_breaks)
-        value=re.sub(r"\s+",lambda m:next(gaps),value)
+    # Spaces inside a moved phrase belong to the old neighbours. Keep
+    # untouched spans byte-for-byte, never move nonbreaking spaces to a
+    # different pair of words, and never encode information in spacing.
     t=s[:left]+value+s[right:]
     edit=local_edit(s,t,offset,q.kind,q.cost)
     if edit:
         return edit,t
 
 
-def _records(s,offset,models,folder,lang):
+def _records(s,offset,models,folder,lang,include_grammar=True):
     from .meaning_syntax import syntax_edits
     from .meaning_permute import permutations
-    yield from grammar(s,offset,folder,lang)
+    if include_grammar:
+        yield from grammar(s,offset,folder,lang)
     if (len(s)>620 or not 4<=len(words(s))<=75 or _PROSE.search(s) or
             any(s.count(a)!=s.count(b) for a,b in (('«','»'),('“','”'),('(',')'),('[',']')))
             or s.count('"')%2):
@@ -220,7 +220,7 @@ class Editor:
                 self.models=Models(self.path,threads=self.threads)
             return self.models
 
-    def inspect(self,text, *, deadline=None, max_pairs=230):
+    def inspect(self,text, *, deadline=None, max_pairs=230, include_grammar=True):
         deadline=deadline or time.monotonic()+self.seconds
         models=self.load()
         proposals=[]
@@ -229,7 +229,7 @@ class Editor:
                 if time.monotonic()>=deadline or len(proposals)>=3200:break
                 lang=language(s)
                 if lang:
-                    proposals.extend(_records(s,offset,models,self.path/'parser',lang))
+                    proposals.extend(_records(s,offset,models,self.path/'parser',lang,include_grammar))
         finally:
             models.graph.parse.cache_clear()
         if proposals:
@@ -240,24 +240,56 @@ class Editor:
             models.conditional(queue[:max_pairs],deadline)
         return proposals
 
-    def hide(self,text,message):
+    def fast_edits(self,text,deadline):
+        for offset,s in sentences(text):
+            if time.monotonic()>=deadline:
+                break
+            for r in grammar(s,offset,self.path/'parser',language(s)):
+                # Some verbs have a very different passive reading. Commas
+                # following a new relative clause can change its attachment.
+                if r.edit.kind.endswith(('-passive','-active')):
+                    continue
+                if r.edit.kind.endswith('-relative-present') and ',' in s[r.edit.end-offset:]:
+                    continue
+                yield accept(r)
+
+    def hide(self,text,message,*,short=False):
         from .meaning_app import CannotWrite
+        from .meaning_short import WIDTH,write_short,supported
         if language(text) not in ('ru','en'):
             raise CannotWrite("Сейчас можно обработать связный текст на русском или английском языке.")
+        if short and not supported(message):
+            raise CannotWrite("Для этого режима введите одну русскую или латинскую букву либо цифру.")
         until=time.monotonic()+self.seconds
-        records=self.inspect(text,deadline=until)
-        edits=[ed for r in records if (ed:=accept(r)) is not None]
+        edits=list(self.fast_edits(text,until))
+        quick=encode(text,message,edits) if edits else None
+        if quick and quick.protected and quick.edits:
+            return quick
+        if quick:
+            # When a compact record already fits, spend a bounded amount
+            # of additional time looking for protection, not more changes.
+            until=min(until,time.monotonic()+19)
+        records=self.inspect(text,deadline=until,include_grammar=False)
+        edits.extend(ed for r in records if (ed:=accept(r)) is not None)
         if not edits:
             if time.monotonic()>=until:
                 raise CannotWrite("Не хватило времени на проверку. Текст оставлен без изменений.")
             raise CannotWrite("Не нашлось подходящих правок без заметного риска для смысла. Исходный текст сохранён.")
-        packet=encode(text,message,edits)
-        if packet is not None:
+        if quick:
+            packet=encode(text,message,edits,protect=True) or quick
+        else:
+            packet=encode(text,message,edits)
+        if packet is not None and packet.edits:
             return packet
+        if short:
+            packet=write_short(text,message,edits)
+            if packet is not None:return packet
         cap=estimate(text,edits)
-        need=width_for(message)
+        need=WIDTH if short else width_for(message)
         if cap<need:
             suffix=" Добавьте ещё несколько абзацев." if len(message)==1 else " Сократите сообщение или добавьте текст."
+            if not short and supported(message) and cap>=WIDTH-1:
+                suffix=" Можно попробовать режим «1 знак» с менее строгой проверкой."
             info="Оценка за отведённое время" if time.monotonic()>=until else "Оценка ёмкости после отбора правок"
             raise CannotWrite(f"Сообщение не поместилось. {info} — {_bits(math.floor(cap))}. "
                 f"С упаковкой и проверкой нужно {_bits(need)}."+suffix)
