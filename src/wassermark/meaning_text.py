@@ -13,17 +13,16 @@ from math import isfinite
 import re
 import unicodedata
 
-from .meaning_code import deserialize, serialize
+from .meaning_frame import MAX_BYTES, deserialize, serialize
 
 # This value is part of the public protocol. It does NOT encrypt anything.
-SEED = b"wassermark.prose/transition-record.v1"
+SEED = b"wassermark.prose/transition-record.v2"
 WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 END_RE = re.compile(r"[.!?…]")
 WIDTH = 1024
 CHECK = 11
 BITS = 6
 MASK = (1 << BITS) - 1
-MAX_BYTES = 96
 
 
 @dataclass(frozen=True)
@@ -185,18 +184,10 @@ class _Profile:
         if value is None or (value & ((1<<self.check)-1)):
             return None
         value >>= self.check
-        raw = deserialize(value, WIDTH-self.check)
-        if not raw or len(raw)>MAX_BYTES:
+        message = deserialize(value, WIDTH-self.check)
+        if not message or not valid_message(message):
             return None
-        try:
-            message = raw.decode("utf8")
-        except UnicodeDecodeError:
-            return None
-        if not valid_message(message):
-            return None
-        frame, size = serialize(raw)
-        if frame != value & ((1<<size)-1):
-            return None
+        _, size = serialize(message)
         if self.protected and size+self.check > self.n*BITS:
             return None
         return Decoded(message,self.protected,corrected)
@@ -290,7 +281,9 @@ def encode(text: str, message: str, edits, *, key: bytes = SEED,
         if width>WIDTH or (safe and width>p.n*BITS):
             continue
         options,variants = _options(p,profile,edits,width)
-        if capacity(options)+1e-8 < width:
+        # Sparse covers sometimes fit this particular target below the
+        # universal rate. Try bounded search near the cutoff and verify.
+        if capacity(options)+5.0 < width:
             continue
         target = ((value<<profile.check) ^ profile.value()) & ((1<<width)-1)
         indices = select(options,target,width)
