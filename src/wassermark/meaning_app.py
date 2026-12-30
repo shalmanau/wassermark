@@ -15,7 +15,8 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Stre
 from .meaning_text import valid_message, width_for, words, Encoded
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
-from .meaning_protocol import read, Conflict
+from .meaning_protocol import Conflict
+from .meaning_bag import read
 
 STATIC = Path(__file__).with_name("studio")
 LIMIT = 140_000
@@ -108,12 +109,15 @@ def app_for(writer: Writer):
                 return response("После правки текст слишком длинный. Немного сократите его.")
             verification=read(packet.text)
             if (not verification or isinstance(verification,Conflict) or verification.message!=message
-                    or verification.corrected or (verification.method=='A')!=packet.protected
+                    or verification.corrected or (verification.method in ('A','E1','E2','E3'))!=packet.protected
                     or (verification.tentative and not short) or not packet.edits
                     or packet.text==text or words(text)==words(packet.text)):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
             detail={
                 "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+                "E1":"Готово. Запись допускает замену одного слова. Перечитайте текст.",
+                "E2":"Готово. Запись допускает замену двух слов. Перечитайте текст.",
+                "E3":"Готово. Запись допускает замену трёх слов. Перечитайте текст.",
                 "B":"Готово. Сообщение проверено, но при замене слова может потеряться. Перечитайте текст.",
                 "C":"Знак записан с короткой проверкой. Изменение слова может его стереть. Перечитайте текст.",
                 "D":"Готово. Часть слов можно менять без потери сообщения. Перечитайте текст.",

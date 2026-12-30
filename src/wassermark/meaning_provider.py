@@ -194,14 +194,27 @@ class Proposals:
     total: int
     edits: tuple[Edit, ...]
 
-    def write(self, message: str) -> Encoded:
+    def write(self, message: str, *, protect_words: int = 0) -> Encoded:
         from . import meaning_protocol as protocol
         from .meaning_boundary import plan
+        from .meaning_bag import read as verified, codecs, TRAIL
+        from .meaning_frame import serialize
 
         if not valid_message(message):
             raise InvalidInput("Нужно непустое сообщение до 96 байт UTF-8 без управляющих символов.")
 
+        if type(protect_words) is not int or not 0 <= protect_words <= 3:
+            raise InvalidInput("Допустимое число замен слов от 0 до 3.")
+        if protect_words:
+            if not codecs():
+                raise InvalidInput("Для защиты слов нужен пакет bchlib 2.1.3.")
+            codec = codecs()[protect_words - 1]
+            if serialize(message)[1] + TRAIL > codec.k * 8:
+                raise Refusal("Сообщение слишком длинное для защиты нескольких слов.")
+
         def solve(edits):
+            if protect_words:
+                return codec.write(self.source, edits, message)[1]
             return (protocol.protected(self.source, message, edits) or
                     protocol.choose(self.source, message, edits) or
                     plan(self.source, message, edits, protect=True) or
@@ -210,9 +223,9 @@ class Proposals:
         packet = guarded(self.source, self.edits, solve)
         if packet is None:
             raise Refusal("Не удалось записать сообщение. Нужно больше независимых правок или короче сообщение.")
-        result = protocol.read(packet.text)
+        result = verified(packet.text)
         if (not isinstance(result, protocol.Found) or result.message != message or
-                result.corrected or result.tentative or (result.method == "A") != packet.protected or
+                result.corrected or result.tentative or (result.method in ("A", "E1", "E2", "E3")) != packet.protected or
                 not packet.edits or len(packet.text) > MAX_CHARS or
                 any(e not in self.edits for e in packet.edits) or
                 apply(self.source, packet.edits) != packet.text or
@@ -247,7 +260,8 @@ def read(text: str) -> Found:
     from . import meaning_protocol as protocol
 
     _check_text(text)
-    result = protocol.read(text)
+    from .meaning_bag import read as verified
+    result = verified(text)
     if isinstance(result, protocol.Conflict):
         raise Refusal("Обнаружены разные сообщения. Однозначное чтение невозможно.")
     if result is None:

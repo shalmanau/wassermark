@@ -103,7 +103,7 @@ def _write(args, text):
     print(f"Допущено правок {len(choices.edits)} из {choices.total}, участков {positions}.", file=sys.stderr)
     # Do not open the message until the independent proposals are fixed.
     message = _input(args.message_file, MAX_BYTES, "сообщение").decode("utf-8")
-    packet = choices.write(message)
+    packet = choices.write(message, protect_words=args.protect_words)
     return packet.text, f"Запись проверена. Использовано правок {len(packet.edits)}. Перечитайте текст."
 
 
@@ -117,6 +117,8 @@ def _arguments():
         sub.add_argument("-o", "--output", default="-", help="новый файл результата (по умолчанию stdout)")
         if mode == "write":
             sub.add_argument("--message-file", required=True, help="файл сообщения в UTF-8 или - для stdin")
+            sub.add_argument("--protect-words", type=int, choices=(1, 2, 3), default=0,
+                             help="требовать исправления 1–3 замен слов, нужен bchlib 2.1.3")
             sub.add_argument("--timeout", type=float, default=180, help="секунды на ответ редактора (180)")
             group = sub.add_mutually_exclusive_group(required=True)
             group.add_argument("--proposals", help="JSON-ответ редактора или - для stdin")
