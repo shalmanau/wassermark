@@ -1,0 +1,43 @@
+--- meaning_syntax.py
++++ before_transfer.py
+@@ -376,5 +376,3 @@
+             if alt and target <= alt.tag.grammemes and parsed.normal_form == alt.normal_form:
+-                # Dictionaries can over-mark ё in participial stems. Preserve
+-                # an unmarked spelling when the source verb used no ё.
+-                forms.add(alt.word if "ё" in word.lower() else alt.word.replace("ё", "е"))
++                forms.add(alt.word)
+     return forms.pop() if len(forms) == 1 else None
+@@ -512,5 +510,3 @@
+         if first == t.head + 2 and tree[first - 1].head == i and tree[first - 1].rel == "mark":
+-            if tree[first - 1].word == "that" and not any(
+-                tree[j].word.isupper() and len(tree[j].word) > 1 for j in subject
+-            ):
++            if tree[first - 1].word == "that":
+                 yield 0.3, "omit-that", identity[:first - 1] + identity[first:]
+@@ -585,4 +581,3 @@
+                 yield 0.7, "frame-final", _place(n, group, last, drop=(b,) if comma else ())
+-            elif (subject[0] == 0 and b == last and a > pred[-1]
+-                  and not (a == v + 1 and tree[v].lemma in ("say", "tell", "report", "announce"))):
++            elif subject[0] == 0 and b == last and a > pred[-1]:
+                 yield 0.7, "frame-initial", _place(n, group, 0, comma=True)
+@@ -608,4 +603,3 @@
+                 yield 0.8, "frame-final", _place(n, group, last)
+-        elif (a > pred[-1] and not subject and tree[v].rel == "root" and pred[0] == 0
+-              and tree[a].word.casefold() in ("в", "во", "на", "после")):
++        elif a > pred[-1] and not subject and tree[v].rel == "root" and pred[0] == 0:
+             yield 0.9, "frame-initial", _place(n, group, 0)
+@@ -728,5 +722,2 @@
+         yield from _adverbs(tree, v, pred, language)
+-        # A sentence-initial frame may govern both coordinated predicates.
+-        if any(n.head == v and n.rel == "conj" and n.pos in ("VERB", "AUX") for n in tree):
+-            continue
+         yield from _attributions(tree, v, subject, language)
+@@ -859,8 +850,2 @@
+         cost = prior + (right - left) / 100
+-        if kind == "frame-initial" and isinstance(order[0], int):
+-            # Prefer explicit dates and cause markers over less mobile obliques.
+-            if tree[order[0]].word.casefold() == "из-за" or any(
+-                tree[k].word.isdigit() for k in order[:3] if isinstance(k, int)
+-            ):
+-                cost -= 0.1
+         if value not in edits or edits[value][0] > cost:
