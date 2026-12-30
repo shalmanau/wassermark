@@ -1,0 +1,71 @@
+--- a/src/wassermark/meaning_mentions.py
++++ b/src/wassermark/meaning_mentions.py
+@@ -6,7 +6,7 @@
+ """
+ from __future__ import annotations
+ 
+-from bisect import bisect_left, bisect_right
++from bisect import bisect_left
+ from collections import defaultdict
+ from dataclasses import dataclass
+ from functools import lru_cache
+@@ -141,10 +141,6 @@
+         minimum = (95 if long else 35) if "\n" in between else (160 if long else 70)
+         return b.sentence > a.sentence and i-last >= minimum
+ 
+-    def room_ahead(self, i, full):
+-        j = bisect_right(full, i)
+-        return j == len(full) or self.enough_space(i, full[j])
+-
+ 
+ def _ru_predicate(doc, i, gender, number="sing"):
+     """Require a compatible finite predicate directly or across one adverb."""
+@@ -266,9 +262,7 @@
+                 or len({p.middle for p in people if p.middle}) > 1):
+             continue
+         full = {p.end-1: p for p in people}
+-        full_positions = tuple(full)
+-        visible = [p for p in people if not doc.initials(p.start)
+-                   and not any(t.blocked for t in doc.tokens[p.start:p.end])]
++        visible = [p for p in people if not any(t.blocked for t in doc.tokens[p.start:p.end])]
+         if not visible:
+             continue
+         anchor = visible[0]
+@@ -311,7 +305,6 @@
+                     yield doc.edit(hit.start, hit.end, pair, 1.4, "mention_short")
+                 continue
+             if (not doc.allowed(i, i+1) or doc.initials(i) or not doc.enough_space(last, i)
+-                    or not doc.room_ahead(i, full_positions)
+                     or doc.right(i).istitle()):
+                 continue
+             readings = doc.names(i, "Surn")
+@@ -351,7 +344,7 @@
+     tokens = doc.tokens
+     seen = set()
+     for start, t in enumerate(tokens):
+-        if (not _EN.fullmatch(t.word) or doc.left(start) or doc.initials(start)
++        if (not _EN.fullmatch(t.word) or doc.left(start)
+                 or t.word in {"The", "Mr", "Ms", "Mrs", "Dr", "Sir", "Lord", "Lady"}):
+             continue
+         j = start
+@@ -391,12 +384,10 @@
+         if ambiguous:
+             continue
+         last = j
+-        full_positions = tuple(i for i, a in mentions.items() if a < i)
+         expanded_triple = False
+         for i, a in mentions.items():
+             before = doc.text[max(0, tokens[a].start-20):tokens[a].start]
+             if (i <= j or not doc.allowed(a, i+1) or doc.right(i).istitle() or _TITLE.search(before)
+-                    or doc.initials(a)
+                     or doc.left(a).lower() in {"the", "a", "an"}
+                     or doc.text[tokens[i].end:tokens[i].end+1] in ("'", "’")):
+                 continue
+@@ -404,7 +395,6 @@
+                 last = i
+                 yield doc.edit(a, i+1, surname, 1.5, "mention_short")
+             elif (not expanded_triple and doc.enough_space(last, i, long=len(parts) == 3)
+-                  and doc.room_ahead(i, full_positions)
+                   and _en_predicate(doc, i)):
+                 # A three-part restatement is too formal mid-paragraph.
+                 if len(parts) == 3:
