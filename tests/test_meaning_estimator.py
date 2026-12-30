@@ -1,0 +1,49 @@
+"""The editor displays exact packed input sizes but treats output capacity as uncertain."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import random
+import shutil
+import subprocess
+
+import pytest
+
+from research.meaning_capacity.export import generate
+from wassermark.meaning_text import width_for
+
+
+MAIN=Path(__file__).parents[1]/'src/wassermark/studio/main.js'
+
+
+def test_size_model_is_current():
+    assert generate() in MAIN.read_text()
+
+
+def execute(expr,values):
+    node=shutil.which('node')
+    if not node:pytest.skip('requires Node.js for the JS/Python equivalence test')
+    script=MAIN.read_text()
+    pure=script[script.index('const sizeModel = '):script.index('function controls()')]
+    code='const byteCount = s => new TextEncoder().encode(s).length;\n'+pure+'''
+const examples = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(examples.map('''+expr+''')));'''
+    return json.loads(subprocess.run([node,'-e',code],check=True,text=True,capture_output=True,
+                          input=json.dumps(values,ensure_ascii=False)).stdout)
+
+
+def test_packed_bits_match_reader():
+    rnd=random.Random(119)
+    values=['1','h','Я','hu','да','6wYqT2Zp','Привет','036cf7c6aea61b1f','1'*16,
+            '0Aa1'*4,'1'*96,'Ю'*48,'🧭'*24,'漢'*32,'ё','яя','aя','€']
+    for alphabet in ('0123456789','A4Zabc ','хлебёж','Солёное ','abcdef12345','Д!a|—»\n123🧭'):
+        for i in range(1,97):
+            s=''.join(rnd.choices(alphabet,k=i))
+            if s.strip() and len(s.encode())<=96:values.append(s)
+    assert execute("s => requiredBits(s, false)",values)==[width_for(x) for x in values]
+    assert execute("s => requiredBits(s, true)",['h','а','9'])==[14]*3
+
+
+def test_only_warn_in_fitted_range():
+    docs=['Текст ' * n for n in (119,120,832,833)]+['Hello '*140]
+    assert execute("s => capacityWarning(s, s.trim().split(' ').length, 83)",docs)==[False,True,True,False,False]

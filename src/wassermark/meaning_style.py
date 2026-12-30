@@ -1,0 +1,93 @@
+"""Conservative document-wide constraints, independent of the hidden message."""
+from __future__ import annotations
+
+from bisect import bisect_right
+from dataclasses import replace
+import re
+
+
+_PARAGRAPH = re.compile(r"[^\r\n]+")
+_YEAR = re.compile(r'\b(?:1[0-9]{3}|20[0-9]{2})(?:\s+год\w*|[-‐‑–](?:м|му|го))\b',re.I)
+_PRS = frozenset(('он','она','они','оно'))
+_INITIAL = re.compile(r'(?:^|[.?!…][»”"]?\s+|\n\s*)([а-яё]+)\b',re.I)
+_ELISION = ('year-case','year-full')
+
+
+def dates(text,edits,*,conservative=False):
+    """Thin clustered year choices without rewriting the surrounding prose."""
+    years=list(_YEAR.finditer(text))
+    if not years:return list(edits)
+    starts=[m.start() for m in years]
+    paragraphs=[m.start() for m in _PARAGRAPH.finditer(text)]
+    def para(x):return bisect_right(paragraphs,x)
+    result=[]
+    for e in edits:
+        if not e.kind.endswith(_ELISION):
+            result.append(e)
+            continue
+        i=bisect_right(starts,e.start)-1
+        if i<0 or starts[i]!=e.start:continue
+        # A capitalized name or a numbered item right after a bare ordinal
+        # may supply a different head noun, especially in damaged source text.
+        if re.match(r'\s+[А-ЯЁA-Z0-9]',text[e.end:e.end+14]):continue
+        if re.search(r'\s(?:№|N)\s*$',text[max(0,e.start-8):e.start]):continue
+        # Keep a uniform register in a dense sequence. Changing isolated
+        # members of the sequence is conspicuous even if each one is valid.
+        left=i
+        while left and i-left<2 and para(starts[left-1])==para(e.start) and starts[left]-starts[left-1]<240:left-=1
+        right=i
+        while right+1<len(years) and right-left<2 and para(starts[right+1])==para(e.start) and starts[right+1]-starts[right]<240:right+=1
+        if right-left>=2:continue
+        if left!=right and i==left:continue
+        if conservative and i==left:continue
+        result.append(replace(e,cost=e.cost+.55))
+    return result
+
+
+def filtered(text,edits,*,no_order=False):
+    """Exclude high-risk families before solving. Keep original offsets."""
+    kept=[]
+    for e in edits:
+        if e.kind in ('lex','frames-swap','frame-initial','frame-final'):continue
+        if e.kind.startswith(('permute-', 'relaxed-')) and (
+                no_order or not e.kind.endswith('-subject')):continue
+        if not e.kind.startswith(('construction-','subject_')) and (
+            (text[e.start].islower() and e.text[0].isupper() and
+             not text[text.rfind('\n',0,e.start)+1:e.start].strip())):continue
+        kept.append(e)
+    return dates(text,kept)
+
+
+def conflict(text,packet):
+    """Locate a newly repeated pronoun at a sentence onset, in source offsets."""
+    last=''
+    prev=[]
+    changes=[]
+    shift=0
+    for e in packet.edits:
+        if e.kind.startswith('subject_'):changes.append((e.start+shift,e.start+shift+len(e.text),e))
+        shift+=len(e.text)-(e.end-e.start)
+    if not changes:return None
+    for m in _INITIAL.finditer(packet.text):
+        word=m[1].casefold()
+        if word!=last or word not in _PRS:prev=[]
+        last=word
+        if word not in _PRS:continue
+        hit=next((e for a,b,e in changes if a<=m.start(1)<b),None)
+        prev.append(hit)
+        if len(prev)>=3:
+            chosen=[e for e in prev[-3:] if e]
+            if chosen:return chosen[len(chosen)//2]
+    return None
+
+
+def guarded(text,edits,solve):
+    """Retry without a source of nearby repetitions, at most twice."""
+    options=tuple(edits)
+    for _ in range(3):
+        packet=solve(options)
+        if not packet:return None
+        problem=conflict(text,packet)
+        if problem is None:return packet
+        options=tuple(x for x in options if x!=problem)
+    return None
