@@ -78,3 +78,22 @@ def test_membership_deadlines_and_coordination():
     old = "реформы, развития"
     assert not valid("Я был на Конференции по " + old + " и науке.", old,
                      "развития, реформы", "flex-group-NOUN2")
+
+
+def test_preserve_coordinated_parts_and_adverb_complements():
+    pytest.importorskip("pymorphy3")
+    assert not valid("Выделили деньги для ремонта дорог и мостов.", "и", "и для", "forms-repeat")
+    assert not valid("Тепло заметно влияет на лёд.", "влияет", "оказывает влияние", "forms-analytical")
+    assert not valid("Книга, изданная в марте и переведённая в июне.",
+                     "изданная", "которая была издана", "forms-relative")
+    assert valid("Книга, изданная в марте.", "изданная", "которая была издана", "forms-relative")
+
+
+def test_alternatives_aspect_and_unreliable_initialisms():
+    pytest.importorskip("pymorphy3")
+    old = "фрукты, овощи"
+    assert not valid("Купите " + old + " или орехи.", old, "овощи, фрукты", "flex-group-NOUN3")
+    assert not valid("Они участвовали в совещании.", "участвовали", "приняли участие", "substitute")
+    assert valid("Они участвовали в совещании.", "участвовали", "принимали участие", "substitute")
+    assert not valid("Участники НКО, получившие гранты.", "НКО, получившие гранты",
+                     "получившие гранты НКО", "flex-part")

@@ -85,6 +85,84 @@ class Care:
             t.POS in {"NOUN", "ADJF", "PRTF", "NPRO"} and t.case in _CASES[prep] for t in choices
         )
 
+    def _agreement(self, e, i, j):
+        """Conservative checks across the boundaries of one proposed edit."""
+        kind = e.kind
+        old, new = self.tokens[i:j], words(e.text)
+        if not old or not new:
+            return False
+        before = self.tokens[max(0, i - 4):i]
+        tail = _FINISH.split(self.text[e.end:e.end + 220], maxsplit=1)[0]
+        after = words(tail)[:10]
+
+        def has(w, pos):
+            return any(t.POS == pos for t in self.tags(w))
+
+        if kind == "forms-relative":
+            # "written by X and illustrated by Y" needs two compatible
+            # predicates. Never expand one participle without the other.
+            for k, token in enumerate(after[:-1]):
+                if token in {"и", "или", "либо", "но"}:
+                    if any(has(v, "PRTF") for v in after[k+1:k+3]):
+                        return False
+        if kind == "forms-analytical" and before and len(new) > len(old):
+            # A degree adverb modifying the verb would now modify the
+            # auxiliary rather than the content noun.
+            if has(before[-1], "ADVB"):
+                return False
+        if kind == "forms-repeat" and len(before) >= 2:
+            # Genitive chains: 'for the repair of bridges and roads'
+            # differs from 'for the repair of bridges and for roads'.
+            if all(any(t.POS == "NOUN" and t.case == "gent" for t in self.tags(w))
+                   for w in before[-2:]):
+                return False
+        if kind == "forms-additive" and after and has(after[0], "VERB"):
+            # A second action on a pronoun referring to the first object
+            # frequently expresses a sequence, not a list of activities.
+            if any(has(w, "NPRO") for w in after[1:3]):
+                return False
+        if kind.startswith("flex-group"):
+            # Permuting part of a series can move a separate member into
+            # an alternative, even when all words have the same case.
+            choices = {"или", "либо"}
+            if (choices.intersection(old) and "," in self.text[e.start:e.end]) or (
+                after and after[0] in choices
+            ) or (before and before[-1] in choices):
+                return False
+            if kind.startswith("flex-group-ADJ") and after and has(after[0], "ADJF"):
+                return False
+        if kind == "flex-part" and self.forms[i].isupper() and len(old[0]) > 1:
+            # Pymorphy does not supply reliable case information for initialisms.
+            return False
+        if kind == "flex-frame-subject":
+            # A possessive inside a longer NP is not by itself a reason
+            # to veto the whole frame. Focus on the subject and an
+            # ambiguous pronoun immediately after the fronted preposition.
+            if has(new[0], "NPRO") or (len(old) >= 3 and has(old[1], "NPRO")):
+                return False
+        if kind == "forms-period" and before and has(before[-1], "VERB"):
+            if before[-1].endswith(("ся", "сь")):
+                return False
+        if kind == "substitute":
+            def aspects(tokens):
+                return {t.aspect for w in tokens for t in self.tags(w)
+                        if t.POS in {"VERB", "INFN"} and t.aspect is not None}
+            if len(new) != len(old):
+                a, b = aspects(old), aspects(new)
+                if a and b and a.isdisjoint(b):
+                    return False
+            # Collapsing a prepositional adverbial into a single modal
+            # particle can change contrast into confirmation or certainty.
+            if len(old) >= 3 and len(new) == 1 and has(old[0], "PREP") and has(new[0], "PRCL"):
+                return False
+            if len(new) > 1 and new[0] in {"в", "по"} and has(new[1], "NOUN"):
+                # Replacing a temporal preposition with a nominal phrase
+                # is unreliable for dates and modified event names.
+                if after and (has(after[0], "ADJF") or has(after[0], "NPRO")):
+                    if has(old[0], "PREP") and (len(old) == 1 or old[0] == "во"):
+                        return False
+        return True
+
     def _attachment(self, e, i, j):
         """Keep temporal focus, title order and dependent complements."""
         old = self.tokens[i:j]
@@ -142,6 +220,12 @@ class Care:
 
     def valid(self, e):
         kind = e.kind
+        if kind.startswith(("flex-group", "flex-frame")) or kind in {
+            "forms-relative", "forms-analytical", "forms-repeat", "forms-additive",
+            "forms-period", "substitute", "flex-part",
+        }:
+            if not self._agreement(e, bisect_left(self.starts, e.start), bisect_left(self.starts, e.end)):
+                return False
         if kind.startswith(("flex-frame", "flex-group")) or kind in {
             "forms-place", "forms-repeat", "forms-additive", "substitute",
         }:

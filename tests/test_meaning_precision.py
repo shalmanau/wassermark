@@ -23,3 +23,13 @@ def test_capital_after_spelling_a_cardinal():
         bank = prepare(t, [Edit(a, a + 1, "пять", kind="forms-count")])
         assert len(bank) == 1
         assert apply(t, bank) == intro + numeral + " человек."
+
+
+def test_missing_space_still_preserves_sentence_case():
+    from wassermark.meaning_native import prepare
+    from wassermark.meaning_text import Edit
+
+    text = "Парк построили.В том же году открыли школу."
+    start = text.index("В том")
+    edits = prepare(text, [Edit(start, start + len("В том же"), "в этом же", kind="forms-indexical")])
+    assert [e.text for e in edits] == ["В этом же"]
