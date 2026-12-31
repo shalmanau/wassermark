@@ -111,7 +111,7 @@ def app_for(writer: Writer):
             else:
                 packet=writer.hide(text,message,short=True) if short else writer.hide(text,message)
             if packet is None:
-                return response("Для этого сообщения мало равноценных формулировок. Сократите сообщение или добавьте текст.")
+                return response("Мало равноценных формулировок. Добавьте текст или загрузите больше вариантов правок.")
             if len(packet.text)>LIMIT:
                 return response("После правки текст слишком длинный. Немного сократите его.")
             verification=read(packet.text)

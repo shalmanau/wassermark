@@ -276,9 +276,9 @@ class Editor:
                 bound=upper_bound([*fixed,*(r.edit for r in queue)])
                 if bound+5<minimum:
                     from .meaning_text import CannotWrite
-                    raise CannotWrite(f"Для сообщения пока мало вариантов. До проверки смысла нашли правок "
-                        f"примерно на {_bits(math.floor(bound))}. Для записи нужно {_bits(minimum)}. "
-                        "Сократите сообщение или добавьте текст.")
+                    raise CannotWrite(f"До проверки смысла найдено вариантов примерно на {_bits(math.floor(bound))}. "
+                        f"После упаковки с проверкой нужно {_bits(minimum)}. "
+                        "Добавьте текст или загрузите варианты от своей модели.")
             if practical:progress("Сравниваю варианты фраз в контексте…")
             models.conditional(queue,deadline)
         return proposals
@@ -356,7 +356,8 @@ class Editor:
             if packet:return packet
         cap=max(cap,estimate(text,edits))
         if cap<need:
-            suffix=" Добавьте ещё несколько абзацев." if len(message)==1 else " Сократите сообщение или добавьте текст."
+            suffix=(" Добавьте текст или загрузите варианты от своей модели." if len(message)==1
+                    else " Сократите сообщение, добавьте текст или загрузите варианты от своей модели.")
             if not short and supported(message) and cap>=WIDTH-1:
                 suffix=" Можно попробовать режим «1 знак» с менее строгой проверкой."
             info="Оценка за отведённое время" if time.monotonic()>=until else "Оценка ёмкости после отбора правок"
