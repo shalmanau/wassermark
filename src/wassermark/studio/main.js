@@ -570,6 +570,11 @@ async function act(writing) {
       } else if (byteCount(message.value) * 8 > Number(sizeLimit.value)) sizeLimit.value = '0';
     }
     if (!writing && result.possible) {
+      if (sizeLimit.value !== 'letter') {
+        note('Не удалось подтвердить сообщение. Возможно, текст изменили.' +
+          (message.value ? ' В поле осталось введённое вами сообщение.' : ''), 'bad');
+        return;
+      }
       // A weak match never overwrites a draft or counts as a verified read.
       if (!message.value) {
         sizeLimit.value = 'letter';

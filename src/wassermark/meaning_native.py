@@ -21,6 +21,7 @@ from .meaning_frame import serialize
 from .meaning_literal import literal, protected_frame
 from .meaning_skeleton import Skeleton, frame as skeleton_frame
 from .meaning_select import capacity, select
+from .meaning_pressure import Style
 from .meaning_sparse import Found
 from .meaning_text import (
     Edit,
@@ -134,15 +135,60 @@ def _span_key(text, e):
     return e.start + l, e.end - r, replacement[l : len(replacement) - r]
 
 
+def _case_evidence(text):
+    """Mark probable proper names that can also denote common nouns."""
+    from .meaning_editor import sentences
+    from .meaning_syntax import _morphology
+
+    marked = set()
+    for _, sent in sentences(text):
+        for i, m in enumerate(WORD_RE.finditer(sent)):
+            value = m[0]
+            if i and len(value) >= 3 and value.istitle():
+                marked.add(value.lower())
+    try:
+        morph = _morphology()
+    except (ImportError, RuntimeError):
+        morph = None
+
+    @lru_cache(maxsize=256)
+    def isname(name):
+        return name in marked or (
+            morph is not None
+            and any(
+                {"Name", "Surn", "Patr", "Orgn", "Geox"} & parse.tag.grammemes
+                for parse in morph.parse(name)
+                if parse.is_known
+            )
+        )
+
+    def caseok(edit):
+        source = WORD_RE.findall(text[edit.start : edit.end])
+        if not source or not source[0][0].isupper():
+            return True
+        dest = WORD_RE.findall(edit.text)
+        for word in source:
+            if len(word) < 3 or not word.istitle() or word in dest:
+                continue
+            if word.lower() in dest and isname(word.lower()):
+                return False
+        return True
+
+    return caseok
+
+
 def prepare(text, edits: Iterable[Edit], *, compose=True):
     """Reject malformed spans. Merge duplicates before counting any variants."""
     from .meaning_provider import _whole
 
     blocked = _protected_blocks(text)
+    caseok = _case_evidence(text)
     seen = {}
 
     def add(e, composite=False):
         if not _valid(text, e, blocked) or not _whole(text, e.start, e.end):
+            return
+        if not caseok(e):
             return
         if e.kind.endswith("adversative"):
             # The structural forms pass checks both coordinated phrases.
@@ -248,7 +294,7 @@ def _risk(chosen):
     return round(risk, 4)
 
 
-def write(text, message, bank, *, protect=True):
+def write(text, message, bank, *, protect=True, reprice=True):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
         return
@@ -262,7 +308,12 @@ def write(text, message, bank, *, protect=True):
         frames.append((True, None, None, "A"))
         projected, span = skeleton_frame(message)
         frames.append((False, projected, span, "H"))
-    results = []
+    if reprice:
+        style = Style(text)
+        search, price = style.search, style.price
+    else:
+        search, price = _select, _risk
+    best, packet = float("inf"), None
     for safe, goal, width, method in frames:
         pr = Skeleton(p) if method == "H" else _Profile(p, safe, SEED)
         if safe:
@@ -280,15 +331,16 @@ def write(text, message, bank, *, protect=True):
         if not choices:
             continue
         target = (goal ^ pr.value()) & ((1 << width) - 1)
-        for chosen in _select(choices, variants, target, width):
+        bonus = 1.17 if safe else 1.12 if method == "H" else 1.0
+        for chosen in search(choices, variants, target, width):
+            total = price(chosen) / bonus
+            if total >= best:
+                continue
             marked = apply(text, chosen)
             if not isinstance(got := read(marked), Found) or got != Found(message, method):
                 continue
-            packet = Encoded(marked, chosen, safe, width)
-            bonus = 1.17 if safe else 1.12 if method == "H" else 1.0
-            results.append((_risk(chosen) / bonus, packet))
-    if results:
-        return min(results, key=lambda z: z[0])[1]
+            best, packet = total, Encoded(marked, chosen, safe, width)
+    return packet
 
 
 def _working_part(text, limit=2300):

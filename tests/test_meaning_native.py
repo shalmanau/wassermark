@@ -86,3 +86,9 @@ def test_moved_participle_must_not_be_replaced_by_a_relative_clause():
         Edit(b, b + 8, "который стоял", 1.0, "forms-relative"),
     ]
     assert len(prepare(source, opts)) == 2
+
+
+def test_repeated_uppercase_name_survives_ambiguous_analysis():
+    text = "Вчера Роза вернулась. Роза также выступила."
+    a = text.rindex("Роза")
+    assert not prepare(text, [Edit(a, a + 10, "Также роза", kind="flex-adverb-pre")])
