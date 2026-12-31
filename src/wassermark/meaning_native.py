@@ -342,7 +342,18 @@ def _risk(chosen):
     return round(risk, 4)
 
 
-def write(text, message, bank, *, protect=True, reprice=True, flexible=True, discourse=True):
+def write(
+    text,
+    message,
+    bank,
+    *,
+    protect=True,
+    reprice=True,
+    flexible=True,
+    discourse=True,
+    frontier=None,
+    prior=False,
+):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
         return
@@ -387,6 +398,8 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True, dis
             continue
         target = (goal ^ pr.value()) & ((1 << width) - 1)
         bonus = 1.17 if safe or method == "J" else 1.12 if method == "H" else 1.0
+        if not prior and accepts_flexible(message) and (safe or method in ("H", "J")):
+            bonus = 1.25
         cases = [(choices, target, width)]
         if flexible and method == "F" and accepts_flexible(message):
             cases.append(
@@ -395,12 +408,19 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True, dis
         for opts, need, n in cases:
             for chosen in search(opts, variants, need, n):
                 total = price(chosen) / bonus
-                if total >= best:
+                if total >= best and (
+                    frontier is None
+                    or (method in frontier and price(chosen) >= frontier[method][0])
+                ):
                     continue
                 marked = apply(text, chosen)
                 if not isinstance(got := read(marked), Found) or got != Found(message, method):
                     continue
-                best, packet = total, Encoded(marked, chosen, safe, n)
+                encoded = Encoded(marked, chosen, safe, n)
+                if frontier is not None:
+                    frontier[method] = price(chosen), encoded
+                if total < best:
+                    best, packet = total, encoded
     return packet
 
 

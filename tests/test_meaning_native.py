@@ -151,3 +151,17 @@ def test_reject_incompatible_adjacent_comparatives_and_reordered_chronology():
     t = "Книги о рождении, браке и смерти."
     a, b = t.index("рождении"), t.index(" и ")
     assert not prepare(t, [Edit(a, b, "браке, рождении", kind="flex-group-NOUN2")])
+
+
+def test_budget_chooses_only_verified_alternatives():
+    t = " ".join(f"Автор {i} получил новую книгу." for i in range(94))
+    ops = [Edit(*m.span(), "взял") for m in re.finditer("получил", t)]
+    variants = {}
+    msg = "1234abcd"
+    actual = write(t, msg, prepare(t, ops), frontier=variants)
+    assert actual and variants
+    for method, (cost, packet) in variants.items():
+        result = read(packet.text)
+        assert cost > 0 and result.message == msg and result.method == method
+    pick = min(variants, key=lambda k: variants[k][0] / (1.0 if k == "F" else 1.25))
+    assert actual == variants[pick][1]
