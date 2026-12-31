@@ -18,6 +18,7 @@ from typing import Iterable
 from .meaning_bag import read
 from .meaning_boundary import columns
 from .meaning_frame import serialize
+from .meaning_junction import Junction, frame as junction_frame
 from .meaning_literal import literal, protected_frame, accepts_flexible, squeeze
 from .meaning_skeleton import Skeleton, frame as skeleton_frame
 from .meaning_select import capacity, select
@@ -312,6 +313,7 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
         frames.append((True, None, None, "A"))
         projected, span = skeleton_frame(message)
         frames.append((False, projected, span, "H"))
+        frames.append((False, *junction_frame(message), "J"))
     if reprice:
         style = Style(text)
         search, price = style.search, style.price
@@ -319,7 +321,13 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
         search, price = _select, _risk
     best, packet = float("inf"), None
     for safe, goal, width, method in frames:
-        pr = Skeleton(p) if method == "H" else _Profile(p, safe, SEED)
+        pr = (
+            Junction(p)
+            if method == "J"
+            else Skeleton(p)
+            if method == "H"
+            else _Profile(p, safe, SEED)
+        )
         if safe:
             width = pr.check + size
             goal = value << pr.check
@@ -335,15 +343,11 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
         if not choices:
             continue
         target = (goal ^ pr.value()) & ((1 << width) - 1)
-        bonus = 1.17 if safe else 1.12 if method == "H" else 1.0
+        bonus = 1.17 if safe or method == "J" else 1.12 if method == "H" else 1.0
         cases = [(choices, target, width)]
-        if flexible and not safe and accepts_flexible(message):
-
-            def project(x):
-                return squeeze(x, skeleton=method == "H")
-
+        if flexible and method == "F" and accepts_flexible(message):
             cases.append(
-                ([replace(c, delta=project(c.delta)) for c in choices], project(target), width - 2)
+                ([replace(c, delta=squeeze(c.delta)) for c in choices], squeeze(target), width - 1)
             )
         for opts, need, n in cases:
             for chosen in search(opts, variants, need, n):

@@ -123,20 +123,18 @@ def accepts_flexible(message):
     return re.fullmatch("[a-f0-9]{8}", message) is not None
 
 
-def squeeze(value, *, skeleton=False):
-    """Ignore two formatting bits between the public marker and the data."""
-    n = _HEX[1] - 2 + int(skeleton)
-    return (value & ((1 << n)-1)) | ((value >> (n+2)) << n)
+def squeeze(value):
+    """Free one formatting bit between the 12-bit marker and 32-bit data."""
+    n = _HEX[1] - 1
+    return (value & ((1<<n)-1)) | ((value >> (n+1)) << n)
 
 
-def flexible_read(value, *, skeleton=False):
-    tag, count = _HEX
-    n = count - 2 + int(skeleton)
-    header = tag << int(skeleton)
-    if (value ^ header) & ((1<<n)-1):
+def flexible_read(value):
+    tag,count=_HEX
+    if (value ^ tag) & ((1<<(count-1))-1):
         return None
-    return format((value >> (n+2)) & ((1<<32)-1), "08x")
+    return format((value >> count) & ((1<<32)-1), "08x")
 
 
 def local_required(message):
-    return required(message) - 2 * accepts_flexible(message)
+    return required(message) - int(accepts_flexible(message))

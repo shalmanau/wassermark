@@ -8,13 +8,13 @@ therefore have identical readings even outside the text used to fit the map.
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from importlib.resources import files
 
 from .meaning_frame import deserialize, serialize
 from .meaning_literal import literal, extract
 from .meaning_text import _Profile, _digest, _polynomial_product, WIDTH, SEED, valid_message
 
-TYPES = frozenset(json.loads(Path(__file__).with_name("meaning_carriers.json").read_bytes()))
+TYPES = frozenset(json.loads(files(__package__).joinpath("meaning_carriers.json").read_bytes()))
 CHECK = 14
 
 

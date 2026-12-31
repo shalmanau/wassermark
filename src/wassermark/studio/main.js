@@ -347,7 +347,7 @@ function localBits(value, single, imported = !!proposals) {
   if (single || imported) return ordinary;
   if (byteCount(value) === 4) return Math.min(42, ordinary);
   if (/^[0-9a-fA-F]{8}$/u.test(value)) {
-    const need = value === value.toLowerCase() ? 43 : value === value.toUpperCase() ? 47 : 51;
+    const need = value === value.toLowerCase() ? 44 : value === value.toUpperCase() ? 47 : 51;
     return Math.min(need, ordinary);
   }
   return ordinary;

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
-from pathlib import Path
+from importlib.resources import files
 
 from .meaning_frame import serialize,deserialize
 from .meaning_text import (Encoded,SEED,WIDTH,_Profile,_digest,_polynomial_product,
@@ -15,7 +15,7 @@ from .meaning_text import (Encoded,SEED,WIDTH,_Profile,_digest,_polynomial_produ
 from .meaning_select import capacity,select
 from .meaning_short import supported,short_value
 
-ANCHORS=frozenset(json.loads(Path(__file__).with_name('meaning_anchors.json').read_bytes()))
+ANCHORS=frozenset(json.loads(files(__package__).joinpath('meaning_anchors.json').read_bytes()))
 PRE=9
 CHECK=16
 MIN_EVENTS=3
@@ -101,8 +101,9 @@ def read_secondary(p,key):
     from .meaning_literal import flexible_read
     msg=flexible_read(value)
     if msg is not None:return Found(msg,'F')
-    msg=flexible_read(reduced,skeleton=True)
-    if msg is not None:return Found(msg,'H')
+    from .meaning_junction import Junction
+    msg=Junction(p,key).read()
+    if msg is not None:return Found(msg,'J')
     c=short_value(value)
     if c is not None:
         return Found(c,'C')

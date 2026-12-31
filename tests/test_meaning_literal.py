@@ -108,15 +108,13 @@ def test_free_bits_never_cut_off_payload():
     rng = Random(166)
     for k in (0, 1, 2**32 - 1, *[rng.getrandbits(32) for i in range(500)]):
         msg = f"{k:08x}"
-        assert local_required(msg) == 43
+        assert local_required(msg) == 44
         a, _ = literal(msg)
-        for sk in (False, True):
-            forms = [(a ^ (reserved << 11)) << int(sk) for reserved in range(4)]
-            for f in forms:
-                assert (
-                    flexible_read(f | (rng.getrandbits(32) << (45 + int(sk))), skeleton=sk) == msg
-                )
-                assert flexible_read(f ^ 1, skeleton=sk) is None
-            assert len({squeeze(f, skeleton=sk) for f in forms}) == 1
+        forms = [a ^ (reserved << 12) for reserved in range(2)]
+        for f in forms:
+            assert flexible_read(f | (rng.getrandbits(32) << 45)) == msg
+            assert flexible_read(f ^ 1) is None
+            assert flexible_read(f ^ (1 << 11)) is None
+        assert len({squeeze(f) for f in forms}) == 1
     for msg in ("DA012345", "ABCd0123", "test", "да", "000000000"):
         assert local_required(msg) == required(msg)
