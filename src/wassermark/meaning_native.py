@@ -16,6 +16,7 @@ from types import SimpleNamespace
 from typing import Iterable
 
 from .meaning_boundary import columns
+from .meaning_care import Care
 from .meaning_frame import serialize
 from .meaning_junction import Junction
 from .meaning_junction import frame as junction_frame
@@ -190,13 +191,14 @@ def prepare(text, edits: Iterable[Edit], *, compose=True):
     from .meaning_provider import _whole
 
     blocked = _protected_blocks(text)
+    care = Care(text)
     caseok = _case_evidence(text)
     seen = {}
 
     def add(e, composite=False):
         if not _valid(text, e, blocked) or not _whole(text, e.start, e.end):
             return
-        if not caseok(e):
+        if not caseok(e) or not care.valid(e):
             return
         # Both halves can be valid in isolation, e.g. "более" → "свыше"
         # and "12" → "чем 12". Their juxtaposition need not be grammatical.
