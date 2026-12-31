@@ -93,7 +93,7 @@ def propose_timed(editor, text):
     return pools, elapsed
 
 
-def experiment(args, *, workload=trials, width=required):
+def experiment(args, *, workload=trials, width=required, writer=None):
     editor = Editor(args.models, threads=args.threads)
     rows = loads(args.source)
     receiver = Receiver()
@@ -142,7 +142,7 @@ def experiment(args, *, workload=trials, width=required):
                 if args.only and name not in args.only:
                     continue
                 start = time.monotonic()
-                q = write(t, m, bank, protect=not args.compact)
+                q = (writer or write)(t, m, bank, protect=not args.compact)
                 elapsed = time.monotonic() - start
                 rec = dict(changes=0, required=width(m), seconds=elapsed, ok=False)
                 if q:

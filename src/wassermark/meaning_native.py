@@ -558,6 +558,67 @@ def outside(edits, preserve, *, text=None):
     return tuple(e for e in edits if allowed(e))
 
 
+def _unsafe(text, e):
+    """Cases in which local alternatives do not compose or may change the referent."""
+    if e.kind == "reference-personal-full":
+        # A family name alone does not establish a first name. Other
+        # family members may occur under different spellings or inflections.
+        return True
+    new = words(e.text)
+    old = words(text[e.start:e.end])
+    if not new or not old:
+        return True
+    if any(x == y for x, y in zip(new, new[1:])):
+        return True
+    left, right = text[max(0, e.start - 450):e.start], text[e.end:e.end + 110]
+    if e.kind.startswith(("flex-", "structure-")) or e.kind in ("inside", "adjacent"):
+        # A title is normally introduced by the immediately preceding noun.
+        if right.lstrip().startswith(("«", "“", '"')) and old[-1:] != new[-1:]:
+            return True
+    if e.kind.startswith("flex-group"):
+        if re.match(r"^\s+(?:и|или|либо|а|но)\b", right, re.I):
+            return True
+        clause = _TAIL.split(left)[-1]
+        if re.search(r"\b(?:следом|затем|сначала|последовательно|поочередно|поочерёдно)\b",
+                     clause, re.I):
+            return True
+    if e.kind in ("substitute", "inside", "adjacent"):
+        # A temporal adverb and a logical consequence may look identical
+        # locally. Inspect the antecedent in the entire preceding clause.
+        clause = _TAIL.split(left)[-1]
+        if "тогда" in old and "тогда" not in new and re.search(r"\bесли\b", clause, re.I):
+            return True
+        if re.search(r"\bне\s+$", left, re.I) and (
+            old[0] in {"ранее", "позднее", "раньше", "позже"} or right.lstrip()[:1].isdigit()
+        ):
+            return True
+    return False
+
+
+def safe_bank(text, bank):
+    """Remove unsafe alternatives and composite versions containing them."""
+    rejected = [e for e in bank if _unsafe(text, e)]
+    if not rejected:
+        return bank
+    excluded = set(rejected)
+    return tuple(e for e in bank if e not in excluded and (
+        e.kind not in ("inside", "adjacent") or not any(
+            e.start <= r.start and r.end <= e.end for r in rejected
+        )
+    ))
+
+
+def checked_write(text, message, bank, *, protect=True):
+    """One bounded reallocation if the solution fails the final linguistic check."""
+    result = write(text, message, bank, protect=protect)
+    if result is None:
+        return None
+    trimmed = safe_bank(text, bank)
+    if len(trimmed) == len(bank) or set(result.edits).issubset(trimmed):
+        return result
+    return write(text, message, trimmed, protect=protect)
+
+
 def hide_local(editor, text, message, *, short, progress, preserve=()):
     from .meaning_boundary import bound
     from .meaning_editor import _bits
@@ -575,9 +636,10 @@ def hide_local(editor, text, message, *, short, progress, preserve=()):
     bank = prepare(text, (e for group in pools.values() for e in group))
     if preserve:
         bank = outside(bank, preserve, text=text)
-    packet = write(text, message, bank)
+    packet = checked_write(text, message, bank)
     if packet:
         return packet
+    bank = safe_bank(text, bank)
     if short and bank:
         packet = choose(text, message, bank, short=True)
         if packet and isinstance(got := read(packet.text), Found) and got.message == message:
