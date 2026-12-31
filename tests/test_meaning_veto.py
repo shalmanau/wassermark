@@ -63,3 +63,12 @@ def test_overlaps_include_compound_edits():
     ops = [Edit(a, b, "тест") for a, b in ((2, 5), (5, 6), (0, 10), (6, 9))]
     assert native.outside(ops, [(5, 6)]) == (ops[0], ops[3])
     assert native.outside(ops, [(0, 2), (5, 9)]) == (ops[0],)
+
+
+def test_veto_interword_insertion_regardless_of_which_side_supplied_it():
+    doc = "Более 4000 человек."
+    lhs = Edit(0, 5, "Более чем")
+    rhs = Edit(6, 10, "чем 4000")
+    other = Edit(11, 18, "участников")
+    for e in (lhs, rhs):
+        assert native.outside([lhs, rhs, other], [(e.start, e.end)], text=doc) == (other,)

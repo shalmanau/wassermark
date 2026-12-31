@@ -33,7 +33,7 @@ def run(folder, source, panels, report, *, letters=False):
                 keep = [(e.start, e.end) for e, h in zip(edits, labels, strict=True) if h >= threshold]
                 if not keep:
                     continue
-                q = write(t, message, outside(bank, keep))
+                q = write(t, message, outside(bank, keep, text=t))
                 result = {"original": len(edits), "protected": len(keep), "success": bool(q)}
                 if q:
                     assert apply(t, q.edits) == q.text and initial != q.text

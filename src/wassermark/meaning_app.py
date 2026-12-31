@@ -132,7 +132,7 @@ def app_for(writer: Writer):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
             if preserve:
                 from .meaning_native import outside
-                if len(outside(packet.edits, preserve)) != len(packet.edits):
+                if len(outside(packet.edits, preserve, text=text)) != len(packet.edits):
                     return response("Не удалось сохранить выбранную фразу. Прежний вариант сохранён.")
             detail={
                 "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",

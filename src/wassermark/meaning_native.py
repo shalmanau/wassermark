@@ -521,9 +521,27 @@ def propose(editor, text, *, progress=lambda s: None):
     return pools
 
 
-def outside(edits, preserve):
-    """Exclude overlapping originals, including nested and composite rewrites."""
-    return tuple(e for e in edits if all(e.end <= a or b <= e.start for a, b in preserve))
+def outside(edits, preserve, *, text=None):
+    """Freeze source spans and insertions at the same inter-word boundary.
+
+    Inserting a word between X and Y can be represented as extending either
+    X on the right or Y on the left. A veto of either must forbid both.
+    """
+    def allowed(e):
+        for a, b in preserve:
+            if e.start < b and e.end > a:
+                return False
+            if text is None:
+                continue
+            if e.start >= b and not text[b:e.start].strip():
+                if e.text.endswith(" " + text[e.start:e.end]):
+                    return False
+            if e.end <= a and not text[e.end:a].strip():
+                if e.text.startswith(text[e.start:e.end] + " "):
+                    return False
+        return True
+
+    return tuple(e for e in edits if allowed(e))
 
 
 def hide_local(editor, text, message, *, short, progress, preserve=()):
@@ -542,7 +560,7 @@ def hide_local(editor, text, message, *, short, progress, preserve=()):
     pools = propose(editor, text, progress=progress)
     bank = prepare(text, (e for group in pools.values() for e in group))
     if preserve:
-        bank = outside(bank, preserve)
+        bank = outside(bank, preserve, text=text)
     packet = write(text, message, bank)
     if packet:
         return packet
