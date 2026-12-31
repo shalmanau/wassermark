@@ -22,11 +22,31 @@ def interval(k, n):
     return [max(0, mid - h), min(1, mid + h)]
 
 
-def run(path, skip, count):
+def run(path, skip, count, exact=False):
     trial, modes, failures = 0, Counter(), []
     total_len = 0
     start = time.monotonic()
     cursor = 0
+
+    def number():
+        sure = sum(
+            n
+            for tag, n in modes.items()
+            if tag not in ("ambiguous", "empty") and not tag.startswith("tentative ")
+        )
+        return dict(
+            skip=skip,
+            cursor=cursor,
+            n=trial,
+            mean_length=total_len / trial,
+            modes=modes,
+            confirmed=sure,
+            confirmed_rate=sure / trial,
+            wilson95=interval(sure, trial),
+            ids=failures,
+            seconds=time.monotonic() - start,
+        )
+
     for block in pq.ParquetFile(path).iter_batches(2048, columns=["id", "text"]):
         for obj in block.to_pylist():
             cursor += 1
@@ -36,7 +56,7 @@ def run(path, skip, count):
             if len(t) < 300:
                 continue
             words = list(WORD_RE.finditer(t[:18000]))
-            if len(words) < 100:
+            if len(words) < (1000 if exact else 100):
                 continue
             t = t[: words[min(len(words), 1000) - 1].end()]
             total_len += min(len(words), 1000)
@@ -54,23 +74,9 @@ def run(path, skip, count):
             if trial % 5000 == 0:
                 print(trial, dict(modes), round(time.monotonic() - start, 1), flush=True)
             if trial == count:
-                sure = sum(
-                    n
-                    for tag, n in modes.items()
-                    if tag not in ("ambiguous", "empty") and not tag.startswith("tentative ")
-                )
-                return dict(
-                    skip=skip,
-                    cursor=cursor,
-                    n=trial,
-                    mean_length=total_len / trial,
-                    modes=modes,
-                    confirmed=sure,
-                    confirmed_rate=sure / trial,
-                    wilson95=interval(sure, trial),
-                    ids=failures,
-                    seconds=time.monotonic() - start,
-                )
+                return number()
+    if exact and trial:
+        return number()
     raise RuntimeError("not enough documents")
 
 
@@ -80,7 +86,8 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--skip", type=int, default=20000)
     p.add_argument("--count", type=int, default=20000)
+    p.add_argument("--exact", action="store_true")
     a = p.parse_args()
-    out = run(a.source, a.skip, a.count)
+    out = run(a.source, a.skip, a.count, a.exact)
     a.out.write_text(json.dumps(out, indent=2) + "\n")
     print({k: v for k, v in out.items() if k != "ids"})

@@ -45,3 +45,13 @@ def test_results_in_an_unrelated_sentence_do_not_require_the_original():
     for result in [doc, doc.upper(), doc.replace("книге", "тетради", 1)]:
         assert read(result).message == msg
         assert read(result).method == "J"
+
+
+def test_new_header_is_not_read_as_raw_data_in_a_very_short_text():
+    from wassermark.meaning_junction import eligible
+
+    assert not eligible(527, 44)
+    assert eligible(528, 44)
+    p = Junction(_pieces("Слово " * 527))
+    p.value = lambda: frame("1234abcf")[0]
+    assert p.read() is None

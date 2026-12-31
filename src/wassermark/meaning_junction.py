@@ -44,6 +44,11 @@ def parse(value):
     return None
 
 
+def eligible(words, width):
+    """S168. Extra readings only on documents with plausible word budgets."""
+    return words >= 12 * width
+
+
 class Junction(Skeleton):
     def __init__(self, p, key=SEED):
         super().__init__(p, key + b"/junction/v1")
@@ -57,4 +62,7 @@ class Junction(Skeleton):
         return out
 
     def read(self):
-        return parse(self.value()) if self.n else None
+        m = parse(self.value()) if self.n else None
+        if m and eligible(len(self.p.tokens), frame(m)[1]):
+            return m
+        return None

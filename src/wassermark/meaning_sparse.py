@@ -99,11 +99,13 @@ def read_secondary(p,key):
     if loose is not None:return Found(loose,'H')
     # Legacy strong readings always win over the extra 32-bit representations.
     from .meaning_literal import flexible_read
-    msg=flexible_read(value)
-    if msg is not None:return Found(msg,'F')
-    from .meaning_junction import Junction
-    msg=Junction(p,key).read()
-    if msg is not None:return Found(msg,'J')
+    from .meaning_junction import Junction, eligible
+    if eligible(len(p.tokens),44):
+        msg=flexible_read(value)
+        if msg is not None:return Found(msg,'F')
+    if eligible(len(p.tokens),14):
+        msg=Junction(p,key).read()
+        if msg is not None:return Found(msg,'J')
     c=short_value(value)
     if c is not None:
         return Found(c,'C')
