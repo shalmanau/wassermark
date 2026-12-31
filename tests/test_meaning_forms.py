@@ -74,6 +74,46 @@ def test_small_numbers_avoid_ranges_and_mixed_numeric_series():
     )
 
 
+def test_abbreviated_units_do_not_get_spelled_out_counts():
+    tree = (
+        node("Пришло", "VERB", "root", -1),
+        node("6", "NUM", "nummod:gov", 2),
+        node("тыс", "NOUN", "nsubj", 0, "Case=Gen|Number=Plur"),
+        node(".", "PUNCT", "punct", 2),
+        node("гостей", "NOUN", "nmod", 2, "Case=Gen|Number=Plur"),
+    )
+    assert not rules(forms._counts, tree)
+
+
+def test_adverb_may_control_a_preposition_outside_its_own_span():
+    # Even a correct lexical alternation cannot preserve «во» before «снова».
+    head = node("созданный", "VERB", "acl", 3, "VerbForm=Part|Voice=Pass")
+    tree = (
+        node("во", "ADP", "case", 3),
+        node("вновь", "ADV", "advmod", 2),
+        head,
+        node("союз", "NOUN", "obl", -1),
+    )
+    assert not rules(forms._qualifiers, tree)
+    finite = (
+        node("Там", "ADV", "advmod", 2),
+        node("вновь", "ADV", "advmod", 2),
+        node("работали", "VERB", "root", -1, "VerbForm=Fin"),
+    )
+    assert [r.output for r in rules(forms._qualifiers, finite)] == ["снова"]
+
+
+def test_nominal_chain_does_not_hide_competing_plural_antecedent():
+    tree = (
+        node("Дома", "NOUN", "nsubj", -1, "Case=Nom|Number=Plur"),
+        node("на", "ADP", "case", 2),
+        node("территории", "NOUN", "nmod", 0, "Case=Loc|Number=Sing"),
+        node("посёлков", "NOUN", "nmod", 2, "Case=Gen|Number=Plur"),
+    )
+    assert forms._other_antecedent(tree, 3)
+    assert not forms._other_antecedent(tree, 2)
+
+
 def test_goal_excludes_correlative_and_negated_clauses():
     marker = node("чтобы", "SCONJ", "mark", 5)
     tail = (
@@ -217,10 +257,100 @@ def test_real_parser_avoids_expanding_contrast_and_goals_in_counterexamples(runt
             "в дальнейшем",
         ),
         ("Впоследствии он погиб в бою.", "в дальнейшем"),
+        ("Кроме того, это самый первый день лета.", "помимо этого"),
+        ("Мы проиграли, кроме того, что потеряли два мяча.", "помимо этого"),
+        ("Посёлок вошёл во вновь образованный округ.", "снова"),
+        ("Он согнул лист вдвое и убрал в ящик.", "в два раза"),
+        ("Ранее в городе действовали два трамвайных маршрута.", "до этого"),
+        ("Памятник впервые был упомянут в печати.", "в первый раз"),
+        ("Команда впервые в истории одержала победу.", "в первый раз"),
+        ("В наши времена и сейчас люди обсуждают важные темы.", "в настоящее время"),
+        (
+            "Директор по исследованиям, разработкам и закупкам начал переговоры.",
+            "а также",
+        ),
+        ("Мы обсуждали расходы на хранение и обслуживание оборудования.", "и на"),
+        ("Мы взяли коробки, которые упаковали вчера.", "упаковавшие"),
+        (
+            "В центре стояли дома на территории районов, располагавшихся на берегу озера.",
+            "которые",
+        ),
+        ("Они используют мешки для хранения зерна.", "с целью"),
+        ("В 1950 — 1951 годах посёлок был реконструирован.", "по 1951 год"),
+        ("В течение года стебель рос до трёх метров.", "на протяжении"),
     ],
 )
 def test_real_parser_avoids_ambiguous_contexts(runtime, text, forbidden):
     assert not any(forbidden in e.text.lower() for e in forms.edits(text, runtime))
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "before", "after"),
+    [
+        (
+            "В настоящее время город обслуживают новые автобусы.",
+            "now",
+            "В настоящее время",
+            "Сейчас",
+        ),
+        (
+            "В городе проживало более 12 тысяч человек.",
+            "count",
+            "более 12",
+            "более двенадцати",
+        ),
+        ("Вернувшись домой, мы вновь посетили музей.", "again", "вновь", "снова"),
+        ("Новый образец вдвое тяжелее предыдущего.", "factor", "вдвое", "в два раза"),
+        (
+            "В 1950 — 1951 годах посёлок входил в состав соседнего округа.",
+            "period",
+            "В 1950 — 1951 годах",
+            "С 1950 по 1951 год",
+        ),
+    ],
+)
+def test_real_parser_keeps_compatible_alternatives(runtime, text, kind, before, after):
+    edits = forms.edits(text, runtime)
+    assert any(
+        e.kind == "forms-" + kind
+        and text[e.start : e.end] == before
+        and e.text == after
+        for e in edits
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ("И по расположению и по устройству павильоны были похожи.", "contract"),
+        ("Город был основан по указу от 1754 года.", "elliptic"),
+        ("Клуб посетили более 6 тыс. зрителей.", "count"),
+        ("Принятый в 1989 году проект был отложен на десять лет.", "elliptic"),
+        ("Совещание назначено на 1 июня 2023 года.", "copula"),
+        ("Постановление позволяет гражданам выбирать язык обучения.", "analytical"),
+        ("Герой возвращается из будущего в настоящее время.", "now"),
+        ("Сейчас или никогда читатель решает судьбу героя.", "now"),
+        ("После этого дома находился сквер.", "sequence"),
+        ("После этого завтрака всем стало плохо.", "sequence"),
+        ("Затем и приехал, чтобы увидеть его.", "sequence"),
+        ("Затем и приехал, чтобы увидеть его.", "goal"),
+        ("Группа пришла затем, чтобы получить документы.", "goal"),
+        ("Она сказала, чтобы идти домой.", "goal"),
+        ("Ранее 2020 года данным видом здесь никто не интересовался.", "earlier"),
+        ("На два дня ранее поезд ушёл в депо.", "earlier"),
+        ("За несколько дней ранее музей открыл двери для публики.", "earlier"),
+        ("В течение года семье предстояло выплатить долг.", "duration"),
+        ("В течение минуты он успевал сделать пять шагов.", "duration"),
+        ("На занятия дважды два человека не приходили.", "frequency"),
+        ("Впервые за пять лет у нас появились свободные места.", "first"),
+        (
+            "Фермеры купили тракторы, которые перевезли в ангары, построенные на востоке участка.",
+            "relative",
+        ),
+    ],
+)
+def test_real_parser_blocks_doubtful_frames(runtime, text, kind):
+    assert all(e.kind != "forms-" + kind for e in forms.edits(text, runtime))
 
 
 def test_pronoun_does_not_inherit_name_capitalization(tmp_path, monkeypatch):

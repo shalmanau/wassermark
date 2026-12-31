@@ -1,0 +1,256 @@
+{
+  "cards_sha256": "a88c18f90d9949980b446ba453dd8accc7ad57833fad5bbbc052d81f7a82e3fd",
+  "cards": 229,
+  "documents_contributing_cards": {
+    "news-a": 8,
+    "wiki-a": 30
+  },
+  "document_flags": [
+    {
+      "group": "news-a",
+      "pool": "composition",
+      "documents": 2,
+      "grammar_error_or_meaning_risk": 0,
+      "also_including_style_loss": 0,
+      "also_including_unclear": 0
+    },
+    {
+      "group": "news-a",
+      "pool": "forms",
+      "documents": 8,
+      "grammar_error_or_meaning_risk": 1,
+      "also_including_style_loss": 3,
+      "also_including_unclear": 3
+    },
+    {
+      "group": "wiki-a",
+      "pool": "composition",
+      "documents": 12,
+      "grammar_error_or_meaning_risk": 1,
+      "also_including_style_loss": 3,
+      "also_including_unclear": 3
+    },
+    {
+      "group": "wiki-a",
+      "pool": "forms",
+      "documents": 30,
+      "grammar_error_or_meaning_risk": 2,
+      "also_including_style_loss": 9,
+      "also_including_unclear": 10
+    }
+  ],
+  "counts": [
+    {
+      "group": "news-a",
+      "pool": "composition",
+      "total": 2,
+      "OK": 2
+    },
+    {
+      "group": "news-a",
+      "pool": "forms",
+      "total": 44,
+      "D": 1,
+      "OK": 40,
+      "U": 1,
+      "edited_S": 2
+    },
+    {
+      "group": "wiki-a",
+      "pool": "composition",
+      "total": 14,
+      "D": 1,
+      "OK": 10,
+      "edited_S": 3
+    },
+    {
+      "group": "wiki-a",
+      "pool": "forms",
+      "total": 169,
+      "D": 1,
+      "OK": 155,
+      "U": 2,
+      "edited_E": 1,
+      "edited_S": 8,
+      "original_S": 2
+    }
+  ],
+  "flagged": [
+    {
+      "number": 2,
+      "group": "wiki-a",
+      "kind": "forms-period",
+      "flag": "U",
+      "label": "U",
+      "note": "Полное сказуемое не видно, длительность интервала не проверяется."
+    },
+    {
+      "number": 3,
+      "group": "news-a",
+      "kind": "forms-additive",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "В названии должности добавочный союз выделяет третий однородный элемент."
+    },
+    {
+      "number": 4,
+      "group": "news-a",
+      "kind": "forms-later",
+      "flag": "U",
+      "label": "U",
+      "note": "Сказуемое вне окна, нельзя проверить разовое или длительное действие."
+    },
+    {
+      "number": 17,
+      "group": "wiki-a",
+      "kind": "forms-again",
+      "flag": "BE",
+      "label": "edited_E",
+      "note": "Форма «во снова» не согласуется со следующим словом."
+    },
+    {
+      "number": 19,
+      "group": "news-a",
+      "kind": "forms-earlier",
+      "flag": "D",
+      "label": "D",
+      "note": "«До этого» при упоминании будущей даты меняет возможную временную точку отсчёта."
+    },
+    {
+      "number": 49,
+      "group": "wiki-a",
+      "kind": "forms-repeat",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Повтор «за» утяжеляет пару действий с общим зависимым «плацдарма»."
+    },
+    {
+      "number": 64,
+      "group": "wiki-a",
+      "kind": "forms-purpose",
+      "flag": "BS",
+      "label": "edited_S",
+      "note": "Оборот «с целью» утяжеляет простое указание функции."
+    },
+    {
+      "number": 78,
+      "group": "wiki-a",
+      "kind": "forms-relative",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Два одинаковых придаточных «которые» в одном предложении."
+    },
+    {
+      "number": 89,
+      "group": "wiki-a",
+      "kind": "inside",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Три развёрнутых обстоятельства и дополнения подряд утяжеляют начало фразы."
+    },
+    {
+      "number": 98,
+      "group": "wiki-a",
+      "kind": "forms-more",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Нежелательный стык слов «этого, это»."
+    },
+    {
+      "number": 121,
+      "group": "wiki-a",
+      "kind": "inside",
+      "flag": "BS",
+      "label": "edited_S",
+      "note": "«В период» плохо подходит для отдельной короткой репетиции."
+    },
+    {
+      "number": 132,
+      "group": "wiki-a",
+      "kind": "forms-now",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "«В наши времена и в настоящее время» подчёркивает лишний повтор исходного обстоятельства."
+    },
+    {
+      "number": 176,
+      "group": "wiki-a",
+      "kind": "forms-later",
+      "flag": "BS",
+      "label": "original_S",
+      "note": "«В дальнейшем» со сказуемым совершенного вида при разовом действии уступает «впоследствии»."
+    },
+    {
+      "number": 178,
+      "group": "wiki-a",
+      "kind": "forms-contract",
+      "flag": "U",
+      "label": "U",
+      "note": "Видна речь от первого лица, возможно, цитата, в которой недопустима любая правка."
+    },
+    {
+      "number": 194,
+      "group": "wiki-a",
+      "kind": "inside",
+      "flag": "BS",
+      "label": "edited_S",
+      "note": "«В первый раз был упомянут» менее естественно в энциклопедическом стиле."
+    },
+    {
+      "number": 196,
+      "group": "wiki-a",
+      "kind": "forms-repeat",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Повтор «на» при общих зависимых у пары отглагольных существительных."
+    },
+    {
+      "number": 199,
+      "group": "wiki-a",
+      "kind": "forms-relative",
+      "flag": "D",
+      "label": "D",
+      "note": "Придаточное «которые» допускает чтение с другим определяемым, «дворы» или «кварталы»."
+    },
+    {
+      "number": 205,
+      "group": "wiki-a",
+      "kind": "forms-first",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Родственные слова «первый» и «первого» в пределах шести слов."
+    },
+    {
+      "number": 215,
+      "group": "wiki-a",
+      "kind": "forms-first",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "«В первый раз в истории» громоздко по сравнению с обычной формулой «впервые в истории»."
+    },
+    {
+      "number": 221,
+      "group": "wiki-a",
+      "kind": "inside",
+      "flag": "D",
+      "label": "D",
+      "note": "«Обряды» и «ритуалы» могут быть разными понятиями в историко-филологическом изложении."
+    },
+    {
+      "number": 226,
+      "group": "news-a",
+      "kind": "forms-count",
+      "flag": "AS",
+      "label": "edited_S",
+      "note": "Написание словами перед сокращением «тыс.» выбивается из соседних численных сведений."
+    },
+    {
+      "number": 228,
+      "group": "wiki-a",
+      "kind": "forms-contrast",
+      "flag": "AS",
+      "label": "original_S",
+      "note": "Повтор «но … но и» звучит хуже."
+    }
+  ]
+}

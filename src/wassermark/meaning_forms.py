@@ -41,6 +41,16 @@ _SCOPE = frozenset(
 _BOUND = frozenset(",;:—.!?…")
 
 
+def _possible_case(word, *cases):
+    """A competing reading in the dictionary can override the best UD parse."""
+    return any(
+        p.is_known
+        and p.tag.case in cases
+        and p.tag.POS in {"NOUN", "ADJF", "PRTF", "NPRO"}
+        for p in _morphology().parse(word)
+    )
+
+
 def _simple(t, w):
     """Grammatical operators with local scope, leaving content words alone."""
     for i, u in enumerate(t):
@@ -63,10 +73,11 @@ def _simple(t, w):
                     "comparison",
                     0.6,
                 )
-        if key in {"затем", "впоследствии", "ранее"} and u.rel == "advmod" and lead:
+        if key in {"затем", "впоследствии"} and u.rel == "advmod" and lead:
             if (
                 key == "затем"
-                and nxt != "чтобы"
+                and nxt not in {"чтобы", "и", "же", "ли"}
+                and "чтобы" not in w
                 and not nxt.isdecimal()
                 and (not i or t[i + 1].pos in {"VERB", "AUX", "PRON"})
             ):
@@ -79,19 +90,14 @@ def _simple(t, w):
                 and "Aspect=Imp" in t[u.head].feats
             ):
                 yield _Rule(i, i + 1, "в дальнейшем", "later", 1.05)
-            if (
-                key == "ранее"
-                and nxt != "чем"
-                and u.head >= 0
-                and t[u.head].pos == "VERB"
-            ):
-                yield _Rule(i, i + 1, "до этого", "earlier", 1.2)
         if (
             w[i : i + 2] == ("после", "этого")
             and lead
             and i + 2 < len(t)
             and t[i + 1].pos == "PRON"
             and _feat(t[i + 2], "Case") != "Gen"
+            and t[i + 2].pos != "NUM"
+            and not _possible_case(t[i + 2].word, "gent", "gen2")
         ):
             yield _Rule(i, i + 2, "затем", "sequence", 1.0)
         if (
@@ -148,11 +154,18 @@ def _simple(t, w):
             and u.head > i
             and lead
             and "VerbForm=Inf" in t[u.head].feats
+            and nxt not in {"лишь", "только"}
         ):
             if (
                 t[u.head].rel == "advcl"
-                and not set(w[max(0, i - 4) : i]) & {"то", "того", "тем", "том", "не"}
-                and (not i or (t[u.head].head >= 0 and t[t[u.head].head].pos == "VERB"))
+                and not set(w[max(0, i - 5) : i])
+                & {"то", "того", "тем", "том", "не", "затем", "что", "лишь"}
+                # With "сказал, чтобы..." an attachment to the verb is
+                # compatible with reported speech as well as a purpose.
+                and (
+                    not i
+                    or (0 <= t[u.head].head < i - 2 and t[t[u.head].head].pos == "VERB")
+                )
             ):
                 yield _Rule(i, i + 1, "для того чтобы", "goal", 1.5)
         if (
@@ -202,12 +215,7 @@ def _simple(t, w):
             and t[i + 1].rel not in {"amod", "det", "nmod"}
             and t[i + 1].pos not in {"ADJ", "DET"}
             and _feat(t[i + 2], "Case") != "Loc"
-            and not any(
-                p.is_known
-                and p.tag.case in {"loct", "loc2"}
-                and p.tag.POS in {"NOUN", "ADJF", "PRTF", "NPRO"}
-                for p in _morphology().parse(t[i + 2].word)
-            )
+            and not _possible_case(t[i + 2].word, "loct", "loc2")
         ):
             yield _Rule(i, i + 2, "главным образом", "mainly", 1.0)
         if (
@@ -222,12 +230,18 @@ def _simple(t, w):
             w[i : i + 3] == ("в", "настоящее", "время")
             and i + 3 < len(w)
             and _feat(t[i + 3], "Case") != "Gen"
+            and (u.rel == "advmod" or t[i + 2].rel == "obl")
+            and (pred := u.head if u.rel == "advmod" else t[i + 2].head) >= i + 3
+            and "сейчас" not in w
+            and "Tense=Pres" in t[pred].feats
         ):
             yield _Rule(i, i + 3, "сейчас", "now", 0.95)
         if (
             key == "сейчас"
             and u.rel == "advmod"
-            and nxt != "же"
+            and nxt not in {"же", "или", "либо"}
+            and prev not in _SCOPE | {"и", "прямо", "уже", "у", "в", "во"}
+            and all(n.lemma != "время" for n in t)
             and u.head >= 0
             and "Tense=Pres" in t[u.head].feats
         ):
@@ -241,13 +255,25 @@ def _intro(t, w):
             continue
         if w[i : i + 2] == ("например", ","):
             yield _Rule(i, i + 1, "к примеру", "example", 0.9)
+        if i + 3 < len(t) and t[i + 3].lemma in {
+            "что",
+            "чтобы",
+            "как",
+            "кто",
+            "который",
+            "сколько",
+            "где",
+            "когда",
+            "куда",
+        }:
+            continue
         if w[i : i + 3] == ("к", "примеру", ","):
             yield _Rule(i, i + 2, "например", "example", 0.8)
         if w[i : i + 3] in {
             ("кроме", "того", ","),
             ("помимо", "этого", ","),
             ("кроме", "этого", ","),
-        }:
+        } and not any(s.lemma in {"этот", "это", "тот"} for s in t[i + 3 : i + 5]):
             yield _Rule(
                 i,
                 i + 2,
@@ -357,6 +383,8 @@ def _counts(t, w):
             or not host.word.islower()
             or host.lemma in _MONTHS
             or len(host.word) < 3
+            or host.word in {"тыс", "млн", "млрд", "трлн"}
+            or "Abbr=Yes" in host.feats
             or _feat(host, "Case") != "Gen"
         ):
             continue
@@ -407,7 +435,12 @@ def _counts(t, w):
         else:
             continue
         if form:
-            yield _Rule(i, i + 1, form, "count", 1.25)
+            if prep in {"более", "менее", "свыше", "около"}:
+                # The quantifier decides the case, so another proposal must
+                # not independently change it while this numeral is inflected.
+                yield _Rule(i - 1, i + 1, prep + " " + form, "count", 1.25)
+            else:
+                yield _Rule(i, i + 1, form, "count", 1.25)
 
 
 def _cycles(t, w):
@@ -422,6 +455,7 @@ def _cycles(t, w):
             and w[i - 1]
             in {"не", "ещё", "еще", "всего", "только", "лишь", "каждые", "уже"}
             or t[j].head != j + 1
+            or w[i + 3 : i + 4] in {("после",), ("до",), ("с",), ("как",)}
             or not t[j].rel.startswith("nummod")
         ):
             continue
@@ -460,6 +494,41 @@ def _present_context(t, head):
             break
         head = v.head
     return False
+
+
+def _other_antecedent(t, index):
+    """Reject another noun on the same nominal chain agreeing with который."""
+    noun = t[index]
+    number = _feat(noun, "Number")
+    gender = _feat(noun, "Gender")
+    while 0 <= t[index].head < index:
+        container = t[t[index].head]
+        if container.pos not in {"NOUN", "PROPN", "PRON"}:
+            break
+        if _feat(container, "Number") == number and (
+            number == "Plur" or _feat(container, "Gender") == gender
+        ):
+            return True
+        index = t[index].head
+    return False
+
+
+def _ambiguous_agent(t, i, noun):
+    """A plural or masculine inanimate relative can be a direct object.
+
+    In "дома, которые построили вчера", a mistaken subject attachment
+    would turn the houses into builders. Require an overt direct object
+    when an active verb has a transitive reading and the cases coincide.
+    """
+    if "Voice=Pass" in t[i].feats or _children(t, i, "obj"):
+        return False
+    if _feat(noun, "Gender") == "Fem" and _feat(noun, "Number") == "Sing":
+        return False
+    if _feat(noun, "Animacy") == "Anim" and (
+        _feat(noun, "Gender") == "Masc" or _feat(noun, "Number") == "Plur"
+    ):
+        return False
+    return any(p.is_known and "tran" in p.tag for p in _morphology().parse(t[i].word))
 
 
 def _relative(t, w):
@@ -501,14 +570,7 @@ def _relative(t, w):
             z.head == u.head and z.rel in {"nummod:gov", "conj"} for z in t
         ):
             continue
-        if (
-            noun.head >= 0
-            and noun.rel == "nmod"
-            and _feat(t[noun.head], "Number") == _feat(noun, "Number")
-            and (
-                "plur" in num or _feat(t[noun.head], "Gender") == _feat(noun, "Gender")
-            )
-        ):
+        if _other_antecedent(t, u.head) or _ambiguous_agent(t, i, noun):
             continue
         rel = _inflect("который", {"ADJF", "nomn"}, {"ADJF", "nomn"} | num)
         if not rel:
@@ -517,7 +579,20 @@ def _relative(t, w):
         a = u.head + 2
         if (
             u.rel == "acl"
-            and a == i
+            and not any(z.lemma == "который" for z in t)
+            and (
+                a == i
+                or (
+                    a + 1 == i
+                    and t[a].head == i
+                    and t[a].pos == "ADV"
+                    and t[a].rel == "advmod"
+                    and w[a]
+                    not in _SCOPE
+                    | {"уже", "особенно", "вполне", "прежде", "всегда", "ещё", "еще"}
+                    and not any(y.head == a for y in t)
+                )
+            )
             and "VerbForm=Part" in u.feats
             and "Variant=Short" not in u.feats
         ):
@@ -550,7 +625,8 @@ def _relative(t, w):
                     {"VERB", "pres", "indc", "3per"} | count,
                 )
             if finite:
-                yield _Rule(i, i + 1, rel + " " + finite, "relative", 1.15)
+                extra = "" if a == i else w[a] + " "
+                yield _Rule(a, i + 1, rel + " " + extra + finite, "relative", 1.15)
         elif (
             u.rel == "acl:relcl"
             and w[a] == rel
@@ -697,6 +773,7 @@ def _parallel(t, w):
                 w.count("или") + w.count("либо") == 1
                 and i <= k + 4
                 and j <= i + 3
+                and not (right.pos == "NOUN" and left.rel in {"appos", "nsubj", "root"})
                 and not any(
                     z in {"если", "могут", "может", "когда", "между", "/"} for z in w
                 )
@@ -711,6 +788,20 @@ def _parallel(t, w):
             left_case = _children(t, k, "case")
             right_case = _children(t, j, "case")
             series = len(_children(t, k, "conj")) > 1
+            if any(z > 0 and w[z - 1] == "и" for z in left_case):
+                # The first и introduces a correlative construction.
+                continue
+            if (
+                k + 1 == i
+                and j == i + 1
+                and not _children(t, k, "nmod")
+                and j + 1 < len(t)
+                and t[j + 1].pos in {"NOUN", "PROPN", "ADJ"}
+                and _feat(t[j + 1], "Case") == "Gen"
+            ):
+                # A genitive after two neighbours may be shared. Repeating
+                # the preposition would suggest attachment to the second.
+                continue
             if not series and (
                 _children(t, k, "amod")
                 and (
@@ -770,6 +861,7 @@ def _parallel(t, w):
                 or not series
                 and (k == i - 1 and j == i + 1 or i - k + j - i < 4)
                 or _role(left) not in {"obj", "iobj", "obl", "nmod"}
+                or (_role(left) == "nmod" and any(w[m] == "по" for m in left_case))
                 or right.pos == "PROPN"
             ):
                 continue
@@ -810,12 +902,41 @@ def _intervals(t, w):
             or not _YEAR.fullmatch(w[i + 1])
             or not _YEAR.fullmatch(w[i + 3])
             or w[i + 1] >= w[i + 3]
+            or i
+            and w[i - 1] in {"период", "интервале", "примерно", "только"}
+            or u.head not in {i + 1, i + 4}
+            or (head := t[u.head].head) < 0
+            or t[head].pos != "VERB"
+            or "Aspect=Imp" not in t[head].feats
+            or "VerbForm=Fin" not in t[head].feats
         ):
             continue
         if w[i] == "в" and w[i + 2] in {"–", "—", "-"} and w[i + 4] == "годах":
             yield _Rule(i, i + 5, f"с {w[i + 1]} по {w[i + 3]} год", "period", 0.9)
         elif w[i] == "с" and w[i + 2] == "по" and w[i + 4] == "год":
             yield _Rule(i, i + 5, f"в {w[i + 1]}–{w[i + 3]} годах", "period", 0.9)
+
+
+def _date_owner(t, year):
+    """Follow a calendar adjunct up to its event, not to another clause."""
+    i = t[year].head
+    for _ in range(3):
+        if i < 0:
+            return -1
+        if t[i].pos == "VERB":
+            return i
+        if t[i].lemma not in _MONTHS | {
+            "весна",
+            "лето",
+            "осень",
+            "зима",
+            "начало",
+            "середина",
+            "конец",
+        } and not (t[i].pos == "NUM" and t[i].word.isdecimal() and len(t[i].word) <= 2):
+            return -1
+        i = t[i].head
+    return -1
 
 
 def _dated_passive(t, w):
@@ -864,6 +985,11 @@ def _dated_passive(t, w):
                 or not _YEAR.fullmatch(w[j - 1])
                 or int(w[j - 1]) >= 2026
                 or abs(i - j) > 10
+                or _date_owner(t, j) != i
+                or any(
+                    z in {"от", "после", "к", "с", "до", "по", "на"}
+                    for z in w[max(0, j - 4) : j - 2]
+                )
                 or not (
                     w[j - 2] == "в"
                     or t[j - 2].lemma in _MONTHS
@@ -924,7 +1050,7 @@ def _place(t, w):
             yield _Rule(i, i + 1, prep + " " + rel, "place", 1.1)
 
 
-# Negative usage evidence from S87, generated by research/meaning_forms/mine_degrees.py.
+# Negative usage evidence from S87, generated by research/meaning_forms/evidence.py.
 # A frequent adjective almost never modified by "наиболее" in paired corpus data
 # should not acquire it just because the morphological form is possible.
 _AVOID_FORMAL_DEGREE = frozenset(
@@ -959,10 +1085,21 @@ def _qualifiers(t, w):
             continue
         head = t[u.head]
         if u.rel == "advmod" and head.pos == "VERB":
-            if w[i] == "впервые" and not set(w[max(i - 2, 0) : i]) & {"не", "именно"}:
+            if (
+                w[i] == "впервые"
+                and not set(w[max(i - 2, 0) : i]) & {"не", "именно"}
+                and not any(v.lemma == "первый" for v in t)
+                and w[i + 1 : i + 3] != ("в", "истории")
+                and w[i + 1 : i + 2] != ("за",)
+                and "Voice=Pass" not in head.feats
+                and "VerbForm=Fin" in head.feats
+            ):
                 yield _Rule(i, i + 1, "в первый раз", "first", 1.2)
-            if w[i] in {"вновь", "снова"} and not (
-                set(w[max(0, i - 3) : i]) & {"и", "ещё", "еще", "опять"}
+            if (
+                w[i] in {"вновь", "снова"}
+                and not (set(w[max(0, i - 3) : i]) & {"и", "ещё", "еще", "опять"})
+                and (not i or t[i - 1].pos != "ADP" and w[i - 1] not in {"во", "в"})
+                and "VerbForm=Part" not in head.feats
             ):
                 yield _Rule(
                     i, i + 1, "снова" if w[i] == "вновь" else "вновь", "again", 0.8
@@ -975,7 +1112,7 @@ def _qualifiers(t, w):
                 and (quality := _qualitative(t[i + 1].word))
                 and quality.isdisjoint(_AVOID_FORMAL_DEGREE)
                 and _feat(t[i + 1], "Degree") != "Sup"
-                and (not i or t[i - 1].lemma not in {"тот", "этот"})
+                and (not i or t[i - 1].lemma not in {"тот", "этот", "не", "ни"})
             ):
                 yield _Rule(i, i + 1, "наиболее", "superlative", 1.2)
         if (
@@ -1091,6 +1228,7 @@ def _analytic(t, w):
                         n.head == i
                         and _role(n) == "nsubj"
                         and n.pos == "NOUN"
+                        and n.lemma not in _DOCUMENTS
                         and _feat(n, "Animacy") == "Inan"
                         for n in t
                     )
@@ -1098,7 +1236,7 @@ def _analytic(t, w):
                     continue
             elif w[j] != env or t[j].pos != "ADP":
                 continue
-            if env == "dative" and j == i + 1 and t[j].pos == "PRON":
+            if env == "dative" and j == i + 1 and t[j].pos in {"NOUN", "PRON"}:
                 value = verb + " " + t[j].word + " " + obj
                 j += 1
             yield _Rule(i, j, value, "analytical", 1.05)
@@ -1168,6 +1306,10 @@ def _functional(t, w):
         if (
             word in {"дважды", "трижды"}
             and u.rel == "advmod"
+            and u.head >= 0
+            and t[u.head].pos == "VERB"
+            and i + 1 < len(t)
+            and t[i + 1].pos != "NUM"
             and prev not in {"не", "по", "ещё", "еще"}
         ):
             yield _Rule(
@@ -1194,8 +1336,8 @@ def _functional(t, w):
         if (
             word in {"вдвое", "втрое"}
             and u.rel == "advmod"
-            and u.head >= 0
-            and t[u.head].pos == "VERB"
+            and u.head == i + 1
+            and "Degree=Cmp" in t[u.head].feats
         ):
             yield _Rule(
                 i,
@@ -1253,7 +1395,8 @@ def _functional(t, w):
             and u.rel == "advmod"
             and not i
             and nxt.isalpha()
-            and nxt != "чтобы"
+            and nxt not in {"чтобы", "и", "же", "ли"}
+            and "чтобы" not in w
         ):
             yield _Rule(i, i + 1, "вслед за этим", "sequence", 1.25)
         if (
@@ -1273,6 +1416,7 @@ def _functional(t, w):
             and t[i + 3].rel == "obl"
             and i + 4 < len(w)
             and w[i + 4] != "что"
+            and any(_YEAR.fullmatch(x) for x in w[:i])
         ):
             yield _Rule(i, i + 3, "в этом же", "indexical", 1.2)
         if (
@@ -1281,6 +1425,7 @@ def _functional(t, w):
             and t[i + 3].lemma in _PERIODS
             and t[i + 3].rel == "obl"
             and t[i + 3].head >= 0
+            and any(_YEAR.fullmatch(x) for x in w[:i])
             and "Tense=Past" in t[t[i + 3].head].feats
         ):
             yield _Rule(i, i + 3, "в том же", "indexical", 1.2)
@@ -1387,8 +1532,19 @@ def _duration(t, w):
             or "VerbForm=Fin" not in t[governor].feats
             or _role(t[u.head]) != "obl"
             or any(x.head == governor and x.pos == "PART" for x in t)
+            or any(
+                x.head == governor
+                and x.rel in {"xcomp", "ccomp", "nsubj:pass", "csubj:pass"}
+                for x in t
+            )
             or any(y in w[i + 2 : k] for y in {"каждого", "всего", "лишь"})
             or w[k + 1 : k + 2] in {("в",), ("за",), ("подряд",)}
+            or any(
+                t[y].word.lower() in {"до", "к"}
+                and t[y].head >= 0
+                and t[t[y].head].head == governor
+                for y in range(governor + 1, len(t))
+            )
         ):
             continue
         yield _Rule(
@@ -1495,6 +1651,7 @@ def _adjuncts(t, w):
             and t[i + 1].head >= 0
             and t[t[i + 1].head].pos == "VERB"
             and "Aspect=Perf" in t[t[i + 1].head].feats
+            and "Voice=Pass" in t[t[i + 1].head].feats
             and not _children(t, i + 1, "conj")
             and not _children(t, t[i + 1].head, "advcl")
             and "VerbForm=Conv" not in t[t[i + 1].head].feats
@@ -1546,7 +1703,11 @@ def _approx(t, w):
         for word in ("около", "примерно", "приблизительно"):
             if word != w[i]:
                 yield _Rule(
-                    i, i + 1, word, "approx", 0.9 if word != "приблизительно" else 1.2
+                    i,
+                    i + 2,
+                    word + " " + w[i + 1],
+                    "approx",
+                    0.9 if word != "приблизительно" else 1.2,
                 )
 
 
@@ -1861,6 +2022,12 @@ def _salient_time(t, w):
             w[i] == "ранее"
             and "Tense=Past" in t[n.head].feats
             and w[i + 1] != "чем"
+            and (
+                _feat(t[i + 1], "Case") != "Gen"
+                or (n.head == i + 1 and "VerbForm=Part" in t[i + 1].feats)
+            )
+            and t[i + 1].pos not in {"NUM", "DET"}
+            and (not i or t[i - 1].lemma not in _PERIODS)
             and (not i or w[i - 1] not in _SCOPE)
         ):
             yield _Rule(i, i + 1, "прежде", "earlier", 1.05)
@@ -2205,8 +2372,9 @@ def edits(text: str, folder: Path) -> list[Edit]:
         return []
     last = defaultdict(lambda: -10000)
     chosen = {}
-    budget = max(2, len(words(text)) // 500)
-    however = budget - sum(w == "однако" for w in words(text))
+    tokens = words(text)
+    budget = max(2, len(tokens) // 500)
+    however = budget - tokens.count("однако")
     also = budget - len(re.findall(r"\bа\s+также\b", text, re.I))
     for e in sorted(
         _variants(text, Path(folder)), key=lambda e: (e.start, e.cost, e.text)
