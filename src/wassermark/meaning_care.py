@@ -85,8 +85,68 @@ class Care:
             t.POS in {"NOUN", "ADJF", "PRTF", "NPRO"} and t.case in _CASES[prep] for t in choices
         )
 
+    def _attachment(self, e, i, j):
+        """Keep temporal focus, title order and dependent complements."""
+        old = self.tokens[i:j]
+        after = self.tokens[j : j + 4]
+        before = self.tokens[max(0, i - 4) : i]
+        if e.kind.startswith("flex-frame") and old:
+            # Moving "for a while" behind a subject describing an event can
+            # change which event lasts that long. The resolution is semantic.
+            if old[0] in ("на", "за", "в", "через", "до", "после"):
+                if any(w.startswith(("врем", "минут", "год", "месяц", "дн", "час")) for w in old):
+                    if any(w.endswith(("тие", "ние", "ка", "ция")) for w in old):
+                        return False
+        if e.kind.startswith("flex-group"):
+            lead = self.text[max(0, e.start - 110) : e.start]
+            lead = _FINISH.split(lead)[-1]
+            # Do not rearrange coordinated terms inside a capitalized title.
+            if re.search(r"(?<!^)(?<!\w)[А-ЯЁ][а-яё]{3,}\s+(?:по|за|о|об|против|для|имени|в)\s+$", lead):
+                return False
+            if len(old) == 3 and old[1] == "и" and len(old[0]) <= 4 and len(old[2]) <= 4:
+                # Short paired nouns governed by a preposition are frequently
+                # fixed expressions. Even a matching parse can miss this.
+                if before and any(t.POS == "PREP" for t in self.tags(before[-1])):
+                    return False
+            if after and after[0] in ("и", "или", "либо") and len(after) >= 3:
+                # A genitive after the final noun can modify two conjuncts.
+                if any(t.POS == "NOUN" and t.case == "gent" for t in self.tags(after[2])):
+                    return False
+        if e.kind == "forms-additive" and i and old:
+            if (
+                len(old) > 1 and after
+                and any(t.POS == "NOUN" and t.case == "gent" for t in self.tags(before[-1]))
+                and all(any(t.POS == "NOUN" and t.case == "gent" for t in self.tags(w))
+                        for w in (old[-2], after[0]))
+            ):
+                return False
+        if e.kind == "forms-repeat" and len(after) >= 2:
+            if any(t.POS == "VERB" for t in self.tags(after[1])):
+                return False
+        if e.kind == "forms-place" and i:
+            if not any(t.case in {"loct", "loc2"} for t in self.tags(before[-1])):
+                return False
+        if e.kind == "substitute":
+            new = words(e.text)
+            if new in {("только",), ("лишь",)} and after and after[0] in {"бы", "чтобы", "если", "когда"}:
+                return False
+            if new in {("недалеко",), ("неподалеку",)} and after and after[0] == "до":
+                return False
+            # Membership versus proximity is not determined by the case alone.
+            if {old, new} == {("среди",), ("в", "числе")}:
+                if after and any(t.animacy == "anim" for t in self.tags(after[0])):
+                    return False
+            if new and new[0] in ("раньше", "ранее") and "за" in before:
+                return False
+        return True
+
     def valid(self, e):
         kind = e.kind
+        if kind.startswith(("flex-frame", "flex-group")) or kind in {
+            "forms-place", "forms-repeat", "forms-additive", "substitute",
+        }:
+            if not self._attachment(e, bisect_left(self.starts, e.start), bisect_left(self.starts, e.end)):
+                return False
         if (
             kind.startswith(("flex-", "structure-"))
             and e.start in self.days

@@ -801,6 +801,18 @@ def _attested(bank, op, graph):
             ok, m = bank.evidence.get(pair[::-1], (0, 0))
             if positive + ok < 3 or 4 * (positive + ok) < n + m:
                 return False
+            # A change in the relation to the next noun can turn a person
+            # into an instrument or change the sense of a reflexive verb.
+            # Demand observed object use in these ambiguous constructions.
+            if (
+                next_word and _morph(graph, next_word) == "NOUN"
+                and (
+                    (pos in {"VERB", "INFN"} and b[0].endswith(("ся", "сь")))
+                    or (pos == "NOUN" and graph.parse(a[0])[0].tag.case == "ablt")
+                )
+                and (next_word not in bank.idx or not bank.bi(b[0], next_word))
+            ):
+                return False
             if pos == "ADJF":
                 if op.left and op.left[-1] in ("и", "или", "либо"):
                     return False

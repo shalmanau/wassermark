@@ -250,6 +250,15 @@ def prepare(text, edits: Iterable[Edit], *, compose=True):
                 seen[key] = scored
 
     for e in edits:
+        # Numerals carry no case information, so a word spelled out at the
+        # beginning of a sentence must acquire the initial capital here.
+        if (
+            e.kind.startswith(("forms-count", "values-count"))
+            and text[e.start : e.start + 1].isdigit()
+            and e.text[:1].islower()
+            and (not text[:e.start].strip() or re.search(r"[.!?…]\s+$", text[:e.start]))
+        ):
+            e = replace(e, text=e.text[0].upper() + e.text[1:])
         add(e)
     if compose:
         for combined in _together(text, sorted(seen.values(), key=lambda e: (e.start, e.end))):
@@ -354,6 +363,7 @@ def write(
     frontier=None,
     prior=False,
     alphabets=True,
+    review=True,
 ):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
@@ -377,7 +387,11 @@ def write(
             if packed and eligible(len(p.tokens), packed[1]):
                 frames.extend((False, *packed, mode) for mode in ("K", "L"))
     if reprice:
-        style = Discourse(text) if discourse else Style(text)
+        if discourse and review:
+            from .meaning_reviewcost import ReviewCost
+            style = ReviewCost(text)
+        else:
+            style = Discourse(text) if discourse else Style(text)
         search, price = style.search, style.price
     else:
         search, price = _select, _risk

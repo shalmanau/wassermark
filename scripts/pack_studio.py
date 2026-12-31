@@ -19,7 +19,7 @@ MODULES = (
     "meaning_constructions", "meaning_editor", "meaning_frame", "meaning_mentions",
     "meaning_graph", "meaning_flex", "meaning_forms", "meaning_linearize",
     "meaning_values", "meaning_attribution", "meaning_dense",
-    "meaning_native", "meaning_care", "meaning_pressure", "meaning_skeleton", "meaning_junction", "meaning_reference", "meaning_substitute",
+    "meaning_native", "meaning_care", "meaning_pressure", "meaning_reviewcost", "meaning_skeleton", "meaning_junction", "meaning_reference", "meaning_substitute",
     "meaning_alphabets", "meaning_literal", "meaning_models", "meaning_permute", "meaning_protocol", "meaning_provider",
     "meaning_select", "meaning_short", "meaning_short_compat", "meaning_short_repair",
     "meaning_sparse", "meaning_style", "meaning_subject", "meaning_syntax", "meaning_text",

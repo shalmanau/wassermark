@@ -64,3 +64,17 @@ def test_participle_does_not_split_a_noun_pair():
     new = "разразившейся в Москве чумы"
     assert not valid("Из-за эпидемии " + old + ".", old, new, "flex-part")
     assert valid("Из-за " + old + ".", old, new, "flex-part")
+
+
+def test_membership_deadlines_and_coordination():
+    pytest.importorskip("pymorphy3")
+    assert not valid("Так вышло, но только чтобы не опоздать.", "только", "лишь", "substitute")
+    assert not valid("В составе делегации, в числе студентов.", "в числе", "среди", "substitute")
+    assert not valid("Недалеко до открытия.", "Недалеко", "Неподалёку", "substitute")
+    assert not valid("В парке и окрестностях встретили людей.", "и", "и в", "forms-repeat")
+    old = "на некоторое время открытие станции"
+    assert not valid("Так, " + old + " перенесли.", old,
+                     "открытие станции на некоторое время", "flex-frame-subject")
+    old = "реформы, развития"
+    assert not valid("Я был на Конференции по " + old + " и науке.", old,
+                     "развития, реформы", "flex-group-NOUN2")
