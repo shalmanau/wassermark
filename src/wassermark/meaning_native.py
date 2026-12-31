@@ -21,7 +21,7 @@ from .meaning_frame import serialize
 from .meaning_junction import Junction
 from .meaning_junction import frame as junction_frame
 from .meaning_literal import accepts_flexible, literal, protected_frame, squeeze
-from .meaning_pressure import Style
+from .meaning_pressure import Discourse, Style
 from .meaning_protocol import recover as read
 from .meaning_select import capacity, select
 from .meaning_skeleton import Skeleton
@@ -342,7 +342,7 @@ def _risk(chosen):
     return round(risk, 4)
 
 
-def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
+def write(text, message, bank, *, protect=True, reprice=True, flexible=True, discourse=True):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
         return
@@ -358,7 +358,7 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
         frames.append((False, projected, span, "H"))
         frames.append((False, *junction_frame(message), "J"))
     if reprice:
-        style = Style(text)
+        style = Discourse(text) if discourse else Style(text)
         search, price = style.search, style.price
     else:
         search, price = _select, _risk

@@ -4,8 +4,8 @@ from collections import Counter
 from dataclasses import replace
 from functools import lru_cache
 
-from .meaning_text import words
 from .meaning_select import capacity, select
+from .meaning_text import words
 
 
 def _effect(text, edit, lemma):
@@ -38,6 +38,7 @@ class Style:
             m = morph.parse(w)[0]
             return m.normal_form if m.is_known else w
 
+        self._lemma = lemma
         self.effect = lru_cache(None)(lambda edit: _effect(text, edit, lemma))
 
     def penalty(self, chosen):
@@ -106,3 +107,104 @@ class Style:
             if i >= tries or width < 33 or self.price(changed) - sum(e.cost for e in changed) < 1.2:
                 break
             candidate = self.revise(choices, variants, changed, i)
+
+
+def _displacement(a, b):
+    """Average number of word positions crossed, matching each occurrence once."""
+    if a == b or Counter(a) != Counter(b):
+        return 0.0
+    positions = {}
+    for i, t in reversed(tuple(enumerate(a))):
+        positions.setdefault(t, []).append(i)
+    return sum(abs(i - positions[t].pop()) for i, t in enumerate(b)) / len(a)
+
+
+class Discourse(Style):
+    """Score sentence openings, repeated themes, and interrupted verb groups.
+
+    The new price only orders solutions. Try the earlier search too, so no
+    otherwise attainable verified message is lost for lack of alternatives.
+    """
+
+    def __init__(self, text):
+        from bisect import bisect_left
+
+        from .meaning_text import _pieces
+
+        super().__init__(text)
+        self.baseline = Style(text)
+        parts = _pieces(text)
+        seq = parts.tokens
+        starts = [i for i in range(len(seq)) if i == 0 or parts.groups[i - 1] != parts.groups[i]]
+        self.first = lambda group: seq[starts[group]] if 0 <= group < len(starts) else ""
+        self.lemma = self._lemma
+
+        @lru_cache(maxsize=1024)
+        def local(e):
+            a = bisect_left(parts.starts, e.start)
+            b = bisect_left(parts.starts, e.end)
+            old, new = seq[a:b], words(e.text)
+            if not old or not new:
+                return 0.0
+            topic = parts.groups[a]
+            first = starts[topic] == a
+            moved = _displacement(old, new)
+            extra = 0.0
+            if first and old[0] != new[0]:
+                # Moving the subject to the beginning may create a repeated
+                # opening or break a sequence of matching introductions.
+                near = [self.first(topic - 1), self.first(topic + 1)]
+                if new[0] in near:
+                    extra += 2.8
+                if old[0] in near and len(old[0]) > 1:
+                    extra += 1.0
+                if old[0].isdecimal() and any(x.isdecimal() for x in near):
+                    extra += 2.0
+            if moved:
+                # The cost rises more when several words come between
+                # the subject and the verb, particularly in long strands.
+                extra += 0.22 * max(0.0, moved - 1.0)
+                if e.kind.startswith(("flex-time", "flex-frame", "flex-calendar", "structure-")):
+                    extra += 1.5 + 0.55 * moved + 0.22 * max(0, len(new) - 4)
+                    if first and old[0] != new[0]:
+                        extra += 1.0
+            near = seq[max(0, a - 22) : a] + seq[b : b + 22]
+            added = Counter(new) - Counter(old)
+            if added or new[0] != old[0]:
+                # Compare the new boundary with the old one; don't charge for
+                # repetition already present in the input.
+                for k, context in ((0, seq[max(0, a - 5) : a]), (-1, seq[b : b + 5])):
+                    token = new[k]
+                    if (
+                        old[k] != token
+                        and len(token) >= 4
+                        and self.lemma(token) in map(self.lemma, context)
+                    ):
+                        extra += 3.2
+                extra += min(3.0, sum(1.1 for t in added if t in near and len(t) >= 4))
+            extra += 0.7 * max(0, len(new) - len(old))
+            if len(new) > len(old) and len(old) == 1 and len(new) >= 3:
+                extra += 0.8
+            return round(extra, 3)
+
+        self.local = local
+
+    def price(self, chosen):
+        return round(super().price(chosen) + sum(self.local(e) for e in chosen), 4)
+
+    def search(self, choices, variants, target, width, *, tries=3):
+        seen = set()
+        for candidate in self.baseline.search(choices, variants, target, width, tries=tries):
+            seen.add(candidate)
+            yield candidate
+        if not target or capacity(choices) + 5 < width:
+            return
+        weights = [
+            replace(c, cost=round(c.cost + self.local(e), 4))
+            for c, e in zip(choices, variants, strict=True)
+        ]
+        if weights == choices:
+            return
+        for candidate in super().search(weights, variants, target, width, tries=tries):
+            if candidate not in seen:
+                yield candidate
