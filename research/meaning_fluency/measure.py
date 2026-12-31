@@ -14,13 +14,13 @@ from wassermark.meaning_text import Edit, apply
 from .model import Document, Model
 
 
-def records(folder, source, panels):
+def records(folder, source, panels, arm="local"):
     assignment = json.loads((panels / "assignment.json").read_text())["key"]
     votes = defaultdict(list)
     for reviewer in ("one", "two"):
         for vote in json.loads((panels / reviewer / "review.json").read_text()):
             side = assignment[vote["case"]]
-            if side["arm"] == "local":
+            if side["arm"] == arm:
                 votes[side["id"]].append((side, vote))
     for row in lines(source):
         did = row["id"]
