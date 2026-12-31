@@ -67,3 +67,21 @@ def test_proposal_ceiling_combines_offsets_and_resolved_words():
     actual=json.loads(subprocess.run([node,'-e',code],check=True,text=True,capture_output=True,
                           input=json.dumps(payloads)).stdout)
     assert [(a['matches'],a['bits']) for a in actual]==[(0,0),(1,1),(0,0),(3,2),(1,1),(512,512)]
+
+
+def test_review_only_removes_unapproved_edits():
+    node=shutil.which('node')
+    if not node:pytest.skip('requires Node.js')
+    script=MAIN.read_text()
+    pure=script[script.index('function reviewSelection'):script.index('function offerEdits')]
+    rows=[dict(old='cat',new='pet',cost=1.5),dict(old='saw',new='viewed'),dict(old='ran',new='raced')]
+    cases=[dict(review='current',keep=[3,1]),dict(review='current',keep=[]),
+           dict(review='stale',keep=[1]),dict(review='current',keep=[1,1]),
+           dict(review='current',keep=[0]),dict(review='current',keep=[4]),
+           dict(review='current',keep=['1']),dict(review='current',keep=[True]),
+           dict(review='current',keep=[1],new='another'),None]
+    code=pure+'''const [rows,cases]=JSON.parse(require('node:fs').readFileSync(0,'utf-8'));
+    console.log(JSON.stringify(cases.map(a=>reviewSelection(a,"current",JSON.stringify(rows)))));'''
+    output=subprocess.run([node,'-e',code],check=True,text=True,capture_output=True,
+                          input=json.dumps([rows,cases]))
+    assert json.loads(output.stdout)==[[rows[0],rows[2]],[]]+[None]*8

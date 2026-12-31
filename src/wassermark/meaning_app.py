@@ -6,13 +6,14 @@ import asyncio
 import json
 from pathlib import Path
 import threading
+import unicodedata
 import re
 from typing import Protocol
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_text import valid_message, width_for, words, Encoded, CannotWrite
+from .meaning_text import valid_message, width_for, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import Conflict
@@ -39,6 +40,9 @@ def preflight(text, message, *, short=False):
         return False,"Текст слишком длинный. Оставьте до 140 000 знаков."
     if not valid_message(message):
         return False,"Введите сообщение длиной до 96 байт в UTF-8 без управляющих символов."
+    if not any(not unicodedata.category(c).startswith("M") and c not in
+               " \n\u115f\u1160\u2800\u3164\uffa0" for c in message):
+        return False,"Введите хотя бы один видимый знак сообщения."
     if short and not supported(message):
         return False,"Режим «1 знак» принимает одну русскую или латинскую букву либо цифру."
     size = SHORT_WIDTH if short else width_for(message)
@@ -126,7 +130,13 @@ def app_for(writer: Writer):
                 "D":"Готово. Часть слов можно менять без потери сообщения. Перечитайте текст.",
                 "D-short":"Знак записан с короткой проверкой. Он выдерживает часть правок. Перечитайте текст.",
             }[verification.method]
-            return response(detail,True,text=packet.text,protected=packet.protected,short=verification.tentative)
+            # Scalar offsets and lengths let the sender compare versions locally.
+            # No original fragments, payload or proposals are sent back.
+            changes=[[e.start,e.end,len(e.text)] for e in sorted(packet.edits,key=lambda e:e.start)]
+            if apply(text,packet.edits)!=packet.text:
+                return response("Не удалось сверить изменения. Исходный текст сохранён.")
+            return response(detail,True,text=packet.text,protected=packet.protected,
+                            short=verification.tentative,changes=changes)
         except CannotWrite as exc:
             return response(str(exc))
         except Exception:

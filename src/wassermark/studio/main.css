@@ -93,3 +93,16 @@ select:hover { background-color: var(--light) }
 #variants button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .22em }
 #variants #editor-note { color: var(--ink) }
 #variants #editor-note:empty { margin: 0 }
+
+@media(min-width: 390px) {
+  #bits[data-format=bytes]::after { content: ' · UTF-8' }
+}
+
+#compare { margin: -4px 0 30px; font-size: 14px }
+#compare summary { color: var(--accent); cursor: pointer; font-weight: 550; width: fit-content }
+#compare summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#changes { padding: 0; list-style: none }
+#changes li { color: var(--muted); line-height: 1.8; padding: 10px 0; border-top: 1px solid var(--hair); overflow-wrap: anywhere }
+#changes del, #changes ins { padding: 1px 3px; border-radius: 3px }
+#changes del { background: #fae9e6; color: #88342a }
+#changes ins { background: #dcf4ea; color: var(--hover); text-decoration: none; font-weight: 560 }

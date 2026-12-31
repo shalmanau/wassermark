@@ -170,3 +170,29 @@ def test_no_model_manual_mode_never_claims_to_generate_edits():
     q=c.post('/api/hide',json=dict(text=EXAMPLE,message='8'))
     assert q.status_code==200 and not q.json()['ok'] and 'своей модели' in q.json()['detail']
     assert c.post('/api/prompt',json=dict(text=EXAMPLE)).json()['ok']
+
+
+def test_invisible_marks_alone_are_not_a_message():
+    for value in ("  \n", "\u2800", "\u3164", "\ufe0f", "\u034f", " \u0301"):
+        assert not preflight(EXAMPLE, value)[0]
+    for value in ("ё", "е\u0308", "☀\ufe0f", "h", "0"):
+        assert preflight(EXAMPLE, value)[0]
+
+
+def test_sender_can_inspect_exact_edits_with_non_bmp_offsets():
+    client=TestClient(app_for(Writer()),headers=HEADERS)
+    source="🌿 Вступление. "+EXAMPLE
+    out=client.post('/api/hide',json=dict(text=source,message='Ж')).json()
+    assert out["ok"] and out["changes"]
+    after=out["text"]
+    a=b=0
+    for start,end,n in out["changes"]:
+        assert 0<=a<=start<end<=len(source)
+        assert after[b:b+start-a]==source[a:start]
+        b+=start-a
+        assert (source[start:end],after[b:b+n]) in (
+            ("Участник","Автор"),("показал","представил"))
+        a,b=end,b+n
+    assert source[a:]==after[b:]
+    got=client.post('/api/reveal',json=dict(text=after)).json()
+    assert got["message"]=="Ж" and "changes" not in got

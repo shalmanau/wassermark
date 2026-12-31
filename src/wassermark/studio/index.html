@@ -53,6 +53,10 @@
       <button type="button" id="read" disabled>Извлечь</button>
     </div>
     <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <details id="compare" hidden>
+      <summary id="compare-summary">Что изменилось</summary>
+      <ol id="changes"></ol>
+    </details>
     <details id="variants" hidden>
       <summary id="editor-summary">Варианты от своей модели</summary>
       <p>Если места мало, попросите свою модель предложить больше формулировок. Запрос содержит исходный текст без скрытого сообщения. Вы сами решаете, куда его передать.</p>
@@ -60,6 +64,7 @@
         <button id="prompt" type="button">Скопировать запрос</button>
         <button id="paste-edits" type="button">Вставить ответ</button>
         <button id="file-edits" type="button">Загрузить JSON</button>
+        <button id="review-edits" type="button" hidden>Скопировать запрос для проверки</button>
         <button id="clear-edits" type="button" hidden>Убрать правки</button>
       </div>
       <p id="editor-note" role="status" aria-live="polite"></p>
