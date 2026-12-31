@@ -43,8 +43,8 @@ LINDAT/CLARIN, проект LM2015071.
   использованы для получения признаков на этапе обучения. Веса Navec
   не распространяются с редактором.
 
-По отдельности из PyPI устанавливаются pymorphy3, pymorphy3-dicts-ru,
-ufal.udpipe, numpy, bchlib, FastAPI и Uvicorn. Проверяйте условия
+Основные библиотеки из PyPI — pymorphy3, pymorphy3-dicts-ru,
+ufal.udpipe, FastAPI и Uvicorn. Проверяйте условия
 отдельных компонентов. Требования CC BY-NC-SA 4.0 модели UDPipe
 ограничивают комплект некоммерческим использованием. Сборка не содержит
 весов закрытых сервисов, RuBERT, Qwen или ruT5.
