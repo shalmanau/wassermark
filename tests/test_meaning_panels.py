@@ -27,3 +27,23 @@ def test_paired_coverage_is_symmetric_and_decisions_are_directional():
     vote["meaning"] = [1]
     assert not assess(vote, "A", groups)["passable"]
     assert compare({0: True, 1: True}, {0: False, 1: True})["local_only"] == 1
+
+
+def test_pair_generator_emits_a_complete_key(tmp_path):
+    import json
+    from research.meaning_native.panels import generate
+
+    src = tmp_path / "source.jsonl"
+    src.write_text(json.dumps(dict(id="1", text="Шёл дождь.")) + "\n")
+    for d in ("first", "second"):
+        path = tmp_path / d
+        path.mkdir()
+        (path / "1.raw0.txt").write_text("Дождь шёл.")
+        (path / "metrics.jsonl").write_text(
+            json.dumps(dict(id="1", trials=dict(raw0=dict(ok=True)))) + "\n"
+        )
+    out = tmp_path / "out"
+    generate(src, tmp_path / "first", tmp_path / "second", out, 1, peer=True)
+    data = json.loads((out / "assignment.json").read_text())
+    assert len(data["key"]) == 4 and len(data["edits"]) == 1
+    assert {v["arm"] for v in data["key"].values()} == {"local", "comparison"}

@@ -110,7 +110,6 @@ def generate(source, local, control, out, seed, peer=False):
         allocation = split_peers(versions, rng)
     else:
         allocation = [[], []]
-        key = {}
         for family, pairs in versions.items():
             ids = sorted(pairs)
             rng.shuffle(ids)
@@ -118,6 +117,7 @@ def generate(source, local, control, out, seed, peer=False):
             for k, did in enumerate(ids):
                 for target in [0, 1] if k < shared else [(k - shared) % 2]:
                     allocation[target].append((family, did))
+    key = {}
     codes = iter(rng.sample(range(1000, 9999), sum(map(len, allocation))))
     for reviewer, articles in zip(("one", "two"), allocation, strict=True):
         folder = out / reviewer
