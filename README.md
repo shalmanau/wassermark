@@ -65,3 +65,12 @@ python -m wassermark.meaning_app --models "$MODELS"
 [План независимой проверки правок](research/meaning_referee/PLAN.md) ·
 [Опыты с переводом и пересказом](research/meaning_multiview/README.md) ·
 [Архив прежних исследований](ARCHIVE.md)
+
+## Текущее исследование
+
+[Общий вывод и ограничения](research/CURRENT.md) · [Подготовка переносимой версии](research/meaning_runtime/PORTABLE.md)
+· [Одна, две и три правки](research/meaning_copyedit_v2/) · [Скорость](research/meaning_latency/)
+
+Для проверки можно дать второму редактору исходник и список правок
+через «Скопировать запрос для проверки». После записи откройте
+«Что изменилось», чтобы сравнить каждую замену с исходным оборотом.
