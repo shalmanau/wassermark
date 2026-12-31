@@ -1,0 +1,2769 @@
+{
+  "trial": "raw0",
+  "versions": {
+    "meaning_boundary.py": "2e4cc926d088c0f8f2b86ddecdff6a7efe8288090834fe3e24f45100c6abf94b",
+    "meaning_care.py": "1c21760cceb628d528f9055d1ddc88604a1888de668c97883906c9db2a098333",
+    "meaning_constructions.py": "d94d85da719728fd71fdd06a31831ae605a10bc8baf3682bff154b818630e765",
+    "meaning_editor.py": "6af658ccee75b116d44801c3365615a08a6d56d9f038fac44638e95c1959cd65",
+    "meaning_flex.py": "63182225192fe7d242833ebdbf39d267e9a76c2c9063e97893fa4a332f587223",
+    "meaning_forms.py": "51980f4e6c62369c63a04fbd4c0aa814fed05f1a883dd6d3d1edd220b0d650d2",
+    "meaning_frame.py": "ac27185eea653bcd1266776233816eced05761fda5bf17b8fd17b270b9510017",
+    "meaning_junction.py": "9c5c9b8653329dcb097ac55909a805280a59ed5ddb833bb0fdfa28ce9a1a8c94",
+    "meaning_linearize.py": "4cb677d132eb4e3a856b8e884874445e8c1b6158f963a8926ce64cd00590d2a2",
+    "meaning_literal.py": "67e39a1492790a822dfbd735b81d5ba600f54ec721f9f892bd2b5cd17ecc9826",
+    "meaning_mentions.py": "c1b7f2e0a349328b1020420011144e1fde5dcc626c150d26d02392747a5f1951",
+    "meaning_native.py": "68ecc7647f203501b848a19dc8f8d1f5cef3fe8949602ebb7487e893690fb9fe",
+    "meaning_pressure.py": "68feb47a243d7001ae091f93078ed4260623f1f7613879b87d15b2671cbfb2ab",
+    "meaning_protocol.py": "d7a78e1bac606890733d42cc67e7e7bea529397d586b6beee5cc3bfab60843d0",
+    "meaning_select.py": "93dff77cdb11ff3e0832e1b34c027eefb036ac476a10c40978832c7e339621f9",
+    "meaning_short.py": "f6cb9516204656c60026c2c491377d163eb6669d96b58ea5b9598063bddf244e",
+    "meaning_short_compat.py": "af88a947d43230c70779e5d67f07923bfb42dfe6c0f34a73d08466b9198d4cc8",
+    "meaning_short_repair.py": "00b90de15e93718c7885a394d3b63f94b436d5a71e3ac1b6a6529cedda885a34",
+    "meaning_skeleton.py": "9f223327df3a8f8279610112a0dc433c656e2b55192bac42819c7a86de52a6ca",
+    "meaning_sparse.py": "cb08215f56558e4fcb39706a61a2e87e1b8ef415313b71564ed2f6e387086317",
+    "meaning_structure.py": "b0a0b8be5adc948730036d7a4828ef9279878589f69863aef54c0eaadeaac060",
+    "meaning_syntax.py": "c1110903d3f7055ee875d90147d3a899e0ab22012487e15cac0e1e1337f08287",
+    "meaning_text.py": "3bbfa28b269c632a7b59961f6fbb70f9ac8c0c4f0d7f5f16e3ea71b3f0be80d2",
+    "blind.py": "23d87814b95f890bc95ef4bbb42b361b8b712dbc3778258683978f1b1f00fdec",
+    "experiment.py": "f1cb58848bddaba6f87393ba8f0ff0469f9f90a3c88dbc912cbccd98eb116e37",
+    "probe.py": "1a468a8c136c75588fba89d5c53e5d656971981ff51aced175c3ffa674fa7145",
+    "transfer.py": "1422a75488f2255c6ecaea36b59ba340dbcf365591aa6a207e2cde8174627706"
+  },
+  "changed_files": [],
+  "inputs": {
+    "dev": {
+      "source": "1515942a9c3848ae0f12668fe480f40c9cb227f1094118b8a8a3afb074093555",
+      "banks": "64efedea5434f727c8c217f6ba46cb4c3862c11579eba7b060c6bdaf09df1682"
+    },
+    "wiki-extra": {
+      "source": "59b644fae6af0dc30b3d516cb28d9a43402740067e7eef77cf0103093cfc1337",
+      "banks": "588360f9cfe7b271ad6bca1a2a0f2117e2e64c24ea22e8816060ddfe1dac7870"
+    },
+    "gazeta": {
+      "source": "19bfafa84d5bebafc3674148c29addf1fc0190132952f560b4e0eb7a1006f039",
+      "banks": "f0a2f2f636b37448d6b21ba360e2c8c02405c74a6ee221660c35cf7c9db4204d"
+    }
+  },
+  "total": {
+    "articles": 78,
+    "words": 77986,
+    "new": 25,
+    "composite": 6,
+    "extra_sites": 23,
+    "no_gain": 61,
+    "mean_per_1000": 0.3005,
+    "median_per_1000": 0.0,
+    "min_per_1000": 0.0,
+    "max_per_1000": 2.997,
+    "median_cpu_ms": 4.503,
+    "kinds": {
+      "structure-possessive-short": 4,
+      "structure-dated": 9,
+      "structure-personal": 5,
+      "structure-sequence": 7
+    },
+    "base": {
+      "copy": 56,
+      "retyped": 56,
+      "wrong": 0,
+      "protected": 0,
+      "selected": 894
+    },
+    "plus": {
+      "copy": 57,
+      "retyped": 57,
+      "wrong": 0,
+      "protected": 0,
+      "selected": 909
+    },
+    "changed_banks": 17,
+    "changed_outputs": 8,
+    "wins": 1,
+    "losses": 0,
+    "applied_articles": 7,
+    "applied": {
+      "structure-sequence": 3,
+      "structure-personal": 1,
+      "structure-dated": 3,
+      "adjacent": 1
+    }
+  },
+  "groups": {
+    "dev": {
+      "articles": 18,
+      "words": 17986,
+      "new": 12,
+      "composite": 5,
+      "extra_sites": 11,
+      "no_gain": 12,
+      "mean_per_1000": 0.6176,
+      "median_per_1000": 0.0,
+      "min_per_1000": 0.0,
+      "max_per_1000": 2.997,
+      "median_cpu_ms": 5.835,
+      "kinds": {
+        "structure-possessive-short": 2,
+        "structure-dated": 3,
+        "structure-personal": 3,
+        "structure-sequence": 4
+      },
+      "base": {
+        "copy": 13,
+        "retyped": 13,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 193
+      },
+      "plus": {
+        "copy": 13,
+        "retyped": 13,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 194
+      },
+      "changed_banks": 6,
+      "changed_outputs": 3,
+      "wins": 0,
+      "losses": 0,
+      "applied_articles": 2,
+      "applied": {
+        "structure-sequence": 2
+      }
+    },
+    "wiki-extra": {
+      "articles": 36,
+      "words": 36000,
+      "new": 9,
+      "composite": 1,
+      "extra_sites": 8,
+      "no_gain": 28,
+      "mean_per_1000": 0.2312,
+      "median_per_1000": 0.0,
+      "min_per_1000": 0.0,
+      "max_per_1000": 2.0,
+      "median_cpu_ms": 4.517,
+      "kinds": {
+        "structure-possessive-short": 2,
+        "structure-dated": 3,
+        "structure-personal": 2,
+        "structure-sequence": 2
+      },
+      "base": {
+        "copy": 28,
+        "retyped": 28,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 442
+      },
+      "plus": {
+        "copy": 29,
+        "retyped": 29,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 462
+      },
+      "changed_banks": 8,
+      "changed_outputs": 3,
+      "wins": 1,
+      "losses": 0,
+      "applied_articles": 3,
+      "applied": {
+        "structure-personal": 1,
+        "structure-dated": 1,
+        "adjacent": 1
+      }
+    },
+    "gazeta": {
+      "articles": 24,
+      "words": 24000,
+      "new": 4,
+      "composite": 0,
+      "extra_sites": 4,
+      "no_gain": 21,
+      "mean_per_1000": 0.1667,
+      "median_per_1000": 0.0,
+      "min_per_1000": 0.0,
+      "max_per_1000": 2.0,
+      "median_cpu_ms": 3.753,
+      "kinds": {
+        "structure-dated": 3,
+        "structure-sequence": 1
+      },
+      "base": {
+        "copy": 15,
+        "retyped": 15,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 259
+      },
+      "plus": {
+        "copy": 15,
+        "retyped": 15,
+        "wrong": 0,
+        "protected": 0,
+        "selected": 253
+      },
+      "changed_banks": 3,
+      "changed_outputs": 2,
+      "wins": 0,
+      "losses": 0,
+      "applied_articles": 2,
+      "applied": {
+        "structure-dated": 2,
+        "structure-sequence": 1
+      }
+    }
+  },
+  "articles": [
+    {
+      "group": "dev",
+      "index": 0,
+      "words": 1011,
+      "proposed": 3,
+      "new": 3,
+      "composite": 2,
+      "base_sites": 96,
+      "sites": 3,
+      "base_bits": 124.28154,
+      "gain_bits": 3.02975,
+      "gain_per_1000": 2.99678,
+      "kinds": {
+        "structure-possessive-short": 2,
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 62.603,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 11
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 1,
+      "words": 997,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 41,
+      "sites": 0,
+      "base_bits": 49.8317,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.704,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 2,
+      "words": 1001,
+      "proposed": 3,
+      "new": 3,
+      "composite": 0,
+      "base_sites": 36,
+      "sites": 3,
+      "base_bits": 37.58496,
+      "gain_bits": 3.0,
+      "gain_per_1000": 2.997,
+      "kinds": {
+        "structure-personal": 1,
+        "structure-sequence": 2
+      },
+      "extra_cpu_ms": 16.944,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 3,
+      "words": 999,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 30,
+      "sites": 0,
+      "base_bits": 40.42731,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 2.541,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 4,
+      "words": 1001,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 53,
+      "sites": 0,
+      "base_bits": 61.79106,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.876,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 5,
+      "words": 993,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 63,
+      "sites": 1,
+      "base_bits": 77.47076,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.00705,
+      "kinds": {
+        "structure-personal": 1
+      },
+      "extra_cpu_ms": 17.218,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 6,
+      "words": 1005,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 49,
+      "sites": 0,
+      "base_bits": 53.33985,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.964,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 7,
+      "words": 1017,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 38,
+      "sites": 0,
+      "base_bits": 40.33985,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.042,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 8,
+      "words": 996,
+      "proposed": 3,
+      "new": 3,
+      "composite": 3,
+      "base_sites": 41,
+      "sites": 2,
+      "base_bits": 53.10176,
+      "gain_bits": 2.73697,
+      "gain_per_1000": 2.74796,
+      "kinds": {
+        "structure-dated": 2,
+        "structure-sequence": 1
+      },
+      "extra_cpu_ms": 8.505,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-sequence"
+      ]
+    },
+    {
+      "group": "dev",
+      "index": 9,
+      "words": 995,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 59,
+      "sites": 0,
+      "base_bits": 68.09474,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.765,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 10,
+      "words": 999,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 45,
+      "sites": 0,
+      "base_bits": 55.90654,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 6.697,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 11,
+      "words": 1004,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 32,
+      "sites": 0,
+      "base_bits": 41.70945,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.966,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 12,
+      "words": 998,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 54,
+      "sites": 0,
+      "base_bits": 63.63906,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 8.985,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 13,
+      "words": 993,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 63,
+      "sites": 1,
+      "base_bits": 70.83873,
+      "gain_bits": 0.36257,
+      "gain_per_1000": 0.36513,
+      "kinds": {
+        "structure-personal": 1
+      },
+      "extra_cpu_ms": 18.207,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 14,
+      "words": 991,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 50,
+      "sites": 0,
+      "base_bits": 57.26466,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.275,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 15,
+      "words": 986,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 40,
+      "sites": 0,
+      "base_bits": 42.56224,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.187,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 16,
+      "words": 1003,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 40,
+      "sites": 0,
+      "base_bits": 49.29921,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.169,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "dev",
+      "index": 17,
+      "words": 997,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 51,
+      "sites": 1,
+      "base_bits": 56.12448,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.00301,
+      "kinds": {
+        "structure-sequence": 1
+      },
+      "extra_cpu_ms": 11.881,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-sequence"
+      ]
+    },
+    {
+      "group": "wiki-extra",
+      "index": 0,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 28,
+      "sites": 0,
+      "base_bits": 32.69349,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.968,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 1,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 45,
+      "sites": 0,
+      "base_bits": 50.31713,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 13.602,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 2,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 68,
+      "sites": 0,
+      "base_bits": 71.63906,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.965,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 12
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 12
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 3,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 37,
+      "sites": 0,
+      "base_bits": 48.09474,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 9.381,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 19
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 19
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 4,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 46,
+      "sites": 1,
+      "base_bits": 52.21021,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-possessive-short": 1
+      },
+      "extra_cpu_ms": 4.492,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 5,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 39,
+      "sites": 0,
+      "base_bits": 48.79518,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.343,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 12
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 12
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 6,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 52,
+      "sites": 0,
+      "base_bits": 58.84995,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.922,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 7,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 47,
+      "sites": 0,
+      "base_bits": 55.92481,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 8.702,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 8,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 37,
+      "sites": 1,
+      "base_bits": 43.92481,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-possessive-short": 1
+      },
+      "extra_cpu_ms": 3.728,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 19
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 19
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 9,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 56,
+      "sites": 0,
+      "base_bits": 62.34688,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.196,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 10,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 61,
+      "sites": 0,
+      "base_bits": 64.73217,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 46.741,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 11,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 52,
+      "sites": 0,
+      "base_bits": 56.75489,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.174,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 12,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 59,
+      "sites": 0,
+      "base_bits": 71.74681,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.542,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 13,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 44,
+      "sites": 0,
+      "base_bits": 45.6797,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.235,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 14,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 34,
+      "sites": 1,
+      "base_bits": 41.46913,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 10.892,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 15,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 51,
+      "sites": 0,
+      "base_bits": 61.09474,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.852,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 16,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 45,
+      "sites": 0,
+      "base_bits": 49.46913,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.49,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 17,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 58,
+      "sites": 1,
+      "base_bits": 67.63906,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-personal": 1
+      },
+      "extra_cpu_ms": 12.127,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-personal"
+      ]
+    },
+    {
+      "group": "wiki-extra",
+      "index": 18,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 26,
+      "sites": 0,
+      "base_bits": 26.0,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.131,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 19,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 55,
+      "sites": 0,
+      "base_bits": 58.33985,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 6.43,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 20,
+      "words": 1000,
+      "proposed": 2,
+      "new": 2,
+      "composite": 0,
+      "base_sites": 41,
+      "sites": 2,
+      "base_bits": 45.16993,
+      "gain_bits": 2.0,
+      "gain_per_1000": 2.0,
+      "kinds": {
+        "structure-sequence": 1,
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 6.095,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 19
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-dated"
+      ]
+    },
+    {
+      "group": "wiki-extra",
+      "index": 21,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 38,
+      "sites": 0,
+      "base_bits": 41.75489,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.386,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 22,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 45,
+      "sites": 0,
+      "base_bits": 47.75489,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.89,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 18
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 23,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 42,
+      "sites": 0,
+      "base_bits": 42.33985,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.148,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 24,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 41,
+      "sites": 0,
+      "base_bits": 43.58496,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.92,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 25,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 45,
+      "sites": 0,
+      "base_bits": 61.76848,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.375,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 26,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 42,
+      "sites": 0,
+      "base_bits": 46.92481,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.698,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 27,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 47,
+      "sites": 0,
+      "base_bits": 56.63906,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 6.783,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 28,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 48,
+      "sites": 0,
+      "base_bits": 55.98371,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.475,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 11
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 11
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 29,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 44,
+      "sites": 0,
+      "base_bits": 47.39232,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.233,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 21
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 21
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 30,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 39,
+      "sites": 1,
+      "base_bits": 40.92481,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-personal": 1
+      },
+      "extra_cpu_ms": 9.692,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 31,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 49,
+      "sites": 0,
+      "base_bits": 53.92481,
+      "gain_bits": 0.58496,
+      "gain_per_1000": 0.58496,
+      "kinds": {
+        "structure-sequence": 1
+      },
+      "extra_cpu_ms": 4.226,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 32,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 1,
+      "sites": 0,
+      "base_bits": 1.0,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.578,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 33,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 46,
+      "sites": 0,
+      "base_bits": 53.84963,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.246,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 34,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 59,
+      "sites": 0,
+      "base_bits": 63.90852,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 15.617,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "wiki-extra",
+      "index": 35,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 1,
+      "base_sites": 45,
+      "sites": 1,
+      "base_bits": 49.02167,
+      "gain_bits": 0.73697,
+      "gain_per_1000": 0.73697,
+      "kinds": {
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 8.835,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 21
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "adjacent"
+      ]
+    },
+    {
+      "group": "gazeta",
+      "index": 0,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 41,
+      "sites": 1,
+      "base_bits": 46.92481,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 5.339,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 23
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-dated"
+      ]
+    },
+    {
+      "group": "gazeta",
+      "index": 1,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 54,
+      "sites": 0,
+      "base_bits": 62.58659,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.939,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 13
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 2,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 36,
+      "sites": 0,
+      "base_bits": 40.98371,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 10.957,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 3,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 48,
+      "sites": 0,
+      "base_bits": 53.6797,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.307,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 4,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 36,
+      "sites": 0,
+      "base_bits": 42.92481,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.514,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 5,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 44,
+      "sites": 0,
+      "base_bits": 52.41667,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.302,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 16
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 6,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 57,
+      "sites": 0,
+      "base_bits": 59.92481,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 2.58,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 15
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 7,
+      "words": 1000,
+      "proposed": 1,
+      "new": 1,
+      "composite": 0,
+      "base_sites": 52,
+      "sites": 1,
+      "base_bits": 59.27649,
+      "gain_bits": 1.0,
+      "gain_per_1000": 1.0,
+      "kinds": {
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 46.732,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": true,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 8,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 35,
+      "sites": 0,
+      "base_bits": 39.50978,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.132,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 9,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 32,
+      "sites": 0,
+      "base_bits": 35.88417,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.353,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 10,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 62,
+      "sites": 0,
+      "base_bits": 66.00163,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.062,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 14
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 11,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 41,
+      "sites": 0,
+      "base_bits": 46.63906,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.571,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 21
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 21
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 12,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 32,
+      "sites": 0,
+      "base_bits": 35.1472,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.652,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 13,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 42,
+      "sites": 0,
+      "base_bits": 52.71587,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.806,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 14,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 32,
+      "sites": 0,
+      "base_bits": 33.16993,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.468,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 15,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 57,
+      "sites": 0,
+      "base_bits": 62.41667,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 5.137,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 16,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 42,
+      "sites": 0,
+      "base_bits": 46.21432,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.071,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 17,
+      "words": 1000,
+      "proposed": 2,
+      "new": 2,
+      "composite": 0,
+      "base_sites": 39,
+      "sites": 2,
+      "base_bits": 46.8317,
+      "gain_bits": 2.0,
+      "gain_per_1000": 2.0,
+      "kinds": {
+        "structure-sequence": 1,
+        "structure-dated": 1
+      },
+      "extra_cpu_ms": 3.855,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": true,
+      "changed_output": true,
+      "used": [
+        "structure-sequence",
+        "structure-dated"
+      ]
+    },
+    {
+      "group": "gazeta",
+      "index": 18,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 38,
+      "sites": 0,
+      "base_bits": 40.92481,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 4.463,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 19,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 19,
+      "sites": 0,
+      "base_bits": 19.58496,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.446,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 20,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 43,
+      "sites": 0,
+      "base_bits": 50.50978,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.397,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 21,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 47,
+      "sites": 0,
+      "base_bits": 50.66178,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.221,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 17
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 22,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 34,
+      "sites": 0,
+      "base_bits": 40.6797,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 3.454,
+      "base": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "plus": {
+        "copy": false,
+        "retyped": false,
+        "wrong": 0,
+        "protected": false,
+        "selected": 0
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    },
+    {
+      "group": "gazeta",
+      "index": 23,
+      "words": 1000,
+      "proposed": 0,
+      "new": 0,
+      "composite": 0,
+      "base_sites": 39,
+      "sites": 0,
+      "base_bits": 46.96099,
+      "gain_bits": 0.0,
+      "gain_per_1000": 0.0,
+      "kinds": {},
+      "extra_cpu_ms": 2.908,
+      "base": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "plus": {
+        "copy": true,
+        "retyped": true,
+        "wrong": 0,
+        "protected": false,
+        "selected": 20
+      },
+      "changed_bank": false,
+      "changed_output": false,
+      "used": []
+    }
+  ]
+}
