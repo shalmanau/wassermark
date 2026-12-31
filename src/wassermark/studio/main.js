@@ -6,6 +6,116 @@ const sizeLimit = byId('limit'), bits = byId('bits');
 const byteCount = s => new TextEncoder().encode(s).length;
 let busy = false, original = null, extracted = false;
 
+// Optional proposals stay in this document. The writer is the sole consumer.
+// They are never attached to a read or a request for an editor prompt.
+const variants = byId('variants'), clearEdits = byId('clear-edits');
+const sendPrompt = byId('prompt'), pasteEdits = byId('paste-edits'), fileEdits = byId('file-edits');
+const editorNote = byId('editor-note');
+let proposals = null, sourceVersion = 0;
+function resetEdits() {
+  sourceVersion++;
+  proposals = null;
+  variants.open = false;
+  byId('editor-summary').textContent = 'Варианты от своей модели';
+  clearEdits.hidden = true;
+  editorNote.textContent = '';
+}
+function offerEdits(value, version) {
+  if (busy || sourceVersion !== version) return;
+  let raw = value.trim();
+  const fenced = /^\x60{3}(?:json)?\s*\n([\s\S]*?)\n\x60{3}$/iu.exec(raw);
+  if (fenced) raw = fenced[1].trim();
+  if (byteCount(raw) > 1048576) {
+    editorNote.textContent = 'Ответ больше 1 МиБ. Сократите список вариантов.';
+    return;
+  }
+  let rows;
+  try { rows = JSON.parse(raw); } catch { rows = null; }
+  if (!Array.isArray(rows) || !rows.length || rows.length > 512 ||
+      rows.some(r => !r || typeof r !== 'object' ||
+        !(typeof r.new === 'string' && typeof r.old === 'string' ||
+          r.kind === 'model' && typeof r.text === 'string' && Number.isInteger(r.start) && Number.isInteger(r.end)))) {
+    editorNote.textContent = 'Нужен JSON со списком из 1–512 вариантов. Проверьте ответ модели.';
+    return;
+  }
+  proposals = raw;
+  clearEdits.hidden = false;
+  byId('editor-summary').textContent = 'Загружено вариантов · ' + rows.length;
+  editorNote.textContent = 'При записи проверю правки и выберу подходящие. Изменение исходного текста сбросит список.';
+  changed();
+  if (!write.disabled) note('Варианты загружены. Нажмите «Спрятать».');
+}
+clearEdits.addEventListener('click', () => {
+  resetEdits();
+  changed();
+  byId('editor-summary').focus();
+});
+sendPrompt.addEventListener('click', async () => {
+  const version = sourceVersion;
+  sendPrompt.disabled = true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const reply = await request('prompt', {text: text.value}, controller.signal);
+    if (busy || sourceVersion !== version) return;
+    if (!reply.ok) {
+      editorNote.textContent = reply.detail;
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(reply.prompt);
+      if (sourceVersion === version) editorNote.textContent = 'Запрос с исходным текстом скопирован. Вставьте его в свою модель.';
+    } catch {
+      const url = URL.createObjectURL(new Blob([reply.prompt], {type:'text/plain;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.download = 'request.txt';
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      editorNote.textContent = 'Вместо копирования скачан request.txt с исходным текстом и запросом.';
+    }
+  } catch {
+    if (sourceVersion === version) editorNote.textContent = 'Не удалось подготовить запрос. Проверьте связь с сайтом.';
+  } finally {
+    sendPrompt.disabled = busy;
+    clearTimeout(timer);
+  }
+});
+fileEdits.addEventListener('click', () => {
+  const version = sourceVersion;
+  const file = document.createElement('input');
+  file.type = 'file';
+  file.accept = '.json,.txt,application/json,text/plain';
+  file.addEventListener('change', async () => {
+    const selected = file.files[0];
+    if (!selected || sourceVersion !== version) return;
+    if (selected.size > 1048576) {
+      editorNote.textContent = 'Слишком большой файл. Лимит составляет 1 МиБ.';
+      return;
+    }
+    try {
+      const data = new TextDecoder('utf-8', {fatal:true}).decode(await selected.arrayBuffer());
+      offerEdits(data, version);
+    } catch {
+      editorNote.textContent = 'Не удалось прочитать файл. Сохраните его в UTF-8.';
+    }
+  });
+  file.click();
+});
+pasteEdits.addEventListener('click', async () => {
+  const version = sourceVersion;
+  try { offerEdits(await navigator.clipboard.readText(), version); }
+  catch {
+    editorNote.textContent = 'Браузер ограничил доступ. Нажмите Ctrl+V или ⌘V на этой кнопке либо загрузите файл.';
+    pasteEdits.focus();
+  }
+});
+variants.addEventListener('paste', e => {
+  if (!e.clipboardData || busy) return;
+  e.preventDefault();
+  offerEdits(e.clipboardData.getData('text/plain'), sourceVersion);
+});
+
 function note(line = '', kind = '') {
   statusLine.textContent = line;
   statusLine.dataset.kind = kind;
@@ -63,6 +173,8 @@ function controls() {
   if (hex) bits.textContent = Array.from(data).length + '/16';
   bits.title = hex ? 'Шестнадцатеричные цифры' : 'Размер сообщения в UTF-8';
   bits.dataset.over = String(used > max || badSingle || (hex && data !== '' && !/^[a-fA-F0-9]{1,16}$/u.test(data)));
+  variants.hidden = n < 8 || tooBig || extracted || (original !== null && undo.dataset.back !== 'true');
+  for (const button of [sendPrompt, pasteEdits, fileEdits, clearEdits]) button.disabled = busy;
   sizeLimit.disabled = busy;
   const invalid = /[\p{C}\p{Z}]/u.test(data.replace(/[ \n]/g, ''));
   const ready = !!data.trim() && used <= max && !invalid && !badSingle && !badHex;
@@ -128,6 +240,7 @@ function clearRecovered() {
 function changed(event) {
   if (event?.target === message) extracted = false;
   if (event?.target === text) {
+    resetEdits();
     clearRecovered();
     original = null;
     undo.dataset.back = 'false';
@@ -140,6 +253,7 @@ function changed(event) {
     note('16 шестнадцатеричных цифр передают 64 бита. Понадобится длинный текст со многими вариантами правки.');
     return;
   }
+  if (!reason && proposals) return;
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     const single = sizeLimit.value === 'letter';
@@ -176,12 +290,14 @@ async function act(writing) {
     const data = {text: text.value};
     if (writing) {
       data.message = message.value;
+      if (proposals) data.proposals = proposals;
       if (sizeLimit.value === 'letter') data.short = true;
       else if (sizeLimit.value === 'hex') data.hex64 = true;
       else if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
     }
     const result = await request(writing ? 'hide' : 'reveal', data, controller.signal);
     if (writing && result.ok) {
+      resetEdits();
       original = text.value;
       text.value = result.text;
       text.scrollTop = 0;
@@ -192,6 +308,7 @@ async function act(writing) {
       undo.setAttribute('aria-label',undo.title);
     }
     if (!writing && result.ok) {
+      resetEdits();
       message.value = result.message;
       extracted = true;
       if (sizeLimit.value === 'letter') {
@@ -236,6 +353,7 @@ copy.addEventListener('click', async () => {
 undo.addEventListener('click', () => {
   if (original === null) return;
   clearRecovered();
+  resetEdits();
   const prev = text.value;
   text.value = original;
   original = prev;

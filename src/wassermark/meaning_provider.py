@@ -62,7 +62,15 @@ def _check_text(text: str):
 
 def prompt(text: str) -> str:
     _check_source(text)
-    return _INSTRUCTION + json.dumps({"source": text}, ensure_ascii=False) + "\n"
+    instruction = _INSTRUCTION
+    if len(WORD_RE.findall(text)) >= 450:
+        instruction = instruction.replace(
+            "Выбери по возможности 20–35 независимых мест. Предложи естественные",
+            "Если позволяет качество, выбери 75–100 непересекающихся мест. "
+            "Для каждого найди по возможности 2–3 независимых варианта, каждый отдельным объектом. "
+            "При сомнениях оставь меньше. Предложи естественные",
+        )
+    return instruction + json.dumps({"source": text}, ensure_ascii=False) + "\n"
 
 
 def _quotes(text):
@@ -71,6 +79,12 @@ def _quotes(text):
     for i, c in enumerate(text):
         if (c in "'’" and 0 < i < len(text)-1 and
                 text[i-1].isalnum() and text[i+1].isalnum()):
+            continue
+        # Plural possessive (the workers’ contract). A matching delimiter
+        # keeps priority, including for quotations ending in an s.
+        if (c in "'’" and (not stack or stack[-1] != c) and i>=2
+                and text[i-1] in 'sS' and text[i-2].isascii() and text[i-2].isalpha()
+                and i+1<len(text) and text[i+1].isspace()):
             continue
         if stack and c == stack[-1]:
             stack.pop()
@@ -194,17 +208,20 @@ class Proposals:
     total: int
     edits: tuple[Edit, ...]
 
-    def write(self, message: str, *, protect_words: int = 0) -> Encoded:
+    def write(self, message: str, *, protect_words: int = 0, short: bool = False) -> Encoded:
         from . import meaning_protocol as protocol
         from .meaning_boundary import plan
         from .meaning_bag import read as verified, codecs, TRAIL
         from .meaning_frame import serialize
+        from .meaning_short import supported
 
         if not valid_message(message):
             raise InvalidInput("Нужно непустое сообщение до 96 байт UTF-8 без управляющих символов.")
 
         if type(protect_words) is not int or not 0 <= protect_words <= 3:
             raise InvalidInput("Допустимое число замен слов от 0 до 3.")
+        if type(short) is not bool or (short and (protect_words or not supported(message))):
+            raise InvalidInput("Короткая проверка доступна для одной буквы или цифры без защиты слов.")
         if protect_words:
             if not codecs():
                 raise InvalidInput("Для защиты слов нужен пакет bchlib 2.1.3.")
@@ -221,11 +238,16 @@ class Proposals:
                     plan(self.source, message, edits, protect=False))
 
         packet = guarded(self.source, self.edits, solve)
+        if packet is None and short:
+            # Even with explicit consent, try all strict formats first.
+            packet = guarded(self.source, self.edits,
+                             lambda bank: protocol.choose(self.source, message, bank, short=True))
         if packet is None:
             raise Refusal("Не удалось записать сообщение. Нужно больше независимых правок или короче сообщение.")
         result = verified(packet.text)
         if (not isinstance(result, protocol.Found) or result.message != message or
-                result.corrected or result.tentative or (result.method in ("A", "E1", "E2", "E3")) != packet.protected or
+                result.corrected or (result.tentative and not short) or
+                (result.method in ("A", "E1", "E2", "E3")) != packet.protected or
                 not packet.edits or len(packet.text) > MAX_CHARS or
                 any(e not in self.edits for e in packet.edits) or
                 apply(self.source, packet.edits) != packet.text or

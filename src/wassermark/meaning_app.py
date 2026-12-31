@@ -17,6 +17,7 @@ from .meaning_text import valid_message, width_for, words, Encoded, CannotWrite
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import Conflict
 from .meaning_bag import read
+from .meaning_provider import InvalidInput, MAX_RESPONSE, prompt
 
 STATIC = Path(__file__).with_name("studio")
 LIMIT = 140_000
@@ -61,7 +62,9 @@ def app_for(writer: Writer):
             if (h.get("x-wassermark")!="1" or h.get("sec-fetch-site")=="cross-site" or
                     h.get("content-type","").partition(";")[0].strip().lower()!="application/json"):
                 return response("Запрос отклонён.",status=403)
-            if not length.isascii() or not length.isdecimal() or len(length)>8 or int(length)>REQUEST_LIMIT:
+            # The optional editor response is a string in the outer JSON envelope.
+            maximum=REQUEST_LIMIT+(2*MAX_RESPONSE if request.url.path=="/api/hide" else 0)
+            if not length.isascii() or not length.isdecimal() or len(length)>8 or int(length)>maximum:
                 return response("Слишком большой запрос.",status=413)
         result=await call_next(request)
         result.headers.update({
@@ -91,11 +94,15 @@ def app_for(writer: Writer):
     def icon():
         return FileResponse(STATIC/"mark.svg",media_type="image/svg+xml")
 
-    def render(text, message, short, progress=None):
+    def render(text, message, short, progress=None, edits=None):
         if not lock.acquire(False):
             return response("Сейчас обрабатывается другой текст. Попробуйте чуть позже.",status=409)
         try:
-            if progress is not None:
+            if edits is not None:
+                # The only optional input is a data file, never a command or path.
+                from .meaning_command import write_from_proposals
+                packet=write_from_proposals(text,message,edits,short=short,progress=progress)
+            elif progress is not None:
                 packet=writer.hide(text,message,short=short,progress=progress)
             else:
                 packet=writer.hide(text,message,short=True) if short else writer.hide(text,message)
@@ -128,17 +135,18 @@ def app_for(writer: Writer):
         finally:
             lock.release()
 
-    async def stream(text,message,short):
+    async def stream(text,message,short,edits):
         # A non-persistent response keeps the client informed over slow links.
         # Only generic stages are reported, then the ordinary verified result.
+        from .meaning_command import CommandEditor
         from .meaning_editor import Editor
         stopped=threading.Event()
         current=["Подготавливаю текст…"]
         def progress(stage):
             if stopped.is_set():raise CannotWrite("Запрос прерван.")
             current[0]=stage
-        callback=progress if isinstance(writer,Editor) else None
-        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback))
+        callback=progress if edits is not None or isinstance(writer,(Editor,CommandEditor)) else None
+        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback,edits))
         try:
             while not task.done():
                 yield (json.dumps(dict(pending=current[0]),ensure_ascii=False)+"\n").encode()
@@ -149,14 +157,21 @@ def app_for(writer: Writer):
 
     @app.post("/api/{action}")
     async def operation(action: str, request: Request):
-        if action not in ("hide","reveal"):
+        if action not in ("hide","reveal","prompt"):
             return response("Нет такой операции.",status=404)
         required = {"text","message"} if action=="hide" else {"text"}
         try:
             data=json.loads(await request.body())
             limit=768
             short=hex64=False
+            edits=None
             if action=="hide" and isinstance(data,dict):
+                if "proposals" in data:
+                    raw=data.pop("proposals")
+                    if not isinstance(raw,str):raise ValueError
+                    edits=raw.encode("utf8")
+                    if len(edits)>MAX_RESPONSE:
+                        return response("Файл правок больше 1 МиБ.",status=413)
                 short=data.pop("short",False)
                 hex64=data.pop("hex64",False)
                 if (type(short) is not bool or type(hex64) is not bool or (short and hex64)
@@ -177,6 +192,12 @@ def app_for(writer: Writer):
             return response("Вставьте связный текст.")
         if len(text)>LIMIT:
             return response("Текст слишком длинный. Оставьте до 140 000 знаков.",status=413)
+        if action=="prompt":
+            try:
+                request_text=await asyncio.to_thread(prompt,text)
+            except InvalidInput as exc:
+                return response(str(exc))
+            return response("",True,prompt=request_text)
         if action=="reveal":
             recovered=await asyncio.to_thread(read,text)
             if isinstance(recovered,Conflict):
@@ -198,9 +219,9 @@ def app_for(writer: Writer):
         if not ok:
             return response(detail)
         if request.headers.get("accept")=="application/x-ndjson":
-            return StreamingResponse(stream(text,message,short),media_type="application/x-ndjson",
+            return StreamingResponse(stream(text,message,short,edits),media_type="application/x-ndjson",
                                      headers={"X-Accel-Buffering":"no"})
-        return await asyncio.to_thread(render,text,message,short)
+        return await asyncio.to_thread(render,text,message,short,None,edits)
 
     @app.get("/{old:path}")
     def redirect(old: str):
@@ -213,14 +234,29 @@ def app_for(writer: Writer):
 
 def main():
     import uvicorn
-    from .meaning_editor import Editor
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models",type=Path,required=True,help="Directory with the local prose editor resources")
+    parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--models",type=Path,help="Directory with the local prose editor resources")
+    modes.add_argument("--editor-command",nargs=argparse.REMAINDER,
+                       help="Trusted local editor program and all its arguments. Put this option last.")
+    parser.add_argument("--editor-timeout",type=float,help="Seconds for the local command (default and maximum 120)")
     parser.add_argument("--port",type=int,default=3000)
     parser.add_argument("--host",default="127.0.0.1")
     args = parser.parse_args()
-    writer=Editor(args.models)
-    threading.Thread(target=writer.load,daemon=True).start()
+    if args.models is not None:
+        if args.editor_timeout is not None:
+            parser.error("--editor-timeout requires --editor-command")
+        from .meaning_editor import Editor
+        writer=Editor(args.models)
+        threading.Thread(target=writer.load,daemon=True).start()
+    else:
+        from .meaning_command import CommandEditor, WEB_TIMEOUT
+        from .meaning_provider import InvalidInput
+        timeout=WEB_TIMEOUT if args.editor_timeout is None else args.editor_timeout
+        try:
+            writer=CommandEditor(args.editor_command,timeout=timeout)
+        except InvalidInput as exc:
+            parser.error(str(exc))
     uvicorn.run(app_for(writer),host=args.host,port=args.port,
                 access_log=False,log_level="warning")
 

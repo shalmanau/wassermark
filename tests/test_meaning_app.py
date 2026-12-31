@@ -129,3 +129,36 @@ def test_module_launch_preserves_public_capacity_diagnostics(monkeypatch):
         r=c.post('/api/hide',json=dict(text=EXAMPLE,message='h'),
                  headers={**HEADERS,**({'Accept':'application/x-ndjson'} if streaming else {})})
         assert r.status_code==200 and 'Для записи нужно 19 бит.' in r.text
+
+
+def test_optional_approved_edits_supports_import_and_independent_read():
+    import json
+    from wassermark.meaning_provider import prompt
+    class NoGenerator:
+        def hide(self,*args,**kwargs):raise AssertionError
+    c=TestClient(app_for(NoGenerator()),headers=HEADERS)
+    source=' '.join(f'M{i} gave Q{i} a tour.' for i in range(90))
+    proposals=json.dumps([dict(old=f'gave Q{i}',new=f'offered Q{i}') for i in range(90)])
+    assert c.post('/api/prompt',json={'text':source}).json()['prompt']==prompt(source)
+    args=dict(text=source,proposals=proposals,message='да')
+    for action in ['prompt','reveal']:
+        assert c.post('/api/'+action,json=args).status_code==400
+    assert c.post('/api/hide',json=dict(args,max_bits=8)).json()['ok'] is False
+    for headers in ({},{'Accept':'application/x-ndjson'}):
+        r=c.post('/api/hide',json=dict(args,max_bits=32),headers=headers)
+        outcome=json.loads(r.text.splitlines()[-1])
+        assert r.status_code==200 and outcome['ok'] and 'message' not in outcome
+        assert 'proposals' not in outcome and outcome['text']!=source
+        cold=TestClient(app_for(NoGenerator()),headers=HEADERS)
+        assert cold.post('/api/reveal',json=dict(text=outcome['text'])).json()['message']=='да'
+    assert not c.post('/api/hide',json=dict(args,proposals='[]')).json()['ok']
+    assert c.post('/api/hide',json=dict(args,proposals=['bad'])).status_code==400
+    assert c.post('/api/hide',json=dict(args,proposals='x'*(1048576+1))).status_code==413
+    assert c.post('/api/hide',json=dict(args,command='invalid')).status_code==400
+
+
+def test_prompt_rejects_all_extra_fields_and_never_uses_payload():
+    c=TestClient(app_for(Writer()),headers=HEADERS)
+    for extra in [dict(message='x'),dict(short=False),dict(max_bits=8),dict(proposals='[]')]:
+        assert c.post('/api/prompt',json=dict(text=EXAMPLE,**extra)).status_code==400
+    assert not c.post('/api/prompt',json={'text':'Случайная «цитата'}).json()['ok']

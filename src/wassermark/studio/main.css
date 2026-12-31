@@ -84,3 +84,12 @@ select:hover { background-color: var(--light) }
   #bits { font-size: 12px; margin-right: 1px }
   select { font-size: 12px }
 }
+#variants { font-size: 14px; color: var(--muted); margin: -4px 0 30px }
+#variants summary { color: var(--accent); cursor: pointer; font-weight: 540; width: fit-content }
+#variants summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#variants p { margin: 10px 0; max-width: 62ch; overflow-wrap: anywhere }
+#variants .tools { display: flex; flex-wrap: wrap; gap: 5px 16px }
+#variants button { padding: 0; color: var(--accent); font-size: 14px; min-height: 34px; background: transparent; border: 0; border-radius: 4px }
+#variants button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .22em }
+#variants #editor-note { color: var(--ink) }
+#variants #editor-note:empty { margin: 0 }

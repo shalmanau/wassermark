@@ -220,3 +220,12 @@ def test_refusals_do_not_create_output_or_print_input(tmp_path):
 def test_editor_failures_are_bounded(code, timeout, reason):
     with pytest.raises(provider.InvalidInput, match=reason):
         asyncio.run(run_editor([sys.executable, "-c", code], "a"*300000, timeout))
+
+
+def test_genitive_apostrophe_does_not_open_a_quote():
+    for apostrophe in ("'", "’"):
+        s = f"The workers{apostrophe} union called this 'good news' for residents."
+        assert provider.prompt(s).endswith(json.dumps({"source":s},ensure_ascii=False)+"\n")
+        assert not provider.proposals(s,b'[{"old":"good","new":"fine"}]').edits
+    with pytest.raises(provider.InvalidInput):
+        provider.prompt("The workers' union called it 'good news.")

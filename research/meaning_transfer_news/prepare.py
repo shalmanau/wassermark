@@ -12,13 +12,18 @@ HERE=Path(__file__).parent
 def select(w,path):
     source={i:(lang,s,n) for i,lang,s,n in documents(path)
             if lang in ('ru','en') and 250<=n<=430 and len(s.splitlines())>=4}
-    existing=set()
+    # Published index also records historical prompt refusals.
+    frozen=HERE/'index.json'
+    skipped={r['sha256'] for r in json.loads(frozen.read_text()) if r.get('skipped')} if frozen.exists() else set()
     rows=[]
     for i in sorted(source,key=lambda j:(j<6800,j)):
         lang,s,n=source[i]
         if sum(r['lang']==lang for r in rows)>=4:continue
         row=dict(index=i,lang=lang,words=n,sha256=sha256(s.encode()).hexdigest())
         rows.append(row)
+        if row['sha256'] in skipped:
+            row['skipped']=True
+            continue
         try:req=prompt(s)
         except (InvalidInput,Refusal):
             row['skipped']=True

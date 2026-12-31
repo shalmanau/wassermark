@@ -1,0 +1,3782 @@
+{
+  "versions": {
+    "pymorphy3": "2.0.6",
+    "pymorphy3-dicts-ru": "2.4.417150.4580142",
+    "bchlib": "2.1.3"
+  },
+  "summary": {
+    "test": {
+      "word": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 49.824,
+          "ceiling_at_width": 10,
+          "rank_median": 53.0,
+          "full_projected_rank": 11,
+          "written": 11,
+          "outcomes": {
+            "written": 11,
+            "selection_failed": 1
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 13,
+              "median_changed": 17.0,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 13,
+              "median_changed": 16.0,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 15.0,
+              "median_changed": 20,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 15.0,
+              "median_changed": 20,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "lemma": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 47.937,
+          "ceiling_at_width": 10,
+          "rank_median": 49.5,
+          "full_projected_rank": 8,
+          "written": 8,
+          "outcomes": {
+            "written": 8,
+            "outside_span": 3,
+            "selection_failed": 1
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 8,
+              "median_changed": 11.5,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 8,
+              "median_changed": 10.5,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 8.0,
+              "median_changed": 10,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6.5,
+              "median_changed": 7,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "content": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 41.4455,
+          "ceiling_at_width": 8,
+          "rank_median": 44.0,
+          "full_projected_rank": 7,
+          "written": 8,
+          "outcomes": {
+            "written": 8,
+            "outside_span": 4
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 8,
+              "median_changed": 9.5,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6,
+              "median_changed": 8.5,
+              "within": 1,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 6.5,
+              "median_changed": 8,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6.0,
+              "median_changed": 7,
+              "within": 2,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "nominal": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 28.153,
+          "ceiling_at_width": 3,
+          "rank_median": 29.0,
+          "full_projected_rank": 2,
+          "written": 2,
+          "outcomes": {
+            "outside_span": 9,
+            "selection_failed": 1,
+            "written": 2
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 6,
+              "median_changed": 6.5,
+              "within": 3,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6,
+              "median_changed": 6.5,
+              "within": 3,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 5.0,
+              "median_changed": 7,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 4.0,
+              "median_changed": 5,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "noun": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 23.0,
+          "ceiling_at_width": 0,
+          "rank_median": 23.5,
+          "full_projected_rank": 0,
+          "written": 0,
+          "outcomes": {
+            "outside_span": 12
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 4,
+              "median_changed": 5.0,
+              "within": 3,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 4,
+              "median_changed": 5.0,
+              "within": 3,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 3.5,
+              "median_changed": 4,
+              "within": 5,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 3.5,
+              "median_changed": 4,
+              "within": 5,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "verb": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 15.9625,
+          "ceiling_at_width": 0,
+          "rank_median": 17.0,
+          "full_projected_rank": 0,
+          "written": 0,
+          "outcomes": {
+            "outside_span": 12
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 2,
+              "median_changed": 2.5,
+              "within": 6,
+              "within_changed": 5,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 2,
+              "median_changed": 2.0,
+              "within": 7,
+              "within_changed": 6,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 2.0,
+              "median_changed": 2,
+              "within": 7,
+              "within_changed": 6,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 2.0,
+              "median_changed": 2,
+              "within": 7,
+              "within_changed": 6,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "predicate": {
+        "clean": {
+          "total": 12,
+          "ceiling_median": 26.916,
+          "ceiling_at_width": 3,
+          "rank_median": 28.0,
+          "full_projected_rank": 3,
+          "written": 3,
+          "outcomes": {
+            "outside_span": 9,
+            "written": 3
+          }
+        },
+        "old": {
+          "E1": {
+            "total": 12,
+            "pairs": 11,
+            "changed": 10,
+            "parity": {
+              "median": 4,
+              "median_changed": 4.5,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 1
+            },
+            "flips": {
+              "median": 4,
+              "median_changed": 4.0,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 1
+            }
+          },
+          "ordinary": {
+            "total": 12,
+            "pairs": 12,
+            "changed": 11,
+            "parity": {
+              "median": 3.5,
+              "median_changed": 4,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 1
+            },
+            "flips": {
+              "median": 3.0,
+              "median_changed": 3,
+              "within": 4,
+              "within_changed": 3,
+              "overlap_with_clean_write": 1
+            }
+          }
+        },
+        "follow_up": false
+      }
+    },
+    "testlong": {
+      "word": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 106.7385,
+          "ceiling_at_width": 6,
+          "rank_median": 114.5,
+          "full_projected_rank": 6,
+          "written": 6,
+          "outcomes": {
+            "written": 6
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 29.5,
+              "median_changed": 29.5,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 28.5,
+              "median_changed": 28.5,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 41.0,
+              "median_changed": 41.0,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 34.0,
+              "median_changed": 34.0,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "lemma": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 96.0,
+          "ceiling_at_width": 6,
+          "rank_median": 96.0,
+          "full_projected_rank": 5,
+          "written": 4,
+          "outcomes": {
+            "written": 4,
+            "selection_failed": 2
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 13.5,
+              "median_changed": 13.5,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 12.5,
+              "median_changed": 12.5,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 25.0,
+              "median_changed": 25.0,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 21.0,
+              "median_changed": 21.0,
+              "within": 0,
+              "within_changed": 0,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "content": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 82.5,
+          "ceiling_at_width": 3,
+          "rank_median": 82.5,
+          "full_projected_rank": 3,
+          "written": 3,
+          "outcomes": {
+            "selection_failed": 1,
+            "written": 3,
+            "outside_span": 2
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 9.0,
+              "median_changed": 9.0,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 8.0,
+              "median_changed": 8.0,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 17.0,
+              "median_changed": 17.0,
+              "within": 1,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 16.0,
+              "median_changed": 16.0,
+              "within": 1,
+              "within_changed": 1,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "nominal": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 50.0,
+          "ceiling_at_width": 0,
+          "rank_median": 50.0,
+          "full_projected_rank": 0,
+          "written": 0,
+          "outcomes": {
+            "outside_span": 6
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 4.5,
+              "median_changed": 4.5,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 3.5,
+              "median_changed": 3.5,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 7.5,
+              "median_changed": 7.5,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 7.5,
+              "median_changed": 7.5,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "noun": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 39.0,
+          "ceiling_at_width": 0,
+          "rank_median": 39.0,
+          "full_projected_rank": 0,
+          "written": 0,
+          "outcomes": {
+            "outside_span": 6
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 3.0,
+              "median_changed": 3.0,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 3.0,
+              "median_changed": 3.0,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 5.5,
+              "median_changed": 5.5,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 5.5,
+              "median_changed": 5.5,
+              "within": 4,
+              "within_changed": 4,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "verb": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 36.0,
+          "ceiling_at_width": 0,
+          "rank_median": 36.0,
+          "full_projected_rank": 0,
+          "written": 0,
+          "outcomes": {
+            "outside_span": 6
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 3.5,
+              "median_changed": 3.5,
+              "within": 5,
+              "within_changed": 5,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 3.5,
+              "median_changed": 3.5,
+              "within": 5,
+              "within_changed": 5,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 7.0,
+              "median_changed": 7.0,
+              "within": 3,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6.5,
+              "median_changed": 6.5,
+              "within": 3,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      },
+      "predicate": {
+        "clean": {
+          "total": 6,
+          "ceiling_median": 63.0,
+          "ceiling_at_width": 2,
+          "rank_median": 63.0,
+          "full_projected_rank": 2,
+          "written": 2,
+          "outcomes": {
+            "outside_span": 4,
+            "written": 2
+          }
+        },
+        "old": {
+          "E3": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 6.0,
+              "median_changed": 6.0,
+              "within": 3,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 6.0,
+              "median_changed": 6.0,
+              "within": 3,
+              "within_changed": 3,
+              "overlap_with_clean_write": 0
+            }
+          },
+          "ordinary": {
+            "total": 6,
+            "pairs": 6,
+            "changed": 6,
+            "parity": {
+              "median": 11.5,
+              "median_changed": 11.5,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            },
+            "flips": {
+              "median": 10.5,
+              "median_changed": 10.5,
+              "within": 2,
+              "within_changed": 2,
+              "overlap_with_clean_write": 0
+            }
+          }
+        },
+        "follow_up": false
+      }
+    }
+  },
+  "clean_writes": [
+    {
+      "id": "wiki-4538051",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "03fbbbf06e085fb92bb32013a9d5ff5f8aa456343a2ee2a207f1c636ec6cf02a",
+      "proposals_sha256": "ea76a15dd29df0cbf5cd6e2cbfae6c2a7af41e90d4d1aee56b7d2e74100e4eb7",
+      "valid": 70,
+      "modes": {
+        "word": {
+          "unique": 63,
+          "paths": 50.189,
+          "rank": 57,
+          "ceiling": 50.189,
+          "projected_rank": 37,
+          "options": 64,
+          "path_bound": 50.605,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 12,
+          "text_sha256": "901e38c010f5807e9988b4ffffa84aa552345f3239eae307d4a78034439b4cbc"
+        },
+        "lemma": {
+          "unique": 61,
+          "paths": 49.02,
+          "rank": 54,
+          "ceiling": 49.02,
+          "projected_rank": 37,
+          "options": 62,
+          "path_bound": 49.435,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 11,
+          "text_sha256": "4a51a0793be428e9783383a4743c18457408ec5dbdc97021a6a3c64499a0e65e"
+        },
+        "content": {
+          "unique": 55,
+          "paths": 43.85,
+          "rank": 47,
+          "ceiling": 43.85,
+          "projected_rank": 37,
+          "options": 56,
+          "path_bound": 44.265,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 16,
+          "text_sha256": "09b329e2cb48b8195f30b0f07e03aa0663dffab7448cd3123634f77ac90c3efe"
+        },
+        "nominal": {
+          "unique": 39,
+          "paths": 33.755,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 30,
+          "options": 46,
+          "path_bound": 37.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 30,
+          "paths": 27.925,
+          "rank": 24,
+          "ceiling": 24,
+          "projected_rank": 22,
+          "options": 37,
+          "path_bound": 31.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 22,
+          "paths": 18.925,
+          "rank": 19,
+          "ceiling": 18.925,
+          "projected_rank": 19,
+          "options": 24,
+          "path_bound": 20.095,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 38,
+          "paths": 30.925,
+          "rank": 31,
+          "ceiling": 30.925,
+          "projected_rank": 31,
+          "options": 41,
+          "path_bound": 32.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4542480",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "d93fe9163c740940c2ff33f58048e20ee117b8ac470b1acdaad86fd355422019",
+      "proposals_sha256": "bef324000393aa1e78b48fb1a99ef60cd5a6688a22500e61cb5437d2fc46b2c2",
+      "valid": 60,
+      "modes": {
+        "word": {
+          "unique": 43,
+          "paths": 35.85,
+          "rank": 41,
+          "ceiling": 35.85,
+          "projected_rank": 37,
+          "options": 46,
+          "path_bound": 37.435,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 17,
+          "text_sha256": "0480db257e49ae5f5ac3956b535cb7b0cd07a7509accfa520c2d85f9ffcd9897"
+        },
+        "lemma": {
+          "unique": 42,
+          "paths": 35.265,
+          "rank": 37,
+          "ceiling": 35.265,
+          "projected_rank": 35,
+          "options": 44,
+          "path_bound": 36.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "content": {
+          "unique": 36,
+          "paths": 31.51,
+          "rank": 32,
+          "ceiling": 31.51,
+          "projected_rank": 32,
+          "options": 40,
+          "path_bound": 33.85,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 24,
+          "paths": 21.34,
+          "rank": 19,
+          "ceiling": 19,
+          "projected_rank": 19,
+          "options": 28,
+          "path_bound": 23.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 18,
+          "paths": 15.755,
+          "rank": 16,
+          "ceiling": 15.755,
+          "projected_rank": 16,
+          "options": 20,
+          "path_bound": 16.925,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 13,
+          "paths": 12.585,
+          "rank": 13,
+          "ceiling": 12.585,
+          "projected_rank": 13,
+          "options": 17,
+          "path_bound": 14.925,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 29,
+          "paths": 25.34,
+          "rank": 25,
+          "ceiling": 25,
+          "projected_rank": 25,
+          "options": 32,
+          "path_bound": 27.095,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4547130",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "0bde635122daacceb9567b25dcdffc15c53bc541d0d31e897900b918f9adcbfc",
+      "proposals_sha256": "6468b9583336c50acb52f1700fdf691df13ee35795017498d488d6de79138dbb",
+      "valid": 56,
+      "modes": {
+        "word": {
+          "unique": 54,
+          "paths": 42.02,
+          "rank": 45,
+          "ceiling": 42.02,
+          "projected_rank": 37,
+          "options": 54,
+          "path_bound": 42.02,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 14,
+          "text_sha256": "06372c00f23bb43637de11260a8e83315c3d1547990847fe5263e2c9b5a60e0b"
+        },
+        "lemma": {
+          "unique": 51,
+          "paths": 40.265,
+          "rank": 37,
+          "ceiling": 37,
+          "projected_rank": 35,
+          "options": 53,
+          "path_bound": 41.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "content": {
+          "unique": 44,
+          "paths": 35.68,
+          "rank": 32,
+          "ceiling": 32,
+          "projected_rank": 31,
+          "options": 49,
+          "path_bound": 38.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 25,
+          "paths": 21.755,
+          "rank": 19,
+          "ceiling": 19,
+          "projected_rank": 19,
+          "options": 32,
+          "path_bound": 25.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 23,
+          "paths": 20.17,
+          "rank": 16,
+          "ceiling": 16,
+          "projected_rank": 15,
+          "options": 29,
+          "path_bound": 23.51,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 19,
+          "paths": 16.755,
+          "rank": 14,
+          "ceiling": 14,
+          "projected_rank": 13,
+          "options": 23,
+          "path_bound": 19.095,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 29,
+          "paths": 24.34,
+          "rank": 22,
+          "ceiling": 22,
+          "projected_rank": 21,
+          "options": 33,
+          "path_bound": 26.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4551881",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "0930f083623e3b8f630f5326517955ccaa14f7fefab78dcd289046e1cae5e985",
+      "proposals_sha256": "a70fa1a44d7e7bfbd6e39c2515be83a71521d46256aa6004ba9944e34f9fd02e",
+      "valid": 93,
+      "modes": {
+        "word": {
+          "unique": 87,
+          "paths": 64.435,
+          "rank": 53,
+          "ceiling": 53,
+          "projected_rank": 37,
+          "options": 88,
+          "path_bound": 64.85,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 12,
+          "text_sha256": "4d10dac43d91ccbba0f859faa91a4fea83cf024681afe526e605ad58d3700bfa"
+        },
+        "lemma": {
+          "unique": 86,
+          "paths": 64.02,
+          "rank": 47,
+          "ceiling": 47,
+          "projected_rank": 37,
+          "options": 88,
+          "path_bound": 64.85,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 14,
+          "text_sha256": "39d2fb0cb127df98b7dac761c590ae124cddc2a7d5d7c51586a2225536570e7f"
+        },
+        "content": {
+          "unique": 69,
+          "paths": 54.944,
+          "rank": 42,
+          "ceiling": 42,
+          "projected_rank": 37,
+          "options": 72,
+          "path_bound": 56.699,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 15,
+          "text_sha256": "bf422d7f6abc2c6bf12d91ec372bdb272a1eb313cdc02bc2816b8ee4a077c2d6"
+        },
+        "nominal": {
+          "unique": 47,
+          "paths": 39.095,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 31,
+          "options": 53,
+          "path_bound": 42.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 45,
+          "paths": 37.925,
+          "rank": 28,
+          "ceiling": 28,
+          "projected_rank": 27,
+          "options": 53,
+          "path_bound": 42.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 31,
+          "paths": 26.85,
+          "rank": 17,
+          "ceiling": 17,
+          "projected_rank": 17,
+          "options": 32,
+          "path_bound": 27.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 39,
+          "paths": 33.605,
+          "rank": 25,
+          "ceiling": 25,
+          "projected_rank": 25,
+          "options": 40,
+          "path_bound": 34.189,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4555919",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "59001a581d6ad100ae5438d2cad7f2e45da1cb15b7855d02fb8199eb2bb6aaba",
+      "proposals_sha256": "8bf2a62b7afed066e49f43b6197c9a27f62a6b1b435815cd386fd9df39f2af61",
+      "valid": 76,
+      "modes": {
+        "word": {
+          "unique": 71,
+          "paths": 54.774,
+          "rank": 46,
+          "ceiling": 46,
+          "projected_rank": 37,
+          "options": 71,
+          "path_bound": 54.774,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 14,
+          "text_sha256": "6e087ca52455a4756fd008732b9bfb23cae461a360e9ca1207d2f99cd7afffd4"
+        },
+        "lemma": {
+          "unique": 71,
+          "paths": 54.774,
+          "rank": 42,
+          "ceiling": 42,
+          "projected_rank": 37,
+          "options": 71,
+          "path_bound": 54.774,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "content": {
+          "unique": 66,
+          "paths": 51.774,
+          "rank": 37,
+          "ceiling": 37,
+          "projected_rank": 36,
+          "options": 66,
+          "path_bound": 51.774,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "5ac97b20b4b819a63d1d2f2cdc58b66cbe14a2a6b99b29a734b91831983801ed"
+        },
+        "nominal": {
+          "unique": 48,
+          "paths": 39.435,
+          "rank": 26,
+          "ceiling": 26,
+          "projected_rank": 26,
+          "options": 52,
+          "path_bound": 41.774,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 43,
+          "paths": 35.85,
+          "rank": 21,
+          "ceiling": 21,
+          "projected_rank": 21,
+          "options": 47,
+          "path_bound": 38.189,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 23,
+          "paths": 20.925,
+          "rank": 14,
+          "ceiling": 14,
+          "projected_rank": 14,
+          "options": 26,
+          "path_bound": 22.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 32,
+          "paths": 28.51,
+          "rank": 23,
+          "ceiling": 23,
+          "projected_rank": 23,
+          "options": 34,
+          "path_bound": 29.68,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4560119",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "4128d6abab55da43dc42c4e9f937ce73c16012755da073a7fba6cfc219da4344",
+      "proposals_sha256": "b6eb18870594f0affdd9bee6903ef8b534492327819bb79e5c41e69cada0b839",
+      "valid": 52,
+      "modes": {
+        "word": {
+          "unique": 39,
+          "paths": 33.435,
+          "rank": 36,
+          "ceiling": 33.435,
+          "projected_rank": 36,
+          "options": 42,
+          "path_bound": 35.02,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "lemma": {
+          "unique": 39,
+          "paths": 33.435,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 31,
+          "options": 42,
+          "path_bound": 35.02,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "content": {
+          "unique": 32,
+          "paths": 28.68,
+          "rank": 26,
+          "ceiling": 26,
+          "projected_rank": 26,
+          "options": 37,
+          "path_bound": 31.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 20,
+          "paths": 18.755,
+          "rank": 14,
+          "ceiling": 14,
+          "projected_rank": 14,
+          "options": 26,
+          "path_bound": 22.095,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 17,
+          "paths": 16.17,
+          "rank": 11,
+          "ceiling": 11,
+          "projected_rank": 11,
+          "options": 23,
+          "path_bound": 19.51,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 17,
+          "paths": 14.925,
+          "rank": 15,
+          "ceiling": 14.925,
+          "projected_rank": 15,
+          "options": 20,
+          "path_bound": 16.51,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 30,
+          "paths": 27.51,
+          "rank": 24,
+          "ceiling": 24,
+          "projected_rank": 24,
+          "options": 36,
+          "path_bound": 30.85,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4564658",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "d453a76708bba363466a0f6575cb1e8d0376121d17523d954ec8336bb1046c28",
+      "proposals_sha256": "34d3cc2987b3c9bbff1cc43ecc959093b9a65fea53ae4b5962313eaa64494570",
+      "valid": 84,
+      "modes": {
+        "word": {
+          "unique": 69,
+          "paths": 49.459,
+          "rank": 62,
+          "ceiling": 49.459,
+          "projected_rank": 37,
+          "options": 74,
+          "path_bound": 52.044,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 12,
+          "text_sha256": "2c49c323bf06e6910c9ba62676ef10d63b47e4dc5e6e7345863603de3b950757"
+        },
+        "lemma": {
+          "unique": 68,
+          "paths": 48.874,
+          "rank": 58,
+          "ceiling": 48.874,
+          "projected_rank": 37,
+          "options": 74,
+          "path_bound": 52.044,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 13,
+          "text_sha256": "d72a02573d746a0d2471a275d47d48e894ac1cb442b59398b3e3916ce869dcf3"
+        },
+        "content": {
+          "unique": 54,
+          "paths": 40.891,
+          "rank": 47,
+          "ceiling": 40.891,
+          "projected_rank": 37,
+          "options": 61,
+          "path_bound": 44.909,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 15,
+          "text_sha256": "0d3123cf89c3a8a258f3f38bb6068f0cf43a7828d7a56264d6f24f16aa549bea"
+        },
+        "nominal": {
+          "unique": 48,
+          "paths": 37.569,
+          "rank": 39,
+          "ceiling": 37.569,
+          "projected_rank": 36,
+          "options": 59,
+          "path_bound": 43.493,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "noun": {
+          "unique": 42,
+          "paths": 33.306,
+          "rank": 33,
+          "ceiling": 33,
+          "projected_rank": 31,
+          "options": 52,
+          "path_bound": 38.324,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 17,
+          "paths": 14.925,
+          "rank": 17,
+          "ceiling": 14.925,
+          "projected_rank": 15,
+          "options": 18,
+          "path_bound": 14.925,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 36,
+          "paths": 28.832,
+          "rank": 31,
+          "ceiling": 28.832,
+          "projected_rank": 29,
+          "options": 41,
+          "path_bound": 30.832,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4569017",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "a1f36138710f15d36ebc73d2dcfcd177d6dfc8a03828c2286ecfa9ef89ec3831",
+      "proposals_sha256": "b17fd2f1bf008c6859eb99d0d204ef885a70d22bfd3665563754928ffb41b5d2",
+      "valid": 108,
+      "modes": {
+        "word": {
+          "unique": 90,
+          "paths": 61.121,
+          "rank": 85,
+          "ceiling": 61.121,
+          "projected_rank": 37,
+          "options": 94,
+          "path_bound": 62.502,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "e66c7e3ca01998aaa2ba5346d80bd3b2f8d9c79eb1b9ba55d4f9ca43584b1d22"
+        },
+        "lemma": {
+          "unique": 85,
+          "paths": 58.892,
+          "rank": 72,
+          "ceiling": 58.892,
+          "projected_rank": 37,
+          "options": 91,
+          "path_bound": 61.273,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "75f91a8436273d46dfe3c1171d9867a5c6d08d4296c5c44266d2889301562295"
+        },
+        "content": {
+          "unique": 72,
+          "paths": 52.418,
+          "rank": 61,
+          "ceiling": 52.418,
+          "projected_rank": 37,
+          "options": 78,
+          "path_bound": 55.155,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "f5669cb24a1c5ff359484b7d857467edf2ce01af4596fb7ec81d08d37a1580f3"
+        },
+        "nominal": {
+          "unique": 37,
+          "paths": 29.306,
+          "rank": 34,
+          "ceiling": 29.306,
+          "projected_rank": 32,
+          "options": 46,
+          "path_bound": 34.061,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 28,
+          "paths": 22.399,
+          "rank": 24,
+          "ceiling": 22.399,
+          "projected_rank": 23,
+          "options": 34,
+          "path_bound": 25.569,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 38,
+          "paths": 31.435,
+          "rank": 28,
+          "ceiling": 28,
+          "projected_rank": 28,
+          "options": 45,
+          "path_bound": 34.587,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 61,
+          "paths": 46.605,
+          "rank": 48,
+          "ceiling": 46.605,
+          "projected_rank": 37,
+          "options": 66,
+          "path_bound": 48.757,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 11,
+          "text_sha256": "551a81e456590f12edfa188e2e1e63c2be9ed68f63b0339c7b3e94d48d9c5003"
+        }
+      }
+    },
+    {
+      "id": "wiki-4573580",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "0e751d92d46523ee7600373467ae533f9d31591839afd8fb4c2680bc50567cc6",
+      "proposals_sha256": "db747ba2d610b935dad22134a07bd21dd0b7ff3c5597cea614a0e4609e40c446",
+      "valid": 100,
+      "modes": {
+        "word": {
+          "unique": 80,
+          "paths": 54.289,
+          "rank": 53,
+          "ceiling": 53,
+          "projected_rank": 37,
+          "options": 84,
+          "path_bound": 55.781,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 13,
+          "text_sha256": "80735114a02deb27f6563dd7924c67134652f16d8fdddee3d6851383a75cd276"
+        },
+        "lemma": {
+          "unique": 80,
+          "paths": 54.289,
+          "rank": 52,
+          "ceiling": 52,
+          "projected_rank": 37,
+          "options": 84,
+          "path_bound": 55.781,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 7,
+          "text_sha256": "b00303d2ae9c708fa1f73dc3b8b57d3b9e3bfbee89cf5d4a0e964772e70b12a5"
+        },
+        "content": {
+          "unique": 59,
+          "paths": 45.02,
+          "rank": 46,
+          "ceiling": 45.02,
+          "projected_rank": 37,
+          "options": 67,
+          "path_bound": 48.85,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 17,
+          "text_sha256": "ceeebed8c761f1ecdbdea6e5a933088f4b59d92fb498d7bd34243d38114f982f"
+        },
+        "nominal": {
+          "unique": 40,
+          "paths": 32.095,
+          "rank": 27,
+          "ceiling": 27,
+          "projected_rank": 25,
+          "options": 48,
+          "path_bound": 35.755,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 36,
+          "paths": 28.51,
+          "rank": 23,
+          "ceiling": 23,
+          "projected_rank": 23,
+          "options": 44,
+          "path_bound": 32.34,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 27,
+          "paths": 22.755,
+          "rank": 24,
+          "ceiling": 22.755,
+          "projected_rank": 24,
+          "options": 31,
+          "path_bound": 25.095,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 41,
+          "paths": 33.68,
+          "rank": 35,
+          "ceiling": 33.68,
+          "projected_rank": 35,
+          "options": 49,
+          "path_bound": 38.02,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4579011",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "a3571218e9d00174ea0a8cfd8ddee930a4fb4f31620ea8b9f5e01f6db19b2555",
+      "proposals_sha256": "2401aef968681936cbbd70152f49bca70f8dd720bd0dfc71b76666ecdea28334",
+      "valid": 118,
+      "modes": {
+        "word": {
+          "unique": 110,
+          "paths": 69.491,
+          "rank": 84,
+          "ceiling": 69.491,
+          "projected_rank": 37,
+          "options": 113,
+          "path_bound": 70.813,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 9,
+          "text_sha256": "54abec4d77352b590585d83a816cda82b1fc03f128efe3eec4bd638009042270"
+        },
+        "lemma": {
+          "unique": 110,
+          "paths": 69.491,
+          "rank": 72,
+          "ceiling": 69.491,
+          "projected_rank": 37,
+          "options": 113,
+          "path_bound": 70.813,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "ed42d6556555da6e40929b262d084e74085979373a1bf1b3a809af9b70f8ca13"
+        },
+        "content": {
+          "unique": 97,
+          "paths": 64.051,
+          "rank": 63,
+          "ceiling": 63,
+          "projected_rank": 37,
+          "options": 105,
+          "path_bound": 67.602,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 11,
+          "text_sha256": "017e71c5c497ccc795f3643516ac8dcefa2d82868ea727b197cd3570e6098c01"
+        },
+        "nominal": {
+          "unique": 69,
+          "paths": 51.341,
+          "rank": 41,
+          "ceiling": 41,
+          "projected_rank": 37,
+          "options": 84,
+          "path_bound": 57.348,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 17,
+          "text_sha256": "64bb40b0222f0cd4e551f4db3a86a1a47133058fb5664868de6c804067430837"
+        },
+        "noun": {
+          "unique": 57,
+          "paths": 44.096,
+          "rank": 28,
+          "ceiling": 28,
+          "projected_rank": 27,
+          "options": 70,
+          "path_bound": 49.552,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 49,
+          "paths": 38.926,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 31,
+          "options": 66,
+          "path_bound": 46.815,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 71,
+          "paths": 50.119,
+          "rank": 47,
+          "ceiling": 47,
+          "projected_rank": 37,
+          "options": 83,
+          "path_bound": 55.84,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 15,
+          "text_sha256": "ef4083cdc26f4452f9fe155d55733992d816ddfd66d3b25fbedfbf7505c162c8"
+        }
+      }
+    },
+    {
+      "id": "wiki-4583934",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "067731f268566d5dd1eea49610d23c687416e6c168490855142703922d2e957a",
+      "proposals_sha256": "cc379080be4cf57080ea4c2d4e4a7bec7dba28d483b98fa62461f0f032c4e535",
+      "valid": 60,
+      "modes": {
+        "word": {
+          "unique": 59,
+          "paths": 42.856,
+          "rank": 43,
+          "ceiling": 42.856,
+          "projected_rank": 37,
+          "options": 59,
+          "path_bound": 42.856,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 17,
+          "text_sha256": "aca837b70abb362df1e7edd1d74d739d1abfc553b94d82a99aaebccb84ee36bc"
+        },
+        "lemma": {
+          "unique": 59,
+          "paths": 42.856,
+          "rank": 38,
+          "ceiling": 38,
+          "projected_rank": 36,
+          "options": 59,
+          "path_bound": 42.856,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 15,
+          "text_sha256": "51981a2a88c6c671df5602648f0bc14f07a481bf845f9cf257065aa5547620b0"
+        },
+        "content": {
+          "unique": 55,
+          "paths": 40.271,
+          "rank": 35,
+          "ceiling": 35,
+          "projected_rank": 34,
+          "options": 55,
+          "path_bound": 40.271,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 35,
+          "paths": 28.399,
+          "rank": 26,
+          "ceiling": 26,
+          "projected_rank": 26,
+          "options": 37,
+          "path_bound": 29.569,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 28,
+          "paths": 24.34,
+          "rank": 23,
+          "ceiling": 23,
+          "projected_rank": 23,
+          "options": 32,
+          "path_bound": 26.247,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 20,
+          "paths": 14.136,
+          "rank": 11,
+          "ceiling": 11,
+          "projected_rank": 11,
+          "options": 23,
+          "path_bound": 15.458,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 29,
+          "paths": 22.136,
+          "rank": 17,
+          "ceiling": 17,
+          "projected_rank": 17,
+          "options": 34,
+          "path_bound": 24.628,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4589044",
+      "group": "test",
+      "profile": "E1",
+      "message": "h",
+      "width": 37,
+      "source_sha256": "132464fa03fee8238d9c8eacd06bfd8ca089664496d4421d777566c0e2ff9f12",
+      "proposals_sha256": "cb18b563d6371cbcd75b40707c152271cd0ea7bd10dd2e013b5b0d518c34b5c2",
+      "valid": 106,
+      "modes": {
+        "word": {
+          "unique": 94,
+          "paths": 63.781,
+          "rank": 86,
+          "ceiling": 63.781,
+          "projected_rank": 37,
+          "options": 100,
+          "path_bound": 66.255,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 10,
+          "text_sha256": "c54782957b1579bbc51a801cef40c9d422f51005dd1f4f3d517bdc7dcc13c7aa"
+        },
+        "lemma": {
+          "unique": 93,
+          "paths": 63.196,
+          "rank": 75,
+          "ceiling": 63.196,
+          "projected_rank": 37,
+          "options": 99,
+          "path_bound": 65.67,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 9,
+          "text_sha256": "c25630651ebd663433fa245305f46fb5a6b923434a4f0b06c2cdaa94a57dc19e"
+        },
+        "content": {
+          "unique": 91,
+          "paths": 61.874,
+          "rank": 70,
+          "ceiling": 61.874,
+          "projected_rank": 37,
+          "options": 98,
+          "path_bound": 64.67,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 11,
+          "text_sha256": "999a75d12baa3eda22bceb68d3e078d64ed7eebd60647beec62ed426bb55e700"
+        },
+        "nominal": {
+          "unique": 61,
+          "paths": 45.757,
+          "rank": 43,
+          "ceiling": 43,
+          "projected_rank": 37,
+          "options": 70,
+          "path_bound": 49.739,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 12,
+          "text_sha256": "00fee26aaf27cd355692e7a838b256e54ab55eac620d9d3e1503aa3228248802"
+        },
+        "noun": {
+          "unique": 49,
+          "paths": 38.757,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 30,
+          "options": 59,
+          "path_bound": 43.324,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 47,
+          "paths": 37.85,
+          "rank": 36,
+          "ceiling": 36,
+          "projected_rank": 35,
+          "options": 57,
+          "path_bound": 42.587,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 69,
+          "paths": 50.663,
+          "rank": 57,
+          "ceiling": 50.663,
+          "projected_rank": 37,
+          "options": 79,
+          "path_bound": 55.137,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 12,
+          "text_sha256": "d2299068291401a1330c069c38e48f43393e46d5889379fdf6257e7c46ed574c"
+        }
+      }
+    },
+    {
+      "id": "wiki-4593431",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "de2d3e1dc3d446d79496ce40e52bbec9d76a32dda1f8f29fffdba8c8267cfdd9",
+      "proposals_sha256": "001deac011ed4b5473600f71dfd34c7c9c77e2051a479feb3e0f1f154ce584e4",
+      "valid": 142,
+      "modes": {
+        "word": {
+          "unique": 120,
+          "paths": 99.229,
+          "rank": 105,
+          "ceiling": 99.229,
+          "projected_rank": 75,
+          "options": 122,
+          "path_bound": 100.399,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 26,
+          "text_sha256": "20758d7cdb1fbf62b51eaf835bef06dfe25e10327d1439711e549dbcf46724f8"
+        },
+        "lemma": {
+          "unique": 116,
+          "paths": 96.474,
+          "rank": 88,
+          "ceiling": 88,
+          "projected_rank": 75,
+          "options": 118,
+          "path_bound": 97.644,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 25,
+          "text_sha256": "f951dc543027e95e6a060931c6b60e745cf17a13e92bf72f541ff335b158a751"
+        },
+        "content": {
+          "unique": 95,
+          "paths": 81.869,
+          "rank": 74,
+          "ceiling": 74,
+          "projected_rank": 73,
+          "options": 100,
+          "path_bound": 84.794,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "nominal": {
+          "unique": 45,
+          "paths": 39.85,
+          "rank": 40,
+          "ceiling": 39.85,
+          "projected_rank": 39,
+          "options": 48,
+          "path_bound": 41.605,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 31,
+          "paths": 27.51,
+          "rank": 31,
+          "ceiling": 27.51,
+          "projected_rank": 31,
+          "options": 35,
+          "path_bound": 29.85,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 59,
+          "paths": 53.85,
+          "rank": 40,
+          "ceiling": 40,
+          "projected_rank": 39,
+          "options": 65,
+          "path_bound": 57.359,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 80,
+          "paths": 71.189,
+          "rank": 59,
+          "ceiling": 59,
+          "projected_rank": 58,
+          "options": 84,
+          "path_bound": 73.529,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4604611",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "43ff2e75b90affd50b25227d3bd1f749bdadc2c2c9c2148ae51b34804d9b24a6",
+      "proposals_sha256": "dd26391fa765a5f9ef1403bdfb4f9489d83d8fd3c3d477fae15a62973455bab3",
+      "valid": 153,
+      "modes": {
+        "word": {
+          "unique": 142,
+          "paths": 114.248,
+          "rank": 124,
+          "ceiling": 114.248,
+          "projected_rank": 75,
+          "options": 144,
+          "path_bound": 115.418,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 24,
+          "text_sha256": "8b461ce57060151de554926fa22130842c49f1940cfb34cc2ca8c7ed9f106cc2"
+        },
+        "lemma": {
+          "unique": 139,
+          "paths": 112.663,
+          "rank": 104,
+          "ceiling": 104,
+          "projected_rank": 75,
+          "options": 142,
+          "path_bound": 114.418,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 31,
+          "text_sha256": "9693e3f1a47a9917f75fcab68a54bc6dbf990f0e4a168e9b9bb81a86162b4835"
+        },
+        "content": {
+          "unique": 124,
+          "paths": 103.814,
+          "rank": 91,
+          "ceiling": 91,
+          "projected_rank": 75,
+          "options": 132,
+          "path_bound": 108.323,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 35,
+          "text_sha256": "37de6e42fa3794f64648a2c012b260fff1f9d907eb8fe4edf68dd1ad1989131d"
+        },
+        "nominal": {
+          "unique": 79,
+          "paths": 70.529,
+          "rank": 59,
+          "ceiling": 59,
+          "projected_rank": 55,
+          "options": 83,
+          "path_bound": 72.869,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 52,
+          "paths": 48.51,
+          "rank": 42,
+          "ceiling": 42,
+          "projected_rank": 41,
+          "options": 57,
+          "path_bound": 51.435,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 52,
+          "paths": 45.774,
+          "rank": 31,
+          "ceiling": 31,
+          "projected_rank": 31,
+          "options": 61,
+          "path_bound": 50.529,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 96,
+          "paths": 83.624,
+          "rank": 67,
+          "ceiling": 67,
+          "projected_rank": 66,
+          "options": 107,
+          "path_bound": 89.719,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4616737",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "ff6028e4327b5db34064d66b08c6ba48cf5a82e82dc07a8ad9a9ca46b6476341",
+      "proposals_sha256": "504e446c08a42f834b6c38e32bd3d8f8041e4df6b49fbb9202f605ac0f8be53c",
+      "valid": 134,
+      "modes": {
+        "word": {
+          "unique": 113,
+          "paths": 94.153,
+          "rank": 96,
+          "ceiling": 94.153,
+          "projected_rank": 75,
+          "options": 116,
+          "path_bound": 95.908,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 30,
+          "text_sha256": "840dd6d0b095e7b7624d80ac39b19f49e27907f0089d79fa6a119a34f5b56b18"
+        },
+        "lemma": {
+          "unique": 113,
+          "paths": 94.153,
+          "rank": 85,
+          "ceiling": 85,
+          "projected_rank": 75,
+          "options": 116,
+          "path_bound": 95.908,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "content": {
+          "unique": 87,
+          "paths": 75.624,
+          "rank": 67,
+          "ceiling": 67,
+          "projected_rank": 64,
+          "options": 91,
+          "path_bound": 77.964,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 55,
+          "paths": 48.774,
+          "rank": 43,
+          "ceiling": 43,
+          "projected_rank": 40,
+          "options": 58,
+          "path_bound": 50.529,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 42,
+          "paths": 38.68,
+          "rank": 29,
+          "ceiling": 29,
+          "projected_rank": 28,
+          "options": 47,
+          "path_bound": 41.605,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 44,
+          "paths": 39.435,
+          "rank": 32,
+          "ceiling": 32,
+          "projected_rank": 32,
+          "options": 46,
+          "path_bound": 40.605,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 66,
+          "paths": 58.529,
+          "rank": 53,
+          "ceiling": 53,
+          "projected_rank": 52,
+          "options": 71,
+          "path_bound": 61.284,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4627809",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "1ca69a9cecaa72def8de1e97f3d49bbceabe1cbc9c700588b24eebf049de1fc1",
+      "proposals_sha256": "c7616fcdb974b5e8f556a059d3ac2745b63f694cc3cfb946d1fb4af3a7568652",
+      "valid": 164,
+      "modes": {
+        "word": {
+          "unique": 151,
+          "paths": 125.098,
+          "rank": 144,
+          "ceiling": 125.098,
+          "projected_rank": 75,
+          "options": 151,
+          "path_bound": 125.098,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 23,
+          "text_sha256": "482c72d61a83e1551ba49fd9383fee06e2e8053ed0271c808db916d90a310ab7"
+        },
+        "lemma": {
+          "unique": 151,
+          "paths": 125.098,
+          "rank": 143,
+          "ceiling": 125.098,
+          "projected_rank": 75,
+          "options": 151,
+          "path_bound": 125.098,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 22,
+          "text_sha256": "2697384712699f7766af3b964adccd246cc684921769d89801df2190f0cd9a31"
+        },
+        "content": {
+          "unique": 129,
+          "paths": 109.738,
+          "rank": 120,
+          "ceiling": 109.738,
+          "projected_rank": 75,
+          "options": 132,
+          "path_bound": 111.493,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 24,
+          "text_sha256": "a49393ca89d2cc9ac9804db08d5c467ba98158475b7c7472d9d07d4ccf8abac4"
+        },
+        "nominal": {
+          "unique": 79,
+          "paths": 69.284,
+          "rank": 65,
+          "ceiling": 65,
+          "projected_rank": 61,
+          "options": 86,
+          "path_bound": 73.379,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 57,
+          "paths": 53.265,
+          "rank": 49,
+          "ceiling": 49,
+          "projected_rank": 46,
+          "options": 67,
+          "path_bound": 59.114,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 69,
+          "paths": 63.189,
+          "rank": 61,
+          "ceiling": 61,
+          "projected_rank": 58,
+          "options": 74,
+          "path_bound": 66.114,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 103,
+          "paths": 89.964,
+          "rank": 95,
+          "ceiling": 89.964,
+          "projected_rank": 75,
+          "options": 108,
+          "path_bound": 92.889,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 30,
+          "text_sha256": "d475af281376203be1b554933ac6fbc97bf00e598af187b1913a01d53302b4b1"
+        }
+      }
+    },
+    {
+      "id": "wiki-4640865",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "7a60463871edbc7ca3c211ad61cbcda8ec02f3ba7d7bbb698b3e412c71819db7",
+      "proposals_sha256": "871f511d4310e40241659f26c23e5f2c266545e9896a1ae580cf83c41ec4ef4f",
+      "valid": 128,
+      "modes": {
+        "word": {
+          "unique": 119,
+          "paths": 97.399,
+          "rank": 91,
+          "ceiling": 91,
+          "projected_rank": 75,
+          "options": 120,
+          "path_bound": 97.983,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 30,
+          "text_sha256": "f21f1a8a8a240e6b2e01d536765d0db7ebe352c80a5d31da5d8ff6aa450b7331"
+        },
+        "lemma": {
+          "unique": 114,
+          "paths": 93.644,
+          "rank": 77,
+          "ceiling": 77,
+          "projected_rank": 74,
+          "options": 116,
+          "path_bound": 94.814,
+          "outside_span": false,
+          "outcome": "selection_failed"
+        },
+        "content": {
+          "unique": 97,
+          "paths": 82.964,
+          "rank": 65,
+          "ceiling": 65,
+          "projected_rank": 62,
+          "options": 101,
+          "path_bound": 85.304,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "nominal": {
+          "unique": 70,
+          "paths": 64.265,
+          "rank": 46,
+          "ceiling": 46,
+          "projected_rank": 41,
+          "options": 85,
+          "path_bound": 73.039,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 56,
+          "paths": 51.925,
+          "rank": 36,
+          "ceiling": 36,
+          "projected_rank": 32,
+          "options": 70,
+          "path_bound": 60.114,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 28,
+          "paths": 25.51,
+          "rank": 21,
+          "ceiling": 21,
+          "projected_rank": 21,
+          "options": 31,
+          "path_bound": 27.265,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 70,
+          "paths": 62.114,
+          "rank": 43,
+          "ceiling": 43,
+          "projected_rank": 42,
+          "options": 75,
+          "path_bound": 65.039,
+          "outside_span": true,
+          "outcome": "outside_span"
+        }
+      }
+    },
+    {
+      "id": "wiki-4655781",
+      "group": "testlong",
+      "profile": "E3",
+      "message": "да",
+      "width": 75,
+      "source_sha256": "5dfe798dcd75bbd1d17466291ff7a1357cf049ebf54340e189465f042f124820",
+      "proposals_sha256": "9fb3e3ecae2d4f63f6e846b6f3887b6a42251a85a19059ca35fa4b5a18522a19",
+      "valid": 169,
+      "modes": {
+        "word": {
+          "unique": 143,
+          "paths": 118.758,
+          "rank": 135,
+          "ceiling": 118.758,
+          "projected_rank": 75,
+          "options": 147,
+          "path_bound": 120.683,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 22,
+          "text_sha256": "c10de29ba44d122069985e2a3af5466c49bc177006fcedea9bf70d98d2991e5c"
+        },
+        "lemma": {
+          "unique": 141,
+          "paths": 117.758,
+          "rank": 120,
+          "ceiling": 117.758,
+          "projected_rank": 75,
+          "options": 145,
+          "path_bound": 120.098,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 21,
+          "text_sha256": "e723b6baa35856e8fb4768639058024501b49efd2927feef14b0edd84952dda4"
+        },
+        "content": {
+          "unique": 122,
+          "paths": 103.738,
+          "rank": 103,
+          "ceiling": 103,
+          "projected_rank": 75,
+          "options": 126,
+          "path_bound": 106.078,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 23,
+          "text_sha256": "f3d58d8a9cade0c8c84a5e6839ee59a400960363e055a5af47eae516cdf1e810"
+        },
+        "nominal": {
+          "unique": 71,
+          "paths": 64.774,
+          "rank": 54,
+          "ceiling": 54,
+          "projected_rank": 51,
+          "options": 76,
+          "path_bound": 67.699,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "noun": {
+          "unique": 51,
+          "paths": 48.51,
+          "rank": 43,
+          "ceiling": 43,
+          "projected_rank": 39,
+          "options": 60,
+          "path_bound": 53.774,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "verb": {
+          "unique": 73,
+          "paths": 65.529,
+          "rank": 66,
+          "ceiling": 65.529,
+          "projected_rank": 65,
+          "options": 78,
+          "path_bound": 68.454,
+          "outside_span": true,
+          "outcome": "outside_span"
+        },
+        "predicate": {
+          "unique": 108,
+          "paths": 94.304,
+          "rank": 91,
+          "ceiling": 91,
+          "projected_rank": 75,
+          "options": 113,
+          "path_bound": 96.814,
+          "outside_span": false,
+          "outcome": "written",
+          "edits": 32,
+          "text_sha256": "91d28026ac42ad585070708ddb2a3311a0c4a64e5cf482ef453fc6a1f5d4699b"
+        }
+      }
+    }
+  ],
+  "old_pairs": [
+    {
+      "index": 0,
+      "id": "wiki-4538051",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 22,
+          "flips": 22
+        },
+        "lemma": {
+          "parity": 18,
+          "flips": 16
+        },
+        "content": {
+          "parity": 14,
+          "flips": 12
+        },
+        "nominal": {
+          "parity": 10,
+          "flips": 10
+        },
+        "noun": {
+          "parity": 6,
+          "flips": 6
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 8,
+          "flips": 8
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "wiki-4564658",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 33,
+          "flips": 27
+        },
+        "lemma": {
+          "parity": 21,
+          "flips": 21
+        },
+        "content": {
+          "parity": 14,
+          "flips": 14
+        },
+        "nominal": {
+          "parity": 13,
+          "flips": 13
+        },
+        "noun": {
+          "parity": 11,
+          "flips": 11
+        },
+        "verb": {
+          "parity": 1,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 3,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "wiki-4579011",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 38,
+          "flips": 30
+        },
+        "lemma": {
+          "parity": 24,
+          "flips": 22
+        },
+        "content": {
+          "parity": 21,
+          "flips": 19
+        },
+        "nominal": {
+          "parity": 13,
+          "flips": 13
+        },
+        "noun": {
+          "parity": 8,
+          "flips": 8
+        },
+        "verb": {
+          "parity": 6,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 13,
+          "flips": 11
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "wiki-4564658",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 21,
+          "flips": 19
+        },
+        "lemma": {
+          "parity": 15,
+          "flips": 13
+        },
+        "content": {
+          "parity": 11,
+          "flips": 11
+        },
+        "nominal": {
+          "parity": 7,
+          "flips": 7
+        },
+        "noun": {
+          "parity": 7,
+          "flips": 7
+        },
+        "verb": {
+          "parity": 3,
+          "flips": 3
+        },
+        "predicate": {
+          "parity": 4,
+          "flips": 4
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "wiki-4655781",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 67,
+          "flips": 55
+        },
+        "lemma": {
+          "parity": 39,
+          "flips": 33
+        },
+        "content": {
+          "parity": 30,
+          "flips": 24
+        },
+        "nominal": {
+          "parity": 24,
+          "flips": 20
+        },
+        "noun": {
+          "parity": 16,
+          "flips": 16
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 14,
+          "flips": 12
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "wiki-4627809",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 98,
+          "flips": 70
+        },
+        "lemma": {
+          "parity": 68,
+          "flips": 56
+        },
+        "content": {
+          "parity": 50,
+          "flips": 42
+        },
+        "nominal": {
+          "parity": 28,
+          "flips": 26
+        },
+        "noun": {
+          "parity": 16,
+          "flips": 14
+        },
+        "verb": {
+          "parity": 16,
+          "flips": 16
+        },
+        "predicate": {
+          "parity": 34,
+          "flips": 30
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "wiki-4551881",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 33,
+          "flips": 33
+        },
+        "lemma": {
+          "parity": 17,
+          "flips": 17
+        },
+        "content": {
+          "parity": 13,
+          "flips": 13
+        },
+        "nominal": {
+          "parity": 10,
+          "flips": 10
+        },
+        "noun": {
+          "parity": 6,
+          "flips": 6
+        },
+        "verb": {
+          "parity": 2,
+          "flips": 2
+        },
+        "predicate": {
+          "parity": 7,
+          "flips": 7
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "wiki-4560119",
+      "group": "test",
+      "method": "E1",
+      "refused": true
+    },
+    {
+      "index": 8,
+      "id": "wiki-4627809",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 85,
+          "flips": 61
+        },
+        "lemma": {
+          "parity": 57,
+          "flips": 45
+        },
+        "content": {
+          "parity": 39,
+          "flips": 33
+        },
+        "nominal": {
+          "parity": 24,
+          "flips": 22
+        },
+        "noun": {
+          "parity": 15,
+          "flips": 13
+        },
+        "verb": {
+          "parity": 11,
+          "flips": 11
+        },
+        "predicate": {
+          "parity": 24,
+          "flips": 22
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "wiki-4547130",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 25,
+          "flips": 25
+        },
+        "lemma": {
+          "parity": 11,
+          "flips": 7
+        },
+        "content": {
+          "parity": 9,
+          "flips": 7
+        },
+        "nominal": {
+          "parity": 7,
+          "flips": 5
+        },
+        "noun": {
+          "parity": 4,
+          "flips": 4
+        },
+        "verb": {
+          "parity": 2,
+          "flips": 2
+        },
+        "predicate": {
+          "parity": 5,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "wiki-4569017",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 13,
+          "flips": 13
+        },
+        "lemma": {
+          "parity": 7,
+          "flips": 7
+        },
+        "content": {
+          "parity": 4,
+          "flips": 4
+        },
+        "nominal": {
+          "parity": 3,
+          "flips": 3
+        },
+        "noun": {
+          "parity": 3,
+          "flips": 3
+        },
+        "verb": {
+          "parity": 1,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 1,
+          "flips": 1
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "wiki-4616737",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 20,
+          "flips": 18
+        },
+        "lemma": {
+          "parity": 16,
+          "flips": 14
+        },
+        "content": {
+          "parity": 11,
+          "flips": 9
+        },
+        "nominal": {
+          "parity": 5,
+          "flips": 3
+        },
+        "noun": {
+          "parity": 3,
+          "flips": 3
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 8,
+          "flips": 8
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "wiki-4640865",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 30,
+          "flips": 28
+        },
+        "lemma": {
+          "parity": 8,
+          "flips": 8
+        },
+        "content": {
+          "parity": 3,
+          "flips": 3
+        },
+        "nominal": {
+          "parity": 1,
+          "flips": 1
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 2,
+          "flips": 2
+        },
+        "predicate": {
+          "parity": 3,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "wiki-4555919",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 6,
+          "flips": 6
+        },
+        "lemma": {
+          "parity": 4,
+          "flips": 4
+        },
+        "content": {
+          "parity": 3,
+          "flips": 3
+        },
+        "nominal": {
+          "parity": 3,
+          "flips": 3
+        },
+        "noun": {
+          "parity": 2,
+          "flips": 2
+        },
+        "verb": {
+          "parity": 0,
+          "flips": 0
+        },
+        "predicate": {
+          "parity": 1,
+          "flips": 1
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "wiki-4583934",
+      "group": "test",
+      "method": "ordinary",
+      "changed": false,
+      "modes": {
+        "word": {
+          "parity": 0,
+          "flips": 0
+        },
+        "lemma": {
+          "parity": 0,
+          "flips": 0
+        },
+        "content": {
+          "parity": 0,
+          "flips": 0
+        },
+        "nominal": {
+          "parity": 0,
+          "flips": 0
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 0,
+          "flips": 0
+        },
+        "predicate": {
+          "parity": 0,
+          "flips": 0
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "wiki-4555919",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 8,
+          "flips": 8
+        },
+        "lemma": {
+          "parity": 8,
+          "flips": 8
+        },
+        "content": {
+          "parity": 6,
+          "flips": 6
+        },
+        "nominal": {
+          "parity": 6,
+          "flips": 6
+        },
+        "noun": {
+          "parity": 4,
+          "flips": 4
+        },
+        "verb": {
+          "parity": 0,
+          "flips": 0
+        },
+        "predicate": {
+          "parity": 2,
+          "flips": 2
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "wiki-4573580",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 10,
+          "flips": 10
+        },
+        "lemma": {
+          "parity": 6,
+          "flips": 6
+        },
+        "content": {
+          "parity": 5,
+          "flips": 5
+        },
+        "nominal": {
+          "parity": 2,
+          "flips": 2
+        },
+        "noun": {
+          "parity": 2,
+          "flips": 2
+        },
+        "verb": {
+          "parity": 3,
+          "flips": 3
+        },
+        "predicate": {
+          "parity": 3,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "wiki-4538051",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 25,
+          "flips": 21
+        },
+        "lemma": {
+          "parity": 21,
+          "flips": 19
+        },
+        "content": {
+          "parity": 15,
+          "flips": 13
+        },
+        "nominal": {
+          "parity": 11,
+          "flips": 11
+        },
+        "noun": {
+          "parity": 7,
+          "flips": 7
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 8,
+          "flips": 8
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "wiki-4579011",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 30,
+          "flips": 26
+        },
+        "lemma": {
+          "parity": 20,
+          "flips": 18
+        },
+        "content": {
+          "parity": 17,
+          "flips": 15
+        },
+        "nominal": {
+          "parity": 9,
+          "flips": 9
+        },
+        "noun": {
+          "parity": 6,
+          "flips": 6
+        },
+        "verb": {
+          "parity": 6,
+          "flips": 6
+        },
+        "predicate": {
+          "parity": 11,
+          "flips": 11
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "wiki-4593431",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 18,
+          "flips": 18
+        },
+        "lemma": {
+          "parity": 10,
+          "flips": 10
+        },
+        "content": {
+          "parity": 4,
+          "flips": 4
+        },
+        "nominal": {
+          "parity": 2,
+          "flips": 2
+        },
+        "noun": {
+          "parity": 1,
+          "flips": 1
+        },
+        "verb": {
+          "parity": 1,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 3,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "wiki-4583934",
+      "group": "test",
+      "method": "E1",
+      "changed": false,
+      "modes": {
+        "word": {
+          "parity": 0,
+          "flips": 0
+        },
+        "lemma": {
+          "parity": 0,
+          "flips": 0
+        },
+        "content": {
+          "parity": 0,
+          "flips": 0
+        },
+        "nominal": {
+          "parity": 0,
+          "flips": 0
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 0,
+          "flips": 0
+        },
+        "predicate": {
+          "parity": 0,
+          "flips": 0
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "wiki-4551881",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 34,
+          "flips": 34
+        },
+        "lemma": {
+          "parity": 18,
+          "flips": 18
+        },
+        "content": {
+          "parity": 13,
+          "flips": 13
+        },
+        "nominal": {
+          "parity": 8,
+          "flips": 8
+        },
+        "noun": {
+          "parity": 5,
+          "flips": 5
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 8,
+          "flips": 8
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "wiki-4604611",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 31,
+          "flips": 31
+        },
+        "lemma": {
+          "parity": 13,
+          "flips": 13
+        },
+        "content": {
+          "parity": 9,
+          "flips": 9
+        },
+        "nominal": {
+          "parity": 5,
+          "flips": 5
+        },
+        "noun": {
+          "parity": 4,
+          "flips": 4
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 5,
+          "flips": 5
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "wiki-4655781",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 74,
+          "flips": 58
+        },
+        "lemma": {
+          "parity": 44,
+          "flips": 38
+        },
+        "content": {
+          "parity": 34,
+          "flips": 28
+        },
+        "nominal": {
+          "parity": 24,
+          "flips": 20
+        },
+        "noun": {
+          "parity": 16,
+          "flips": 16
+        },
+        "verb": {
+          "parity": 8,
+          "flips": 8
+        },
+        "predicate": {
+          "parity": 18,
+          "flips": 16
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "wiki-4547130",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 12,
+          "flips": 12
+        },
+        "lemma": {
+          "parity": 8,
+          "flips": 6
+        },
+        "content": {
+          "parity": 8,
+          "flips": 6
+        },
+        "nominal": {
+          "parity": 6,
+          "flips": 4
+        },
+        "noun": {
+          "parity": 3,
+          "flips": 3
+        },
+        "verb": {
+          "parity": 2,
+          "flips": 2
+        },
+        "predicate": {
+          "parity": 5,
+          "flips": 3
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "wiki-4593431",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 26,
+          "flips": 24
+        },
+        "lemma": {
+          "parity": 12,
+          "flips": 12
+        },
+        "content": {
+          "parity": 6,
+          "flips": 6
+        },
+        "nominal": {
+          "parity": 2,
+          "flips": 2
+        },
+        "noun": {
+          "parity": 1,
+          "flips": 1
+        },
+        "verb": {
+          "parity": 3,
+          "flips": 3
+        },
+        "predicate": {
+          "parity": 5,
+          "flips": 5
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "wiki-4589044",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 20,
+          "flips": 20
+        },
+        "lemma": {
+          "parity": 10,
+          "flips": 10
+        },
+        "content": {
+          "parity": 8,
+          "flips": 8
+        },
+        "nominal": {
+          "parity": 8,
+          "flips": 8
+        },
+        "noun": {
+          "parity": 4,
+          "flips": 4
+        },
+        "verb": {
+          "parity": 0,
+          "flips": 0
+        },
+        "predicate": {
+          "parity": 4,
+          "flips": 4
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "wiki-4589044",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 24,
+          "flips": 24
+        },
+        "lemma": {
+          "parity": 16,
+          "flips": 14
+        },
+        "content": {
+          "parity": 14,
+          "flips": 12
+        },
+        "nominal": {
+          "parity": 11,
+          "flips": 11
+        },
+        "noun": {
+          "parity": 7,
+          "flips": 7
+        },
+        "verb": {
+          "parity": 3,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 7,
+          "flips": 5
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "wiki-4640865",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 46,
+          "flips": 36
+        },
+        "lemma": {
+          "parity": 24,
+          "flips": 20
+        },
+        "content": {
+          "parity": 15,
+          "flips": 15
+        },
+        "nominal": {
+          "parity": 8,
+          "flips": 8
+        },
+        "noun": {
+          "parity": 5,
+          "flips": 5
+        },
+        "verb": {
+          "parity": 6,
+          "flips": 6
+        },
+        "predicate": {
+          "parity": 10,
+          "flips": 10
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "wiki-4573580",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 8,
+          "flips": 8
+        },
+        "lemma": {
+          "parity": 4,
+          "flips": 4
+        },
+        "content": {
+          "parity": 3,
+          "flips": 3
+        },
+        "nominal": {
+          "parity": 2,
+          "flips": 2
+        },
+        "noun": {
+          "parity": 2,
+          "flips": 2
+        },
+        "verb": {
+          "parity": 1,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 1,
+          "flips": 1
+        }
+      }
+    },
+    {
+      "index": 30,
+      "id": "wiki-4542480",
+      "group": "test",
+      "method": "E1",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 8,
+          "flips": 8
+        },
+        "lemma": {
+          "parity": 4,
+          "flips": 4
+        },
+        "content": {
+          "parity": 4,
+          "flips": 4
+        },
+        "nominal": {
+          "parity": 0,
+          "flips": 0
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 4,
+          "flips": 4
+        }
+      }
+    },
+    {
+      "index": 31,
+      "id": "wiki-4560119",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 2,
+          "flips": 2
+        },
+        "lemma": {
+          "parity": 2,
+          "flips": 2
+        },
+        "content": {
+          "parity": 2,
+          "flips": 2
+        },
+        "nominal": {
+          "parity": 0,
+          "flips": 0
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 2,
+          "flips": 2
+        },
+        "predicate": {
+          "parity": 2,
+          "flips": 2
+        }
+      }
+    },
+    {
+      "index": 32,
+      "id": "wiki-4569017",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 9,
+          "flips": 9
+        },
+        "lemma": {
+          "parity": 5,
+          "flips": 5
+        },
+        "content": {
+          "parity": 4,
+          "flips": 4
+        },
+        "nominal": {
+          "parity": 3,
+          "flips": 3
+        },
+        "noun": {
+          "parity": 3,
+          "flips": 3
+        },
+        "verb": {
+          "parity": 1,
+          "flips": 1
+        },
+        "predicate": {
+          "parity": 1,
+          "flips": 1
+        }
+      }
+    },
+    {
+      "index": 33,
+      "id": "wiki-4616737",
+      "group": "testlong",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 36,
+          "flips": 32
+        },
+        "lemma": {
+          "parity": 26,
+          "flips": 22
+        },
+        "content": {
+          "parity": 19,
+          "flips": 17
+        },
+        "nominal": {
+          "parity": 7,
+          "flips": 7
+        },
+        "noun": {
+          "parity": 6,
+          "flips": 6
+        },
+        "verb": {
+          "parity": 9,
+          "flips": 7
+        },
+        "predicate": {
+          "parity": 13,
+          "flips": 11
+        }
+      }
+    },
+    {
+      "index": 34,
+      "id": "wiki-4542480",
+      "group": "test",
+      "method": "ordinary",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 9,
+          "flips": 9
+        },
+        "lemma": {
+          "parity": 5,
+          "flips": 5
+        },
+        "content": {
+          "parity": 5,
+          "flips": 5
+        },
+        "nominal": {
+          "parity": 1,
+          "flips": 1
+        },
+        "noun": {
+          "parity": 0,
+          "flips": 0
+        },
+        "verb": {
+          "parity": 4,
+          "flips": 4
+        },
+        "predicate": {
+          "parity": 5,
+          "flips": 5
+        }
+      }
+    },
+    {
+      "index": 35,
+      "id": "wiki-4604611",
+      "group": "testlong",
+      "method": "E3",
+      "changed": true,
+      "modes": {
+        "word": {
+          "parity": 29,
+          "flips": 29
+        },
+        "lemma": {
+          "parity": 11,
+          "flips": 11
+        },
+        "content": {
+          "parity": 7,
+          "flips": 7
+        },
+        "nominal": {
+          "parity": 4,
+          "flips": 4
+        },
+        "noun": {
+          "parity": 3,
+          "flips": 3
+        },
+        "verb": {
+          "parity": 3,
+          "flips": 3
+        },
+        "predicate": {
+          "parity": 4,
+          "flips": 4
+        }
+      }
+    }
+  ]
+}

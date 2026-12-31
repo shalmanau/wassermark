@@ -3,13 +3,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-from contextlib import suppress
-import math
 import os
-import signal
 import sys
 
 from wassermark import meaning_provider as provider
+from wassermark.meaning_command import run_editor
 from wassermark.meaning_frame import MAX_BYTES
 from wassermark.meaning_provider import InvalidInput, Refusal
 
@@ -19,50 +17,6 @@ class _Parser(argparse.ArgumentParser):
         # argparse normally repeats unrecognized arguments, including their values.
         self.print_usage(sys.stderr)
         self.exit(2, "Проверьте параметры в --help. Сообщение передавайте только через --message-file.\n")
-
-
-async def run_editor(command, request, timeout):
-    """Bound both pipes concurrently. The command comes solely from the CLI."""
-    if not command or not math.isfinite(timeout) or timeout <= 0:
-        raise InvalidInput("Укажите локальную команду и положительный таймаут в секундах.")
-    env = {k: os.environ[k] for k in ("PATH", "LANG", "LC_ALL", "SystemRoot") if k in os.environ}
-    env.update(PYTHONUTF8="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    try:
-        proc = await asyncio.create_subprocess_exec(
-            *command, env=env, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.DEVNULL, start_new_session=os.name == "posix",
-        )
-    except (ValueError, OSError):
-        raise InvalidInput("Не удалось запустить локального редактора. Проверьте путь и права.") from None
-    done = False
-    try:
-        async with asyncio.timeout(timeout):
-            proc.stdin.write(request.encode("utf-8"))
-            proc.stdin.close()
-            data = bytearray()
-            while part := await proc.stdout.read(65536):
-                data.extend(part)
-                if len(data) > provider.MAX_RESPONSE:
-                    raise InvalidInput("Ответ редактора больше 1 МиБ.")
-            if await proc.wait():
-                raise InvalidInput("Локальный редактор завершился с ошибкой.")
-            done = True
-            return bytes(data)
-    except TimeoutError:
-        raise InvalidInput("Истекло время ожидания ответа редактора.") from None
-    finally:
-        if not done:
-            with suppress(ProcessLookupError):
-                if os.name == "posix":
-                    os.killpg(proc.pid, signal.SIGKILL)
-                else:
-                    proc.kill()
-            # Resume the transport if an oversized response paused it.
-            with suppress(TimeoutError):
-                async with asyncio.timeout(1):
-                    while await proc.stdout.read(65536):
-                        pass
-                    await proc.wait()
 
 
 def _input(path, limit, label):

@@ -61,9 +61,12 @@ def measure(w,port):
     out.mkdir(exist_ok=True)
     for k,s,r in load(w):
         row=results[k]={}
+        # S138 froze prompt refusals before the S141 plural possessive fix.
+        if r.get('skipped'):
+            row.update(rejected='Проверьте парность кавычек исходного текста.')
+            continue
         try:
             request=prompt(s)
-            assert not r.get('skipped')
             assert (w/'requests138'/(k+'.txt')).read_text()==request
             raw=(w/'answers138'/(k+'.json')).read_bytes()
             row.update(prompt=digest(request),answer=digest(raw))
