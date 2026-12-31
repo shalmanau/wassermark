@@ -10,6 +10,8 @@ from .joint import cached
 
 def package(w,dest,user,variant="gpu"):
     cpu=variant=="cpu"
+    batch=variant in ("batch","diagnostic","precision")
+    if variant not in ("cpu","batch","gpu","diagnostic","precision"):raise ValueError("variant")
     doc=list(documents(w))[2]
     opts=all_edits(w)[doc['id']]
     print(doc['id'],doc['words'],len(opts))
@@ -23,9 +25,16 @@ def package(w,dest,user,variant="gpu"):
     p.write_text(json.dumps(data,ensure_ascii=False))
     modules=['editor','text','protocol','short','short_repair','short_compat','sparse',
              'style','select','frame']
-    build(dest,user,'wassermark-three-views-int8' if cpu else 'wassermark-three-views',
+    extra_data={'control.txt':w/'t5cpu/R.txt','reference.jsonl':w/'t5cpu/P1.jsonl'} if batch else {}
+    names={'batch':'wassermark-batched-views','diagnostic':'wassermark-batch-replay',
+           'precision':'wassermark-batch-precision'}
+    build(dest,user,names[variant] if batch else 'wassermark-three-views-int8' if cpu else 'wassermark-three-views',
+        'research/meaning_multiview/precision.py' if variant=='precision' else
+        'research/meaning_multiview/batched.py' if batch else
         'research/meaning_multiview/cpu_t5.py' if cpu else 'research/meaning_multiview/kaggle_t5.py',
-        (['research/meaning_multiview/kaggle_t5.py'] if cpu else [])+
+        (['research/meaning_multiview/batched.py'] if variant=='precision' else [])+
+        (['research/meaning_multiview/kaggle_t5.py'] if cpu or batch else [])+
+        (['research/meaning_multiview/cpu_multi.json'] if batch else [])+
         [f'src/wassermark/meaning_{m}.py' for m in modules]+[
           f'src/wassermark/{m}.py' for m in ('word_payload','wordcode','live_mark','fractional','edges')]+[
           f'research/meaning_multiview/{m}.py' for m in ('joint','protected','prepare','replay','translate')]+[
@@ -33,7 +42,7 @@ def package(w,dest,user,variant="gpu"):
         'research/meaning_multiview/index.json','research/meaning_gate/run.py',
         'research/meaning_gate/models.json','research/meaning_large/pilot.py','research/meaning_large/model.json',
         'research/meaning_capacity/models.json'],[],
-        data={'input.json':p},cpu=cpu,deps=['ctranslate2==4.9.5','sentencepiece>=0.2','transformers==4.57.6'])
+        data={'input.json':p,**extra_data},cpu=cpu,deps=['ctranslate2==4.9.5','sentencepiece>=0.2','transformers==4.57.6'])
 
 
 if __name__=='__main__':package(Path(sys.argv[1]),Path(sys.argv[2]),*sys.argv[3:])

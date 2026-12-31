@@ -19,11 +19,14 @@ def ingest(w, remote, destination):
         for width in ((1,3) if support>=52 else (1,)):
             expected[doc['id'],width] = keys
     actual = defaultdict(dict)
+    failures = defaultdict(list)
     for name,width,digest,result in map(json.loads,(remote/'views.jsonl').read_text().splitlines()):
         key = (name,width)
         if key not in expected or digest not in expected[key]:
             raise ValueError('unexpected sentence or view')
-        if digest in actual[key] or not isinstance(result,str):
+        if result is None:
+            failures[key].append(digest)
+        if digest in actual[key] or (result is not None and not isinstance(result,str)):
             raise ValueError('failed or duplicate inference')
         actual[key][digest] = result
     timing = json.loads((remote/'timing.json').read_text())
@@ -36,6 +39,13 @@ def ingest(w, remote, destination):
         doc = {'id':name}
         path=cachepath(w,'k'+str(width),doc)
         path.parent.mkdir(parents=True,exist_ok=True)
+        # A null response makes the entire pair unavailable. Do not mix
+        # runtimes or pass through untranslated text as an apparent success.
+        if failures[name,width]:
+            per_document[name+'-'+str(width)] = dict(
+                translated=len(translations)-len(failures[name,width]),overlap=0,
+                different=0,unavailable=failures[name,width])
+            continue
         reference=read_cache(cachepath(w,str(width),doc))
         reference.update(read_cache(cachepath(w,str(width)+'-alt',doc)))
         common=reference.keys() & translations.keys()
