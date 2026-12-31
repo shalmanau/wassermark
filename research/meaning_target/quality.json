@@ -1,0 +1,1002 @@
+{
+  "message": "h",
+  "audit": {
+    "source_sha256": "e013f3be4f43672fe7396d8f5cc9946220e98e20acee2c332cb55a09254324c1",
+    "ratings_sha256": "06dadad61b92ca2910dad8de5fcfebcc0455f052199f1fc8fa57f5f79afb82dc",
+    "pilot": {
+      "requests": 423,
+      "capped": 50,
+      "positions": 255,
+      "generation_s": 215.737,
+      "peak_bytes": 9123168256,
+      "scoring_s": 123.498,
+      "candidates": 391,
+      "original": 314,
+      "reviewed": 320,
+      "selected_union": 26,
+      "original_sha256": "bb31e34741e821aa445d88bc25428d7547b2fada88dc7c76c44f2ebebf8321b1",
+      "review_sha256": "db45663bf7ea5fd6424d3996f49052060e55569682fa6cf01f69f57ed103298e",
+      "private_sha256": "02a4458fec8a3d95eca4e5056270c96000a52a1db6746d9fe233d1d41fd23367",
+      "quality": {
+        "n": 320,
+        "facts": 199,
+        "grammar": 118,
+        "style": 62,
+        "approved": 29,
+        "any_failure": 291
+      }
+    },
+    "more": {
+      "requests": 649,
+      "capped": 99,
+      "positions": 378,
+      "generation_s": 314.582,
+      "peak_bytes": 9236232192,
+      "scoring_s": 210.779,
+      "candidates": 593,
+      "original": 328,
+      "reviewed": 339,
+      "selected_union": 51,
+      "original_sha256": "804708de858fab9a5f168d8dfaf97ae93515c54acfbe0488accac08b2920d28f",
+      "review_sha256": "263ca4b870cd123cf58e35fc868172c154b2f1da64937a6af49b4fee156e38c7",
+      "private_sha256": "25b3782f04e43fe5b6087f6f0592e5b203e14bfac8dde8beae9d1be2fcb9dd41",
+      "quality": {
+        "n": 339,
+        "facts": 193,
+        "grammar": 94,
+        "style": 64,
+        "approved": 29,
+        "any_failure": 310
+      }
+    }
+  },
+  "review": {
+    "candidates": 984,
+    "unreviewed": 325,
+    "distinct_sources": 87,
+    "distinct_pairs": 658,
+    "reviewed": {
+      "n": 659,
+      "facts": 392,
+      "grammar": 212,
+      "style": 126,
+      "approved": 58,
+      "any_failure": 601
+    },
+    "selected_union": {
+      "n": 77,
+      "facts": 41,
+      "grammar": 41,
+      "style": 26,
+      "approved": 14,
+      "any_failure": 63
+    },
+    "selected_soft_overlap": {
+      "n": 11,
+      "facts": 5,
+      "grammar": 8,
+      "style": 3,
+      "approved": 2,
+      "any_failure": 9
+    }
+  },
+  "modes": {
+    "selected": {
+      "documents": 6,
+      "candidates": 984,
+      "written": 6,
+      "abstained": 0,
+      "protected": 6,
+      "clean": 0,
+      "clean_by_criterion": {
+        "facts": 0,
+        "grammar": 0,
+        "style": 0
+      },
+      "edits": {
+        "n": 42,
+        "facts": 20,
+        "grammar": 15,
+        "style": 7,
+        "approved": 4,
+        "any_failure": 38
+      },
+      "retyped": {
+        "right": 6
+      },
+      "bare": {
+        "absent": 6
+      },
+      "fixed_positions": {
+        "right": 18
+      },
+      "edited_positions": {
+        "right": 42
+      }
+    },
+    "soft": {
+      "documents": 6,
+      "candidates": 984,
+      "written": 6,
+      "abstained": 0,
+      "protected": 6,
+      "clean": 0,
+      "clean_by_criterion": {
+        "facts": 0,
+        "grammar": 0,
+        "style": 0
+      },
+      "edits": {
+        "n": 46,
+        "facts": 26,
+        "grammar": 34,
+        "style": 22,
+        "approved": 12,
+        "any_failure": 34
+      },
+      "retyped": {
+        "right": 6
+      },
+      "bare": {
+        "absent": 6
+      },
+      "fixed_positions": {
+        "right": 18
+      },
+      "edited_positions": {
+        "right": 46
+      }
+    },
+    "hard": {
+      "documents": 6,
+      "candidates": 44,
+      "written": 0,
+      "abstained": 6,
+      "protected": 0,
+      "clean": 0,
+      "clean_by_criterion": {
+        "facts": 0,
+        "grammar": 0,
+        "style": 0
+      },
+      "edits": {
+        "n": 0,
+        "facts": 0,
+        "grammar": 0,
+        "style": 0,
+        "approved": 0,
+        "any_failure": 0
+      },
+      "retyped": {},
+      "bare": {},
+      "fixed_positions": {},
+      "edited_positions": {}
+    },
+    "approved": {
+      "documents": 6,
+      "candidates": 58,
+      "written": 1,
+      "abstained": 5,
+      "protected": 0,
+      "clean": 1,
+      "clean_by_criterion": {
+        "facts": 1,
+        "grammar": 1,
+        "style": 1
+      },
+      "edits": {
+        "n": 6,
+        "facts": 6,
+        "grammar": 6,
+        "style": 6,
+        "approved": 6,
+        "any_failure": 0
+      },
+      "retyped": {
+        "right": 1
+      },
+      "bare": {
+        "right": 1
+      },
+      "fixed_positions": {
+        "absent": 3
+      },
+      "edited_positions": {
+        "absent": 6
+      }
+    }
+  },
+  "docs": {
+    "wiki-4462917": {
+      "review": {
+        "n": 84,
+        "facts": 50,
+        "grammar": 23,
+        "style": 13,
+        "approved": 6,
+        "any_failure": 78
+      },
+      "unreviewed": 19,
+      "selected": {
+        "candidates": 103,
+        "bound": 64.172,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 3,
+          "grammar": 3,
+          "style": 1,
+          "approved": 1,
+          "any_failure": 6
+        },
+        "ids": [
+          "p280",
+          "p126",
+          "p4",
+          "p21",
+          "p70",
+          "p101",
+          "p135"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "9efb5d9d6b1bee5e071046f7c79dd7efdc3ab08b12c0c4047c6410cb8e236690",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 103,
+        "bound": 64.172,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 4,
+          "grammar": 5,
+          "style": 3,
+          "approved": 2,
+          "any_failure": 5
+        },
+        "ids": [
+          "p51",
+          "p99",
+          "p108",
+          "p249",
+          "p161",
+          "p286",
+          "p135"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "c0c8ae60305ee129d3ab75db8f7c448ab4f0a99ee53deee7d0dd248706a60a89",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 9,
+        "bound": 7.755,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 6,
+        "bound": 5.585,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      }
+    },
+    "wiki-4462964": {
+      "review": {
+        "n": 61,
+        "facts": 35,
+        "grammar": 17,
+        "style": 13,
+        "approved": 5,
+        "any_failure": 56
+      },
+      "unreviewed": 39,
+      "selected": {
+        "candidates": 100,
+        "bound": 65.801,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 4,
+          "grammar": 0,
+          "style": 1,
+          "approved": 0,
+          "any_failure": 7
+        },
+        "ids": [
+          "m254",
+          "m167",
+          "m242",
+          "m197",
+          "m30",
+          "m90",
+          "m51"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "22a4383ddb5f2a55ce28d1ee16940b62d9ce39558f0dcd947cec674c80561621",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 100,
+        "bound": 65.801,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 9,
+          "facts": 6,
+          "grammar": 6,
+          "style": 4,
+          "approved": 2,
+          "any_failure": 7
+        },
+        "ids": [
+          "m44",
+          "m22",
+          "m52",
+          "m247",
+          "m25",
+          "m159",
+          "m132",
+          "m146",
+          "m173"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 9,
+          "sha256": "b74dd466d4b6d5295435832d050bed9908563f8191f0c30931b31b3192f9c9b8",
+          "kinds": {
+            "model": 9
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 9
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 5,
+        "bound": 5.0,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 5,
+        "bound": 4.585,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      }
+    },
+    "wiki-4463057": {
+      "review": {
+        "n": 72,
+        "facts": 41,
+        "grammar": 15,
+        "style": 9,
+        "approved": 5,
+        "any_failure": 67
+      },
+      "unreviewed": 56,
+      "selected": {
+        "candidates": 128,
+        "bound": 74.169,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 4,
+          "grammar": 5,
+          "style": 3,
+          "approved": 2,
+          "any_failure": 5
+        },
+        "ids": [
+          "m14",
+          "m268",
+          "m289",
+          "m89",
+          "m118",
+          "m230",
+          "m210"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "51a15b5eb35c24d7b0a5c39f9f7dc542f0f92ade93d9a38ab0e336c4dad14fa7",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 128,
+        "bound": 74.169,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 4,
+          "grammar": 5,
+          "style": 3,
+          "approved": 2,
+          "any_failure": 5
+        },
+        "ids": [
+          "m14",
+          "m268",
+          "m289",
+          "m89",
+          "m118",
+          "m230",
+          "m210"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "51a15b5eb35c24d7b0a5c39f9f7dc542f0f92ade93d9a38ab0e336c4dad14fa7",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 2,
+        "bound": 2.0,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 5,
+        "bound": 5.0,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      }
+    },
+    "wiki-4463076": {
+      "review": {
+        "n": 236,
+        "facts": 149,
+        "grammar": 95,
+        "style": 49,
+        "approved": 23,
+        "any_failure": 213
+      },
+      "unreviewed": 52,
+      "selected": {
+        "candidates": 288,
+        "bound": 162.493,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 2,
+          "grammar": 2,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 7
+        },
+        "ids": [
+          "p46",
+          "p11",
+          "p140",
+          "p268",
+          "p311",
+          "p112",
+          "p172"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "7b748293b9e7ac1fb1eba4842b492530919bb2f5be2189cbb1d16ca19765e836",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 288,
+        "bound": 162.493,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 6,
+          "facts": 4,
+          "grammar": 4,
+          "style": 2,
+          "approved": 0,
+          "any_failure": 6
+        },
+        "ids": [
+          "p180",
+          "p69",
+          "p205",
+          "p147",
+          "p270",
+          "p234"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 6,
+          "sha256": "5052a3cb696a676aef6d9ee9f881fa34325f7e0f7e4d6d2072f5580410ebd6d6",
+          "kinds": {
+            "model": 6
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 6
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 13,
+        "bound": 11.492,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 23,
+        "bound": 21.34,
+        "written": true,
+        "protected": false,
+        "edits": {
+          "n": 6,
+          "facts": 6,
+          "grammar": 6,
+          "style": 6,
+          "approved": 6,
+          "any_failure": 0
+        },
+        "ids": [
+          "p71",
+          "p318",
+          "p111",
+          "p61",
+          "p100",
+          "p165"
+        ],
+        "check": {
+          "mode": "B",
+          "short": false,
+          "edits": 6,
+          "sha256": "ddc15e1f469380c7c156fbfe76484c228facea715d5fa4ed26ea4b4b0c3eec95",
+          "kinds": {
+            "model": 6
+          },
+          "retyped": "right",
+          "bare": "right",
+          "edited_positions": {
+            "absent": 6
+          },
+          "fixed_positions": [
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      }
+    },
+    "wiki-4463078": {
+      "review": {
+        "n": 114,
+        "facts": 69,
+        "grammar": 27,
+        "style": 22,
+        "approved": 11,
+        "any_failure": 103
+      },
+      "unreviewed": 81,
+      "selected": {
+        "candidates": 195,
+        "bound": 114.363,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 5,
+          "grammar": 2,
+          "style": 2,
+          "approved": 1,
+          "any_failure": 6
+        },
+        "ids": [
+          "m185",
+          "m281",
+          "m34",
+          "m250",
+          "m192",
+          "m338",
+          "m214"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "53806ae05ebd84baef66d59577a43e0ff9b93c7a83b2947eb0fa1b3525bac43d",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 195,
+        "bound": 114.363,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 11,
+          "facts": 5,
+          "grammar": 9,
+          "style": 8,
+          "approved": 4,
+          "any_failure": 7
+        },
+        "ids": [
+          "m98",
+          "m60",
+          "m316",
+          "m111",
+          "m321",
+          "m29",
+          "m100",
+          "m262",
+          "m164",
+          "m57",
+          "m333"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 11,
+          "sha256": "02cf44b00a9bda152fc4a0b080d50014f8bb019e44faa41ea4fc292aa2347832",
+          "kinds": {
+            "model": 11
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 11
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 12,
+        "bound": 11.585,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 11,
+        "bound": 9.585,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      }
+    },
+    "wiki-4463106": {
+      "review": {
+        "n": 92,
+        "facts": 48,
+        "grammar": 35,
+        "style": 20,
+        "approved": 8,
+        "any_failure": 84
+      },
+      "unreviewed": 78,
+      "selected": {
+        "candidates": 170,
+        "bound": 95.151,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 7,
+          "facts": 2,
+          "grammar": 3,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 7
+        },
+        "ids": [
+          "m15",
+          "m304",
+          "m24",
+          "m329",
+          "m263",
+          "m2",
+          "m23"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 7,
+          "sha256": "f57f9138cbb0c11e7d2a65e9f417f30cb1b38682ae3fd61c1d2f8c2ed498765e",
+          "kinds": {
+            "model": 7
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 7
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "soft": {
+        "candidates": 170,
+        "bound": 95.151,
+        "written": true,
+        "protected": true,
+        "edits": {
+          "n": 6,
+          "facts": 3,
+          "grammar": 5,
+          "style": 2,
+          "approved": 2,
+          "any_failure": 4
+        },
+        "ids": [
+          "m15",
+          "m304",
+          "m179",
+          "m141",
+          "m263",
+          "m143"
+        ],
+        "check": {
+          "mode": "A",
+          "short": false,
+          "edits": 6,
+          "sha256": "b366ab1b0413b9309105ab483cae2e8656b7100f34e90dd7da7cbcd2c00e618d",
+          "kinds": {
+            "model": 6
+          },
+          "retyped": "right",
+          "bare": "absent",
+          "edited_positions": {
+            "right": 6
+          },
+          "fixed_positions": [
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      "hard": {
+        "candidates": 3,
+        "bound": 3.0,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      },
+      "approved": {
+        "candidates": 8,
+        "bound": 8.0,
+        "written": false,
+        "protected": false,
+        "edits": {
+          "n": 0,
+          "facts": 0,
+          "grammar": 0,
+          "style": 0,
+          "approved": 0,
+          "any_failure": 0
+        },
+        "ids": [],
+        "check": null
+      }
+    }
+  }
+}
