@@ -86,7 +86,10 @@ def read_secondary(p,key):
     """Only call this after the higher-priority checks have failed."""
     d=Projection(p,key).read()
     if d and not d.tentative:return d
-    from .meaning_literal import extract
+    from .meaning_literal import extract, protected_extract
+    record=protected_extract(_Profile(p,True,key))
+    if record is not None:
+        return Found(record[0],'G',record[1])
     value=_Profile(p,False,key).value()
     message=extract(value)
     if message is not None:return Found(message,'F')

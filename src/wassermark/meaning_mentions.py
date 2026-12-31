@@ -52,6 +52,14 @@ def _protected(text):
             _, a, outer = stack.pop()
             if c == ")" and outer:
                 definitions.append((a, i+1))
+        elif (not stack and c == '"' and i and text[i-1].isalnum()
+              and (i+1 == len(text) or text[i+1] in ".!?…\r\n")):
+            # An orphan closing quote can occur in a scraped quotation.
+            # Protect that entire paragraph, not all subsequent paragraphs.
+            a = max(text.rfind('\n', 0, i), text.rfind('\r', 0, i)) + 1
+            end = re.search(r'[\r\n]', text[i:])
+            b = i + end.start() if end else len(text)
+            blocked[a:b] = b"\1" * (b-a)
         elif c in _QUOTES:
             stack.append((_QUOTES[c], i, not stack and not blocked[i]))
             blocked[i] = 1

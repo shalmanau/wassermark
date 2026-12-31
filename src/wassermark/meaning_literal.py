@@ -76,3 +76,43 @@ def extract(value):
             return message
         return None
     return None
+
+
+def protected_frame(profile, form):
+    """Reuse the legacy sentence label and reserve disjoint nonzero type bits."""
+    from .meaning_text import BITS, CHECK
+    if not profile.protected or form is None:
+        return None
+    gap = profile.check - CHECK
+    total = form[1] + gap
+    if total > profile.n*BITS or profile.label_bits > gap+6:
+        return None
+    # The low (label_bits - gap) bits must remain clear at transmission.
+    # Keep the type discriminator above them. This packs 4 bytes in
+    # 32 + gap + 13 bits for lowercase HEX even with single-sentence repair.
+    for i, header in enumerate((_HEX, _UPPER, _MIXED, _TEXT), 1):
+        m, k = header
+        if form[0] & ((1 << k)-1) == m:
+            prefix = (i << (gap + 6)) | (1 << (gap+k-1))
+            return ((form[0] >> k) << (gap + k)) | prefix, total
+
+
+def protected_extract(profile):
+    """Decode a protected variant. No length, switch or model at the reader."""
+    from .meaning_text import BITS, CHECK
+    gap = profile.check - CHECK
+    if (not profile.protected or profile.n*BITS < 42 + gap
+            or profile.label_bits > gap+6):
+        return None
+    value, changed = profile._repair(profile.value())
+    if value is None:
+        return None
+    for i, header in enumerate((_HEX, _UPPER, _MIXED, _TEXT), 1):
+        m, k = header
+        prefix = (i << (gap+6)) | (1 << (gap+k-1))
+        if value & ((1 << (gap+k))-1) != prefix:
+            continue
+        msg = extract((value >> gap >> k << k) | m)
+        if msg is not None and protected_frame(profile, literal(msg)):
+            return msg, changed
+        return None

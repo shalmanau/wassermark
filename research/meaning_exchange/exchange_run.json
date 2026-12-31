@@ -1,0 +1,73 @@
+{
+  "model": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "corpora": {
+    "ru_gsd-ud-train.conllu": "0ae33a4bbda12697e2eb0a32af4971bda73af5852c8521744a974a316c02bab5",
+    "ru_syntagrus-ud-train-a.conllu": "f86eae57ebdcb72cc3f5be5348dda6cdfcac228dc44ec4ce975d960e2152e386",
+    "ru_syntagrus-ud-train-b.conllu": "eebf8637c0ec6bed2ab059bcb663c20e4af8f71646fdb2f2f1c58834a65bb553",
+    "ru_syntagrus-ud-train-c.conllu": "231b53b3321b7d6940125e38203217cb84152fc51040d310db1a5104b197f372"
+  },
+  "graph": "a4ffa361ded38379b55b2e8f108817fe3291169000f635bbadb1a8c401e95972",
+  "seed": 1562026,
+  "train": 131072,
+  "val": 4096,
+  "batch": 64,
+  "lr": 4e-05,
+  "initial": {
+    "correct": [
+      1291,
+      882
+    ],
+    "n": [
+      2273,
+      1823
+    ],
+    "rate": [
+      0.5679718433787946,
+      0.48381788261108066
+    ]
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "metrics": {
+        "correct": [
+          1971,
+          1504
+        ],
+        "n": [
+          2273,
+          1823
+        ],
+        "rate": [
+          0.8671359436867576,
+          0.8250137136588042
+        ]
+      },
+      "train_loss": 0.4222469627056853
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "correct": [
+          1991,
+          1524
+        ],
+        "n": [
+          2273,
+          1823
+        ],
+        "rate": [
+          0.8759348878134624,
+          0.8359846407021393
+        ]
+      },
+      "train_loss": 0.35589794701809296
+    }
+  ],
+  "seconds": 344.703985118,
+  "fetch_s": 2.5728632419999826,
+  "sha256": "7c5c25108bca1aef341f9c3b4ea3f6b1d7bf11e94065988c58c8af25aa80c7b6",
+  "gpu": "Tesla T4",
+  "peak": 1343989248,
+  "torch": "2.11.0+cu130"
+}

@@ -42,3 +42,35 @@ def test_bad_tags_and_noncanonical_text():
         assert extract((int.from_bytes(raw, 'big') << _TEXT[1]) | _TEXT[0]) is None
     assert extract(_UPPER[0]) is None
     assert extract(_MIXED[0] | (22**8 << _MIXED[1])) is None
+
+
+@pytest.mark.parametrize('message', ['00000000', 'ABCDEF01', 'Cafe05eC', 'dQ4!'])
+def test_protected_literal_single_group_repair_and_disjoint_check(message):
+    from wassermark.meaning_text import _Profile, _pieces, SEED, MASK
+    from wassermark.meaning_literal import protected_extract, protected_frame
+    for n in (11, 17, 32, 63, 64, 65, 82, 129):
+        profile = _Profile(_pieces('Проверяем пример. '*n), True, SEED)
+        value, width = protected_frame(profile, literal(message))
+        assert width == literal(message)[1] + (n*MASK).bit_length()
+        assert 0 < (value & ((1 << profile.check)-1))
+        profile.value = lambda: value
+        assert profile.read() is None
+        assert protected_extract(profile) == (message, False)
+        for i in range(n):
+            for d in (1, 7, 42, MASK):
+                difference = profile._symbol(i, d)
+                profile.value = lambda: value ^ difference
+                assert profile.read() is None
+                assert protected_extract(profile) == (message, True)
+
+
+def test_quote_scope_after_broken_closing_quote():
+    from wassermark.meaning_mentions import _protected
+    for content in ('Здесь заканчивается речь".', '«Настоящая\nцитата».',
+                    '«Настоящая "вложенная" цитата».'):
+        text = content + '\n\nНовая глава. Вот следующий абзац.'
+        mask,_ = _protected(text)
+        assert all(mask[:len(content)-1])
+        assert not any(mask[len(content):])
+    mask,_ = _protected('Реальная «незакрытая\nцитата.')
+    assert all(mask[10:])
