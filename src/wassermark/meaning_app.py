@@ -18,7 +18,7 @@ from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import Conflict, recover
-from .meaning_bag import read as archive_read
+from .meaning_bag import read
 from .meaning_provider import InvalidInput, MAX_RESPONSE, prompt
 
 STATIC = Path(__file__).with_name("studio")
@@ -58,7 +58,7 @@ def preflight(text, message, *, short=False):
 def app_for(writer: Writer):
     from .meaning_native import ready
     native = bool(getattr(writer, "path", None) and ready(writer.path))
-    read = recover if native else archive_read
+    reader = recover if native else read
     app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
     lock=threading.Lock()
 
@@ -121,7 +121,7 @@ def app_for(writer: Writer):
                 return response("Мало равноценных формулировок. Добавьте текст или загрузите больше вариантов правок.")
             if len(packet.text)>LIMIT:
                 return response("После правки текст слишком длинный. Немного сократите его.")
-            verification=read(packet.text)
+            verification=reader(packet.text)
             if (not verification or isinstance(verification,Conflict) or verification.message!=message
                     or verification.corrected or (verification.method in ('A','G','E1','E2','E3'))!=packet.protected
                     or (verification.tentative and not short) or not packet.edits
@@ -222,7 +222,7 @@ def app_for(writer: Writer):
                 return response(str(exc))
             return response("",True,prompt=request_text)
         if action=="reveal":
-            recovered=await asyncio.to_thread(read,text)
+            recovered=await asyncio.to_thread(reader,text)
             if isinstance(recovered,Conflict):
                 return response("Найдены два разных сообщения. Нельзя надёжно выбрать одно. Проверьте копию текста.",
                                 ambiguous=True)
