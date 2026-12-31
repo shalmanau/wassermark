@@ -1,0 +1,298 @@
+{
+  "review": "ce48aeb462e2f827d810c1b02d200941e78ee14eeddc30578a5d8d3a08dc839b",
+  "rows": [
+    {
+      "name": "en-7369",
+      "prompt": "59f76801121505ec2f99f14bc1a6e452f63fa53e09ddf3b2b88a58c40f6b79ae",
+      "response": "15938daefb652d2f9a6e041f17c84dfdf04c27097f49d36b4bfea309bd449272",
+      "after_fix": true,
+      "trials": [
+        {
+          "message": "036cf7c6aea61b1f",
+          "seconds": 0.848,
+          "ok": true,
+          "detail": "Готово. Сообщение проверено, но при замене слова может потеряться. Перечитайте текст.",
+          "code": "ece3f7bb34",
+          "method": "B",
+          "edits": 36,
+          "output": "17e1fca2ede9ba91c65a65103001c461e81f747526a22bc0061bd5f8c78a91af",
+          "trials": {
+            "0": "absent",
+            "384": "absent",
+            "767": "absent",
+            "bare": "exact",
+            "three": "absent"
+          }
+        },
+        {
+          "message": "h",
+          "seconds": 0.1545,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "70727744b2",
+          "method": "E3",
+          "edits": 21,
+          "output": "62925c424b4c1c287e867e2500fb9dc240703b67635fb79bb7d3ace0044fb7d3",
+          "trials": {
+            "0": "exact",
+            "383": "exact",
+            "766": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        },
+        {
+          "message": "да",
+          "seconds": 0.1131,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "41b48fd75d",
+          "method": "E3",
+          "edits": 26,
+          "output": "b94d8f217cf247fac770118456dc02f1c111808170d64749ac61804b679c754c",
+          "trials": {
+            "0": "exact",
+            "383": "exact",
+            "766": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        }
+      ],
+      "total": 150,
+      "kept": 144,
+      "places": 74
+    },
+    {
+      "name": "ru-7469",
+      "prompt": "6b4b5ef35691b67a5b6e741458e91d204c97062fa3ae35ef4ab73aa40f9bfc77",
+      "response": "b02c84d35082120f0571cd9eb0f27bd0fbbf0d7a407750a21a5c306c3127de8b",
+      "after_fix": false,
+      "trials": [
+        {
+          "message": "036cf7c6aea61b1f",
+          "seconds": 0.5076,
+          "ok": true,
+          "detail": "Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+          "code": "7febb57a64",
+          "method": "A",
+          "edits": 37,
+          "output": "75546f04a2f249dad30f7557a3236237e9a33886bb4e5ec209c8e37f0a37c591",
+          "trials": {
+            "0": "exact",
+            "384": "exact",
+            "768": "exact",
+            "bare": "absent",
+            "three": "absent"
+          }
+        },
+        {
+          "message": "h",
+          "seconds": 0.1869,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "18d3675f23",
+          "method": "E3",
+          "edits": 23,
+          "output": "1d021723e727a7cdba633ff6fbdfe07ba2a5ff4765b84489ac46d92887e24138",
+          "trials": {
+            "0": "exact",
+            "382": "exact",
+            "763": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        },
+        {
+          "message": "да",
+          "seconds": 0.2419,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену двух слов. Перечитайте текст.",
+          "code": "7887051a33",
+          "method": "E2",
+          "edits": 19,
+          "output": "37caaa4329f9d2d916ccf02ba59a3cd9dd44f1f651525e47ca8c0530ac87ac40",
+          "trials": {
+            "0": "exact",
+            "381": "exact",
+            "762": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        }
+      ],
+      "total": 188,
+      "kept": 153,
+      "places": 75
+    },
+    {
+      "name": "en-7509",
+      "prompt": "0ae35cc46e6f2ecc46cf8f2b65c719b277761e93f2652d2b7ae1a0089f28e78e",
+      "response": "df69c240cdd3660ddbe656406a750cca181022ce3cf5b773dac5cede7051c17e",
+      "after_fix": false,
+      "trials": [
+        {
+          "message": "036cf7c6aea61b1f",
+          "seconds": 0.4339,
+          "ok": true,
+          "detail": "Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+          "code": "cb3a435673",
+          "method": "A",
+          "edits": 38,
+          "output": "c414832f2185f11f66ae5eedf7bd02b6388280b10453de18ea61382cb73441ea",
+          "trials": {
+            "0": "exact",
+            "426": "exact",
+            "851": "exact",
+            "bare": "absent",
+            "three": "absent"
+          }
+        },
+        {
+          "message": "h",
+          "seconds": 0.1769,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "9e61944fca",
+          "method": "E3",
+          "edits": 21,
+          "output": "c31bf612a001d7c60e7f2a3f848f130382cecc7a6389baee66e61d3299ace38d",
+          "trials": {
+            "0": "exact",
+            "421": "exact",
+            "842": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        },
+        {
+          "message": "да",
+          "seconds": 0.1727,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "6f8c6543ed",
+          "method": "E3",
+          "edits": 23,
+          "output": "c9afdfcc4cdae79251bf058f91ae23604e0f950107b97849e070057403bbf3cc",
+          "trials": {
+            "0": "exact",
+            "417": "exact",
+            "833": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        }
+      ],
+      "total": 150,
+      "kept": 150,
+      "places": 77
+    },
+    {
+      "name": "ru-8211",
+      "prompt": "bc44be8e4a69867e3393dc12436079dd6515dcebb377cb7397afaeed4ac89c9c",
+      "response": "d3e50fea28f96d8093280032130f363c7c76ac4ae5fdaa2d8503b8111e37d0ab",
+      "after_fix": false,
+      "trials": [
+        {
+          "message": "036cf7c6aea61b1f",
+          "seconds": 0.144,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену одного слова. Перечитайте текст.",
+          "code": "fc4b5d9cc0",
+          "method": "E1",
+          "edits": 36,
+          "output": "f353f116c99fd5f763684c64c9ad9e1a64bad0111c236d111025b8323b7ad8b4",
+          "trials": {
+            "0": "exact",
+            "446": "exact",
+            "892": "exact",
+            "bare": "exact",
+            "three": "absent"
+          }
+        },
+        {
+          "message": "h",
+          "seconds": 0.2565,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "d3c3291ed5",
+          "method": "E3",
+          "edits": 22,
+          "output": "db228e5728ac577b9066f4481964ca2ab534035222a56ea7058c476ca7f30de5",
+          "trials": {
+            "0": "exact",
+            "448": "exact",
+            "896": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        },
+        {
+          "message": "да",
+          "seconds": 0.2151,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену трёх слов. Перечитайте текст.",
+          "code": "6d7fc2320d",
+          "method": "E3",
+          "edits": 22,
+          "output": "333e953c168c1e18e255017048e8e120f53aa4f7281227771ac1db61971a3615",
+          "trials": {
+            "0": "exact",
+            "451": "exact",
+            "902": "exact",
+            "bare": "exact",
+            "three": "exact"
+          }
+        }
+      ],
+      "total": 170,
+      "kept": 170,
+      "places": 88
+    },
+    {
+      "name": "en-6804",
+      "prompt": "6b2716640786151c00320086f671e3be74060ec54e81addd2fc48e6c8fd4fbc9",
+      "response": "16eddcf408390c82514e50890598639a4f91cb7cc96490dd3e11c2cc907635b9",
+      "after_fix": true,
+      "trials": [
+        {
+          "message": "h",
+          "seconds": 0.044,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену одного слова. Перечитайте текст.",
+          "code": "1cdd92dfa6",
+          "method": "E1",
+          "edits": 11,
+          "output": "1a449833249cb4b27e597e3ea3313d2e72f0932d5a15e930e78208dd8b8ef641",
+          "trials": {
+            "0": "exact",
+            "183": "exact",
+            "365": "exact",
+            "bare": "exact",
+            "three": "absent"
+          }
+        },
+        {
+          "message": "да",
+          "seconds": 0.0625,
+          "ok": true,
+          "detail": "Готово. Запись допускает замену одного слова. Перечитайте текст.",
+          "code": "bcd3a37336",
+          "method": "E1",
+          "edits": 15,
+          "output": "fa3996f9e551a77e471a367690e9fa0e7fedcdf81b31f833345ebbceb96f7046",
+          "trials": {
+            "0": "exact",
+            "184": "exact",
+            "368": "exact",
+            "bare": "exact",
+            "three": "absent"
+          }
+        }
+      ],
+      "total": 59,
+      "kept": 58,
+      "places": 31
+    }
+  ]
+}
