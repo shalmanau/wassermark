@@ -438,7 +438,9 @@ def _safe(op, graph):
     return True
 
 
-def edits(text: str, folder: Path, *, models=None, minimum=0.80) -> list[Edit]:
+def edits(
+    text: str, folder: Path, *, models=None, minimum=0.80, careful=False
+) -> list[Edit]:
     """Generate alternatives without knowing the payload or any article ID."""
     folder = Path(folder)
     if not (folder / FILE).is_file():
@@ -451,7 +453,9 @@ def edits(text: str, folder: Path, *, models=None, minimum=0.80) -> list[Edit]:
     result = []
     try:
         for op in _options(text, bank, graph, floor=0.75 if bank.frames else 1.5):
-            if not _compatible(bank, op, graph):
+            if not _compatible(bank, op, graph) or (
+                careful and not _attested(bank, op, graph)
+            ):
                 continue
             prob = _risk(bank, graph, op, _context(bank, op))
             if prob >= minimum:
@@ -769,4 +773,49 @@ def _compatible(bank, op, g, unrated=False):
             and op.right[1] == ","
         ):
             return False
+    return True
+
+
+def _attested(bank, op, graph):
+    """Extra, writer-only precision cuts for disciplinary terms (S164).
+
+    Distinguish correction of a word choice from changing the name of a
+    concept. Only use corpus evidence and syntax here, not a document ID.
+    """
+    if not bank.frames:
+        return True
+    a, b = _norm(op.old).split(), _norm(op.new).split()
+    if not a or not b:
+        return False
+    next_word = op.right[0] if op.right else ""
+    if b in (["в", "период"], ["в", "ходе"]):
+        # A long period and a punctual event are different interpretations.
+        # Require corpus support for the resulting prepositional phrase.
+        if not (next_word in bank.idx and bank.bi(b[-1], next_word)):
+            return False
+    if len(a) == len(b) == 1:
+        pos = _morph(graph, a[0])
+        if pos in {"ADJF", "ADJS", "VERB", "NOUN", "INFN", "PRTF", "PRTS"}:
+            pair = _key(op)
+            positive, n = bank.evidence.get(pair, (0, 0))
+            ok, m = bank.evidence.get(pair[::-1], (0, 0))
+            if positive + ok < 3 or 4 * (positive + ok) < n + m:
+                return False
+            if pos == "ADJF":
+                if op.left and op.left[-1] in ("и", "или", "либо"):
+                    return False
+                if _morph(graph, next_word) == "NOUN" and positive + ok < 15:
+                    if next_word not in bank.idx or not bank.bi(b[-1], next_word):
+                        return False
+            if pos == "NOUN":
+                # A word under discussion, e.g. a headword, cannot be
+                # swapped in and out of a definition or its subsequent gloss.
+                if op.left and op.left[-1] in (
+                    "слово",
+                    "термин",
+                    "понятие",
+                    "слова",
+                    "название",
+                ):
+                    return False
     return True

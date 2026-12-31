@@ -190,6 +190,10 @@ def prepare(text, edits: Iterable[Edit], *, compose=True):
             return
         if not caseok(e):
             return
+        if e.kind.endswith("additive-intro") and re.match(
+            r"\s*,?\s*(?:что|кто|как|чтобы|эт\w*)\b", text[e.end :], re.I
+        ):
+            return
         if e.kind.endswith("adversative"):
             # The structural forms pass checks both coordinated phrases.
             # Do not let a weaker second generator bypass those checks.
@@ -412,7 +416,7 @@ def propose(editor, text, *, progress=lambda s: None):
             resources = _resources(folder)
             try:
                 pools["substitute"] = meaning_substitute.edits(
-                    fragment, folder, models=resources, minimum=0.70
+                    fragment, folder, models=resources, minimum=0.70, careful=True
                 )
             finally:
                 resources.graph.parse.cache_clear()

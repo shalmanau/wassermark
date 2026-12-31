@@ -184,3 +184,28 @@ def test_adverbial_and_durative_contexts(graph, trial):
     from wassermark.meaning_substitute import _compatible
 
     assert _compatible(SimpleNamespace(frames=None), trial, graph)
+
+
+@pytest.mark.parametrize(
+    "trial",
+    [
+        _op("безусловные", "безоговорочные", "условные и", "переходы"),
+        _op("во время", "в период", "", "взрыва"),
+        _op("понятиями", "категориями", "называются", "метаязыка"),
+    ],
+)
+def test_preserve_low_evidence_terms_and_unattested_combinations(graph, trial):
+    from wassermark.meaning_substitute import _attested
+
+    bank = SimpleNamespace(frames=True, idx={}, evidence={})
+    assert not _attested(bank, trial, graph)
+
+
+def test_allow_familiar_context_for_high_evidence_pair(graph):
+    from wassermark.meaning_substitute import _attested
+
+    a = _op("различные", "разные", "перечислены", "методы")
+    bank = SimpleNamespace(
+        frames=True, idx={}, evidence={("разные", "различные"): (21, 22)}
+    )
+    assert _attested(bank, a, graph)

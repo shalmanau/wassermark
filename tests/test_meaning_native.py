@@ -92,3 +92,9 @@ def test_repeated_uppercase_name_survives_ambiguous_analysis():
     text = "Вчера Роза вернулась. Роза также выступила."
     a = text.rindex("Роза")
     assert not prepare(text, [Edit(a, a + 10, "Также роза", kind="flex-adverb-pre")])
+
+
+def test_relative_and_repeated_determiner_after_additive():
+    for clause in ("что это заметно.", "это написано пером.", "эти слова видны."):
+        text = "Кроме того, " + clause
+        assert not prepare(text, [Edit(0, 10, "Помимо этого", kind="construction-additive-intro")])
