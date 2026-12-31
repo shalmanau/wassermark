@@ -30,9 +30,9 @@ def run_batch(model,lines,width=1,block=16,*,strict=False):
                 text=' '.join(model.tokenizer.decode(z[:-1]).split())
                 if text and (not words(lines[i]) or words(text)):answers[i]=text
         if begin%160==0:print('jobs',begin,len(order),width,round(time.monotonic()-t,1),flush=True)
-    stats=dict(single=answers.count(None))
+    stats=dict(unbatched=answers.count(None))
     print('singles',stats,round(time.monotonic()-t,2),flush=True)
-    if strict and stats['single']>.05*len(lines):
+    if strict and stats["unbatched"]>.05*len(lines):
         raise RuntimeError("Too many invalid outputs in the first pass")
     for j,s in enumerate(answers):
         if s is None:answers[j]=model.generate(lines[j],width)
