@@ -88,6 +88,6 @@ def test_review_only_removes_unapproved_edits():
 
 
 def test_four_byte_capacities_match_local_writer():
-    from wassermark.meaning_literal import required
+    from wassermark.meaning_literal import local_required as required
     values=['deadbeef','DeAd5eF0','00123105','FFFFFFFF','сэ','g0!*','HiЯ','Д','abcdefghi']
     assert execute("s => {return localBits(s, false, false);}",values)==[required(x) for x in values]

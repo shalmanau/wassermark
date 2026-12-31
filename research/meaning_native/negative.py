@@ -1,15 +1,16 @@
 """Unmarked articles from an independent region of the public RU dump."""
 
 import argparse
-from collections import Counter
 import json
-from pathlib import Path
 import math
 import time
+from collections import Counter
+from pathlib import Path
+
 import pyarrow.parquet as pq
 
-from wassermark.meaning_bag import read
 from wassermark.meaning_protocol import Conflict
+from wassermark.meaning_protocol import recover as read
 from wassermark.meaning_text import WORD_RE
 
 

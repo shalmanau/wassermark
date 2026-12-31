@@ -137,4 +137,4 @@ def flexible_read(value):
 
 
 def local_required(message):
-    return required(message) - int(accepts_flexible(message))
+    return required(message) - int(accepts_flexible(message)) + (2 if literal(message) is None else 0)

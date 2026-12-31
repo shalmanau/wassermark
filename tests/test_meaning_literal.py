@@ -117,4 +117,4 @@ def test_free_bits_never_cut_off_payload():
             assert flexible_read(f ^ (1 << 11)) is None
         assert len({squeeze(f) for f in forms}) == 1
     for msg in ("DA012345", "ABCd0123", "test", "да", "000000000"):
-        assert local_required(msg) == required(msg)
+        assert local_required(msg) == required(msg) + (2 if literal(msg) is None else 0)

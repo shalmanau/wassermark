@@ -10,8 +10,8 @@ import json
 import sys
 import time
 
-from wassermark.meaning_bag import read
 from wassermark.meaning_protocol import Conflict
+from wassermark.meaning_protocol import recover as read
 from wassermark.meaning_text import WORD_RE
 
 

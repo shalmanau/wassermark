@@ -17,8 +17,8 @@ from .meaning_literal import local_required as local_width
 from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
-from .meaning_protocol import Conflict
-from .meaning_bag import read
+from .meaning_protocol import Conflict, recover
+from .meaning_bag import read as archive_read
 from .meaning_provider import InvalidInput, MAX_RESPONSE, prompt
 
 STATIC = Path(__file__).with_name("studio")
@@ -56,6 +56,9 @@ def preflight(text, message, *, short=False):
 
 
 def app_for(writer: Writer):
+    from .meaning_native import ready
+    native = bool(getattr(writer, "path", None) and ready(writer.path))
+    read = recover if native else archive_read
     app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
     lock=threading.Lock()
 

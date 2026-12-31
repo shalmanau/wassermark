@@ -345,12 +345,12 @@ function capacityWarning(doc, count, needed) {
 function localBits(value, single, imported = !!proposals) {
   const ordinary = requiredBits(value, single);
   if (single || imported) return ordinary;
-  if (byteCount(value) === 4) return Math.min(42, ordinary);
+  if (byteCount(value) === 4) return ordinary <= 42 ? ordinary + 2 : 42;
   if (/^[0-9a-fA-F]{8}$/u.test(value)) {
     const need = value === value.toLowerCase() ? 44 : value === value.toUpperCase() ? 47 : 51;
-    return Math.min(need, ordinary);
+    return need < ordinary ? need : ordinary + 2;
   }
-  return ordinary;
+  return ordinary + 2;
 }
 function controls() {
   const manual = document.body.dataset.manual === 'true' || new URLSearchParams(location.search).has('manual');

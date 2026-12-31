@@ -23,7 +23,7 @@ from wassermark.meaning_native import propose, prepare, write
 from wassermark.meaning_literal import local_required as required
 from wassermark.meaning_text import Edit, apply, words
 
-FAMILIES = ("flex", "forms", "reference", "substitute", "legacy", "voice")
+FAMILIES = ("flex", "forms", "reference", "substitute", "legacy", "dense", "attribution", "values")
 
 
 def loads(path):

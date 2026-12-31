@@ -1,0 +1,76 @@
+--- a/src/wassermark/meaning_dense.py
++++ b/src/wassermark/meaning_dense.py
+@@ -155,14 +155,7 @@
+             ):
+                 continue
+             if word in {"это", "данное"} and (
+-                not i
+-                or t[k].rel == "root"
+-                or word == "это"
+-                and x.rel != "det"
+-                or t[k].head > k
+-                and (t[k].rel == "obj" or "Case=Acc" in t[k].feats)
+-                or k + 1 < len(t)
+-                and "VerbForm=Inf" in t[k + 1].feats
++                not i or t[k].rel == "root" or word == "это" and x.rel != "det"
+             ):
+                 continue
+             if t[k].lemma == "случай" and w[i - 1 : i] != ("в",):
+@@ -399,7 +392,6 @@
+             and x.rel == "cc"
+             and prev not in _PUNCT
+             and following not in _PUNCT
+-            and following not in _SCOPE
+             and t[head].rel == "conj"
+         ):
+             h = t[head]
+@@ -1156,17 +1148,7 @@
+                     and ("Number=Plur" in t[objects[0]].feats or _children(t, objects[0], "conj"))
+                 ):
+                     yield _Rule(i, i + 1, x.word + " в себя", "components", 1.1)
+-        # A percentage of a whole and a change *by* a percentage carry
+-        # different information. Require an overt share or receipt.
+-        if (
+-            x.word == "%"
+-            and i >= 2
+-            and w[i - 1].isdecimal()
+-            and i + 1 < len(t)
+-            and t[i - 2].lemma
+-            in {"составлять", "составить", "получать", "получить", "выплатить", "достигнуть"}
+-            and t[i - 2].pos == "VERB"
+-        ):
++        if x.word == "%" and i and w[i - 1].isdecimal() and i + 1 < len(t):
+             j = i + 1 + int(following == "от")
+             k = j
+             while k < len(t) and k - j < 2 and t[k].pos == "ADJ" and "Case=Gen" in t[k].feats:
+@@ -1365,10 +1347,6 @@
+     bank = sub._load(folder)
+     result = []
+     last = defaultdict(lambda: -10000)
+-    # Limit introductions of two formal constructions even when their
+-    # occurrences are separated by long paragraphs.
+-    budget = max(1, len(words(text)) // 425)
+-    remaining = {key: budget for key in ("dense-reference", "dense-nominal")}
+     for e in sorted(_variants(text, folder, bank), key=lambda e: (e.start, e.end, e.cost, e.text)):
+         if e.start - last[e.kind] < _DISTANCE.get(e.kind, 600):
+             continue
+@@ -1379,19 +1357,6 @@
+                 text[e.end : e.end + radius]
+             ):
+                 continue
+-            if e.kind in remaining:
+-                if not remaining[e.kind]:
+-                    continue
+-                remaining[e.kind] -= 1
+-        elif e.kind not in _ECHO:
+-            # Follow a cross-sentence echo farther than the writer's
+-            # 14-token risk penalty. Only newly introduced words count.
+-            added = set(words(e.text)) - set(words(text[e.start : e.end]))
+-            terms = {w for w in added if w.isalpha() and len(w) >= 5}
+-            if terms and terms.intersection(
+-                words(text[max(0, e.start - 350) : e.start] + " " + text[e.end : e.end + 350])
+-            ):
+-                continue
+         result.append(e)
+         last[e.kind] = e.start
+     return result

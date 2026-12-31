@@ -50,3 +50,27 @@ def choose(text,message,edits,*,short=False,key=SEED,compact=None):
                 not result.corrected and (short or not result.tentative)):
             return packet
     return None
+
+
+def recover(text, *, key=SEED):
+    """Use the longer canonical A/B check in the native editor and small reader.
+
+    Accept other current transition profiles unchanged. An old short A/B match
+    which fails the extra check never triggers a search for a different answer.
+    """
+    from .meaning_text import _Profile, serialize, WIDTH, BITS
+
+    record = read(text, key=key)
+    if not isinstance(record, Found) or record.method not in ("A", "B"):
+        return record
+    profile = _Profile(_pieces(text), record.method == "A", key)
+    code = profile.value()
+    if profile.protected:
+        code, _ = profile._repair(code)
+    value, width = serialize(record.message)
+    width += profile.check + 2
+    if code is None or width > WIDTH or (profile.protected and width > profile.n * BITS):
+        return None
+    if code & ((1 << width) - 1) != value << profile.check:
+        return None
+    return record

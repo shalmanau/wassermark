@@ -18,6 +18,7 @@ MODULES = (
     "__init__", "meaning_app", "meaning_bag", "meaning_boundary", "meaning_command",
     "meaning_constructions", "meaning_editor", "meaning_frame", "meaning_mentions",
     "meaning_graph", "meaning_flex", "meaning_forms", "meaning_linearize",
+    "meaning_values", "meaning_attribution", "meaning_dense",
     "meaning_native", "meaning_pressure", "meaning_skeleton", "meaning_junction", "meaning_reference", "meaning_substitute",
     "meaning_literal", "meaning_models", "meaning_permute", "meaning_protocol", "meaning_provider",
     "meaning_select", "meaning_short", "meaning_short_compat", "meaning_short_repair",

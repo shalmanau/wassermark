@@ -7,34 +7,36 @@ transition signal; a smaller general frame takes priority when available.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import replace
-from math import isfinite
 from functools import lru_cache
+from math import isfinite
 from types import SimpleNamespace
-import re
 from typing import Iterable
 
-from .meaning_bag import read
 from .meaning_boundary import columns
 from .meaning_frame import serialize
-from .meaning_junction import Junction, frame as junction_frame
-from .meaning_literal import literal, protected_frame, accepts_flexible, squeeze
-from .meaning_skeleton import Skeleton, frame as skeleton_frame
-from .meaning_select import capacity, select
+from .meaning_junction import Junction
+from .meaning_junction import frame as junction_frame
+from .meaning_literal import accepts_flexible, literal, protected_frame, squeeze
 from .meaning_pressure import Style
+from .meaning_protocol import recover as read
+from .meaning_select import capacity, select
+from .meaning_skeleton import Skeleton
+from .meaning_skeleton import frame as skeleton_frame
 from .meaning_sparse import Found
 from .meaning_text import (
+    SEED,
+    WIDTH,
+    WORD_RE,
     Edit,
     Encoded,
-    WIDTH,
-    SEED,
-    _Profile,
     _pieces,
+    _Profile,
     apply,
-    words,
-    WORD_RE,
     valid_message,
+    words,
 )
 
 _DIGITS = re.compile(r"\d+")
@@ -63,7 +65,12 @@ def _valid(text, edit, blocked):
         or words(old) == words(v)
     ):
         return False
-    if _DIGITS.findall(old) != _DIGITS.findall(v) and not edit.kind.startswith("forms-count"):
+    if edit.kind.startswith("values-"):
+        from .meaning_values import equivalent
+
+        if not equivalent(old, v, edit.kind):
+            return False
+    elif _DIGITS.findall(old) != _DIGITS.findall(v) and not edit.kind.startswith("forms-count"):
         return False
     # The writer may copy existing typography but must never add invisible
     # characters, links, indices, special separators, new lines or quotes.
@@ -191,6 +198,21 @@ def prepare(text, edits: Iterable[Edit], *, compose=True):
             return
         if not caseok(e):
             return
+        # Both halves can be valid in isolation, e.g. "более" → "свыше"
+        # and "12" → "чем 12". Their juxtaposition need not be grammatical.
+        if re.search(r"\bсвыше\s+чем\b", e.text + text[e.end : e.end + 5], re.I):
+            return
+        if e.kind.startswith("flex-group"):
+            context = text[max(e.start - 45, 0) : e.end + 45]
+            # Do not reverse a conventional chronology or correlate with
+            # outcomes in the order they were introduced.
+            if re.search(
+                r"\b(?:рождени\w*|смерт\w*|брак\w*|соответственно|"
+                r"начал\w*|завершени\w*|открыти\w*|закрыти\w*)\b",
+                context,
+                re.I,
+            ):
+                return
         if e.kind.endswith("additive-intro") and re.match(
             r"\s*,?\s*(?:что|кто|как|чтобы|эт\w*)\b", text[e.end :], re.I
         ):
@@ -200,6 +222,24 @@ def prepare(text, edits: Iterable[Edit], *, compose=True):
             # Do not let a weaker second generator bypass those checks.
             return
         if e.kind.startswith("flex-adverb") and "также" in words(e.text):
+            return
+        # Do not front a subject across a relative connective (после чего,
+        # в результате чего, ...), or split an impersonal construction.
+        if e.kind.startswith("flex-"):
+            original = words(text[e.start : e.end])
+            if "чего" in original or "которого" in original or "которой" in original:
+                return
+            if (
+                e.kind == "flex-frame-subject"
+                and original
+                and original[0] in ("с", "со")
+                and "все" in original
+            ):
+                return
+        if e.kind in ("substitute", "forms-now") and (
+            "сегодня" in words(text[e.start : e.end]) or "сегодня" in words(e.text)
+        ):
+            # A single day is not necessarily synonymous with the present era.
             return
         scored = e if composite else _price(text, e)
         if scored:
@@ -253,6 +293,7 @@ def _together(text, edits):
                         "forms-pronoun",
                         "forms-recover",
                         "forms-more",
+                        "dense-since",
                         "forms-where",
                     )
                 )
@@ -308,7 +349,7 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
         return
     value, size = serialize(message)
     extra = literal(message)
-    frames = [(False, extra[0], extra[1], "F")] if extra else [(False, value << 11, size + 11, "B")]
+    frames = [(False, extra[0], extra[1], "F")] if extra else [(False, value << 11, size + 13, "B")]
     if protect:
         frames.append((True, None, None, "A"))
         projected, span = skeleton_frame(message)
@@ -329,7 +370,7 @@ def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
             else _Profile(p, safe, SEED)
         )
         if safe:
-            width = pr.check + size
+            width = pr.check + size + 2
             goal = value << pr.check
             alt = protected_frame(pr, extra)
             if alt and alt[1] < width:
@@ -391,8 +432,8 @@ def ready(folder):
 
 
 def warmup(folder):
-    from .meaning_syntax import _load
     from . import meaning_substitute
+    from .meaning_syntax import _load
 
     _load("ru", (folder / "parser").resolve())
     if (folder / meaning_substitute.FILE).is_file():
@@ -403,9 +444,18 @@ def warmup(folder):
 def propose(editor, text, *, progress=lambda s: None):
     """Build the same document-specific options regardless of the message."""
     import time
-    from . import meaning_forms, meaning_flex, meaning_reference, meaning_substitute
-    from .meaning_syntax import parse_session
+
+    from . import (
+        meaning_attribution,
+        meaning_dense,
+        meaning_flex,
+        meaning_forms,
+        meaning_reference,
+        meaning_substitute,
+        meaning_values,
+    )
     from .meaning_style import surface
+    from .meaning_syntax import parse_session
     from .meaning_text import CannotWrite
 
     until = time.monotonic() + editor.seconds
@@ -423,6 +473,9 @@ def propose(editor, text, *, progress=lambda s: None):
         check("Проверяю грамматические варианты…")
         pools["forms"] = meaning_forms.edits(fragment, folder)
         pools["reference"] = meaning_reference.edits(fragment, folder)
+        pools["dense"] = meaning_dense.edits(fragment, folder)
+        pools["attribution"] = meaning_attribution.edits(fragment, folder)
+        pools["values"] = meaning_values.edits(fragment, folder)
         pools["legacy"] = surface(fragment, list(editor.fast_edits(fragment, until)))
         check("Проверяю выбор слов в контексте…")
         pools["substitute"] = []
@@ -439,12 +492,13 @@ def propose(editor, text, *, progress=lambda s: None):
 
 
 def hide_local(editor, text, message, *, short, progress):
-    from .meaning_editor import _bits
     from .meaning_boundary import bound
-    from .meaning_text import CannotWrite
-    from .meaning_short import WIDTH as SHORT, supported
+    from .meaning_editor import _bits
     from .meaning_literal import local_required as required
     from .meaning_protocol import choose
+    from .meaning_short import WIDTH as SHORT
+    from .meaning_short import supported
+    from .meaning_text import CannotWrite
 
     if not valid_message(message):
         raise CannotWrite("Проверьте размер и символы сообщения.")
@@ -457,7 +511,7 @@ def hide_local(editor, text, message, *, short, progress):
         return packet
     if short and bank:
         packet = choose(text, message, bank, short=True)
-        if packet:
+        if packet and isinstance(got := read(packet.text), Found) and got.message == message:
             return packet
     width = SHORT if short else required(message)
     cap = int(bound(text, bank))
