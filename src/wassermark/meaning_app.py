@@ -232,20 +232,30 @@ def app_for(writer: Writer):
     return app
 
 
+class ManualEditor:
+    """Optional installation without local language models or remote calls."""
+
+    def hide(self, text, message, *, short=False, progress=None):
+        raise CannotWrite("Откройте «Варианты от своей модели» и загрузите ответ редактора.")
+
+
 def main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--models",type=Path,help="Directory with the local prose editor resources")
+    modes.add_argument("--manual",action="store_true",help="Allow reading and importing editor proposals without model files")
     modes.add_argument("--editor-command",nargs=argparse.REMAINDER,
                        help="Trusted local editor program and all its arguments. Put this option last.")
     parser.add_argument("--editor-timeout",type=float,help="Seconds for the local command (default and maximum 120)")
     parser.add_argument("--port",type=int,default=3000)
     parser.add_argument("--host",default="127.0.0.1")
     args = parser.parse_args()
-    if args.models is not None:
-        if args.editor_timeout is not None:
-            parser.error("--editor-timeout requires --editor-command")
+    if args.editor_timeout is not None and not args.editor_command:
+        parser.error("--editor-timeout requires --editor-command")
+    if args.manual:
+        writer=ManualEditor()
+    elif args.models is not None:
         from .meaning_editor import Editor
         writer=Editor(args.models)
         threading.Thread(target=writer.load,daemon=True).start()

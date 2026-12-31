@@ -162,3 +162,11 @@ def test_prompt_rejects_all_extra_fields_and_never_uses_payload():
     for extra in [dict(message='x'),dict(short=False),dict(max_bits=8),dict(proposals='[]')]:
         assert c.post('/api/prompt',json=dict(text=EXAMPLE,**extra)).status_code==400
     assert not c.post('/api/prompt',json={'text':'Случайная «цитата'}).json()['ok']
+
+
+def test_no_model_manual_mode_never_claims_to_generate_edits():
+    from wassermark.meaning_app import ManualEditor
+    c=TestClient(app_for(ManualEditor()),headers=HEADERS)
+    q=c.post('/api/hide',json=dict(text=EXAMPLE,message='8'))
+    assert q.status_code==200 and not q.json()['ok'] and 'своей модели' in q.json()['detail']
+    assert c.post('/api/prompt',json=dict(text=EXAMPLE)).json()['ok']

@@ -11,15 +11,75 @@ let busy = false, original = null, extracted = false;
 const variants = byId('variants'), clearEdits = byId('clear-edits');
 const sendPrompt = byId('prompt'), pasteEdits = byId('paste-edits'), fileEdits = byId('file-edits');
 const editorNote = byId('editor-note');
-let proposals = null, sourceVersion = 0;
+let proposals = null, sourceVersion = 0, budget = null;
 function resetEdits() {
   sourceVersion++;
   proposals = null;
+  budget = null;
   variants.open = false;
   byId('editor-summary').textContent = 'Варианты от своей модели';
   clearEdits.hidden = true;
   editorNote.textContent = '';
 }
+// Count nonoverlapping ways to pick a subset of the supplied edits before
+// linguistic filters. This is a ceiling on combinations, never a promise.
+function proposalBudget(rows, doc) {
+  // Coordinate rows use Unicode scalar indices, JS searches use UTF-16.
+  const offsets = [0];
+  for (const c of doc) offsets.push(offsets[offsets.length - 1] + c.length);
+  const items = [], unique = new Set(), found = new Map(), wanted = new Map();
+  for (const r of rows) {
+    if (typeof r.old !== 'string') continue;
+    const target = Number.isInteger(r.occurrence) && r.occurrence <= doc.length ? r.occurrence : 2;
+    wanted.set(r.old, Math.max(wanted.get(r.old) || 2, target));
+  }
+  const part = /[\p{L}\p{M}\p{N}_]/u;
+  const left = pos => doc.slice(Math.max(0, pos - 2), pos).match(/.$/u)?.[0] || '';
+  const right = pos => doc.slice(pos, pos + 2).match(/^./u)?.[0] || '';
+  const joined = (a,b) => {
+    const l = left(a), r = right(b);
+    const connector = /[-‐‑'’]/u;
+    return part.test(l) || part.test(r) ||
+      (connector.test(l) && part.test(left(a-1))) || (connector.test(r) && part.test(right(b+1)));
+  };
+  for (const r of rows) {
+    let a,b,alt;
+    if (r.kind === 'model') {
+      a = offsets[r.start]; b = offsets[r.end]; alt = r.text;
+    } else {
+      const old = r.old;
+      if (!old || old.length > 1024) continue;
+      if (!found.has(old)) {
+        const pos = [];
+        for (let at = doc.indexOf(old); at >= 0; at = doc.indexOf(old, at + 1)) {
+          if (!joined(at, at + old.length)) pos.push(at);
+          if (pos.length >= wanted.get(old)) break;
+        }
+        found.set(old, pos);
+      }
+      const positions = found.get(old);
+      if (r.occurrence === undefined && positions.length !== 1) continue;
+      if (r.occurrence !== undefined && !Number.isInteger(r.occurrence)) continue;
+      a = positions[(r.occurrence ?? 1) - 1];
+      b = a + old.length; alt = r.new;
+    }
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a >= b || !alt || doc.slice(a,b) === alt) continue;
+    const key = JSON.stringify([a,b,alt]);
+    if (unique.has(key)) continue;
+    unique.add(key);
+    items.push([a,b]);
+  }
+  items.sort((x,y) => x[1] - y[1]);
+  // At most 512 proposals, so even 2^512 is finite.
+  const count = [1];
+  for (let i=0; i<items.length; ++i) {
+    let j=i;
+    while (j>0 && items[j-1][1] > items[i][0]) j--;
+    count.push(count[i] + count[j]);
+  }
+  return {bits: Math.floor(Math.log2(count[items.length])), matches: items.length};
+}
+
 function offerEdits(value, version) {
   if (busy || sourceVersion !== version) return;
   let raw = value.trim();
@@ -38,12 +98,19 @@ function offerEdits(value, version) {
     editorNote.textContent = 'Нужен JSON со списком из 1–512 вариантов. Проверьте ответ модели.';
     return;
   }
+  const available = proposalBudget(rows, text.value);
+  if (!available.matches) {
+    editorNote.textContent = 'Не нашёл подходящих фрагментов в тексте. Проверьте, что ответ относится к этой версии.';
+    return;
+  }
   proposals = raw;
+  budget = available.bits;
   clearEdits.hidden = false;
   byId('editor-summary').textContent = 'Загружено вариантов · ' + rows.length;
-  editorNote.textContent = 'При записи проверю правки и выберу подходящие. Изменение исходного текста сбросит список.';
+  editorNote.textContent = 'Совпало фрагментов с учётом альтернатив — ' + available.matches + ' из ' +
+    rows.length + '. Предварительная оценка — до ' + bitCount(budget) + '. Изменение исходника сбросит список.';
   changed();
-  if (!write.disabled) note('Варианты загружены. Нажмите «Спрятать».');
+  if (!write.disabled && !statusLine.textContent) note('Варианты загружены. Нажмите «Спрятать».');
 }
 clearEdits.addEventListener('click', () => {
   resetEdits();
@@ -120,6 +187,10 @@ function note(line = '', kind = '') {
   statusLine.textContent = line;
   statusLine.dataset.kind = kind;
 }
+function bitCount(n) {
+  const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
+  return n + (few ? ' бита' : ' бит');
+}
 function wordCount(n) {
   const x = n % 10, y = n % 100;
   const unit = y >= 11 && y <= 14 ? 'слов' : x === 1 ? 'слово' : x >= 2 && x <= 4 ? 'слова' : 'слов';
@@ -193,6 +264,7 @@ function controls() {
   if (badHex && data) return 'Для 64 бит нужно 16 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badSingle) return 'Введите одну русскую или латинскую букву либо цифру. Чтобы записать больше, выберите другой размер.';
   if (used > 768) return 'Сообщение слишком длинное. Максимум 768 бит (96 байт) в UTF-8.';
+  if (max === 64 && /^[a-fA-F0-9]{16}$/u.test(data)) return 'Для 16 шестнадцатеричных цифр выберите «64 бита · HEX».';
   if (used > max) return 'В сообщении ' + used + ' бит, лимит — ' + max + '. Сократите сообщение или увеличьте лимит.';
   if (invalid) return 'Уберите управляющие символы или нестандартные пробелы из сообщения.';
   if (text.value.trim() && !n) return 'Вставьте текст со словами.';
@@ -253,7 +325,14 @@ function changed(event) {
     note('16 шестнадцатеричных цифр передают 64 бита. Понадобится длинный текст со многими вариантами правки.');
     return;
   }
-  if (!reason && proposals) return;
+  if (!reason && proposals) {
+    const need = requiredBits(message.value, sizeLimit.value === 'letter');
+    if (message.value && need > budget) {
+      note('С проверкой нужно ' + bitCount(need) + ', по загруженным вариантам есть до ' +
+        bitCount(budget) + '. Сократите сообщение или добавьте варианты.', 'caution');
+    }
+    return;
+  }
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     const single = sizeLimit.value === 'letter';

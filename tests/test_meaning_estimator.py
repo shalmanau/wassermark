@@ -47,3 +47,23 @@ def test_packed_bits_match_reader():
 def test_only_warn_in_fitted_range():
     docs=['Текст ' * n for n in (119,120,832,833)]+['Hello '*140]
     assert execute("s => capacityWarning(s, s.trim().split(' ').length, 83)",docs)==[False,True,True,False,False]
+
+
+def test_proposal_ceiling_combines_offsets_and_resolved_words():
+    node=shutil.which('node')
+    if not node:pytest.skip('requires Node.js')
+    script=MAIN.read_text()
+    pure=script[script.index('function proposalBudget'):script.index('function offerEdits')]
+    payloads=[
+        ([dict(old='cat',new='dog')],'the cat and the cat'),
+        ([dict(old='cat',new='dog',occurrence=2)],'the cat and the cat'),
+        ([dict(old='cat',new='dog')],'wildcat cat-like'),
+        ([dict(old='кот',new='заяц'),dict(old='кот',new='заяц'),
+          dict(old='кот спит',new='заяц отдыхает'),dict(old='спит',new='отдыхает')],'кот спит'),
+        ([dict(start=2,end=5,text='dog',kind='model'),dict(old='cat',new='dog')],'🦉 cat'),
+        ([dict(old='z',new='c',occurrence=i+1) for i in range(512)],'z '*512)]
+    code=pure+'''const args=JSON.parse(require('node:fs').readFileSync(0,'utf-8'));
+    console.log(JSON.stringify(args.map(([rows,doc])=>proposalBudget(rows,doc))));'''
+    actual=json.loads(subprocess.run([node,'-e',code],check=True,text=True,capture_output=True,
+                          input=json.dumps(payloads)).stdout)
+    assert [(a['matches'],a['bits']) for a in actual]==[(0,0),(1,1),(0,0),(3,2),(1,1),(512,512)]
