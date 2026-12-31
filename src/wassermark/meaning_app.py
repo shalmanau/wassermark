@@ -13,7 +13,7 @@ from typing import Protocol
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_literal import required as local_width
+from .meaning_literal import local_required as local_width
 from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported

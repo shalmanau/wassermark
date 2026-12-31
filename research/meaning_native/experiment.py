@@ -20,7 +20,7 @@ import time
 from wassermark.meaning_boundary import bound
 from wassermark.meaning_editor import Editor
 from wassermark.meaning_native import propose, prepare, write
-from wassermark.meaning_literal import required
+from wassermark.meaning_literal import local_required as required
 from wassermark.meaning_text import Edit, apply, words
 
 FAMILIES = ("flex", "forms", "reference", "substitute", "legacy", "voice")

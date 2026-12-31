@@ -93,9 +93,16 @@ def read_secondary(p,key):
     value=_Profile(p,False,key).value()
     message=extract(value)
     if message is not None:return Found(message,'F')
-    from .meaning_skeleton import Skeleton
-    loose=Skeleton(p,key).read()
+    from .meaning_skeleton import Skeleton, parse
+    reduced=Skeleton(p,key).value()
+    loose=parse(reduced)
     if loose is not None:return Found(loose,'H')
+    # Legacy strong readings always win over the extra 32-bit representations.
+    from .meaning_literal import flexible_read
+    msg=flexible_read(value)
+    if msg is not None:return Found(msg,'F')
+    msg=flexible_read(reduced,skeleton=True)
+    if msg is not None:return Found(msg,'H')
     c=short_value(value)
     if c is not None:
         return Found(c,'C')

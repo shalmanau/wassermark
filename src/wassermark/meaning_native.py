@@ -18,7 +18,7 @@ from typing import Iterable
 from .meaning_bag import read
 from .meaning_boundary import columns
 from .meaning_frame import serialize
-from .meaning_literal import literal, protected_frame
+from .meaning_literal import literal, protected_frame, accepts_flexible, squeeze
 from .meaning_skeleton import Skeleton, frame as skeleton_frame
 from .meaning_select import capacity, select
 from .meaning_pressure import Style
@@ -298,7 +298,7 @@ def _risk(chosen):
     return round(risk, 4)
 
 
-def write(text, message, bank, *, protect=True, reprice=True):
+def write(text, message, bank, *, protect=True, reprice=True, flexible=True):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
         return
@@ -336,14 +336,24 @@ def write(text, message, bank, *, protect=True, reprice=True):
             continue
         target = (goal ^ pr.value()) & ((1 << width) - 1)
         bonus = 1.17 if safe else 1.12 if method == "H" else 1.0
-        for chosen in search(choices, variants, target, width):
-            total = price(chosen) / bonus
-            if total >= best:
-                continue
-            marked = apply(text, chosen)
-            if not isinstance(got := read(marked), Found) or got != Found(message, method):
-                continue
-            best, packet = total, Encoded(marked, chosen, safe, width)
+        cases = [(choices, target, width)]
+        if flexible and not safe and accepts_flexible(message):
+
+            def project(x):
+                return squeeze(x, skeleton=method == "H")
+
+            cases.append(
+                ([replace(c, delta=project(c.delta)) for c in choices], project(target), width - 2)
+            )
+        for opts, need, n in cases:
+            for chosen in search(opts, variants, need, n):
+                total = price(chosen) / bonus
+                if total >= best:
+                    continue
+                marked = apply(text, chosen)
+                if not isinstance(got := read(marked), Found) or got != Found(message, method):
+                    continue
+                best, packet = total, Encoded(marked, chosen, safe, n)
     return packet
 
 
@@ -429,7 +439,7 @@ def hide_local(editor, text, message, *, short, progress):
     from .meaning_boundary import bound
     from .meaning_text import CannotWrite
     from .meaning_short import WIDTH as SHORT, supported
-    from .meaning_literal import required
+    from .meaning_literal import local_required as required
     from .meaning_protocol import choose
 
     if not valid_message(message):

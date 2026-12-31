@@ -116,3 +116,27 @@ def protected_extract(profile):
         if msg is not None and protected_frame(profile, literal(msg)):
             return msg, changed
         return None
+
+
+def accepts_flexible(message):
+    """Extra representations for exactly 32 arbitrary bits, never a truncation."""
+    return re.fullmatch("[a-f0-9]{8}", message) is not None
+
+
+def squeeze(value, *, skeleton=False):
+    """Ignore two formatting bits between the public marker and the data."""
+    n = _HEX[1] - 2 + int(skeleton)
+    return (value & ((1 << n)-1)) | ((value >> (n+2)) << n)
+
+
+def flexible_read(value, *, skeleton=False):
+    tag, count = _HEX
+    n = count - 2 + int(skeleton)
+    header = tag << int(skeleton)
+    if (value ^ header) & ((1<<n)-1):
+        return None
+    return format((value >> (n+2)) & ((1<<32)-1), "08x")
+
+
+def local_required(message):
+    return required(message) - 2 * accepts_flexible(message)
