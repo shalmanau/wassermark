@@ -342,7 +342,7 @@ function capacityWarning(doc, count, needed) {
   const predicted = x.reduce((n, k, i) => n + sizeModel.coef[i] * k, 0);
   return Math.max(0, predicted) + sizeModel.margin < needed;
 }
-function localBits(value, single, imported = !!proposals) {
+function classicBits(value, single, imported) {
   const ordinary = requiredBits(value, single);
   if (single || imported) return ordinary;
   if (byteCount(value) === 4) return ordinary <= 42 ? ordinary + 2 : 42;
@@ -351,6 +351,29 @@ function localBits(value, single, imported = !!proposals) {
     return need < ordinary ? need : ordinary + 2;
   }
   return ordinary + 2;
+}
+// These are whole alphabets, not a list of example messages. The
+// recipient recognizes compact frames only with a sufficient word count.
+function compactBits(value) {
+  const count = Array.from(value).length;
+  if (!count || count > 4 || /[\p{C}\p{Zl}\p{Zp}]/u.test(value)) return Infinity;
+  if (count === 1) return /^[\u{1F000}-\u{1FFFF}]$/u.test(value) ? 32 : 40;
+  if (count === 2) return /^[а-яё]+$/u.test(value) ? 26 : Infinity;
+  const four = count === 4;
+  if (/^[0-9]+$/u.test(value)) return four ? 31 : 29;
+  if (/^[a-z]+$/u.test(value)) return four ? 34 : 32;
+  if (/^(?:[A-Z]+|[A-Z][a-z]+)$/u.test(value)) return four ? 36 : 33;
+  if (/^[а-яё]+$/u.test(value)) return four ? 39 : 34;
+  if (/^(?:[А-ЯЁ]+|[А-ЯЁ][а-яё]+)$/u.test(value)) return four ? 40 : 35;
+  if (/^[ -~]+$/u.test(value)) return four ? 41 : 39;
+  if (!four && /^[ -~А-Яа-яЁё]+$/u.test(value)) return 41;
+  return Infinity;
+}
+function localBits(value, single, imported = !!proposals, count = 0) {
+  const prior = classicBits(value, single, imported);
+  if (single || imported) return prior;
+  const short = compactBits(value);
+  return count >= 12 * short ? Math.min(prior, short) : prior;
 }
 function controls() {
   const manual = document.body.dataset.manual === 'true' || new URLSearchParams(location.search).has('manual');
@@ -383,7 +406,7 @@ function controls() {
   const blank = data !== '' && !data.replace(/[\p{M}\s\u115f\u1160\u2800\u3164\uffa0]/gu, '');
   const ready = !!data && !blank && used <= max && !invalid && !badSingle && !badHex;
   text.readOnly = message.readOnly = busy;
-  const size = ready ? localBits(data, single) : 0;
+  const size = ready ? localBits(data, single, !!proposals, n) : 0;
   const tooShort = n < Math.max(8, Math.floor(size / 2));
   write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig;
   read.disabled = busy || !n || tooBig;
@@ -492,7 +515,7 @@ function changed(event) {
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     const single = sizeLimit.value === 'letter';
-    const need = localBits(message.value, single);
+    const need = localBits(message.value, single, !!proposals, n);
     if (n < need * 10) {
       const suffix = need % 10 >= 2 && need % 10 <= 4 && (need % 100 < 12 || need % 100 > 14) ? ' бита' : ' бит';
       const ending = single ? ' Проверка одного знака допускает совпадения.' :
@@ -509,7 +532,7 @@ function changed(event) {
   }
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
-    if (n < 4 * localBits(message.value, false)) {
+    if (n < 4 * localBits(message.value, false, !!proposals, n)) {
       note('Текст короткий. Для сообщения может не хватить места.');
     }
   }

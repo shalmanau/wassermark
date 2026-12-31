@@ -353,6 +353,7 @@ def write(
     discourse=True,
     frontier=None,
     prior=False,
+    alphabets=True,
 ):
     """Try sentence protection only if the editorial cost stays comparable."""
     if not valid_message(message) or not bank:
@@ -368,6 +369,13 @@ def write(
         projected, span = skeleton_frame(message)
         frames.append((False, projected, span, "H"))
         frames.append((False, *junction_frame(message), "J"))
+        if alphabets:
+            from .meaning_alphabets import frame
+            from .meaning_junction import eligible
+
+            packed = frame(message)
+            if packed and eligible(len(p.tokens), packed[1]):
+                frames.extend((False, *packed, mode) for mode in ("K", "L"))
     if reprice:
         style = Discourse(text) if discourse else Style(text)
         search, price = style.search, style.price
@@ -377,7 +385,7 @@ def write(
     for safe, goal, width, method in frames:
         pr = (
             Junction(p)
-            if method == "J"
+            if method in ("J", "L")
             else Skeleton(p)
             if method == "H"
             else _Profile(p, safe, SEED)
@@ -397,7 +405,7 @@ def write(
         if not choices:
             continue
         target = (goal ^ pr.value()) & ((1 << width) - 1)
-        bonus = 1.17 if safe or method == "J" else 1.12 if method == "H" else 1.0
+        bonus = 1.17 if safe or method in ("J", "L") else 1.12 if method == "H" else 1.0
         if not prior and accepts_flexible(message) and (safe or method in ("H", "J")):
             bonus = 1.25
         cases = [(choices, target, width)]
@@ -516,7 +524,7 @@ def propose(editor, text, *, progress=lambda s: None):
 def hide_local(editor, text, message, *, short, progress):
     from .meaning_boundary import bound
     from .meaning_editor import _bits
-    from .meaning_literal import local_required as required
+    from .meaning_literal import minimum_required as required
     from .meaning_protocol import choose
     from .meaning_short import WIDTH as SHORT
     from .meaning_short import supported
@@ -535,7 +543,7 @@ def hide_local(editor, text, message, *, short, progress):
         packet = choose(text, message, bank, short=True)
         if packet and isinstance(got := read(packet.text), Found) and got.message == message:
             return packet
-    width = SHORT if short else required(message)
+    width = SHORT if short else required(message, len(words(text)))
     cap = int(bound(text, bank))
     if cap < width:
         extra = (

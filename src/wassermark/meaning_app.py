@@ -13,7 +13,7 @@ from typing import Protocol
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_literal import local_required as local_width
+from .meaning_literal import minimum_required as local_width
 from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
@@ -46,8 +46,8 @@ def preflight(text, message, *, short=False):
         return False,"Введите хотя бы один видимый знак сообщения."
     if short and not supported(message):
         return False,"Режим «1 знак» принимает одну русскую или латинскую букву либо цифру."
-    size = SHORT_WIDTH if short else local_width(message)
     count = len(words(text))
+    size = SHORT_WIDTH if short else local_width(message, count)
     if count < max(8,size//2):
         return False,"Для этого сообщения текст слишком короткий. Добавьте ещё несколько предложений."
     if count < 4*size:
@@ -140,7 +140,7 @@ def app_for(writer: Writer):
                 "C":"Знак записан с короткой проверкой. Изменение слова может его стереть. Перечитайте текст.",
                 "D":"Готово. Часть слов можно менять без потери сообщения. Перечитайте текст.",
                 "D-short":"Знак записан с короткой проверкой. Он выдерживает часть правок. Перечитайте текст.",
-            }[verification.method]
+            }[{"K": "F", "L": "J"}.get(verification.method, verification.method)]
             # Scalar offsets and lengths let the sender compare versions locally.
             # No original fragments, payload or proposals are sent back.
             changes=[[e.start,e.end,len(e.text)] for e in sorted(packet.edits,key=lambda e:e.start)]

@@ -136,5 +136,16 @@ def flexible_read(value):
     return format((value >> count) & ((1<<32)-1), "08x")
 
 
+def minimum_required(message, count):
+    """Shortest frame eligible at this length, before the actual search."""
+    from .meaning_alphabets import frame
+    from .meaning_junction import eligible
+
+    small = frame(message)
+    if small and eligible(count, small[1]):
+        return small[1]
+    return local_required(message)
+
+
 def local_required(message):
     return required(message) - int(accepts_flexible(message)) + (2 if literal(message) is None else 0)

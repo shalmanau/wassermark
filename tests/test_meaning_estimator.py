@@ -91,3 +91,14 @@ def test_four_byte_capacities_match_local_writer():
     from wassermark.meaning_literal import local_required as required
     values=['deadbeef','DeAd5eF0','00123105','FFFFFFFF','сэ','g0!*','HiЯ','Д','abcdefghi']
     assert execute("s => {return localBits(s, false, false);}",values)==[required(x) for x in values]
+
+
+def test_short_alphabets_match_local_writer_for_different_document_lengths():
+    from wassermark.meaning_literal import minimum_required
+
+    cases = ['Test', 'xchg', 'BLUE', '4461', '999', 'знак', 'Лес', 'ЖИЗН', 'яо', 'КЛ',
+             'dQ4!', 'fF0', 'F3#', 'сОл', '0x1А', '00f020a1', '8', '🙂', 'Я', 'ffф', 'ЯK0']
+    for n in (100, 311, 312, 400, 408, 492, 1000):
+        assert execute(f"s => localBits(s, false, false, {n})", cases) == [
+            minimum_required(m, n) for m in cases
+        ]

@@ -31,6 +31,7 @@ READ_MODULES = (
     "meaning_text",
     "meaning_frame",
     "meaning_literal",
+    "meaning_alphabets",
     "meaning_skeleton",
     "meaning_junction",
     "meaning_select",

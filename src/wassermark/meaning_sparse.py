@@ -103,9 +103,20 @@ def read_secondary(p,key):
     if eligible(len(p.tokens),44):
         msg=flexible_read(value)
         if msg is not None:return Found(msg,'F')
-    if eligible(len(p.tokens),14):
-        msg=Junction(p,key).read()
-        if msg is not None:return Found(msg,'J')
+    if eligible(len(p.tokens), 14):
+        from .meaning_junction import frame as jframe, parse as jparse
+        from .meaning_alphabets import frame as compact, parse as unpack
+
+        joint = Junction(p, key).value()
+        msg = jparse(joint)
+        if msg and eligible(len(p.tokens), jframe(msg)[1]):
+            return Found(msg, 'J')
+        # All prior confirmed readings have priority. Test both alphabet
+        # records on these same two projections without repeating the work.
+        for mode, bits in (('K', value), ('L', joint)):
+            msg = unpack(bits)
+            if msg and eligible(len(p.tokens), compact(msg)[1]):
+                return Found(msg, mode)
     c=short_value(value)
     if c is not None:
         return Found(c,'C')
