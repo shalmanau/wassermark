@@ -275,7 +275,7 @@ class Editor:
             if minimum is not None and time.monotonic()<deadline:
                 bound=upper_bound([*fixed,*(r.edit for r in queue)])
                 if bound+5<minimum:
-                    from .meaning_app import CannotWrite
+                    from .meaning_text import CannotWrite
                     raise CannotWrite(f"Для сообщения пока мало вариантов. До проверки смысла нашли правок "
                         f"примерно на {_bits(math.floor(bound))}. Для записи нужно {_bits(minimum)}. "
                         "Сократите сообщение или добавьте текст.")
@@ -305,7 +305,7 @@ class Editor:
             return self._hide(text,message,short=short,progress=progress)
 
     def _hide(self,text,message,*,short=False,progress=_progress):
-        from .meaning_app import CannotWrite
+        from .meaning_text import CannotWrite
         from .meaning_short import WIDTH,supported
         from .meaning_protocol import protected,choose
         if language(text) not in ('ru','en'):

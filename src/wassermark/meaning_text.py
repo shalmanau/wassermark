@@ -25,6 +25,10 @@ BITS = 6
 MASK = (1 << BITS) - 1
 
 
+class CannotWrite(Exception):
+    """Only predetermined, public explanations belong in this exception."""
+
+
 @dataclass(frozen=True)
 class Edit:
     """A complete, linguistically motivated span replacement, in Python offsets."""

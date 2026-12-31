@@ -104,3 +104,28 @@ def test_hex_and_streaming():
     assert lines[-1]['ok'] and 'message' not in lines[-1]
     assert all(list(line)==['pending'] for line in lines[:-1])
     assert c.post('/api/reveal',json=dict(text=lines[-1]['text'])).json()['message']=='Ф'
+
+
+def test_module_launch_preserves_public_capacity_diagnostics(monkeypatch):
+    # With python -m the web module is __main__, while the editor imports
+    # package modules. The exception must have one identity in both paths.
+    import runpy
+    import uvicorn
+    from wassermark import meaning_editor
+    from wassermark.meaning_text import CannotWrite
+    instances=[]
+    class MockEditor:
+        def __init__(self,path):pass
+        def load(self):pass
+        def hide(self,*args,**kwargs):
+            raise CannotWrite("Для записи нужно 19 бит.")
+    monkeypatch.setattr(meaning_editor,'Editor',MockEditor)
+    monkeypatch.setattr(uvicorn,'run',lambda app,**kw:instances.append(app))
+    monkeypatch.setattr('sys.argv',['meaning_app','--models','none'])
+    monkeypatch.delitem(__import__('sys').modules,'wassermark.meaning_app',raising=False)
+    runpy.run_module('wassermark.meaning_app',run_name='__main__')
+    c=TestClient(instances[0])
+    for streaming in (False,True):
+        r=c.post('/api/hide',json=dict(text=EXAMPLE,message='h'),
+                 headers={**HEADERS,**({'Accept':'application/x-ndjson'} if streaming else {})})
+        assert r.status_code==200 and 'Для записи нужно 19 бит.' in r.text

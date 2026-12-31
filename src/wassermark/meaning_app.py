@@ -12,7 +12,7 @@ from typing import Protocol
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_text import valid_message, width_for, words, Encoded
+from .meaning_text import valid_message, width_for, words, Encoded, CannotWrite
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import Conflict
@@ -25,10 +25,6 @@ REQUEST_LIMIT = 960_000
 
 class Writer(Protocol):
     def hide(self, text: str, message: str, *, short: bool = False) -> Encoded | None: ...
-
-
-class CannotWrite(Exception):
-    """Only predetermined, public explanations belong in this exception."""
 
 
 def response(detail, ok=False, status=200, **extra):
