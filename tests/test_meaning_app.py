@@ -196,3 +196,27 @@ def test_sender_can_inspect_exact_edits_with_non_bmp_offsets():
     assert source[a:]==after[b:]
     got=client.post('/api/reveal',json=dict(text=after)).json()
     assert got["message"]=="Ж" and "changes" not in got
+
+
+def test_hex32_validates_only_on_writing():
+    from wassermark.meaning_native import write, prepare
+    class LocalWriter:
+        def hide(self, text, message, **kwargs):
+            bank = prepare(text,[Edit(*m.span(),'отправил') for m in re.finditer('послал',text)])
+            return write(text,message,bank,protect=False)
+    c=TestClient(app_for(LocalWriter()),headers=HEADERS)
+    # Adjacent context must vary to provide independently readable choices.
+    example=' '.join(f'Сотрудник {i} послал письмо номер {i}.' for i in range(90))
+    assert 'value="hex32"' in c.get('/').text
+    for invalid in ('','0'*7,'f'*9,'gggg0000','00fa 41f'):
+        result=c.post('/api/hide',json=dict(text=example,message=invalid,hex32=True))
+        assert not result.json()['ok'] and 'HEX' in result.json()['detail']
+    for kw in (dict(hex32=1),dict(hex32=True,short=True),dict(hex32=True,hex64=True),
+               dict(hex32=True,max_bits=32)):
+        assert c.post('/api/hide',json=dict(text=example,message='f'*8,**kw)).status_code==400
+    for value in ('0000beef','FFFFFFFF','Ec3f04a0'):
+        out=c.post('/api/hide',json=dict(text=example,message=value,hex32=True)).json()
+        assert out['ok'] and out['changes'] and 'message' not in out
+        read=TestClient(app_for(Writer()),headers=HEADERS)
+        assert read.post('/api/reveal',json=dict(text=out['text'])).json()['message']==value
+        assert read.post('/api/reveal',json=dict(text=out['text'],hex32=True)).status_code==400

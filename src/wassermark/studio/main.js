@@ -342,27 +342,40 @@ function capacityWarning(doc, count, needed) {
   const predicted = x.reduce((n, k, i) => n + sizeModel.coef[i] * k, 0);
   return Math.max(0, predicted) + sizeModel.margin < needed;
 }
+function localBits(value, single, imported = !!proposals) {
+  const ordinary = requiredBits(value, single);
+  if (single || imported) return ordinary;
+  if (byteCount(value) === 4) return Math.min(42, ordinary);
+  if (/^[0-9a-fA-F]{8}$/u.test(value)) {
+    const need = value === value.toLowerCase() ? 45 : value === value.toUpperCase() ? 47 : 51;
+    return Math.min(need, ordinary);
+  }
+  return ordinary;
+}
 function controls() {
+  const manual = document.body.dataset.manual === 'true' || new URLSearchParams(location.search).has('manual');
   const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
   byId('words').textContent = n ? wordCount(n) : '';
   const tooBig = Array.from(text.value).length > 140000;
   const data = message.value;
   const single = sizeLimit.value === 'letter';
-  const hex = sizeLimit.value === 'hex';
-  const badHex = hex && !/^[a-fA-F0-9]{16}$/u.test(data);
-  message.placeholder = hex ? '16 знаков от 0 до 9 и от A до F' :
+  const digits = sizeLimit.value === 'hex32' ? 8 : 16;
+  const hex = sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
+  const badHex = hex && (data.length !== digits || /[^a-fA-F0-9]/u.test(data));
+  message.placeholder = hex ? digits + ' знаков от 0 до 9 и от A до F' :
     single ? 'Буква или цифра' : 'Введите сообщение или нажмите «Извлечь»';
   const badSingle = single && data !== '' && !/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(data);
   const used = byteCount(data) * 8, max = Number(sizeLimit.value) || 768;
-  const looksHex = /^[a-fA-F0-9]{16}$/u.test(data);
+  const looksHex = /^(?:[a-fA-F0-9]{8}){1,2}$/u.test(data);
   bits.textContent = used || sizeLimit.value !== '0' ? bitCount(used) : '';
-  if (hex) bits.textContent = looksHex ? '64 бита' : Array.from(data).length + '/16';
-  if (!hex && extracted && looksHex) bits.textContent = '16 знаков';
+  if (hex) bits.textContent = !badHex ? bitCount(4 * digits) : Array.from(data).length + '/' + digits;
+  if (!hex && extracted && looksHex) bits.textContent = data.length + ' знаков';
   bits.title = hex ? 'Шестнадцатеричные цифры' : 'Размер сообщения в UTF-8';
   bits.dataset.format = !hex && used && !(extracted && looksHex) ? 'bytes' : '';
-  if (!hex && extracted && looksHex) bits.title = '16 знаков могут представлять 64 бита в HEX';
-  bits.dataset.over = String(used > max || badSingle || (hex && data !== '' && !/^[a-fA-F0-9]{1,16}$/u.test(data)));
-  variants.hidden = n < 8 || tooBig || showingResult();
+  if (!hex && extracted && looksHex) bits.title = data.length + ' знаков могут представлять ' + bitCount(4 * data.length) + ' в HEX';
+  bits.dataset.over = String(used > max || badSingle || (hex && (data.length > digits || /[^a-fA-F0-9]/u.test(data))));
+  // Research imports remain available only in the explicit manual workspace.
+  variants.hidden = !manual || n < 8 || tooBig || showingResult();
   compare.hidden = !showingResult() || !changes.childElementCount;
   for (const button of [sendPrompt, pasteEdits, fileEdits, clearEdits, reviewEdits]) button.disabled = busy;
   sizeLimit.disabled = busy;
@@ -370,7 +383,7 @@ function controls() {
   const blank = data !== '' && !data.replace(/[\p{M}\s\u115f\u1160\u2800\u3164\uffa0]/gu, '');
   const ready = !!data && !blank && used <= max && !invalid && !badSingle && !badHex;
   text.readOnly = message.readOnly = busy;
-  const size = ready ? requiredBits(data, single) : 0;
+  const size = ready ? localBits(data, single) : 0;
   const tooShort = n < Math.max(8, Math.floor(size / 2));
   write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig;
   read.disabled = busy || !n || tooBig;
@@ -382,9 +395,11 @@ function controls() {
   fit();
   if (tooBig) return 'Текст слишком длинный. Оставьте до 140 000 знаков.';
   if (blank) return 'Введите хотя бы один видимый знак сообщения.';
+  if (badHex && data && digits === 8) return 'Для 32 бит нужно 8 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badHex && data) return 'Для 64 бит нужно 16 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badSingle) return 'Введите одну русскую или латинскую букву либо цифру. Чтобы записать больше, выберите другой размер.';
   if (used > 768) return 'Сообщение слишком длинное. Максимум 768 бит (96 байт) в UTF-8.';
+  if (max === 32 && /^[a-fA-F0-9]{8}$/u.test(data)) return 'Для 8 шестнадцатеричных цифр выберите «32 бита · HEX».';
   if (max === 64 && /^[a-fA-F0-9]{16}$/u.test(data)) return 'Для 16 шестнадцатеричных цифр выберите «64 бита · HEX».';
   if (used > max) return 'В сообщении ' + bitCount(used) + ', лимит — ' + bitCount(max) + '. Сократите сообщение или увеличьте лимит.';
   if (invalid) return 'Уберите управляющие символы или нестандартные пробелы из сообщения.';
@@ -452,6 +467,10 @@ function changed(event) {
     note('Чтобы спрятать другое сообщение, измените его в поле.');
     return;
   }
+  if (!reason && sizeLimit.value === 'hex32' && !message.value) {
+    note('8 шестнадцатеричных цифр передают 4 байта. Начальные нули сохраняются.');
+    return;
+  }
   if (!reason && sizeLimit.value === 'hex' && !message.value) {
     note('16 шестнадцатеричных цифр передают 64 бита. Понадобится длинный текст со многими вариантами правки.');
     return;
@@ -473,8 +492,8 @@ function changed(event) {
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     const single = sizeLimit.value === 'letter';
-    const need = requiredBits(message.value, single);
-    if (capacityWarning(text.value, n, need)) {
+    const need = localBits(message.value, single);
+    if (n < need * 10) {
       const suffix = need % 10 >= 2 && need % 10 <= 4 && (need % 100 < 12 || need % 100 > 14) ? ' бита' : ' бит';
       const ending = single ? ' Проверка одного знака допускает совпадения.' :
         sizeLimit.value === 'hex' ? ' Для такого кода лучше взять текст подлиннее.' :
@@ -490,7 +509,7 @@ function changed(event) {
   }
   if (!reason && text.value.trim() && message.value.trim()) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
-    if (n < 4 * requiredBits(message.value, false)) {
+    if (n < 4 * localBits(message.value, false)) {
       note('Текст короткий. Для сообщения может не хватить места.');
     }
   }
@@ -508,6 +527,7 @@ async function act(writing) {
       data.message = message.value;
       if (proposals) data.proposals = proposals;
       if (sizeLimit.value === 'letter') data.short = true;
+      else if (sizeLimit.value === 'hex32') data.hex32 = true;
       else if (sizeLimit.value === 'hex') data.hex64 = true;
       else if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
     }
@@ -532,15 +552,20 @@ async function act(writing) {
       }
       message.value = result.message;
       extracted = true;
+      if (/^[a-fA-F0-9]{8}$/u.test(result.message)) {
+        note(result.detail + ' Эти 8 знаков могут представлять 32 бита в HEX.', 'ok');
+        if (sizeLimit.value !== 'hex32') sizeLimit.value = '0';
+        return;
+      }
       if (/^[a-fA-F0-9]{16}$/u.test(result.message)) {
         // A 16-character text cannot signal whether it was entered as a number.
         note(result.detail + ' Эти 16 знаков могут представлять 64 бита в HEX.', 'ok');
-        if (sizeLimit.value === 'letter' || Number(sizeLimit.value) < 128) sizeLimit.value = '0';
+        if (sizeLimit.value === 'letter' || sizeLimit.value === 'hex32' || Number(sizeLimit.value) < 128) sizeLimit.value = '0';
         return;
       }
       if (sizeLimit.value === 'letter') {
         if (!/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(result.message)) sizeLimit.value = '0';
-      } else if (sizeLimit.value === 'hex') {
+      } else if (sizeLimit.value === 'hex' || sizeLimit.value === 'hex32') {
         if (!/^[a-fA-F0-9]{16}$/u.test(result.message)) sizeLimit.value = '0';
       } else if (byteCount(message.value) * 8 > Number(sizeLimit.value)) sizeLimit.value = '0';
     }

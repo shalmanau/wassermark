@@ -93,6 +93,9 @@ def read_secondary(p,key):
     value=_Profile(p,False,key).value()
     message=extract(value)
     if message is not None:return Found(message,'F')
+    from .meaning_skeleton import Skeleton
+    loose=Skeleton(p,key).read()
+    if loose is not None:return Found(loose,'H')
     c=short_value(value)
     if c is not None:
         return Found(c,'C')

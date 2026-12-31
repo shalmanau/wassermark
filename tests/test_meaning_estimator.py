@@ -85,3 +85,9 @@ def test_review_only_removes_unapproved_edits():
     output=subprocess.run([node,'-e',code],check=True,text=True,capture_output=True,
                           input=json.dumps([rows,cases]))
     assert json.loads(output.stdout)==[[rows[0],rows[2]],[]]+[None]*8
+
+
+def test_four_byte_capacities_match_local_writer():
+    from wassermark.meaning_literal import required
+    values=['deadbeef','DeAd5eF0','00123105','FFFFFFFF','сэ','g0!*','HiЯ','Д','abcdefghi']
+    assert execute("s => {return localBits(s, false, false);}",values)==[required(x) for x in values]

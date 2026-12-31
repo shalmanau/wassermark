@@ -301,6 +301,12 @@ class Editor:
 
     def hide(self,text,message,*,short=False,progress=_progress):
         from .meaning_syntax import parse_session
+        from .meaning_native import hide_local, ready
+        if ready(self.path) and language(text)=='ru':
+            return hide_local(self,text,message,short=short,progress=progress)
+        if ready(self.path) and not (self.path/'tiny2').is_dir():
+            from .meaning_text import CannotWrite
+            raise CannotWrite("Локальная версия сейчас работает со связным русским текстом.")
         with parse_session():
             return self._hide(text,message,short=short,progress=progress)
 

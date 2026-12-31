@@ -1,0 +1,406 @@
+"""Local editor assembly and verified minimum-risk writing in ordinary prose.
+
+The receiver does not know the proposal generator, any of its settings or the
+original document. The optional four-byte framing shares the legacy compact
+transition signal; a smaller general frame takes priority when available.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import replace
+from math import isfinite
+from functools import lru_cache
+from types import SimpleNamespace
+import re
+from typing import Iterable
+
+from .meaning_bag import read
+from .meaning_boundary import columns
+from .meaning_frame import serialize
+from .meaning_literal import literal, protected_frame
+from .meaning_skeleton import Skeleton, frame as skeleton_frame
+from .meaning_select import capacity, select
+from .meaning_sparse import Found
+from .meaning_text import (
+    Edit,
+    Encoded,
+    WIDTH,
+    SEED,
+    _Profile,
+    _pieces,
+    apply,
+    words,
+    WORD_RE,
+    valid_message,
+)
+
+_DIGITS = re.compile(r"\d+")
+_TAIL = re.compile(r"[.!?…\n\r]")
+
+
+def _valid(text, edit, blocked):
+    a, b, v = edit.start, edit.end, edit.text
+    if (
+        not 0 <= a < b <= len(text)
+        or not v
+        or not isfinite(edit.cost)
+        or edit.cost < 0
+        or any(blocked[a:b])
+        or b - a > 520
+        or len(v) > 520
+    ):
+        return False
+    old = text[a:b]
+    if (
+        not old[0].isalnum()
+        or not old[-1].isalnum()
+        or not v[0].isalnum()
+        or not v[-1].isalnum()
+        or _TAIL.search(old + v)
+        or words(old) == words(v)
+    ):
+        return False
+    if _DIGITS.findall(old) != _DIGITS.findall(v) and not edit.kind.startswith("forms-count"):
+        return False
+    # The writer may copy existing typography but must never add invisible
+    # characters, links, indices, special separators, new lines or quotes.
+    if any(not c.isprintable() and c not in "\u00a0\u202f" for c in v):
+        return False
+    if any(v.count(c) > old.count(c) for c in '\u00a0\u202f«»“”"()[]<>_'):
+        return False
+    if any(c in v and c not in old for c in "\u115f\u1160\u2800\u3164\uffa0"):
+        return False
+    return True
+
+
+def _price(text, e):
+    """Charge for a new echo and for many changes within a short span."""
+    before, after = words(text[e.start : e.end]), words(e.text)
+    introduced = Counter(after) - Counter(before)
+    echo = 0
+    if introduced:
+        left = words(text[max(0, e.start - 150) : e.start])[-14:]
+        right = words(text[e.end : e.end + 150])[:14]
+        for word in introduced:
+            if word.isdigit():
+                continue
+            if (left and left[-1] == after[0] == word) or (right and right[0] == after[-1] == word):
+                return None
+            if len(word) >= 4 and word in left + right:
+                echo += 1
+    # Make isolated high-risk edits costlier than two low-risk ones.
+    cost = 0.45 + max(0.2, e.cost) ** 2 + 0.09 * max(0, len(introduced) - 1) + echo * 1.35
+    return replace(e, cost=round(cost, 3))
+
+
+_ATTRIBUTION = re.compile(
+    r"(?im)^[^\r\n]{0,460}\b(?:пишет|писал[аи]?|пишут|говорил[аи]?|сказал[аи]?|говорит|"
+    r"цитирую|заявил[аи]?|вспоминал[аи]?|приводит|сообщал[аи]?|отмечал[аи]?|утверждал[аи]?|"
+    r"цитата|следующим образом|такими словами)\b[^\n\r]{0,240}:[ \t]*$"
+)
+_HEADING = re.compile(r"[А-ЯЁA-Z][\w ,–-]{1,60}")
+
+
+def _protected_blocks(text):
+    """Also preserve detached quotations introduced with a reporting colon."""
+    from .meaning_mentions import _protected
+
+    blocked, _ = _protected(text)
+    for m in _ATTRIBUTION.finditer(text):
+        for part in re.finditer(r"[^\r\n]+", text[m.end() :]):
+            s = part[0].strip()
+            if _HEADING.fullmatch(s):
+                break
+            a = m.end() + part.start()
+            b = m.end() + part.end()
+            blocked[a:b] = b"\1" * (b - a)
+            if s.startswith(("«", "“", '"')) and s.endswith(("».", "”.", '".', "»", "”", '"')):
+                break
+    return blocked
+
+
+def _span_key(text, e):
+    """Deduplicate copies of one change that keep different unchanged words."""
+    source = text[e.start : e.end]
+    replacement = e.text
+    stop = min(len(source), len(replacement))
+    l = 0
+    while l < stop and source[l] == replacement[l]:
+        l += 1
+    r = 0
+    while r < stop - l and source[-1 - r] == replacement[-1 - r]:
+        r += 1
+    return e.start + l, e.end - r, replacement[l : len(replacement) - r]
+
+
+def prepare(text, edits: Iterable[Edit], *, compose=True):
+    """Reject malformed spans. Merge duplicates before counting any variants."""
+    from .meaning_provider import _whole
+
+    blocked = _protected_blocks(text)
+    seen = {}
+
+    def add(e, composite=False):
+        if not _valid(text, e, blocked) or not _whole(text, e.start, e.end):
+            return
+        if e.kind.endswith("adversative"):
+            # The structural forms pass checks both coordinated phrases.
+            # Do not let a weaker second generator bypass those checks.
+            return
+        if e.kind.startswith("flex-adverb") and "также" in words(e.text):
+            return
+        scored = e if composite else _price(text, e)
+        if scored:
+            key = _span_key(text, e)
+            if key not in seen or scored.cost < seen[key].cost:
+                seen[key] = scored
+
+    for e in edits:
+        add(e)
+    if compose:
+        for combined in _together(text, sorted(seen.values(), key=lambda e: (e.start, e.end))):
+            add(combined, True)
+    return tuple(sorted(seen.values(), key=lambda e: (e.start, e.end, e.cost, e.text)))
+
+
+def _together(text, edits):
+    """Compose a move with a replacement that stays inside one moved block.
+
+    Only match a unique sequence of whole tokens copied unchanged. A change
+    on a neighbouring word also has to be projected as a single option to
+    avoid charging its boundary link twice.
+    """
+    for j, left in enumerate(edits):
+        for k in range(j + 1, len(edits)):
+            right = edits[k]
+            if right.start > left.end + 3:
+                break
+            if left.end <= right.start:
+                gap = text[left.end : right.start]
+                if (
+                    not gap.isspace()
+                    or left.kind == right.kind
+                    or left.kind.startswith("substitute")
+                    and right.kind.startswith("substitute")
+                ):
+                    continue
+                new = left.text + gap + right.text
+                yield Edit(left.start, right.end, new, left.cost + right.cost + 1.5, "adjacent")
+                continue
+            outer, inner = (right, left) if left.start == right.start else (left, right)
+            if (
+                inner.end > outer.end
+                or outer.end - outer.start <= inner.end - inner.start
+                or not outer.kind.startswith("flex")
+                or inner.kind.startswith("flex")
+                or outer.kind.startswith("flex-part")
+                or inner.kind.startswith(
+                    (
+                        "forms-relative",
+                        "forms-participle",
+                        "forms-pronoun",
+                        "forms-recover",
+                        "forms-more",
+                        "forms-where",
+                    )
+                )
+            ):
+                continue
+            cut = text[inner.start : inner.end]
+            pattern = r"(?<!\w)" + re.escape(cut) + r"(?!\w)"
+            old = text[outer.start : outer.end]
+            if (
+                len(re.findall(pattern, old, re.I)) != 1
+                or len(re.findall(pattern, outer.text, re.I)) != 1
+            ):
+                continue
+
+            def change(match):
+                v = inner.text
+                if match[0][0].isupper() and cut[0].islower():
+                    return v[0].upper() + v[1:]
+                if match[0][0].islower() and cut[0].isupper():
+                    return v[0].lower() + v[1:]
+                return v
+
+            new = re.sub(pattern, change, outer.text, flags=re.I)
+            if outer.text[0].isupper() and new[0].islower():
+                continue
+            yield Edit(outer.start, outer.end, new, outer.cost + inner.cost + 1.1, "inside")
+
+
+def _select(options, variants, target, width):
+    """Keep the original option indices, even when pruning costly proposals."""
+    if not target or capacity(options) + 5 < width:
+        return
+    picks = select(options, target, width)
+    if picks:
+        yield tuple(sorted((variants[i] for i in picks), key=lambda e: e.start))
+
+
+def _risk(chosen):
+    # If two otherwise good edits repeat the same new expression or sit
+    # unusually close, prefer a less conspicuous verified alternative.
+    risk = sum(e.cost for e in chosen)
+    risk += sum(0.6 for a, b in zip(chosen, chosen[1:]) if b.start - a.end < 24)
+    risk += sum(0.75 * (k - 1) ** 2 for k in Counter(e.text.lower() for e in chosen).values())
+    return round(risk, 4)
+
+
+def write(text, message, bank, *, protect=True):
+    """Try sentence protection only if the editorial cost stays comparable."""
+    if not valid_message(message) or not bank:
+        return
+    p = _pieces(text)
+    if not p.n:
+        return
+    value, size = serialize(message)
+    extra = literal(message)
+    frames = [(False, extra[0], extra[1], "F")] if extra else [(False, value << 11, size + 11, "B")]
+    if protect:
+        frames.append((True, None, None, "A"))
+        projected, span = skeleton_frame(message)
+        frames.append((False, projected, span, "H"))
+    results = []
+    for safe, goal, width, method in frames:
+        pr = Skeleton(p) if method == "H" else _Profile(p, safe, SEED)
+        if safe:
+            width = pr.check + size
+            goal = value << pr.check
+            alt = protected_frame(pr, extra)
+            if alt and alt[1] < width:
+                goal, width = alt
+                method = "G"
+            if width > p.n * 6:
+                continue
+        if width > WIDTH:
+            continue
+        choices, variants = columns(pr, bank, width)
+        if not choices:
+            continue
+        target = (goal ^ pr.value()) & ((1 << width) - 1)
+        for chosen in _select(choices, variants, target, width):
+            marked = apply(text, chosen)
+            if not isinstance(got := read(marked), Found) or got != Found(message, method):
+                continue
+            packet = Encoded(marked, chosen, safe, width)
+            bonus = 1.17 if safe else 1.12 if method == "H" else 1.0
+            results.append((_risk(chosen) / bonus, packet))
+    if results:
+        return min(results, key=lambda z: z[0])[1]
+
+
+def _working_part(text, limit=2300):
+    """Bound analysis on very long input while preserving every original offset."""
+    from .meaning_editor import sentences
+
+    found = 0
+    stop = 0
+    for start, s in sentences(text):
+        found += len(WORD_RE.findall(s))
+        if found > limit and stop:
+            return text[:stop]
+        stop = start + len(s)
+        if found > limit:
+            return text[: min(stop, 16000)]
+    return text
+
+
+@lru_cache(maxsize=1)
+def _resources(folder):
+    from .meaning_graph import Graph
+
+    return SimpleNamespace(graph=Graph(folder / "graph.json"))
+
+
+def ready(folder):
+    return (folder / "parser" / "russian-syntagrus.udpipe").is_file() and (
+        folder / "graph.json"
+    ).is_file()
+
+
+def warmup(folder):
+    from .meaning_syntax import _load
+    from . import meaning_substitute
+
+    _load("ru", (folder / "parser").resolve())
+    if (folder / meaning_substitute.FILE).is_file():
+        _resources(folder)
+        meaning_substitute._load(folder)
+
+
+def propose(editor, text, *, progress=lambda s: None):
+    """Build the same document-specific options regardless of the message."""
+    import time
+    from . import meaning_forms, meaning_flex, meaning_reference, meaning_substitute
+    from .meaning_syntax import parse_session
+    from .meaning_style import surface
+    from .meaning_text import CannotWrite
+
+    until = time.monotonic() + editor.seconds
+    fragment = _working_part(text)
+    folder = editor.path
+
+    def check(note):
+        if time.monotonic() >= until:
+            raise CannotWrite("Проверка заняла слишком долго. Исходный текст сохранён.")
+        progress(note)
+
+    with parse_session():
+        check("Разбираю связи между словами…")
+        pools = dict(flex=meaning_flex.edits(fragment, folder))
+        check("Проверяю грамматические варианты…")
+        pools["forms"] = meaning_forms.edits(fragment, folder)
+        pools["reference"] = meaning_reference.edits(fragment, folder)
+        pools["legacy"] = surface(fragment, list(editor.fast_edits(fragment, until)))
+        check("Проверяю выбор слов в контексте…")
+        pools["substitute"] = []
+        if (folder / meaning_substitute.FILE).is_file():
+            resources = _resources(folder)
+            try:
+                pools["substitute"] = meaning_substitute.edits(
+                    fragment, folder, models=resources, minimum=0.70
+                )
+            finally:
+                resources.graph.parse.cache_clear()
+        check("Выбираю сочетание правок…")
+    return pools
+
+
+def hide_local(editor, text, message, *, short, progress):
+    from .meaning_editor import _bits
+    from .meaning_boundary import bound
+    from .meaning_text import CannotWrite
+    from .meaning_short import WIDTH as SHORT, supported
+    from .meaning_literal import required
+    from .meaning_protocol import choose
+
+    if not valid_message(message):
+        raise CannotWrite("Проверьте размер и символы сообщения.")
+    if short and not supported(message):
+        raise CannotWrite("В этом режиме можно спрятать одну букву или цифру.")
+    pools = propose(editor, text, progress=progress)
+    bank = prepare(text, (e for group in pools.values() for e in group))
+    packet = write(text, message, bank)
+    if packet:
+        return packet
+    if short and bank:
+        packet = choose(text, message, bank, short=True)
+        if packet:
+            return packet
+    width = SHORT if short else required(message)
+    cap = int(bound(text, bank))
+    if cap < width:
+        extra = (
+            " Для длинного текста разбираются первые 2 300 слов." if len(words(text)) > 2300 else ""
+        )
+        raise CannotWrite(
+            f"Сообщение не поместилось. После отбора правок доступно до {_bits(cap)}. "
+            f"Для записи с проверкой нужно {_bits(width)}. "
+            "Добавьте связный текст или сократите сообщение." + extra
+        )
+    raise CannotWrite(
+        "Подходящие правки есть, но надёжная запись не получилась. "
+        "Исходный текст сохранён. Добавьте ещё один абзац или сократите сообщение."
+    )

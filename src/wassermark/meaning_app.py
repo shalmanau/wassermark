@@ -11,9 +11,10 @@ import re
 from typing import Protocol
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 
-from .meaning_text import valid_message, width_for, words, Encoded, CannotWrite, apply
+from .meaning_literal import required as local_width
+from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
 from .meaning_protocol import Conflict
@@ -45,7 +46,7 @@ def preflight(text, message, *, short=False):
         return False,"Введите хотя бы один видимый знак сообщения."
     if short and not supported(message):
         return False,"Режим «1 знак» принимает одну русскую или латинскую букву либо цифру."
-    size = SHORT_WIDTH if short else width_for(message)
+    size = SHORT_WIDTH if short else local_width(message)
     count = len(words(text))
     if count < max(8,size//2):
         return False,"Для этого сообщения текст слишком короткий. Добавьте ещё несколько предложений."
@@ -80,6 +81,9 @@ def app_for(writer: Writer):
 
     @app.get("/")
     def page():
+        if isinstance(writer,ManualEditor):
+            return HTMLResponse((STATIC/"index.html").read_text().replace(
+                "<body>", '<body data-manual="true">'))
         return FileResponse(STATIC/"index.html")
 
     @app.get("/about")
@@ -116,12 +120,15 @@ def app_for(writer: Writer):
                 return response("После правки текст слишком длинный. Немного сократите его.")
             verification=read(packet.text)
             if (not verification or isinstance(verification,Conflict) or verification.message!=message
-                    or verification.corrected or (verification.method in ('A','E1','E2','E3'))!=packet.protected
+                    or verification.corrected or (verification.method in ('A','G','E1','E2','E3'))!=packet.protected
                     or (verification.tentative and not short) or not packet.edits
                     or packet.text==text or words(text)==words(packet.text)):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
             detail={
                 "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+                "F":"Готово. Сообщение проверено. Замена слова может его стереть. Перечитайте текст.",
+                "G":"Готово. Есть защита от правки внутри одного предложения. Перечитайте текст.",
+                "H":"Готово. Запись проверена и допускает часть замен слов. Перечитайте текст.",
                 "E1":"Готово. Запись допускает замену одного слова. Перечитайте текст.",
                 "E2":"Готово. Запись допускает замену двух слов. Перечитайте текст.",
                 "E3":"Готово. Запись допускает замену трёх слов. Перечитайте текст.",
@@ -173,7 +180,7 @@ def app_for(writer: Writer):
         try:
             data=json.loads(await request.body())
             limit=768
-            short=hex64=False
+            short=hex64=hex32=False
             edits=None
             if action=="hide" and isinstance(data,dict):
                 if "proposals" in data:
@@ -184,8 +191,10 @@ def app_for(writer: Writer):
                         return response("Файл правок больше 1 МиБ.",status=413)
                 short=data.pop("short",False)
                 hex64=data.pop("hex64",False)
-                if (type(short) is not bool or type(hex64) is not bool or (short and hex64)
-                        or ((short or hex64) and "max_bits" in data)):raise ValueError
+                hex32=data.pop("hex32",False)
+                flags=(short,hex32,hex64)
+                if (any(type(x) is not bool for x in flags) or sum(flags)>1
+                        or (any(flags) and "max_bits" in data)):raise ValueError
                 limit=data.pop("max_bits",768)
                 if type(limit) is not int or limit not in (8,16,32,64,128,256,512,768):
                     raise ValueError
@@ -221,6 +230,8 @@ def app_for(writer: Writer):
             note = "Сообщение восстановлено с исправлением ошибки." if recovered.corrected else "Сообщение извлечено."
             return response(note,True,message=recovered.message,corrected=recovered.corrected)
         message=data["message"]
+        if hex32 and not re.fullmatch(r"[a-fA-F0-9]{8}",message):
+            return response("Для 32 бит в HEX введите ровно 8 знаков от 0 до 9 и от A до F.")
         if hex64 and not re.fullmatch(r"[a-fA-F0-9]{16}",message):
             return response("Для 64 бит в HEX введите ровно 16 знаков от 0 до 9 и от A до F.")
         if len(message.encode("utf8"))*8>limit:
@@ -268,7 +279,9 @@ def main():
     elif args.models is not None:
         from .meaning_editor import Editor
         writer=Editor(args.models)
-        threading.Thread(target=writer.load,daemon=True).start()
+        from .meaning_native import ready, warmup
+        target=(lambda: warmup(args.models)) if ready(args.models) else writer.load
+        threading.Thread(target=target,daemon=True).start()
     else:
         from .meaning_command import CommandEditor, WEB_TIMEOUT
         from .meaning_provider import InvalidInput
