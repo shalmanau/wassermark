@@ -650,9 +650,9 @@ def _guard(op, g):
 
 def _trees(features, model):
     """Match the exporter's float32 split inputs. No dynamic code or pickle."""
-    import numpy as np
+    from array import array
 
-    x = np.asarray(features, dtype=np.float32).tolist()
+    x = array("f", features)
     score = model["bias"]
     for nodes in model["trees"]:
         node = nodes[0]

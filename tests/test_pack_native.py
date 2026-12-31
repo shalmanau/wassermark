@@ -73,3 +73,39 @@ def test_native_bundle_digests_when_available():
     assert set(dict(pack_native.resources(Path(folder)))) == {
         "models/" + k for k in pack_native.RESOURCES
     }
+
+
+def test_wheels_pinned_and_extraneous_files_excluded(tmp_path, monkeypatch):
+    import json
+
+    name = "example-1-py3-none-any.whl"
+    content = b"sample-package"
+    digest = sha256(content).hexdigest()
+    wheel = dict(name="example", version="1", filename=name, sha256=digest)
+    monkeypatch.setattr(pack_native, "ROOT", tmp_path)
+    (tmp_path / "wheels.json").write_text(json.dumps([wheel]))
+    (tmp_path / "offline.py").write_text("# test only")
+    (tmp_path / name).write_bytes(content)
+    (tmp_path / "other.whl").write_bytes(b"not in manifest")
+    files = dict(pack_native.offline(tmp_path))
+    assert files["offline.lock"] == f"example==1 --hash=sha256:{digest}\n".encode()
+    assert files["wheels/" + name] == content
+    assert "wheels/other.whl" not in files
+    (tmp_path / name).write_bytes(b"unexpected change")
+    with pytest.raises(ValueError, match="digest"):
+        dict(pack_native.offline(tmp_path))
+    wheel["filename"] = "../extra.whl"
+    (tmp_path / "wheels.json").write_text(json.dumps([wheel]))
+    with pytest.raises(ValueError, match="Illegal wheel name"):
+        dict(pack_native.offline(tmp_path))
+
+
+def test_offline_installer_rejects_modified_file_before_setup(tmp_path):
+    p = tmp_path / "offline.py"
+    p.write_bytes((pack_native.ROOT / "offline.py").read_bytes())
+    (tmp_path / "item").write_bytes(b"bad")
+    (tmp_path / "SHA256SUMS").write_text("0" * 64 + "  item\n")
+    run = subprocess.run([sys.executable, "-IS", str(p)], capture_output=True, cwd=tmp_path)
+    assert run.returncode != 0
+    assert not list(tmp_path.glob(".local-*"))
+    assert not run.stdout

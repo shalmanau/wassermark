@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import os
 from hashlib import sha256
 from pathlib import Path
@@ -70,7 +71,39 @@ def resources(folder):
         yield "models/" + name, data
 
 
-def studio(folder):
+def offline(folder):
+    """Only wheel bytes checked against the pinned PyPI manifest."""
+    pins = {}
+    for item in json.loads((ROOT / "wheels.json").read_bytes()):
+        name = item["filename"]
+        if Path(name).name != name or not name.endswith(".whl"):
+            raise ValueError("Illegal wheel name")
+        data = (folder / name).read_bytes()
+        digest = sha256(data).hexdigest()
+        if digest != item["sha256"]:
+            raise ValueError(f"Unexpected wheel digest {name}")
+        pins.setdefault((item["name"], item["version"]), []).append(digest)
+        yield "wheels/" + name, data
+    yield (
+        "offline.lock",
+        "".join(
+            f"{n}=={v} " + " ".join("--hash=sha256:" + d for d in sorted(ds)) + "\n"
+            for (n, v), ds in sorted(pins.items())
+        ).encode(),
+    )
+    yield "wheels.json", (ROOT / "wheels.json").read_bytes()
+    yield "offline.py", (ROOT / "offline.py").read_bytes()
+    yield (
+        "start-windows.cmd",
+        (
+            '@echo off\r\ncd /d "%~dp0"\r\nwhere py >nul 2>nul\r\n'
+            "if errorlevel 1 (\r\n  python -I offline.py\r\n) else (\r\n"
+            "  py -3.12 -I offline.py\r\n)\r\nif errorlevel 1 pause\r\n"
+        ).encode(),
+    )
+
+
+def studio(folder, wheels=None):
     assets = {name: value for name, value in source.entries().items() if name.startswith("src/")}
     # No experimental weights, datasets, credentials or user documents.
     assets.update(resources(folder))
@@ -82,6 +115,8 @@ def studio(folder):
         "README.md": "NATIVE.md",
     }.items():
         assets[dest] = (ROOT / name).read_bytes()
+    if wheels is not None:
+        assets.update(offline(wheels))
     assets["SHA256SUMS"] = "".join(
         f"{sha256(b).hexdigest()}  {name}\n" for name, b in sorted(assets.items())
     ).encode()
@@ -104,10 +139,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--models", type=Path)
+    p.add_argument("--wheels", type=Path)
     args = p.parse_args()
-    if args.out.suffix == ".pyz" and not args.models:
+    if args.out.suffix == ".pyz" and not (args.models or args.wheels):
         write(args.out, reader())
     elif args.out.suffix == ".zip" and args.models:
-        write(args.out, studio(args.models))
+        write(args.out, studio(args.models, args.wheels))
     else:
         p.error("Use .pyz for the reader, or .zip --models DIR for the studio")

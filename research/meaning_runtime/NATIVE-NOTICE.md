@@ -48,3 +48,14 @@ ufal.udpipe, numpy, bchlib, FastAPI и Uvicorn. Проверяйте услов�
 отдельных компонентов. Требования CC BY-NC-SA 4.0 модели UDPipe
 ограничивают комплект некоммерческим использованием. Сборка не содержит
 весов закрытых сервисов, RuBERT, Qwen или ruT5.
+
+## Автономные библиотеки
+
+Если в папке есть wheels.json, он содержит ссылки, версии и SHA-256
+неизменённых колёс Python из PyPI. Условия библиотек находятся в их
+файлах .dist-info. [Исходники UDPipe](https://github.com/ufal/udpipe)
+распространяются по MPL 2.0. [pymorphy3](https://github.com/no-plagiarism/pymorphy3)
+и [пакет словаря](https://pypi.org/project/pymorphy3-dicts-ru/) имеют
+лицензию MIT, у данных [OpenCorpora](https://opencorpora.org/) действуют
+условия [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+Сборка предназначена для локального некоммерческого воспроизведения.
