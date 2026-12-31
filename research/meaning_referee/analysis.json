@@ -1,0 +1,1086 @@
+{
+  "inputs_sha256": "31d9f286cf00abd3a0868422065a5c793de97f91434b4c93aadab53fc7c211c0",
+  "ratings_sha256": "fa0723fd9c0e51438eeccd6dadc5accdc2b82623308d36d0d843601ca7ed008d",
+  "documents": 18,
+  "trials": 72,
+  "unique_pairs": 68,
+  "proposals": {
+    "total": 1894,
+    "allowed": 1341,
+    "valid": 1309
+  },
+  "all": {
+    "web140": {
+      "attempts": 36,
+      "issued": 35,
+      "refused": 1,
+      "methods": {
+        "E1": 20,
+        "E2": 0,
+        "E3": 6,
+        "A": 6,
+        "B": 3
+      },
+      "protected": 32,
+      "single_exact": 96,
+      "single_trials": 105,
+      "single_opportunities": 108,
+      "survived_all_three_separate": 32,
+      "clean": 2,
+      "meaning_ok": 24,
+      "clean_protected": 1,
+      "clean_survived": 1,
+      "meaning_protected": 23,
+      "severe": 0,
+      "comments": {
+        "meaning": 11,
+        "grammar": 1,
+        "style": 30
+      },
+      "method_share_issued": {
+        "E1": 0.571429,
+        "E2": 0.0,
+        "E3": 0.171429,
+        "A": 0.171429,
+        "B": 0.085714
+      }
+    },
+    "web146": {
+      "attempts": 36,
+      "issued": 33,
+      "refused": 3,
+      "methods": {
+        "E1": 7,
+        "E2": 2,
+        "E3": 3,
+        "A": 10,
+        "B": 11
+      },
+      "protected": 22,
+      "single_exact": 66,
+      "single_trials": 99,
+      "single_opportunities": 108,
+      "survived_all_three_separate": 22,
+      "clean": 16,
+      "meaning_ok": 33,
+      "clean_protected": 10,
+      "clean_survived": 10,
+      "meaning_protected": 22,
+      "severe": 0,
+      "comments": {
+        "meaning": 0,
+        "grammar": 1,
+        "style": 16
+      },
+      "method_share_issued": {
+        "E1": 0.212121,
+        "E2": 0.060606,
+        "E3": 0.090909,
+        "A": 0.30303,
+        "B": 0.333333
+      }
+    },
+    "paired": {
+      "issued": {
+        "counts": {
+          "both": 33,
+          "only_S140": 2,
+          "only_S146": 0,
+          "neither": 1
+        },
+        "documents": {
+          "better": 0,
+          "worse": 2,
+          "tied": 16,
+          "p_two_sided": 0.5
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": 0,
+          "wiki-4547130": 0,
+          "wiki-4551881": 0,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": 0,
+          "wiki-4569017": 0,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": -1,
+          "wiki-4627809": 0,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "clean": {
+        "counts": {
+          "both": 0,
+          "only_S140": 2,
+          "only_S146": 16,
+          "neither": 18
+        },
+        "documents": {
+          "better": 9,
+          "worse": 1,
+          "tied": 8,
+          "p_two_sided": 0.021484375
+        },
+        "difference_by_article": {
+          "wiki-4538051": 1,
+          "wiki-4542480": 2,
+          "wiki-4547130": 0,
+          "wiki-4551881": 2,
+          "wiki-4555919": 2,
+          "wiki-4560119": 0,
+          "wiki-4564658": 0,
+          "wiki-4569017": 2,
+          "wiki-4573580": 2,
+          "wiki-4579011": -1,
+          "wiki-4583934": 2,
+          "wiki-4589044": 0,
+          "wiki-4593431": 1,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "meaning_ok": {
+        "counts": {
+          "both": 23,
+          "only_S140": 1,
+          "only_S146": 10,
+          "neither": 2
+        },
+        "documents": {
+          "better": 9,
+          "worse": 1,
+          "tied": 8,
+          "p_two_sided": 0.021484375
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": 0,
+          "wiki-4547130": 2,
+          "wiki-4551881": 1,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": 1,
+          "wiki-4569017": 1,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 1,
+          "wiki-4604611": 1,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 1,
+          "wiki-4655781": 1
+        }
+      },
+      "protected": {
+        "counts": {
+          "both": 22,
+          "only_S140": 10,
+          "only_S146": 0,
+          "neither": 4
+        },
+        "documents": {
+          "better": 0,
+          "worse": 7,
+          "tied": 11,
+          "p_two_sided": 0.015625
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": -2,
+          "wiki-4547130": 0,
+          "wiki-4551881": 0,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": -2,
+          "wiki-4569017": 0,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": -2,
+          "wiki-4589044": 0,
+          "wiki-4593431": -1,
+          "wiki-4604611": -1,
+          "wiki-4616737": 0,
+          "wiki-4627809": -1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "clean_protected": {
+        "counts": {
+          "both": 0,
+          "only_S140": 1,
+          "only_S146": 10,
+          "neither": 25
+        },
+        "documents": {
+          "better": 6,
+          "worse": 1,
+          "tied": 11,
+          "p_two_sided": 0.125
+        },
+        "difference_by_article": {
+          "wiki-4538051": 1,
+          "wiki-4542480": 0,
+          "wiki-4547130": 0,
+          "wiki-4551881": 2,
+          "wiki-4555919": 2,
+          "wiki-4560119": 0,
+          "wiki-4564658": 0,
+          "wiki-4569017": 2,
+          "wiki-4573580": 2,
+          "wiki-4579011": -1,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "meaning_protected": {
+        "counts": {
+          "both": 17,
+          "only_S140": 6,
+          "only_S146": 5,
+          "neither": 8
+        },
+        "documents": {
+          "better": 5,
+          "worse": 4,
+          "tied": 9,
+          "p_two_sided": 1.0
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": -2,
+          "wiki-4547130": 1,
+          "wiki-4551881": 1,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": -1,
+          "wiki-4569017": 1,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": -2,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 0,
+          "wiki-4640865": 1,
+          "wiki-4655781": 1
+        }
+      }
+    }
+  },
+  "both_issued": {
+    "web140": {
+      "attempts": 33,
+      "issued": 33,
+      "refused": 0,
+      "methods": {
+        "E1": 20,
+        "E2": 0,
+        "E3": 6,
+        "A": 6,
+        "B": 1
+      },
+      "protected": 32,
+      "single_exact": 96,
+      "single_trials": 99,
+      "single_opportunities": 99,
+      "survived_all_three_separate": 32,
+      "clean": 1,
+      "meaning_ok": 23,
+      "clean_protected": 1,
+      "clean_survived": 1,
+      "meaning_protected": 23,
+      "severe": 0,
+      "comments": {
+        "meaning": 10,
+        "grammar": 1,
+        "style": 29
+      },
+      "method_share_issued": {
+        "E1": 0.606061,
+        "E2": 0.0,
+        "E3": 0.181818,
+        "A": 0.181818,
+        "B": 0.030303
+      }
+    },
+    "web146": {
+      "attempts": 33,
+      "issued": 33,
+      "refused": 0,
+      "methods": {
+        "E1": 7,
+        "E2": 2,
+        "E3": 3,
+        "A": 10,
+        "B": 11
+      },
+      "protected": 22,
+      "single_exact": 66,
+      "single_trials": 99,
+      "single_opportunities": 99,
+      "survived_all_three_separate": 22,
+      "clean": 16,
+      "meaning_ok": 33,
+      "clean_protected": 10,
+      "clean_survived": 10,
+      "meaning_protected": 22,
+      "severe": 0,
+      "comments": {
+        "meaning": 0,
+        "grammar": 1,
+        "style": 16
+      },
+      "method_share_issued": {
+        "E1": 0.212121,
+        "E2": 0.060606,
+        "E3": 0.090909,
+        "A": 0.30303,
+        "B": 0.333333
+      }
+    },
+    "paired": {
+      "issued": {
+        "counts": {
+          "both": 33,
+          "only_S140": 0,
+          "only_S146": 0,
+          "neither": 0
+        },
+        "documents": {
+          "better": 0,
+          "worse": 0,
+          "tied": 18,
+          "p_two_sided": null
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": 0,
+          "wiki-4547130": 0,
+          "wiki-4551881": 0,
+          "wiki-4555919": 0,
+          "wiki-4560119": 0,
+          "wiki-4564658": 0,
+          "wiki-4569017": 0,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 0,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "clean": {
+        "counts": {
+          "both": 0,
+          "only_S140": 1,
+          "only_S146": 16,
+          "neither": 16
+        },
+        "documents": {
+          "better": 10,
+          "worse": 1,
+          "tied": 7,
+          "p_two_sided": 0.01171875
+        },
+        "difference_by_article": {
+          "wiki-4538051": 1,
+          "wiki-4542480": 2,
+          "wiki-4547130": 0,
+          "wiki-4551881": 2,
+          "wiki-4555919": 2,
+          "wiki-4560119": 1,
+          "wiki-4564658": 0,
+          "wiki-4569017": 2,
+          "wiki-4573580": 2,
+          "wiki-4579011": -1,
+          "wiki-4583934": 2,
+          "wiki-4589044": 0,
+          "wiki-4593431": 1,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "meaning_ok": {
+        "counts": {
+          "both": 23,
+          "only_S140": 0,
+          "only_S146": 10,
+          "neither": 0
+        },
+        "documents": {
+          "better": 9,
+          "worse": 0,
+          "tied": 9,
+          "p_two_sided": 0.00390625
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": 0,
+          "wiki-4547130": 2,
+          "wiki-4551881": 1,
+          "wiki-4555919": 0,
+          "wiki-4560119": 0,
+          "wiki-4564658": 1,
+          "wiki-4569017": 1,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 1,
+          "wiki-4604611": 1,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 1,
+          "wiki-4655781": 1
+        }
+      },
+      "protected": {
+        "counts": {
+          "both": 22,
+          "only_S140": 10,
+          "only_S146": 0,
+          "neither": 1
+        },
+        "documents": {
+          "better": 0,
+          "worse": 7,
+          "tied": 11,
+          "p_two_sided": 0.015625
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": -2,
+          "wiki-4547130": 0,
+          "wiki-4551881": 0,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": -2,
+          "wiki-4569017": 0,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": -2,
+          "wiki-4589044": 0,
+          "wiki-4593431": -1,
+          "wiki-4604611": -1,
+          "wiki-4616737": 0,
+          "wiki-4627809": -1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "clean_protected": {
+        "counts": {
+          "both": 0,
+          "only_S140": 1,
+          "only_S146": 10,
+          "neither": 22
+        },
+        "documents": {
+          "better": 6,
+          "worse": 1,
+          "tied": 11,
+          "p_two_sided": 0.125
+        },
+        "difference_by_article": {
+          "wiki-4538051": 1,
+          "wiki-4542480": 0,
+          "wiki-4547130": 0,
+          "wiki-4551881": 2,
+          "wiki-4555919": 2,
+          "wiki-4560119": 0,
+          "wiki-4564658": 0,
+          "wiki-4569017": 2,
+          "wiki-4573580": 2,
+          "wiki-4579011": -1,
+          "wiki-4583934": 0,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 1,
+          "wiki-4640865": 0,
+          "wiki-4655781": 0
+        }
+      },
+      "meaning_protected": {
+        "counts": {
+          "both": 17,
+          "only_S140": 6,
+          "only_S146": 5,
+          "neither": 5
+        },
+        "documents": {
+          "better": 5,
+          "worse": 4,
+          "tied": 9,
+          "p_two_sided": 1.0
+        },
+        "difference_by_article": {
+          "wiki-4538051": 0,
+          "wiki-4542480": -2,
+          "wiki-4547130": 1,
+          "wiki-4551881": 1,
+          "wiki-4555919": 0,
+          "wiki-4560119": -1,
+          "wiki-4564658": -1,
+          "wiki-4569017": 1,
+          "wiki-4573580": 0,
+          "wiki-4579011": 0,
+          "wiki-4583934": -2,
+          "wiki-4589044": 0,
+          "wiki-4593431": 0,
+          "wiki-4604611": 0,
+          "wiki-4616737": 0,
+          "wiki-4627809": 0,
+          "wiki-4640865": 1,
+          "wiki-4655781": 1
+        }
+      }
+    }
+  },
+  "by_task": [
+    {
+      "paragraphs": 4,
+      "message": "h",
+      "all": {
+        "web140": {
+          "attempts": 12,
+          "issued": 12,
+          "refused": 0,
+          "methods": {
+            "E1": 11,
+            "E2": 0,
+            "E3": 0,
+            "A": 1,
+            "B": 0
+          },
+          "protected": 12,
+          "single_exact": 36,
+          "single_trials": 36,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 12,
+          "clean": 0,
+          "meaning_ok": 10,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 10,
+          "severe": 0,
+          "comments": {
+            "meaning": 2,
+            "grammar": 0,
+            "style": 11
+          }
+        },
+        "web146": {
+          "attempts": 12,
+          "issued": 12,
+          "refused": 0,
+          "methods": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0,
+            "A": 5,
+            "B": 4
+          },
+          "protected": 8,
+          "single_exact": 24,
+          "single_trials": 36,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 8,
+          "clean": 8,
+          "meaning_ok": 12,
+          "clean_protected": 5,
+          "clean_survived": 5,
+          "meaning_protected": 8,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 4
+          }
+        }
+      },
+      "both_issued": {
+        "web140": {
+          "attempts": 12,
+          "issued": 12,
+          "refused": 0,
+          "methods": {
+            "E1": 11,
+            "E2": 0,
+            "E3": 0,
+            "A": 1,
+            "B": 0
+          },
+          "protected": 12,
+          "single_exact": 36,
+          "single_trials": 36,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 12,
+          "clean": 0,
+          "meaning_ok": 10,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 10,
+          "severe": 0,
+          "comments": {
+            "meaning": 2,
+            "grammar": 0,
+            "style": 11
+          }
+        },
+        "web146": {
+          "attempts": 12,
+          "issued": 12,
+          "refused": 0,
+          "methods": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0,
+            "A": 5,
+            "B": 4
+          },
+          "protected": 8,
+          "single_exact": 24,
+          "single_trials": 36,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 8,
+          "clean": 8,
+          "meaning_ok": 12,
+          "clean_protected": 5,
+          "clean_survived": 5,
+          "meaning_protected": 8,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 4
+          }
+        }
+      }
+    },
+    {
+      "paragraphs": 4,
+      "message": "да",
+      "all": {
+        "web140": {
+          "attempts": 12,
+          "issued": 12,
+          "refused": 0,
+          "methods": {
+            "E1": 7,
+            "E2": 0,
+            "E3": 0,
+            "A": 3,
+            "B": 2
+          },
+          "protected": 10,
+          "single_exact": 30,
+          "single_trials": 36,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 10,
+          "clean": 2,
+          "meaning_ok": 9,
+          "clean_protected": 1,
+          "clean_survived": 1,
+          "meaning_protected": 8,
+          "severe": 0,
+          "comments": {
+            "meaning": 3,
+            "grammar": 1,
+            "style": 8
+          }
+        },
+        "web146": {
+          "attempts": 12,
+          "issued": 11,
+          "refused": 1,
+          "methods": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0,
+            "A": 4,
+            "B": 4
+          },
+          "protected": 7,
+          "single_exact": 21,
+          "single_trials": 33,
+          "single_opportunities": 36,
+          "survived_all_three_separate": 7,
+          "clean": 6,
+          "meaning_ok": 11,
+          "clean_protected": 4,
+          "clean_survived": 4,
+          "meaning_protected": 7,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 1,
+            "style": 4
+          }
+        }
+      },
+      "both_issued": {
+        "web140": {
+          "attempts": 11,
+          "issued": 11,
+          "refused": 0,
+          "methods": {
+            "E1": 7,
+            "E2": 0,
+            "E3": 0,
+            "A": 3,
+            "B": 1
+          },
+          "protected": 10,
+          "single_exact": 30,
+          "single_trials": 33,
+          "single_opportunities": 33,
+          "survived_all_three_separate": 10,
+          "clean": 1,
+          "meaning_ok": 8,
+          "clean_protected": 1,
+          "clean_survived": 1,
+          "meaning_protected": 8,
+          "severe": 0,
+          "comments": {
+            "meaning": 3,
+            "grammar": 1,
+            "style": 8
+          }
+        },
+        "web146": {
+          "attempts": 11,
+          "issued": 11,
+          "refused": 0,
+          "methods": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0,
+            "A": 4,
+            "B": 4
+          },
+          "protected": 7,
+          "single_exact": 21,
+          "single_trials": 33,
+          "single_opportunities": 33,
+          "survived_all_three_separate": 7,
+          "clean": 6,
+          "meaning_ok": 11,
+          "clean_protected": 4,
+          "clean_survived": 4,
+          "meaning_protected": 7,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 1,
+            "style": 4
+          }
+        }
+      }
+    },
+    {
+      "paragraphs": 9,
+      "message": "да",
+      "all": {
+        "web140": {
+          "attempts": 6,
+          "issued": 6,
+          "refused": 0,
+          "methods": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 6,
+            "A": 0,
+            "B": 0
+          },
+          "protected": 6,
+          "single_exact": 18,
+          "single_trials": 18,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 6,
+          "clean": 0,
+          "meaning_ok": 5,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 5,
+          "severe": 0,
+          "comments": {
+            "meaning": 1,
+            "grammar": 0,
+            "style": 6
+          }
+        },
+        "web146": {
+          "attempts": 6,
+          "issued": 6,
+          "refused": 0,
+          "methods": {
+            "E1": 1,
+            "E2": 2,
+            "E3": 3,
+            "A": 0,
+            "B": 0
+          },
+          "protected": 6,
+          "single_exact": 18,
+          "single_trials": 18,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 6,
+          "clean": 1,
+          "meaning_ok": 6,
+          "clean_protected": 1,
+          "clean_survived": 1,
+          "meaning_protected": 6,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 5
+          }
+        }
+      },
+      "both_issued": {
+        "web140": {
+          "attempts": 6,
+          "issued": 6,
+          "refused": 0,
+          "methods": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 6,
+            "A": 0,
+            "B": 0
+          },
+          "protected": 6,
+          "single_exact": 18,
+          "single_trials": 18,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 6,
+          "clean": 0,
+          "meaning_ok": 5,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 5,
+          "severe": 0,
+          "comments": {
+            "meaning": 1,
+            "grammar": 0,
+            "style": 6
+          }
+        },
+        "web146": {
+          "attempts": 6,
+          "issued": 6,
+          "refused": 0,
+          "methods": {
+            "E1": 1,
+            "E2": 2,
+            "E3": 3,
+            "A": 0,
+            "B": 0
+          },
+          "protected": 6,
+          "single_exact": 18,
+          "single_trials": 18,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 6,
+          "clean": 1,
+          "meaning_ok": 6,
+          "clean_protected": 1,
+          "clean_survived": 1,
+          "meaning_protected": 6,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 5
+          }
+        }
+      }
+    },
+    {
+      "paragraphs": 9,
+      "message": "036cf7c6aea61b1f",
+      "all": {
+        "web140": {
+          "attempts": 6,
+          "issued": 5,
+          "refused": 1,
+          "methods": {
+            "E1": 2,
+            "E2": 0,
+            "E3": 0,
+            "A": 2,
+            "B": 1
+          },
+          "protected": 4,
+          "single_exact": 12,
+          "single_trials": 15,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 4,
+          "clean": 0,
+          "meaning_ok": 0,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 0,
+          "severe": 0,
+          "comments": {
+            "meaning": 5,
+            "grammar": 0,
+            "style": 5
+          }
+        },
+        "web146": {
+          "attempts": 6,
+          "issued": 4,
+          "refused": 2,
+          "methods": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0,
+            "A": 1,
+            "B": 3
+          },
+          "protected": 1,
+          "single_exact": 3,
+          "single_trials": 12,
+          "single_opportunities": 18,
+          "survived_all_three_separate": 1,
+          "clean": 1,
+          "meaning_ok": 4,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 1,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 3
+          }
+        }
+      },
+      "both_issued": {
+        "web140": {
+          "attempts": 4,
+          "issued": 4,
+          "refused": 0,
+          "methods": {
+            "E1": 2,
+            "E2": 0,
+            "E3": 0,
+            "A": 2,
+            "B": 0
+          },
+          "protected": 4,
+          "single_exact": 12,
+          "single_trials": 12,
+          "single_opportunities": 12,
+          "survived_all_three_separate": 4,
+          "clean": 0,
+          "meaning_ok": 0,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 0,
+          "severe": 0,
+          "comments": {
+            "meaning": 4,
+            "grammar": 0,
+            "style": 4
+          }
+        },
+        "web146": {
+          "attempts": 4,
+          "issued": 4,
+          "refused": 0,
+          "methods": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0,
+            "A": 1,
+            "B": 3
+          },
+          "protected": 1,
+          "single_exact": 3,
+          "single_trials": 12,
+          "single_opportunities": 12,
+          "survived_all_three_separate": 1,
+          "clean": 1,
+          "meaning_ok": 4,
+          "clean_protected": 0,
+          "clean_survived": 0,
+          "meaning_protected": 1,
+          "severe": 0,
+          "comments": {
+            "meaning": 0,
+            "grammar": 0,
+            "style": 3
+          }
+        }
+      }
+    }
+  ],
+  "long_h_unrated": {
+    "web140": {
+      "attempts": 6,
+      "issued": 6,
+      "refused": 0,
+      "methods": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 6,
+        "A": 0,
+        "B": 0
+      },
+      "protected": 6,
+      "single_exact": 18,
+      "single_trials": 18,
+      "single_opportunities": 18,
+      "survived_all_three_separate": 6
+    },
+    "web146": {
+      "attempts": 6,
+      "issued": 6,
+      "refused": 0,
+      "methods": {
+        "E1": 0,
+        "E2": 3,
+        "E3": 3,
+        "A": 0,
+        "B": 0
+      },
+      "protected": 6,
+      "single_exact": 18,
+      "single_trials": 18,
+      "single_opportunities": 18,
+      "survived_all_three_separate": 6
+    }
+  }
+}
