@@ -1,0 +1,793 @@
+{
+  "summary": {
+    "all": {
+      "n": 33,
+      "single": {
+        "exact": 22,
+        "absent": 11,
+        "distance": [
+          1,
+          1,
+          1
+        ]
+      },
+      "free": {
+        "absent": 33,
+        "distance": [
+          9,
+          24,
+          41
+        ]
+      }
+    },
+    "protected": {
+      "n": 22,
+      "single": {
+        "exact": 22,
+        "distance": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "free": {
+        "absent": 22,
+        "distance": [
+          10,
+          24.0,
+          41
+        ]
+      }
+    },
+    "clean": {
+      "n": 16,
+      "single": {
+        "exact": 10,
+        "absent": 6,
+        "distance": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "free": {
+        "absent": 16,
+        "distance": [
+          9,
+          21.0,
+          31
+        ]
+      }
+    },
+    "A": {
+      "n": 10,
+      "single": {
+        "exact": 10,
+        "distance": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "free": {
+        "absent": 10,
+        "distance": [
+          10,
+          22.0,
+          41
+        ]
+      }
+    },
+    "B": {
+      "n": 11,
+      "single": {
+        "absent": 11,
+        "distance": [
+          1,
+          1,
+          1
+        ]
+      },
+      "free": {
+        "absent": 11,
+        "distance": [
+          9,
+          20,
+          36
+        ]
+      }
+    },
+    "E1": {
+      "n": 7,
+      "single": {
+        "exact": 7,
+        "distance": [
+          1,
+          1,
+          1
+        ]
+      },
+      "free": {
+        "absent": 7,
+        "distance": [
+          19,
+          24,
+          30
+        ]
+      }
+    },
+    "E2": {
+      "n": 2,
+      "single": {
+        "exact": 2,
+        "distance": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "free": {
+        "absent": 2,
+        "distance": [
+          20,
+          25.0,
+          30
+        ]
+      }
+    },
+    "E3": {
+      "n": 3,
+      "single": {
+        "exact": 3,
+        "distance": [
+          1,
+          1,
+          1
+        ]
+      },
+      "free": {
+        "absent": 3,
+        "distance": [
+          27,
+          31,
+          31
+        ]
+      }
+    },
+    "per_document": {
+      "single": 14,
+      "free": 0,
+      "tie": 4,
+      "sign_p": 0.0001220703125
+    }
+  },
+  "rows": [
+    {
+      "code": "289f38f17",
+      "id": "wiki-4589044",
+      "message": "h",
+      "method": "E1",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "ebdc4f976620b8e932da172ddd8b04152d5b49db53d8e470b5fc314474988f6c",
+        "corrected": true
+      },
+      "free": {
+        "distance": 19,
+        "status": "absent",
+        "sha256": "55e7c743456b9662ee4c8f725c18df85e2ab12ba588f9c598758cada16c3d8ca",
+        "corrected": false
+      }
+    },
+    {
+      "code": "8a835f2ac",
+      "id": "wiki-4538051",
+      "message": "да",
+      "method": "A",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "76ff443569e399f9049eb2c56ec25f31bad60192dd6e049205bf8438e0f4cc2d",
+        "corrected": true
+      },
+      "free": {
+        "distance": 22,
+        "status": "absent",
+        "sha256": "569a7c040e4dad8ea59876396d26a01661d163ee0c0bcc8c848295493f97afe8",
+        "corrected": false
+      }
+    },
+    {
+      "code": "810ea864d",
+      "id": "wiki-4627809",
+      "message": "да",
+      "method": "E3",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "738e18457b93cc4166aa32b2d0efbdfca3ecec64870f79c0f2b71df2da3ab0fb",
+        "corrected": true
+      },
+      "free": {
+        "distance": 31,
+        "status": "absent",
+        "sha256": "1a838df925cb1d241bff8de00793a19ee70f813214563681a6740e02aa0e1b13",
+        "corrected": false
+      }
+    },
+    {
+      "code": "01a8c855f",
+      "id": "wiki-4555919",
+      "message": "да",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "2284bad97873413ad13aa8e177b49b716a45d358cc82ce4092e76d586e1cb6d4",
+        "corrected": true
+      },
+      "free": {
+        "distance": 22,
+        "status": "absent",
+        "sha256": "a8a746c21f7d9179d4a4208d056e4020afb9aebcdec4860490c440c24707d8b7",
+        "corrected": false
+      }
+    },
+    {
+      "code": "92133500b",
+      "id": "wiki-4579011",
+      "message": "да",
+      "method": "E1",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "03f66ac10c416d194f85a1ba732865fcc584ec4e37371b6a9c8b0e30de1a0579",
+        "corrected": true
+      },
+      "free": {
+        "distance": 25,
+        "status": "absent",
+        "sha256": "ab3f677c69375aff63cec34f161c80c072612147930e8af503c67055b0bd804e",
+        "corrected": false
+      }
+    },
+    {
+      "code": "21f055fea",
+      "id": "wiki-4593431",
+      "message": "036cf7c6aea61b1f",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "5b9327e38575b901cb0888c07ab30b6a5b7fecc310aeebb98a9092521888a1f2",
+        "corrected": false
+      },
+      "free": {
+        "distance": 20,
+        "status": "absent",
+        "sha256": "16c9102eb407e597b20c2ceae2d080445f18db613f96d976420477a282569449",
+        "corrected": false
+      }
+    },
+    {
+      "code": "c6b9cadfc",
+      "id": "wiki-4616737",
+      "message": "да",
+      "method": "E2",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "97e1a41958416c2c76f6305a7b192b9ef1e8a30c5446a68daf9277901d089083",
+        "corrected": true
+      },
+      "free": {
+        "distance": 20,
+        "status": "absent",
+        "sha256": "eb3628a942d1d4a7a68fab539147b7fb20805c7fa4e16cab30133f3664bf71ed",
+        "corrected": false
+      }
+    },
+    {
+      "code": "441a28866",
+      "id": "wiki-4569017",
+      "message": "h",
+      "method": "E1",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "d0999e3bd3ce8fb5ece3ddeebc956887afc7fe0a3f7516b888d29041b18203ce",
+        "corrected": true
+      },
+      "free": {
+        "distance": 22,
+        "status": "absent",
+        "sha256": "923b74e20c6c023dab94f7cd9f70f361ac8745c1f90ac492566d5c6cd32ddcfe",
+        "corrected": false
+      }
+    },
+    {
+      "code": "56d35ac3f",
+      "id": "wiki-4640865",
+      "message": "да",
+      "method": "E1",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "8f459f27a260d1f9c4e3733f8934bf13d6bee23d4a036426b0d143570d44038a",
+        "corrected": true
+      },
+      "free": {
+        "distance": 24,
+        "status": "absent",
+        "sha256": "7a062d39ef10c9173f0ca8134c28431fc528815b735109aa03935b9320b781c1",
+        "corrected": false
+      }
+    },
+    {
+      "code": "ba1ec0eda",
+      "id": "wiki-4551881",
+      "message": "h",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "46e20c842f575a7d8f8709337ad8fd0ffe54752ddf1f28418ecdae44b90fb537",
+        "corrected": true
+      },
+      "free": {
+        "distance": 24,
+        "status": "absent",
+        "sha256": "e81a29acc5fc5d31624ad6882e9f3d3f27a38c5207a25b80b0170fc7e3471ad5",
+        "corrected": false
+      }
+    },
+    {
+      "code": "745b19794",
+      "id": "wiki-4560119",
+      "message": "h",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "6a5c0db55da2b04b51efc7e0bfdfa964216edfc4c59c9864ea12f1f62a4b7637",
+        "corrected": false
+      },
+      "free": {
+        "distance": 9,
+        "status": "absent",
+        "sha256": "46ce3faa9fe98ece5c0904b72989a492071775b984fe313f31b599cad3036b4f",
+        "corrected": false
+      }
+    },
+    {
+      "code": "1c82bb05c",
+      "id": "wiki-4564658",
+      "message": "h",
+      "method": "B",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "95cb19169dcffdb47d82592d89ea78ec24bb4cb04fd0d39c0c06130b1823c5b0",
+        "corrected": false
+      },
+      "free": {
+        "distance": 31,
+        "status": "absent",
+        "sha256": "2d47246be863f44faf2158206e3fb51c1ebebb36cebfc32cc3f54116b50674b8",
+        "corrected": false
+      }
+    },
+    {
+      "code": "2ed04e593",
+      "id": "wiki-4593431",
+      "message": "да",
+      "method": "E2",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "bfa143b8df2c4959a7504d340ed9de6cfe99be25afcdcbcb312154de7bec1ce7",
+        "corrected": true
+      },
+      "free": {
+        "distance": 30,
+        "status": "absent",
+        "sha256": "384c2b949f6eeb3d2ca63968ee5be300e7aef3820f254f477bf1bfe04e874b8f",
+        "corrected": false
+      }
+    },
+    {
+      "code": "d6d4b0fd3",
+      "id": "wiki-4604611",
+      "message": "да",
+      "method": "E3",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "5366533c4857dbeea4d59590f48f65b8f2d41e325271000041ff77847d81bd76",
+        "corrected": true
+      },
+      "free": {
+        "distance": 27,
+        "status": "absent",
+        "sha256": "2c8c1da64f71ae71115177bfacec52f27c31d53813d4bd33c2b475c657442a29",
+        "corrected": false
+      }
+    },
+    {
+      "code": "690d8fea7",
+      "id": "wiki-4627809",
+      "message": "036cf7c6aea61b1f",
+      "method": "B",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "5fefaf4163182f7cc8548acf152687bfa0633e85e4890854ee84af33e19fecff",
+        "corrected": false
+      },
+      "free": {
+        "distance": 33,
+        "status": "absent",
+        "sha256": "c34a90c4366fd208434eb38fb956d440ec2f4b9bcda5ebaa6044cf9703535526",
+        "corrected": false
+      }
+    },
+    {
+      "code": "3dc882238",
+      "id": "wiki-4573580",
+      "message": "да",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "165c63cb9cb597cbb56bf57e916896daf2594b4d93ddc8e049bcf1c4f2394a49",
+        "corrected": true
+      },
+      "free": {
+        "distance": 19,
+        "status": "absent",
+        "sha256": "3b2e02861d7e132433f2b9ba8c292054fd591ab58acce0ca075a59ed36eb1a26",
+        "corrected": false
+      }
+    },
+    {
+      "code": "33dfd0ddf",
+      "id": "wiki-4583934",
+      "message": "h",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "c098c03c705da3be05e3d965b43a2dac0f736abd02fa237c5817c69cdbf3d2af",
+        "corrected": false
+      },
+      "free": {
+        "distance": 15,
+        "status": "absent",
+        "sha256": "5d4b937ba7f649f6d281928b25f899a6e0c7e4db5886ff3a159d513b3e981678",
+        "corrected": false
+      }
+    },
+    {
+      "code": "f607c9da1",
+      "id": "wiki-4583934",
+      "message": "да",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "aed7f441e8bb36fbf23e91af5333d92db820044a933870aefb9c29eb8f58af0c",
+        "corrected": false
+      },
+      "free": {
+        "distance": 25,
+        "status": "absent",
+        "sha256": "9b1e3d812fc16fdc735e10557006cb8e9106de21ddb485975dc7be83cc6c846f",
+        "corrected": false
+      }
+    },
+    {
+      "code": "fae18caa0",
+      "id": "wiki-4655781",
+      "message": "036cf7c6aea61b1f",
+      "method": "A",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "4f5e4ba4974d0cb0e9e8a1bdfc854b80c4a7bd876d9b0f2be74bc1dec6b863ff",
+        "corrected": true
+      },
+      "free": {
+        "distance": 41,
+        "status": "absent",
+        "sha256": "408305fd1bf4e8439457eaf471252459c67b53be73049e2d22531b49cd7a350d",
+        "corrected": false
+      }
+    },
+    {
+      "code": "75c8d9133",
+      "id": "wiki-4655781",
+      "message": "да",
+      "method": "E3",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "18794365ff75e70d7a12336262bc4ad1f34831b99e0d147fc700f586e3f1c177",
+        "corrected": true
+      },
+      "free": {
+        "distance": 31,
+        "status": "absent",
+        "sha256": "c3b78b87de45045b982b42f703e469afbced573fa25674c7441693765d42904f",
+        "corrected": false
+      }
+    },
+    {
+      "code": "637abaa75",
+      "id": "wiki-4589044",
+      "message": "да",
+      "method": "E1",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "c245f75e60c809ab2decfd6f974eddd05707a945fe4ccdfae4067d9f9af2f2e9",
+        "corrected": true
+      },
+      "free": {
+        "distance": 25,
+        "status": "absent",
+        "sha256": "7306b896a36494f6c54338ee849cf42908b80fb7acd6e6b7b7c72028a0f54df6",
+        "corrected": false
+      }
+    },
+    {
+      "code": "163d16965",
+      "id": "wiki-4542480",
+      "message": "h",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "5835f2c70d3f25ccaa1ef5859aa3c334343bcde4835dd2901b3006bd81811527",
+        "corrected": false
+      },
+      "free": {
+        "distance": 17,
+        "status": "absent",
+        "sha256": "ab3357c7fe19fc261ebf5d0501f6098a89dd38346fefd9a10f48e6483cc5764a",
+        "corrected": false
+      }
+    },
+    {
+      "code": "924b115c1",
+      "id": "wiki-4604611",
+      "message": "036cf7c6aea61b1f",
+      "method": "B",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "c660a6816acbcd6ce2f5990434ca0ee443cfd1fce2596265c62a2b95c48e4520",
+        "corrected": false
+      },
+      "free": {
+        "distance": 11,
+        "status": "absent",
+        "sha256": "e2d0fc4e447256ff7cab85852827cff63103e839bfbc442c78fd8313efa79d6f",
+        "corrected": false
+      }
+    },
+    {
+      "code": "d174a0812",
+      "id": "wiki-4547130",
+      "message": "h",
+      "method": "A",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "739fd027133385f908f472c1dcba4efc11e1b802f02c58d2fdb6490468c7487b",
+        "corrected": true
+      },
+      "free": {
+        "distance": 19,
+        "status": "absent",
+        "sha256": "f59259dc5ee285470eb2ed6f7b2ee3d5ea970d60c0c4d430818e0f0d86e30e35",
+        "corrected": false
+      }
+    },
+    {
+      "code": "a4d35ae20",
+      "id": "wiki-4555919",
+      "message": "h",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "ca01ac977ffbf744a1fbd09ede6448b50cdd768ea5e3f642015cfbcecf604401",
+        "corrected": true
+      },
+      "free": {
+        "distance": 27,
+        "status": "absent",
+        "sha256": "bea8f8446ffd25b4ddba6335e08d8a7c2ac5bcd416b89dd4e6e11c036110a740",
+        "corrected": false
+      }
+    },
+    {
+      "code": "e0b8fbbff",
+      "id": "wiki-4569017",
+      "message": "да",
+      "method": "E1",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "5216e1759cd1e1a0e181eda26eb68638934c1627e95044b9b6ae7fded041f1ab",
+        "corrected": true
+      },
+      "free": {
+        "distance": 24,
+        "status": "absent",
+        "sha256": "316b9f06889e9787e1c902aaab1bbb0bad0514455076535b121de888998875fa",
+        "corrected": false
+      }
+    },
+    {
+      "code": "03a640657",
+      "id": "wiki-4579011",
+      "message": "h",
+      "method": "E1",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "b3da395342a360ebaca1568a093ce2a465ef316c2e02698ea48aa3c19094e24d",
+        "corrected": true
+      },
+      "free": {
+        "distance": 30,
+        "status": "absent",
+        "sha256": "d1d00c0111c8a717f8c4c07ba44b2b8eef1bce15222055aaf20c8d86e6dc319e",
+        "corrected": false
+      }
+    },
+    {
+      "code": "98b2917a9",
+      "id": "wiki-4542480",
+      "message": "да",
+      "method": "B",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "610db75660216e0bffb99ccb959ec55274a6c0dfe6c47e957fa40a4c7796d45e",
+        "corrected": false
+      },
+      "free": {
+        "distance": 20,
+        "status": "absent",
+        "sha256": "1134ec956dc54bec6af8539161e01b90bcd4d05562c04ce52ae71857ffa3b485",
+        "corrected": false
+      }
+    },
+    {
+      "code": "32006240a",
+      "id": "wiki-4551881",
+      "message": "да",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "ddd54b1452ee247a3a030552731ce9f896886ceee91a4efa13857e19de90b4a6",
+        "corrected": true
+      },
+      "free": {
+        "distance": 24,
+        "status": "absent",
+        "sha256": "ea2888823cb06fac45e628ca9482a59e37d525068d461970dbfa7ae4994b2c1e",
+        "corrected": false
+      }
+    },
+    {
+      "code": "2eebff262",
+      "id": "wiki-4573580",
+      "message": "h",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "f116f9f32024a2c357cb835dc7d0b868c5f0ed756ca42f096c26c252879a9b6e",
+        "corrected": true
+      },
+      "free": {
+        "distance": 10,
+        "status": "absent",
+        "sha256": "bd6bed12f32434c8c453b9bb94796cc501cb29db50b57da1960ccd6d172faa14",
+        "corrected": false
+      }
+    },
+    {
+      "code": "616ea42fb",
+      "id": "wiki-4564658",
+      "message": "да",
+      "method": "B",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "d3816923004a076efdef987dfc0a2de1aab0173ead30d6700072ffa888d60c7e",
+        "corrected": false
+      },
+      "free": {
+        "distance": 19,
+        "status": "absent",
+        "sha256": "1597f3e0d19041eb28e0a3d891e98e4e3b2f753a19bd27d1c93b60ca758accc1",
+        "corrected": false
+      }
+    },
+    {
+      "code": "af9bc2736",
+      "id": "wiki-4547130",
+      "message": "да",
+      "method": "B",
+      "clean": false,
+      "single": {
+        "distance": 1,
+        "status": "absent",
+        "sha256": "bedb6ae0abfb535517841a9c20777d2db923a56961542493c660ac948d36072d",
+        "corrected": false
+      },
+      "free": {
+        "distance": 36,
+        "status": "absent",
+        "sha256": "8df9b3be8a2925e0a5a2a14b576c305c93f50e981dade01a95766837747b89f7",
+        "corrected": false
+      }
+    },
+    {
+      "code": "c4a24911d",
+      "id": "wiki-4538051",
+      "message": "h",
+      "method": "A",
+      "clean": true,
+      "single": {
+        "distance": 1,
+        "status": "exact",
+        "sha256": "78faae652cb5a5d12cb840141207f8fc81ac0fdc7cc7452369c595ff80dd8b47",
+        "corrected": true
+      },
+      "free": {
+        "distance": 19,
+        "status": "absent",
+        "sha256": "92db63497d8e666af4f0eb7691d901d776f456ffc12504cf713c2586d490b831",
+        "corrected": false
+      }
+    }
+  ]
+}
