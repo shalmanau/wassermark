@@ -105,7 +105,7 @@ def app_for(writer: Writer):
     def icon():
         return FileResponse(STATIC/"mark.svg",media_type="image/svg+xml")
 
-    def render(text, message, short, progress=None, edits=None):
+    def render(text, message, short, progress=None, edits=None, preserve=()):
         if not lock.acquire(False):
             return response("Сейчас обрабатывается другой текст. Попробуйте чуть позже.",status=409)
         try:
@@ -113,6 +113,9 @@ def app_for(writer: Writer):
                 # The only optional input is a data file, never a command or path.
                 from .meaning_command import write_from_proposals
                 packet=write_from_proposals(text,message,edits,short=short,progress=progress)
+            elif preserve:
+                kwargs = {"progress": progress} if progress is not None else {}
+                packet = writer.hide(text, message, preserve=preserve, **kwargs)
             elif progress is not None:
                 packet=writer.hide(text,message,short=short,progress=progress)
             else:
@@ -127,6 +130,10 @@ def app_for(writer: Writer):
                     or (verification.tentative and not short) or not packet.edits
                     or packet.text==text or words(text)==words(packet.text)):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
+            if preserve:
+                from .meaning_native import outside
+                if len(outside(packet.edits, preserve)) != len(packet.edits):
+                    return response("Не удалось сохранить выбранную фразу. Прежний вариант сохранён.")
             detail={
                 "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
                 "F":"Готово. Сообщение проверено. Замена слова может его стереть. Перечитайте текст.",
@@ -147,7 +154,8 @@ def app_for(writer: Writer):
             if apply(text,packet.edits)!=packet.text:
                 return response("Не удалось сверить изменения. Исходный текст сохранён.")
             return response(detail,True,text=packet.text,protected=packet.protected,
-                            short=verification.tentative,changes=changes)
+                            short=verification.tentative,changes=changes,
+                            canKeep=native and edits is None and not short and len(preserve) < 96)
         except CannotWrite as exc:
             return response(str(exc))
         except Exception:
@@ -156,7 +164,7 @@ def app_for(writer: Writer):
         finally:
             lock.release()
 
-    async def stream(text,message,short,edits):
+    async def stream(text,message,short,edits,preserve):
         # A non-persistent response keeps the client informed over slow links.
         # Only generic stages are reported, then the ordinary verified result.
         from .meaning_command import CommandEditor
@@ -167,7 +175,7 @@ def app_for(writer: Writer):
             if stopped.is_set():raise CannotWrite("Запрос прерван.")
             current[0]=stage
         callback=progress if edits is not None or isinstance(writer,(Editor,CommandEditor)) else None
-        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback,edits))
+        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback,edits,preserve))
         try:
             while not task.done():
                 yield (json.dumps(dict(pending=current[0]),ensure_ascii=False)+"\n").encode()
@@ -186,6 +194,7 @@ def app_for(writer: Writer):
             limit=768
             short=hex64=hex32=False
             edits=None
+            preserve=()
             if action=="hide" and isinstance(data,dict):
                 if "proposals" in data:
                     raw=data.pop("proposals")
@@ -196,6 +205,24 @@ def app_for(writer: Writer):
                 short=data.pop("short",False)
                 hex64=data.pop("hex64",False)
                 hex32=data.pop("hex32",False)
+                if "preserve" in data:
+                    raw_ranges = data.pop("preserve")
+                    if (
+                        not native or edits is not None or short
+                        or not isinstance(data.get("text"), str)
+                        or type(raw_ranges) is not list or not 1 <= len(raw_ranges) <= 96
+                    ):
+                        raise ValueError
+                    for bounds in raw_ranges:
+                        if (
+                            type(bounds) is not list or len(bounds) != 2
+                            or any(type(n) is not int for n in bounds)
+                            or not 0 <= bounds[0] < bounds[1] <= len(data["text"])
+                        ):
+                            raise ValueError
+                    preserve = tuple(sorted(tuple(r) for r in raw_ranges))
+                    if any(a[1] > b[0] for a, b in zip(preserve, preserve[1:])):
+                        raise ValueError
                 flags=(short,hex32,hex64)
                 if (any(type(x) is not bool for x in flags) or sum(flags)>1
                         or (any(flags) and "max_bits" in data)):raise ValueError
@@ -244,9 +271,9 @@ def app_for(writer: Writer):
         if not ok:
             return response(detail)
         if request.headers.get("accept")=="application/x-ndjson":
-            return StreamingResponse(stream(text,message,short,edits),media_type="application/x-ndjson",
+            return StreamingResponse(stream(text,message,short,edits,preserve),media_type="application/x-ndjson",
                                      headers={"X-Accel-Buffering":"no"})
-        return await asyncio.to_thread(render,text,message,short,None,edits)
+        return await asyncio.to_thread(render,text,message,short,None,edits,preserve)
 
     @app.get("/{old:path}")
     def redirect(old: str):

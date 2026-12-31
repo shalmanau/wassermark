@@ -521,7 +521,12 @@ def propose(editor, text, *, progress=lambda s: None):
     return pools
 
 
-def hide_local(editor, text, message, *, short, progress):
+def outside(edits, preserve):
+    """Exclude overlapping originals, including nested and composite rewrites."""
+    return tuple(e for e in edits if all(e.end <= a or b <= e.start for a, b in preserve))
+
+
+def hide_local(editor, text, message, *, short, progress, preserve=()):
     from .meaning_boundary import bound
     from .meaning_editor import _bits
     from .meaning_literal import minimum_required as required
@@ -536,6 +541,8 @@ def hide_local(editor, text, message, *, short, progress):
         raise CannotWrite("В этом режиме можно спрятать одну букву или цифру.")
     pools = propose(editor, text, progress=progress)
     bank = prepare(text, (e for group in pools.values() for e in group))
+    if preserve:
+        bank = outside(bank, preserve)
     packet = write(text, message, bank)
     if packet:
         return packet
@@ -543,6 +550,10 @@ def hide_local(editor, text, message, *, short, progress):
         packet = choose(text, message, bank, short=True)
         if packet and isinstance(got := read(packet.text), Found) and got.message == message:
             return packet
+    if preserve:
+        raise CannotWrite(
+            "Без этой правки не удалось записать то же сообщение. Прежний вариант сохранён."
+        )
     width = SHORT if short else required(message, len(words(text)))
     cap = int(bound(text, bank))
     if cap < width:

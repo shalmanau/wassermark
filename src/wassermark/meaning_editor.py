@@ -299,11 +299,14 @@ class Editor:
             from .meaning_subject import subject_edits
             yield from subject_edits(text,model_dir=self.path/'parser')
 
-    def hide(self,text,message,*,short=False,progress=_progress):
+    def hide(self,text,message,*,short=False,progress=_progress,preserve=()):
         from .meaning_syntax import parse_session
         from .meaning_native import hide_local, ready
         if ready(self.path) and language(text)=='ru':
-            return hide_local(self,text,message,short=short,progress=progress)
+            return hide_local(self,text,message,short=short,progress=progress,preserve=preserve)
+        if preserve:
+            from .meaning_text import CannotWrite
+            raise CannotWrite("Вернуть отдельный оборот можно только в локальном русском редакторе.")
         if ready(self.path) and not (self.path/'tiny2').is_dir():
             from .meaning_text import CannotWrite
             raise CannotWrite("Локальная версия сейчас работает со связным русским текстом.")

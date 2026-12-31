@@ -34,7 +34,7 @@ git archive ddc5ad4 src/wassermark | tar -xf - -C previous
 PYTHONPATH=previous/src:. python -m research.meaning_letters.run "$RUNTIME" lettersTest.jsonl lettersOld --only raw0
 python -m research.meaning_native.panels lettersTest.jsonl lettersFinal lettersOld roundThree --peer --seed 183141
 python -m research.meaning_letters.report lettersFinal lettersOld report.json --panels roundThree
-python -m research.meaning_native.challenge lettersFinal natural.json --panels roundThree
+python -m research.meaning_native.challenge lettersFinal natural.json --panels roundThree --letters
 python -m research.meaning_native.negative "$RU17" negative183-17.json --skip 45000
 python -m research.meaning_native.negative "$RU18" negative183-18.json --skip 0 --count 10000 --exact
 ~~~

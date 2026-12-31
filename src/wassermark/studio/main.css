@@ -89,8 +89,8 @@ select:hover { background-color: var(--light) }
 #variants summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 #variants p { margin: 10px 0; max-width: 62ch; overflow-wrap: anywhere }
 #variants .tools { display: flex; flex-wrap: wrap; gap: 5px 16px }
-#variants button { padding: 0; color: var(--accent); font-size: 14px; min-height: 34px; background: transparent; border: 0; border-radius: 4px }
-#variants button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .22em }
+#variants button, #changes button { padding: 0; color: var(--accent); font-size: 14px; min-height: 34px; background: transparent; border: 0; border-radius: 4px }
+#variants button:hover:not(:disabled), #changes button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .22em }
 #variants #editor-note { color: var(--ink) }
 #variants #editor-note:empty { margin: 0 }
 
@@ -106,3 +106,7 @@ select:hover { background-color: var(--light) }
 #changes del, #changes ins { padding: 1px 3px; border-radius: 3px }
 #changes del { background: #fae9e6; color: #88342a }
 #changes ins { background: #dcf4ea; color: var(--hover); text-decoration: none; font-weight: 560 }
+#changes button { display: block }
+@media(pointer: coarse) {
+  #changes button { min-height: 44px }
+}

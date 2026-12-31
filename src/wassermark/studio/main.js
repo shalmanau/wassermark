@@ -10,28 +10,99 @@ const showingResult = () => original !== null && undo.dataset.back !== 'true';
 
 // The sender can inspect the precise wording changes. Resolve scalar indices
 // on the two local strings, never render user-provided HTML.
-function compareVersions(source, result, offsets) {
-  changes.replaceChildren();
-  compare.open = false;
-  compare.hidden = true;
-  if (!offsets?.length) return;
+function compareVersions(source, result, offsets, canKeep, preserve = []) {
+  if (!offsets?.length) {
+    changes.replaceChildren();
+    compare.open = false;
+    compare.hidden = true;
+    return;
+  }
+  // Build off-screen so an incomplete response cannot replace a usable list.
+  const rows = document.createDocumentFragment();
   const before = Array.from(source), after = Array.from(result);
-  let shift = 0;
+  let shift = 0, previous = 0;
   for (const [a,b,n] of offsets) {
     const row = document.createElement('li');
     const was = document.createElement('del'), now = document.createElement('ins');
     const start = a + shift, end = start + n;
+    if (![a,b,n].every(Number.isInteger) || a < previous || a >= b || b > before.length ||
+        n < 0 || end > after.length || preserve.some(([x,y]) => a < y && b > x) ||
+        before.slice(previous, a).join('') !== after.slice(previous + shift, start).join('')) {
+      throw new TypeError('Invalid changes');
+    }
     was.textContent = before.slice(a, b).join('');
     now.textContent = after.slice(start, end).join('');
     const left = after.slice(Math.max(0, start - 52), start).join('');
     const right = after.slice(end, end + 52).join('');
     row.append(start > 52 ? '…' + left.replace(/^\S*\s/u,'') : left,
       was, ' → ', now, end + 52 < after.length ? right.replace(/\s\S*$/u,'') + '…' : right);
-    changes.append(row);
+    if (canKeep === true && preserve.length < 96) {
+      const keep = document.createElement('button');
+      keep.type = 'button';
+      keep.textContent = 'Оставить как было';
+      keep.setAttribute('aria-label', 'Оставить как было — «' + was.textContent + '», правка ' + (rows.childElementCount + 1));
+      // These choices belong to this version pair, including after undo/redo.
+      keep.addEventListener('click', () => keepWording(keep, source, result, [...preserve, [a,b]]));
+      row.append(keep);
+    }
+    rows.append(row);
+    previous = b;
     shift += n - (b - a);
   }
+  if (before.slice(previous).join('') !== after.slice(previous + shift).join('')) {
+    throw new TypeError('Incomplete changes');
+  }
+  changes.replaceChildren(rows);
   byId('compare-summary').textContent = 'Что изменилось · ' + offsets.length;
+  compare.open = preserve.length > 0;
   compare.hidden = false;
+}
+
+async function keepWording(button, source, current, preserve) {
+  const active = () => showingResult() && original === source && text.value === current && changes.contains(button);
+  if (busy || !active()) return;
+  busy = true;
+  controls();
+  button.textContent = 'Подбираю замену…';
+  note('Ищу другие формулировки для того же сообщения…', 'busy');
+  const controller = new AbortController();
+  const limit = setTimeout(() => controller.abort(), 180000);
+  try {
+    // Read the verified copy only for this operation. Leave the draft alone.
+    const readBack = await request('reveal', {text: current}, controller.signal);
+    if (!active()) return;
+    if (readBack.ok !== true || readBack.corrected || readBack.short || readBack.ambiguous || readBack.possible ||
+        typeof readBack.message !== 'string' || !readBack.message) {
+      note('Не удалось подтвердить сообщение. Текст остался прежним.', 'bad');
+      return;
+    }
+    const result = await request('hide', {text: source, message: readBack.message, preserve}, controller.signal);
+    if (!active()) return;
+    if (result.ok === false) {
+      note('Не удалось подобрать другие формулировки. Текст с сообщением остался прежним.', 'caution');
+      return;
+    }
+    if (result.ok !== true || result.short || typeof result.text !== 'string' || result.text === source ||
+        result.text === current || !Array.isArray(result.changes) || !result.changes.length) {
+      throw new TypeError('Invalid rewrite');
+    }
+    compareVersions(source, result.text, result.changes, result.canKeep, preserve);
+    text.value = result.text;
+    note(preserve.length === 96 ? 'Сохранены 96 исходных фрагментов и то же сообщение. Достигнут лимит выбора.' :
+      'Вернул исходный фрагмент. Сообщение сохранено. Проверьте остальные правки.', 'ok');
+  } catch (e) {
+    if (active()) note(e.name === 'AbortError' ? 'Поиск занял слишком долго. Текст остался прежним.' :
+      'Не удалось обновить текст. В поле осталась прежняя версия с сообщением.', 'bad');
+  } finally {
+    clearTimeout(limit);
+    busy = false;
+    controls();
+    button.textContent = 'Оставить как было';
+    if (showingResult() && !home.hidden) {
+      byId('compare-summary').focus({preventScroll: true});
+      statusLine.scrollIntoView({block: 'nearest'});
+    }
+  }
 }
 
 // Optional proposals stay in this document. The writer is the sole consumer.
@@ -400,6 +471,7 @@ function controls() {
   // Research imports remain available only in the explicit manual workspace.
   variants.hidden = !manual || n < 8 || tooBig || showingResult();
   compare.hidden = !showingResult() || !changes.childElementCount;
+  for (const button of changes.querySelectorAll('button')) button.disabled = busy || compare.hidden;
   for (const button of [sendPrompt, pasteEdits, fileEdits, clearEdits, reviewEdits]) button.disabled = busy;
   sizeLimit.disabled = busy;
   const invalid = /[\p{C}\p{Z}]/u.test(data.replace(/[ \n]/g, ''));
@@ -555,12 +627,12 @@ async function act(writing) {
       else if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
     }
     const result = await request(writing ? 'hide' : 'reveal', data, controller.signal);
-    if (writing && result.ok) {
+    if (writing && result.ok === true) {
+      compareVersions(text.value, result.text, result.changes, result.canKeep);
       previousEdits = proposals;
       resetEdits();
       original = text.value;
       text.value = result.text;
-      compareVersions(original, text.value, result.changes);
       text.scrollTop = 0;
       message.value = '';
       extracted = false;
@@ -631,7 +703,7 @@ copy.addEventListener('click', async () => {
   }
 });
 undo.addEventListener('click', () => {
-  if (original === null) return;
+  if (busy || original === null) return;
   clearRecovered();
   const backEdits = previousEdits;
   previousEdits = proposals;

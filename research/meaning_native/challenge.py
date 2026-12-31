@@ -43,7 +43,10 @@ def stress(text, did):
         yield text[: m.start()] + other + text[m.end() :]
 
 
-def run(local, output, panels=None):
+def run(local, output, panels=None, letters=False):
+    workload = trials
+    if letters:
+        from research.meaning_letters.run import letters as workload
     rows = lines(local / "metrics.jsonl")
     ids = [r["id"] for r in rows if r["trials"]["raw0"]["ok"]]
     if panels:
@@ -57,7 +60,8 @@ def run(local, output, panels=None):
     try:
         for i in ids:
             text = (local / (i + ".raw0.txt")).read_text()
-            msg = dict(trials(i))["raw0"]
+            msg = dict(workload(i))["raw0"]
+            assert receiver.verify(text, msg)["copy"]["exact"], "Message schedule mismatch"
             results = {}
             if panels:
                 cases = [
@@ -88,4 +92,5 @@ if __name__ == "__main__":
     p.add_argument("local", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--panels", type=Path)
+    p.add_argument("--letters", action="store_true", help="S183 four-letter schedule")
     run(**vars(p.parse_args()))
