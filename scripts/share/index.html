@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wassermark · Скрыть сообщение в тексте</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<header><div class="brand"><img width="34" height="34" src="mark.svg" alt="">Wassermark</div><button id="about">Как это работает</button></header>
+<main>
+<div class="row"><label for="text">Текст</label><div><span id="count"></span> <button id="reset">Вернуть статью</button> <button id="clear">Очистить</button> <button id="copy">Копировать</button></div></div>
+<textarea id="text" spellcheck="false" maxlength="140000" placeholder="Вставьте текст для проверки"></textarea>
+<p id="hint">Загружаю статью…</p>
+<div class="row"><label for="message">Сообщение</label><span id="bytes">0 из 4 байт</span></div>
+<input type="text" autocomplete="off" spellcheck="false" id="message" placeholder="До 4 байт, например «да» или «test»">
+<div class="actions"><button id="hide" disabled>Спрятать</button><button id="read" disabled>Извлечь</button></div>
+<p role="status" id="status">Загружаю инструмент для работы в браузере…</p>
+<details hidden id="edits"><summary></summary><ul></ul></details>
+</main>
+<dialog id="info"><form method="dialog"><button>Закрыть</button></form>
+<h2>Как это работает</h2>
+<p>Придумайте короткое сообщение и нажмите «Спрятать». Скопируйте получившуюся статью и отправьте её другу. Ему достаточно вставить текст и нажать «Извлечь».</p>
+<p>В этом демо для записи доступна статья о звезде 61 Лебедя. Локальная модель заранее подобрала варианты формулировок. Браузер подбирает сочетание правок под ваше сообщение и проверяет результат. Проверьте и сами, сохранился ли смысл.</p>
+<p>При чтении алгоритм заново вычисляет код по последовательности слов. Ему не нужна исходная статья. Можно проверить любой текст из совместимой версии Wassermark.</p>
+<p>Это эксперимент. Замена одного слова может стереть сообщение. Возможны ложные срабатывания. Содержимое не шифруется. Текст и сообщение обрабатываются на устройстве.</p>
+<small>Работает на <a href="https://github.com/pyodide/pyodide/tree/0.27.7" target="_blank" rel="noopener">Pyodide 0.27.7</a> · <a href="runtime/LICENSE.txt">MPL 2.0</a></small>
+</dialog></body></html>
