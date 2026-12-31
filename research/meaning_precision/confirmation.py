@@ -28,7 +28,7 @@ def produce(args):
     experiment(args, workload=messages, width=width)
 
 
-def panels(source, local, russian, out):
+def panels(source, local, russian, out, seed=185131):
     """Match the two payload classes, keeping each trial's full record."""
     russian.mkdir(exist_ok=False, parents=True)
     records = lines(local / "metrics.jsonl")
@@ -43,7 +43,7 @@ def panels(source, local, russian, out):
                 for s in ("txt", "diff"):
                     raw = (local / f"{did}.ru.{s}").read_bytes()
                     (russian / f"{did}.raw0.{s}").write_bytes(raw)
-    generate(source, local, russian, out, seed=185131, peer=True)
+    generate(source, local, russian, out, seed=seed, peer=True)
 
 
 def report(local, previous, dest, panels=None):
@@ -93,6 +93,7 @@ if __name__ == "__main__":
     cards = commands.add_parser("panels")
     for name in ("source", "local", "russian", "out"):
         cards.add_argument(name, type=Path)
+    cards.add_argument("--seed", type=int, default=185131)
     results = commands.add_parser("report")
     for name in ("local", "previous", "dest"):
         results.add_argument(name, type=Path)

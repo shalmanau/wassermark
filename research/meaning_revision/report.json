@@ -1,0 +1,689 @@
+{
+  "local": "after veto",
+  "comparison": "first version",
+  "separate": {
+    "raw0": {
+      "passable": {
+        "n": 21,
+        "before": 12,
+        "after": 16,
+        "paired": {
+          "local_only": 5,
+          "comparison_only": 1,
+          "p": 0.21875
+        }
+      },
+      "clean": {
+        "n": 21,
+        "before": 2,
+        "after": 1,
+        "paired": {
+          "local_only": 1,
+          "comparison_only": 2,
+          "p": 1.0
+        }
+      }
+    },
+    "ru": {
+      "passable": {
+        "n": 20,
+        "before": 15,
+        "after": 20,
+        "paired": {
+          "local_only": 5,
+          "comparison_only": 0,
+          "p": 0.0625
+        }
+      },
+      "clean": {
+        "n": 20,
+        "before": 3,
+        "after": 9,
+        "paired": {
+          "local_only": 8,
+          "comparison_only": 2,
+          "p": 0.109375
+        }
+      }
+    }
+  },
+  "review": {
+    "local": {
+      "passed": {
+        "k": 36,
+        "n": 41,
+        "rate": 0.8780487804878049,
+        "wilson95": [
+          0.7445578847524135,
+          0.9467666353242443
+        ]
+      },
+      "spotless": {
+        "k": 10,
+        "n": 41,
+        "rate": 0.24390243902439024,
+        "wilson95": [
+          0.13825002736213182,
+          0.3934333622633582
+        ]
+      },
+      "defects": {
+        "major": 3,
+        "meaning": 5,
+        "minor": 31
+      },
+      "shared": 10,
+      "agree": 10,
+      "decisions": {
+        "5733984-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5800202-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "5800202-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5843320-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5848660-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5931354-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5931354-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5946595-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6038066-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6078745-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "6078745-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6088458-raw0": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6088901-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6088901-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6110727-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": true
+        },
+        "6115846-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6115937-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6115937-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6121949-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6131642-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6131642-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6156016-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6165027-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6193759-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6193759-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6199411-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6214874-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": true
+        },
+        "6214874-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6257612-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6261195-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6261195-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6298550-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": true
+        },
+        "6300081-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6300081-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6322683-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6356343-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6366093-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6366093-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6384302-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6385814-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6390015-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        }
+      }
+    },
+    "comparison": {
+      "passed": {
+        "k": 27,
+        "n": 41,
+        "rate": 0.6585365853658537,
+        "wilson95": [
+          0.5054983651622621,
+          0.7844119174505298
+        ]
+      },
+      "spotless": {
+        "k": 5,
+        "n": 41,
+        "rate": 0.12195121951219512,
+        "wilson95": [
+          0.05323336467575571,
+          0.25544211524758664
+        ]
+      },
+      "defects": {
+        "major": 8,
+        "meaning": 8,
+        "minor": 34
+      },
+      "shared": 10,
+      "agree": 10,
+      "decisions": {
+        "5733984-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5800202-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "5800202-ru": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "5843320-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5848660-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5931354-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "5931354-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5946595-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6038066-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6078745-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6078745-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6088458-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6088901-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6088901-ru": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "6110727-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "6115846-raw0": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6115937-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "6115937-ru": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "6121949-ru": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "6131642-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "6131642-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6156016-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "6165027-raw0": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6193759-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6193759-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6199411-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6214874-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "6214874-ru": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": true
+        },
+        "6257612-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6261195-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": true
+        },
+        "6261195-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6298550-raw0": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "6300081-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6300081-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6322683-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6356343-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6366093-raw0": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6366093-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "6384302-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6385814-ru": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "6390015-ru": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        }
+      }
+    },
+    "paired": {
+      "local_only": 10,
+      "comparison_only": 1,
+      "p": 0.01171875
+    }
+  }
+}
