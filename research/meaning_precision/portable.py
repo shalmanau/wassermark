@@ -42,7 +42,10 @@ def verify(reader, folder, source, output):
         for row in rows:
             i = row["id"]
             controls += receive(application, original[i], tmp)[0] is not None
+            assert set(row["trials"]) in ({"raw0", "ru"}, set(dict(messages(i))))
             for key, message in messages(i):
+                if key not in row["trials"]:
+                    continue
                 t = row["trials"][key]
                 if not t["ok"]:
                     continue
