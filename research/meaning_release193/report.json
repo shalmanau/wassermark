@@ -1,0 +1,564 @@
+{
+  "trials": {
+    "raw0": {
+      "sent": {
+        "k": 23,
+        "n": 40,
+        "rate": 0.575,
+        "wilson95": [
+          0.4219506853856714,
+          0.7149060744291074
+        ]
+      },
+      "refused": 17,
+      "wrong": 0,
+      "retyped": 23,
+      "incorrect_retyped": 0,
+      "edits": 392,
+      "median_edits": 16,
+      "projections": {
+        "J": 14,
+        "F": 8,
+        "H": 1
+      },
+      "total_cost": 954.19,
+      "stress": {
+        "k": 34,
+        "n": 69,
+        "rate": 0.4927536231884058,
+        "wilson95": [
+          0.3783242300675209,
+          0.6079473243993271
+        ]
+      },
+      "stress_wrong": 0,
+      "read_ms": 14.682131999506964
+    },
+    "ru": {
+      "sent": {
+        "k": 36,
+        "n": 40,
+        "rate": 0.9,
+        "wilson95": [
+          0.769482247686573,
+          0.9604204713255808
+        ]
+      },
+      "refused": 4,
+      "wrong": 0,
+      "retyped": 36,
+      "incorrect_retyped": 0,
+      "edits": 271,
+      "median_edits": 7.0,
+      "projections": {
+        "K": 5,
+        "L": 20,
+        "J": 8,
+        "B": 2,
+        "H": 1
+      },
+      "total_cost": 497.67,
+      "stress": {
+        "k": 66,
+        "n": 108,
+        "rate": 0.6111111111111112,
+        "wilson95": [
+          0.5168659638038723,
+          0.6977235118045447
+        ]
+      },
+      "stress_wrong": 0,
+      "read_ms": 14.566746499440342
+    }
+  },
+  "cold_seconds": [
+    9.231798486998741,
+    8.573830782999721,
+    9.32574386199667,
+    9.73936591399979
+  ],
+  "warm_seconds": 1.2844304400005058,
+  "median_capacity": 44.6235,
+  "arms": {
+    "local": "32 random bits",
+    "comparison": "two random lowercase Russian letters"
+  },
+  "review": {
+    "local": {
+      "passed": {
+        "k": 17,
+        "n": 40,
+        "rate": 0.425,
+        "wilson95": [
+          0.28509392557089264,
+          0.5780493146143285
+        ]
+      },
+      "spotless": {
+        "k": 5,
+        "n": 40,
+        "rate": 0.125,
+        "wilson95": [
+          0.05459500249917636,
+          0.26112119842692944
+        ]
+      },
+      "defects": {
+        "major": 6,
+        "meaning": 2,
+        "minor": 18
+      },
+      "shared": 5,
+      "agree": 4,
+      "decisions": {
+        "5117915": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5119636": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "5124880": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": true
+        },
+        "5125288": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5165718": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5228776": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5259911": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5263816": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "5266085": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5302772": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5355145": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5366081": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": true
+        },
+        "5395978": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5414283": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5429032": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5446005": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5457599": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5591155": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "5615230": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": true,
+          "meaning": false
+        },
+        "5626495": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5662961": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5666966": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5688886": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        }
+      }
+    },
+    "comparison": {
+      "passed": {
+        "k": 31,
+        "n": 40,
+        "rate": 0.775,
+        "wilson95": [
+          0.6249690325386308,
+          0.8768390867822251
+        ]
+      },
+      "spotless": {
+        "k": 19,
+        "n": 40,
+        "rate": 0.475,
+        "wilson95": [
+          0.32935470109606724,
+          0.6250263789656731
+        ]
+      },
+      "defects": {
+        "major": 4,
+        "meaning": 3,
+        "minor": 13
+      },
+      "shared": 10,
+      "agree": 10,
+      "decisions": {
+        "5117915": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5119636": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": true
+        },
+        "5124880": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5125288": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5165718": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5213020": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5228776": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5233325": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5259911": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5263816": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5266085": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5298386": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5299620": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": true
+        },
+        "5302772": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5316152": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5332031": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5337430": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5355145": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5358920": {
+          "passable": false,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": true
+        },
+        "5366081": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": false
+        },
+        "5375625": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5395978": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5414283": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5429032": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5435224": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5446005": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5457599": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5488325": {
+          "passable": false,
+          "clean": false,
+          "major": true,
+          "minor": false,
+          "meaning": false
+        },
+        "5591155": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5615230": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5626495": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5643546": {
+          "passable": true,
+          "clean": false,
+          "major": false,
+          "minor": true,
+          "meaning": false
+        },
+        "5662961": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5663991": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5666966": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        },
+        "5688886": {
+          "passable": true,
+          "clean": true,
+          "major": false,
+          "minor": false,
+          "meaning": false
+        }
+      }
+    },
+    "paired": {
+      "local_only": 0,
+      "comparison_only": 14,
+      "p": 0.0001220703125
+    }
+  }
+}
