@@ -95,11 +95,36 @@ class Care:
             # Several consecutive date-first lines form a chronology. Retain
             # their ordering cue even though single sentences allow movement.
             return False
+        if kind == "flex-part":
+            # "the outbreak of disease, which began ..." must not become
+            # "the outbreak of [which began ...] disease". Preserve a noun
+            # followed directly by its possible genitive complement.
+            j = bisect_left(self.starts, e.start)
+            if 0 < j < len(self.starts):
+                gap = self.text[self.starts[j - 1] + len(self.forms[j - 1]) : e.start]
+                if (
+                    gap.isspace()
+                    and any(t.POS == "NOUN" for t in self.tags(self.tokens[j - 1]))
+                    and any(t.POS == "NOUN" and t.case == "gent" for t in self.tags(self.tokens[j]))
+                ):
+                    return False
         if kind.endswith("part-after"):
             # Never insert a parenthesis between a head and a capitalized
             # apposition. The last retained token belongs to the right side.
             tail = e.text.rsplit(",", 1)[-1].strip()
             if tail[:1].isupper():
+                return False
+            if e.text.count(",") >= 2:
+                # The promoted modifier must not split a noun from its
+                # dependent preposition or genitive complement.
+                if not any(t.POS == "VERB" for t in self.tags(tail)):
+                    return False
+            elif any(
+                any(t.POS == "PREP" for t in self.tags(w))
+                for w in words(tail)[1:]
+            ):
+                # A preposition formerly attached to the head noun could
+                # be reassigned to the participle.
                 return False
         if kind == "forms-participle":
             # A second finite verb may still require the relative pronoun

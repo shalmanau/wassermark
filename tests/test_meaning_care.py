@@ -48,3 +48,19 @@ def test_chronological_records_and_appositions():
     assert valid(lines[0], "1 марта эксперты", "Эксперты 1 марта", "flex-time-postverb")
     t = "Основанная писателем группа Новый день"
     assert not valid(t, t, "Группа, основанная писателем, Новый день", "construction-part-after")
+
+
+def test_moved_participle_does_not_detach_noun_complement():
+    pytest.importorskip("pymorphy3")
+    assert not valid("Возросший спрос на жильё", "Возросший спрос на",
+                     "Спрос, возросший, на", "construction-part-after")
+    assert valid("Основанный мастером завод работал", "Основанный мастером завод работал",
+                 "Завод, основанный мастером, работал", "construction-part-after")
+
+
+def test_participle_does_not_split_a_noun_pair():
+    pytest.importorskip("pymorphy3")
+    old = "чумы, разразившейся в Москве"
+    new = "разразившейся в Москве чумы"
+    assert not valid("Из-за эпидемии " + old + ".", old, new, "flex-part")
+    assert valid("Из-за " + old + ".", old, new, "flex-part")

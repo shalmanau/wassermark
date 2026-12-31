@@ -157,10 +157,22 @@ if __name__ == "__main__":
     p.add_argument("reference", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--panels", type=Path)
+    p.add_argument("--peer", type=Path)
     args = p.parse_args()
     rows = lines(args.local / "metrics.jsonl")
     other = json.loads((args.reference / "summary.json").read_text())
     report = summary(rows, other)
+    if args.peer:
+        previous = lines(args.peer / "metrics.jsonl")
+        assert len(previous) == len(rows)
+        other = [{"id": r["id"], "clean": r["trials"]["raw0"]["ok"]} for r in previous]
+        a = {r["id"]: r["trials"]["raw0"]["ok"] for r in rows}
+        b = {r["id"]: r["clean"] for r in other}
+        report["previous"] = dict(
+            delivery=fraction(sum(b.values()), len(a)),
+            paired=compare(a, b),
+        )
+        report["review_arms"] = {"local": "current", "comparison": "f2081bb"}
     if args.panels:
         reviewed(rows, other, args.panels, report)
     emit(args.output, report)

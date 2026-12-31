@@ -69,29 +69,55 @@ def digest(s):
     return sha256(s.encode()).hexdigest()
 
 
-def generate(source, local, control, out, seed):
+def split_peers(versions, rng):
+    """Match the two writers on review depth and balance the reviewers.
+
+    One blind reviewer per writer, opposite assignments on common articles.
+    Ten shared documents receive two reviews for each available output.
+    """
+    ids = sorted(set(versions["local"]) | set(versions["comparison"]))
+    rng.shuffle(ids)
+    allocation = [[], []]
+    for k, did in enumerate(ids):
+        for j, arm in enumerate(("local", "comparison")):
+            if did in versions[arm]:
+                for target in [0, 1] if k < 10 else [(k + j) % 2]:
+                    allocation[target].append((arm, did))
+    return allocation
+
+
+def generate(source, local, control, out, seed, peer=False):
     rng = random.Random(seed)
     documents = {row["id"]: row["text"] for row in lines(source)}
     observed = lines(local / "metrics.jsonl")
-    other = json.loads((control / "summary.json").read_text())
+    if peer:
+        other = lines(control / "metrics.jsonl")
+    else:
+        other = json.loads((control / "summary.json").read_text())
     for arm in (observed, other):
         assert len(arm) == len(documents) and {r["id"] for r in arm} == documents.keys()
     versions = {
         "local": {
             r["id"]: local / (r["id"] + ".raw0.txt") for r in observed if r["trials"]["raw0"]["ok"]
         },
-        "comparison": {r["id"]: control / (r["id"] + ".txt") for r in other if r["clean"]},
+        "comparison": (
+            {r["id"]: control / (r["id"] + ".raw0.txt") for r in other if r["trials"]["raw0"]["ok"]}
+            if peer else {r["id"]: control / (r["id"] + ".txt") for r in other if r["clean"]}
+        ),
     }
     out.mkdir(exist_ok=False, parents=True)
-    allocation = [[], []]
-    key = {}
-    for family, pairs in versions.items():
-        ids = sorted(pairs)
-        rng.shuffle(ids)
-        shared = min(len(ids), 10 if family == "local" else 4)
-        for k, did in enumerate(ids):
-            for target in [0, 1] if k < shared else [(k - shared) % 2]:
-                allocation[target].append((family, did))
+    if peer:
+        allocation = split_peers(versions, rng)
+    else:
+        allocation = [[], []]
+        key = {}
+        for family, pairs in versions.items():
+            ids = sorted(pairs)
+            rng.shuffle(ids)
+            shared = min(len(ids), 10 if family == "local" else 4)
+            for k, did in enumerate(ids):
+                for target in [0, 1] if k < shared else [(k - shared) % 2]:
+                    allocation[target].append((family, did))
     codes = iter(rng.sample(range(1000, 9999), sum(map(len, allocation))))
     for reviewer, articles in zip(("one", "two"), allocation, strict=True):
         folder = out / reviewer
@@ -151,4 +177,5 @@ if __name__ == "__main__":
     for item in ("source", "local", "control", "out"):
         p.add_argument(item, type=Path)
     p.add_argument("--seed", type=int, default=169318)
+    p.add_argument("--peer", action="store_true")
     generate(**vars(p.parse_args()))

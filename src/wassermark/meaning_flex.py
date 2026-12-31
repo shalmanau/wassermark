@@ -48,8 +48,8 @@ _PFX = frozenset(
 )
 _COORD_RISK = re.compile(
     r"(?i)\b(?:соответственно|сначала|затем|хронологически|последовательно|позже|между|поочер[ёе]дно|"
-    r"последн\w*|первы\w*|перво\w*|второ\w*|треть\w*|ранн\w*|поздн\w*|порядк\w*|"
-    r"далее|оба|обе|наконец|потом|именно|другие|иные|впоследствии|либо|названи\w*|"
+    r"последн\w*|первы\w*|перво\w*|второ\w*|треть\w*|ранн\w*|поздн\w*|порядк(?!а \d)\w*|"
+    r"далее|оба|обе|наконец|потом|именно|(?<!\bи )(?:другие|иные)|впоследствии|либо|названи\w*|"
     r"наименован\w*|маршрут\w*|департамент\w*|министерств\w*)\b"
 )
 _LINKER = {"и", "или", ","}
@@ -341,21 +341,77 @@ def _tokpos(u):
     return u.pos
 
 
+def _concord(modifier, head):
+    """A plural adjective on a singular head may govern the whole list."""
+    number = _feat(head, "Number")
+    return (
+        modifier.rel == "amod"
+        and number in {"Sing", "Plur"}
+        and number == _feat(modifier, "Number")
+        and _feat(head, "Case") == _feat(modifier, "Case")
+        and (number == "Plur" or _feat(head, "Gender") == _feat(modifier, "Gender"))
+    )
+
+
 def _nominal_ranges(t, a):
-    """Recognize a head word, a pair of names or agreeing adjective and noun."""
+    """Keep a repeated preposition with the same complement at every slot."""
+    yield from _nominal_parts(t, a)
+    if t[a].pos == "ADP" and t[a].word.casefold() in {"в", "на", "при", "для", "с", "по", "о", "из"}:
+        for _, b, h in _nominal_parts(t, a + 1):
+            if t[a].head == h and t[h].pos == "NOUN":
+                yield a, b, h
+
+
+def _nominal_parts(t, a):
+    """A name, a head with adjectives, or a head with its own genitive."""
     if a >= len(t) or not t[a].word.isalpha() or len(t[a].word) < 2:
         return
     if _tokpos(t[a]) in {"LAT", "PROPN", "NOUN", "ADJ"}:
         yield a, a + 1, a
     if a + 1 >= len(t) or not t[a + 1].word.isalpha() or len(t[a + 1].word) < 2:
         return
-    if (_tokpos(t[a]), _tokpos(t[a + 1])) in {("PROPN", "PROPN"), ("LAT", "LAT")} or (
-        t[a].pos == "ADJ"
-        and t[a].head == a + 1
-        and t[a + 1].pos == "NOUN"
-        and _feat(t[a], "Case") == _feat(t[a + 1], "Case")
-    ):
+    if (_tokpos(t[a]), _tokpos(t[a + 1])) in {("PROPN", "PROPN"), ("LAT", "LAT")}:
         yield a, a + 2, a + 1 if t[a].head == a + 1 else a
+    for h in range(a + 1, min(a + 3, len(t))):
+        if t[h].pos != "NOUN" or not t[h].word.isalpha():
+            continue
+        if not all(x.pos == "ADJ" and x.head == h and _concord(x, t[h]) for x in t[a + 1 : h]):
+            continue
+        if t[a].pos == "ADJ" and t[a].head == h and _concord(t[a], t[h]):
+            yield a, h + 1, h
+        # A chain of genitives has ambiguous attachment. Only admit an
+        # explicit complement when the other member has one as well.
+        if (
+            t[a].pos == "NOUN"
+            and _feat(t[a], "Case") != "Gen"
+            and t[h].rel in {"nmod", "compound"}
+            and t[h].head == a
+            and _feat(t[h], "Case") == "Gen"
+        ):
+            yield a, h + 1, a
+
+
+def _noun_parallel(t, prev, nxt):
+    a, b, x = prev
+    c, e, y = nxt
+    if (x + 1 < b) != (y + 1 < e):
+        return False
+    if any(_feat(t[k], "Animacy") == "Anim" for k in (x, y)):
+        return (
+            all(_feat(t[k], "Animacy") == "Anim" and _feat(t[k], "Number") == "Plur" for k in (x, y))
+            and b - a == e - c
+        )
+    if t[b].word == "," or b - a == e - c or t[a].pos == "ADP" or x + 1 < b:
+        return True
+    # In a short pair a leading adjective can apply to both nouns. A
+    # trailing adjective may move first only if it cannot agree with both.
+    if b - a > 1:
+        return False
+    if _feat(t[x], "Number") != _feat(t[y], "Number"):
+        return True
+    return _feat(t[x], "Number") == "Sing" and (
+        (_feat(t[x], "Gender") == "Fem") != (_feat(t[y], "Gender") == "Fem")
+    )
 
 
 def _content(t, fan, a, b):
@@ -375,10 +431,15 @@ def _coordinate_compatible(t, fan, prev, nxt):
     mode = _tokpos(t[x])
     if mode != _tokpos(t[y]):
         return False
+    if t[a].pos == "ADP" or t[c].pos == "ADP":
+        if t[a].pos != t[c].pos or t[a].word.casefold() != t[c].word.casefold():
+            return False
     if mode == "ADJ" and t[x].feats != t[y].feats:
         return False
     if mode in {"PROPN", "NOUN", "ADJ"}:
-        if _feat(t[x], "Case") != _feat(t[y], "Case") or _feat(t[x], "Number") != _feat(t[y], "Number"):
+        if not _feat(t[x], "Case") or _feat(t[x], "Case") != _feat(t[y], "Case"):
+            return False
+        if mode != "NOUN" and _feat(t[x], "Number") != _feat(t[y], "Number"):
             return False
         if not (
             t[y].rel == "conj" and (t[y].head == x or (t[x].rel == "conj" and t[y].head == t[x].head))
@@ -387,7 +448,11 @@ def _coordinate_compatible(t, fan, prev, nxt):
     if mode in {"NOUN", "ADJ"} and not all(j == 0 or t[j].word[0].islower() for j in (a, c)):
         return False
     if any(
-        (t[k].lemma in _TIME_NOUN | _MONTHS | _SEASONS or _SCOPE.fullmatch(t[k].word))
+        (
+            t[k].lemma in _TIME_NOUN | _MONTHS | _SEASONS
+            or _SCOPE.fullmatch(t[k].word)
+            or t[k].lemma in ("другой", "иной", "прочий")
+        )
         for k in (*range(a, b), *range(c, e))
     ):
         return False
@@ -395,11 +460,209 @@ def _coordinate_compatible(t, fan, prev, nxt):
         return False
     if mode == "PROPN" and b - a != e - c:
         return False
-    if mode == "NOUN" and any(_feat(t[k], "Animacy") == "Anim" for k in (x, y)):
+    return mode != "NOUN" or _noun_parallel(t, prev, nxt)
+
+
+# Superlatives or an implied scale can order a list without explicit ranks.
+_RANKED_LIST = re.compile(
+    r"(?i)\b(?:наиболее|наименее|сам(?:ый|ой|ая|ого|ому|ыми?|ое|ую|ые|ых)|"
+    r"\w+(?:ейш|айш)\w*|лучш\w*|худш\w*|рейтинг\w*|рекорд\w*|лидер\w*|"
+    r"зан\w+ мест[аое]|топ|убыван\w*|возрастан\w*|алфавит\w*|"
+    r"по (?:числ\w*|количеств\w*|объ[её]м\w*|дол[еям]\w*|площади|высоте|размер\w*))\b"
+)
+_NAME_ORDER = re.compile(
+    r"(?i)\b(?:основные|ведущие|побыва\w*|посет\w*|проезжа\w*|маршрут\w*|объеха\w*)\b"
+)
+_ORDERED_WORD = re.compile(
+    r"(?:первый|второй|третий|четв[её]ртый|пятый|шестой|седьмой|восьмой|девятый|"
+    r"\w*(?:десятый|надцатый|дцатый|сотый|тысячный)|сороковой|девяностый|"
+    r"(?:одно|двух?|тр[её]х|четыр[её]х|пяти)мерный)"
+)
+# Protect ratios, formal names and ordered stages of processes.
+_FIXED_HEADS = frozenset(
+    "разность отношение соотношение деление переход последовательность этап порядок "
+    "совет нацсовет съезд академия министерство министр институт комиссия комитет "
+    "центр отделение департамент управление университет факультет музей кафедра".split()
+)
+_STAGES = frozenset(
+    "планирование разработка проектирование подготовка строительство испытание производство "
+    "создание изготовление выпуск поставка продажа сборка монтаж закупка роспуск разоружение "
+    "поступление окончание регистрация отправка получение запуск ввод вывод исследование".split()
+)
+_ORDERED_SCALES = tuple(
+    frozenset(group.split())
+    for group in (
+        "малый мелкий средний крупный большой",
+        "нижний средний верхний",
+        "наружный внутренний внешний",
+        "младший средний старший",
+        "мужской женский женской средний",
+        "древний современный старый новый",
+        "ближний дальний",
+        "восточный западный южный северный центральный",
+        "правый левый",
+        "первичный вторичный",
+    )
+)
+
+
+def _coord_ordered(t, row, mode):
+    a, b = row[0][0], row[-1][1]
+    if mode in {"ADJ", "NOUN"}:
+        for x in reversed(t[max(0, a - 5) : a]):
+            if x.pos in ("PUNCT", "VERB", "AUX"):
+                break
+            if x.lemma in _FIXED_HEADS:
+                return True
+        if any(x.lemma.startswith("падеж") for x in t[max(0, a - 3) : b + 1]):
+            return True
+    heads = {t[j].lemma for _, _, j in row}
+    if any(_ORDERED_WORD.fullmatch(v) for v in heads):
+        return True
+    if len(heads & _STAGES) > 1 or any(len(heads & scale) > 1 for scale in _ORDERED_SCALES):
+        return True
+    if (
+        mode == "NOUN"
+        and a
+        and t[a - 1].pos == "ADP"
+        and any(w.endswith("ние") for w in heads)
+        and any(w.endswith("ка") for w in heads)
+    ):
+        return True
+    # Reordering one copy of a repeated parallel construction hinders comparison.
+    if len(heads & {x.lemma for x in (*t[:a], *t[b:])}) >= 2:
+        return True
+    low = max((i + 1 for i in range(a) if t[i].word == ";"), default=0)
+    high = next((i for i in range(b, len(t)) if t[i].word == ";"), len(t))
+    section = " ".join(x.word for x in t[low:high])
+    return _RANKED_LIST.search(section) or mode in {"PROPN", "LAT"} and _NAME_ORDER.search(section)
+
+
+def _plural_head(t, i):
+    """UD may copy a shared adjective's number onto a singular first noun."""
+    if _feat(t[i], "Number") != "Plur":
         return False
-    if mode == "NOUN" and t[b].word != "," and b - a != e - c:
+    from .meaning_syntax import _morphology
+
+    try:
+        parses = _morphology().parse(t[i].word)
+    except (ImportError, RuntimeError):
         return False
-    return True
+    return any(p.is_known and {"NOUN", "plur"} <= p.tag.grammemes for p in parses)
+
+
+def _coord_noun_edges(t, row):
+    a, _, h = row[0]
+    b = row[-1][1]
+    if a:
+        left = t[a - 1]
+        case = _feat(t[h], "Case")
+        if left.pos in ("DET", "NUM") or (
+            left.pos in ("ADJ", "PRON", "PROPN", "VERB") and _feat(left, "Case") == case
+        ):
+            return False
+        # A genitive after a conjunct may actually join an outer list,
+        # even if the parse joins two inner genitives.
+        if left.pos == "NOUN" and (case != "Gen" or left.rel == "conj"):
+            return False
+        if (
+            a >= 2
+            and left.pos != "ADP"
+            and (
+                t[a - 2].word in {"-", "–", "—"}
+                or t[a - 2].pos == "NUM"
+                or any(c.isdigit() for c in left.word)
+            )
+        ):
+            return False
+        if (
+            a > 2
+            and left.word == ","
+            and t[a - 2].pos == "NOUN"
+            and t[a - 3].pos == "ADJ"
+            and (
+                not _concord(t[a - 3], t[a - 2])
+                or _feat(t[a - 3], "Number") == "Plur"
+                and not _plural_head(t, a - 2)
+            )
+        ):
+            return False
+    if t[b].pos in ("ADP", "PROPN", "ADJ", "NUM", "NOUN") or "VerbForm=Inf" in t[b].feats:
+        return False
+    if (
+        t[b].word == ","
+        and b + 1 < len(t)
+        and t[b + 1].word in {"на", "из", "для", "с", "у"}
+        and t[a].pos != "ADP"
+    ):
+        return False
+    for i, _, noun in row:
+        if i < noun and t[i].pos == "ADP":
+            i += 1
+        if i < noun and (
+            t[i].lemma in {"разный", "различный", "весь"}
+            or _feat(t[i], "Number") == "Plur"
+            and not _plural_head(t, noun)
+        ):
+            return False
+    return len(row) == 2 or not any(_feat(t[i], "Animacy") == "Anim" for _, _, i in row)
+
+
+def _coord_safe(t, row):
+    """A maximal run of parse siblings can still cut a pair or a name."""
+    a, _, h = row[0]
+    b = row[-1][1]
+    mode = _tokpos(t[h])
+    if t[-1].word not in (".", "!", "?", "…") or b == len(t):
+        return False
+    if a and t[a - 1].word.casefold() in {"и", "или", "либо", "ни"}:
+        return False
+    if t[b].word in {"(", "[", "«", ":", "“"}:
+        return False
+    if (
+        b + 1 < len(t)
+        and t[b].word == ","
+        and (t[b + 1].lemma in {"включая", "например", "особенно"} or "VerbForm=Part" in t[b + 1].feats)
+    ):
+        return False
+    if (
+        a > 1
+        and t[a - 1].word == ","
+        and (
+            t[a - 2].word == ","
+            or t[a - 2].pos in ("ADJ", "DET")
+            and mode != "PROPN"
+            or "VerbForm=Part" in t[a - 2].feats
+        )
+    ):
+        return False
+    if mode in {"PROPN", "LAT"}:
+        if a and t[a - 1].word[:1].isupper() and t[a - 1].pos in ("PROPN", "ADJ", "X"):
+            return False
+        if t[b].word[:1].isupper() or t[b].pos == "NUM":
+            return False
+        # A country or territory can itself contain a conjunction.
+        if (
+            _feat(t[h], "Case") == "Gen"
+            and t[row[-2][1]].word == "и"
+            and any(
+                x.lemma in ("из", "страна", "государство", "республика", "команда")
+                for x in t[max(a - 4, 0) : a]
+            )
+        ):
+            return False
+        if any(re.fullmatch(r"\d+:\d+", v.word) for v in t):
+            return False
+    if mode == "ADJ" and t[b].pos == "PROPN":
+        return False
+    if mode == "NOUN" and not _coord_noun_edges(t, row):
+        return False
+    parent = t[h].head
+    if _rel(t[h]) == "nsubj" and parent >= 0 and _feat(t[parent], "Number") == "Sing":
+        return False
+    if len({tuple(x.word for x in t[i:j]) for i, j, _ in row}) < len(row):
+        return False
+    return not _coord_ordered(t, row, mode)
 
 
 def _coord_seqs(t, fan):
@@ -452,15 +715,7 @@ def _coord_seqs(t, fan):
                     and len(seq) == 2
                 ):
                     continue
-                if (
-                    b < len(t)
-                    and t[b].word.lower() in ("который", "из", "для", "с", "без")
-                    and t[h].pos == "NOUN"
-                ):
-                    continue
                 if any(x.lemma == "который" for x in t[b : b + 3]):
-                    continue
-                if b < len(t) and t[b].pos == "NOUN" and t[h].pos == "NOUN":
                     continue
                 if first and t[first - 1].word.lower() in ("из", "через") and len(seq) == 2:
                     continue
@@ -488,7 +743,8 @@ def _coord_seqs(t, fan):
     for row in groups:
         a, b = row[0][0], row[-1][1]
         if not any((o[0][0] < a <= b <= o[-1][1]) or (o[0][0] <= a <= b < o[-1][1]) for o in groups):
-            yield row
+            if _coord_safe(t, row):
+                yield row
 
 
 def _coords(t, fan):
@@ -500,7 +756,35 @@ def _coords(t, fan):
         idx = tuple(range(n))
         # Prefer shorter movements, even in a long enumeration.
         opts = sorted(permutations(idx), key=lambda p: sum(abs(i - j) for i, j in enumerate(p)))[1:33]
+
+        # A leading plural modifier may describe every noun. Keep it at
+        # the same edge if a bare item follows, never introduce that reading.
+        def shared(p):
+            first, second = row[p[0]], row[p[1]]
+            if (
+                shape == "NOUN"
+                and t[first[0]].pos == "ADJ"
+                and _feat(t[first[0]], "Number") == "Plur"
+                and second[0] == second[2]
+            ):
+                return p[0]
+            return None
+
+        # A long list of names may be alphabetized without saying so.
+        # Preserve its letter groups even when the names within one group
+        # can vary. Three-letter runs can easily arise by coincidence.
+        initials = tuple(t[i].word[:1].casefold() for i, _, _ in row)
+        alphabetical = (
+            shape in {"LAT", "PROPN"}
+            and n >= 5
+            and initials in (tuple(sorted(initials)), tuple(sorted(initials, reverse=True)))
+        )
+        anchor = shared(idx)
         for perm in opts:
+            if shared(perm) != anchor:
+                continue
+            if alphabetical and any(initials[i] != initials[j] for i, j in enumerate(perm)):
+                continue
             block = []
             for j, k in enumerate(perm):
                 if j:
@@ -1067,8 +1351,13 @@ def edits(text: str, folder: Path) -> list[Edit]:
         after = text[off + len(s) : off + len(s) + 480]
         next_rank = _LATER_ORDINAL.match(after) or _LINKED_ORDER.search(after)
         for e in _emit(s, t, off, f, fan, spans, win):
-            if next_rank and e.kind.startswith("flex-group"):
-                continue
+            if e.kind.startswith("flex-group"):
+                original = text[e.start : e.end]
+                if next_rank or (
+                    (" и " in original or " или " in original)
+                    and text.casefold().count(original.casefold()) > 1
+                ):
+                    continue
             if not any(blocked[e.start : e.end]):
                 output.append(e)
     return output
