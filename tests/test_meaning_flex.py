@@ -123,6 +123,9 @@ def test_real_parser_contract(monkeypatch, tmp_path):
     for risky in (
         "В 1901—1902 годах писатель учился в школе.",
         "«В 2010 году компания открыла офис».",
+        "Он посетил Осло и Токио.",
+        "В отчете указаны активы и обязательства. Их суммы равны соответственно 3 и 4 миллионам.",
+        "Большой театр открылся в 2020 году.",
     ):
         assert not flex.edits(risky, tmp_path)
 
@@ -212,13 +215,41 @@ def test_a_return_can_refer_to_another_actor(monkeypatch, tmp_path):
 
 
 def test_impersonal_modal_uses_complete_object(monkeypatch, tmp_path):
+    # Leave an ambiguous sentence-initial nominal's capitalization intact.
+    # A modal in initial position still permits raising its entire object.
     tree = (
-        _Node("Цвет", "цвет", "NOUN", "Case=Acc|Number=Sing", 3, "obj"),
-        _Node("фона", "фон", "NOUN", "Case=Gen|Number=Sing", 0, "nmod"),
-        _Node("можно", "можно", "ADV", "_", -1, "root"),
-        _Node("менять", "менять", "VERB", "VerbForm=Inf", 2, "csubj"),
+        _Node("Можно", "можно", "ADV", "_", -1, "root"),
+        _Node("менять", "менять", "VERB", "VerbForm=Inf", 0, "csubj"),
+        _Node("цвет", "цвет", "NOUN", "Case=Acc|Number=Sing", 1, "obj"),
+        _Node("фона", "фон", "NOUN", "Case=Gen|Number=Sing", 2, "nmod"),
+        _Node(".", ".", "PUNCT", "_", 0, "punct"),
+    )
+    _install(monkeypatch, tree)
+    text = "Можно менять цвет фона."
+    assert {apply(text, [e]) for e in flex.edits(text, tmp_path)} == {"Цвет фона можно менять."}
+
+
+def test_later_numeric_correspondence_blocks_permutation(monkeypatch, tmp_path):
+    _install(monkeypatch, _enumeration())
+    base = "Она купила чай, кофе и какао."
+    for continuation in (
+        " Цены составили соответственно 3, 5 и 7 рублей.",
+        " Их масса в указанном порядке равна 20, 40 и 50 граммам.",
+        " За первый напиток она заплатила 3 рубля, за второй 5 рублей.",
+    ):
+        assert not flex.edits(base + continuation, tmp_path)
+
+
+def test_date_must_not_uncapitalize_a_possible_title(monkeypatch, tmp_path):
+    tree = (
+        _Node("Большой", "большой", "ADJ", "Case=Nom|Number=Sing", 1, "amod"),
+        _Node("театр", "театр", "NOUN", "Case=Nom|Number=Sing|Gender=Masc", 2, "nsubj"),
+        _Node("открылся", "открыться", "VERB", "VerbForm=Fin|Number=Sing|Gender=Masc", -1, "root"),
+        _Node("в", "в", "ADP", "_", 5, "case"),
+        _Node("2020", "2020", "NUM", "_", 5, "nummod"),
+        _Node("году", "год", "NOUN", "Case=Loc|Number=Sing", 2, "obl"),
         _Node(".", ".", "PUNCT", "_", 2, "punct"),
     )
     _install(monkeypatch, tree)
-    text = "Цвет фона можно менять."
-    assert {apply(text, [e]) for e in flex.edits(text, tmp_path)} == {"Можно менять цвет фона."}
+    text = "Большой театр открылся в 2020 году."
+    assert not flex.edits(text, tmp_path)

@@ -1,0 +1,592 @@
+{
+  "manifest_sha256": "52766461390c07bb385ac72e25efc2cb99d2d0479c947f15a0252beccceef7c0",
+  "texts": 18,
+  "distribution": {
+    "words": {
+      "mean": 999.2222,
+      "median": 998.5,
+      "min": 986,
+      "max": 1017,
+      "sum": 17986
+    },
+    "space_separated": {
+      "mean": 990.1111,
+      "median": 990.5,
+      "min": 940,
+      "max": 1024,
+      "sum": 17822
+    },
+    "candidates": {
+      "mean": 24,
+      "median": 16.0,
+      "min": 7,
+      "max": 91,
+      "sum": 432
+    },
+    "nonoverlap": {
+      "mean": 13.7778,
+      "median": 13.0,
+      "min": 6,
+      "max": 24,
+      "sum": 248
+    },
+    "nonoverlap_per_1000": {
+      "mean": 13.8024,
+      "median": 13.0195,
+      "min": 5.994,
+      "max": 24.024,
+      "sum": 248.4437
+    },
+    "B_upper_bound": {
+      "mean": 16.6549,
+      "median": 15.2925,
+      "min": 7.0,
+      "max": 31.28236,
+      "sum": 299.7879
+    },
+    "B_without_coordination": {
+      "mean": 11.6427,
+      "median": 11.1699,
+      "min": 2.58496,
+      "max": 27.84963,
+      "sum": 209.5684
+    }
+  },
+  "cold_seconds": 3.1396,
+  "warm_seconds": {
+    "mean": 0.3419,
+    "median": 0.3461,
+    "min": 0.2942,
+    "max": 0.4067,
+    "sum": 5.8124
+  },
+  "rows": [
+    {
+      "id": "4346485",
+      "sha256": "c35a7e5b66f7637f19829ee92c3a08b941449e8b69e711f35c868bac0113851e",
+      "words": 1011,
+      "space_separated": 990,
+      "candidates": 91,
+      "nonoverlap": 19,
+      "nonoverlap_per_1000": 18.7933,
+      "B_upper_bound": 30.76716,
+      "B_without_coordination": 17.50978,
+      "B_by_family": {
+        "adverb": 1.0,
+        "calendar": 1.58496,
+        "frame": 1.0,
+        "group": 13.75989,
+        "post": 2.0,
+        "receiver": 1.0,
+        "time": 10.92481
+      },
+      "seconds": 3.1396,
+      "types": {
+        "flex-adverb-subject": 1,
+        "flex-calendar-front": 1,
+        "flex-calendar-medial": 1,
+        "flex-frame-subject": 1,
+        "flex-group-LAT5": 64,
+        "flex-group-NOUN2": 1,
+        "flex-group-PROPN3": 5,
+        "flex-post-adv": 2,
+        "flex-receiver": 1,
+        "flex-time-final": 1,
+        "flex-time-postverb": 6,
+        "flex-time-subject-date": 7
+      }
+    },
+    {
+      "id": "4296351",
+      "sha256": "205074bf7ffa2dd21467d1ba5872f13b4e3f6a18a1c23c60e882330ff29bee78",
+      "words": 997,
+      "space_separated": 985,
+      "candidates": 14,
+      "nonoverlap": 11,
+      "nonoverlap_per_1000": 11.0331,
+      "B_upper_bound": 12.75489,
+      "B_without_coordination": 11.75489,
+      "B_by_family": {
+        "date": 1.0,
+        "frame": 1.0,
+        "gerund": 3.0,
+        "group": 1.0,
+        "receiver": 1.0,
+        "time": 5.75489
+      },
+      "seconds": 0.3226,
+      "types": {
+        "flex-date-before-verb": 1,
+        "flex-frame-subject": 1,
+        "flex-gerund-after": 3,
+        "flex-group-PROPN2": 1,
+        "flex-receiver": 1,
+        "flex-time-place": 1,
+        "flex-time-postverb": 3,
+        "flex-time-subject-date": 3
+      }
+    },
+    {
+      "id": "4337813",
+      "sha256": "642b8c2ef5a772eeb24c4828bb7318117cb8d1643a81add27047817e802d4144",
+      "words": 1001,
+      "space_separated": 993,
+      "candidates": 9,
+      "nonoverlap": 6,
+      "nonoverlap_per_1000": 5.994,
+      "B_upper_bound": 7.75489,
+      "B_without_coordination": 6.75489,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 1.0,
+        "group": 1.0,
+        "time": 4.75489
+      },
+      "seconds": 0.4067,
+      "types": {
+        "flex-adverb-post": 1,
+        "flex-frame-subject": 1,
+        "flex-group-ADJ2": 1,
+        "flex-time-postverb": 3,
+        "flex-time-subject-date": 3
+      }
+    },
+    {
+      "id": "4315352",
+      "sha256": "e6ff75f0cca1dad129e4ff00755636e332a34d27e78934a001f59d3878570ca5",
+      "words": 999,
+      "space_separated": 1024,
+      "candidates": 67,
+      "nonoverlap": 24,
+      "nonoverlap_per_1000": 24.024,
+      "B_upper_bound": 31.28236,
+      "B_without_coordination": 2.58496,
+      "B_by_family": {
+        "adverb": 1.0,
+        "group": 29.42731,
+        "time": 1.58496
+      },
+      "seconds": 0.3677,
+      "types": {
+        "flex-adverb-pre": 1,
+        "flex-group-ADJ2": 7,
+        "flex-group-NOUN2": 10,
+        "flex-group-NOUN3": 15,
+        "flex-group-NOUN5": 32,
+        "flex-time-postverb": 1,
+        "flex-time-subject-date": 1
+      }
+    },
+    {
+      "id": "4302287",
+      "sha256": "997c5e3057d3bb3472e3cdefde9362f0f1194c9367ce35094c97dfcd19446f02",
+      "words": 1001,
+      "space_separated": 987,
+      "candidates": 16,
+      "nonoverlap": 11,
+      "nonoverlap_per_1000": 10.989,
+      "B_upper_bound": 13.16993,
+      "B_without_coordination": 9.58496,
+      "B_by_family": {
+        "frame": 5.0,
+        "gerund": 1.0,
+        "group": 3.58496,
+        "time": 3.58496
+      },
+      "seconds": 0.349,
+      "types": {
+        "flex-frame-front": 1,
+        "flex-frame-subject": 4,
+        "flex-gerund-after": 1,
+        "flex-group-PROPN2": 1,
+        "flex-group-PROPN3": 5,
+        "flex-time-postverb": 1,
+        "flex-time-subject-adv": 1,
+        "flex-time-subject-date": 2
+      }
+    },
+    {
+      "id": "4351500",
+      "sha256": "5fcbad581d9a66d8d66f118f3edef3ba127904e82f30dcad8e1d9320b430ba1c",
+      "words": 993,
+      "space_separated": 987,
+      "candidates": 27,
+      "nonoverlap": 19,
+      "nonoverlap_per_1000": 19.1339,
+      "B_upper_bound": 22.92481,
+      "B_without_coordination": 18.33985,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 6.0,
+        "gerund": 1.0,
+        "group": 4.58496,
+        "time": 10.33985
+      },
+      "seconds": 0.3526,
+      "types": {
+        "flex-adverb-pre": 1,
+        "flex-frame-subject": 5,
+        "flex-frame-tail": 1,
+        "flex-gerund-after": 1,
+        "flex-group-NOUN2": 1,
+        "flex-group-PROPN2": 1,
+        "flex-group-PROPN3": 5,
+        "flex-time-postverb": 5,
+        "flex-time-subject-adv": 1,
+        "flex-time-subject-date": 5,
+        "flex-time-subject-short": 1
+      }
+    },
+    {
+      "id": "4341229",
+      "sha256": "6ed173dde386f67c682cef2032adabdb642b214c8c483168dc55c34a8be2c841",
+      "words": 1005,
+      "space_separated": 1017,
+      "candidates": 13,
+      "nonoverlap": 12,
+      "nonoverlap_per_1000": 11.9403,
+      "B_upper_bound": 12.58496,
+      "B_without_coordination": 11.58496,
+      "B_by_family": {
+        "adverb": 4.58496,
+        "frame": 3.0,
+        "gerund": 2.0,
+        "group": 1.0,
+        "part": 1.0,
+        "time": 1.0
+      },
+      "seconds": 0.353,
+      "types": {
+        "flex-adverb-aux": 1,
+        "flex-adverb-post": 3,
+        "flex-adverb-pre": 1,
+        "flex-frame-subject": 2,
+        "flex-frame-tail": 1,
+        "flex-gerund-after": 2,
+        "flex-group-ADJ2": 1,
+        "flex-part": 1,
+        "flex-time-subject-adv": 1
+      }
+    },
+    {
+      "id": "4295606",
+      "sha256": "568b0cd82ad0e62b6eb6d8dbe89d81a7d4b835d94e8d492d9141ebf7fa1cb920",
+      "words": 1017,
+      "space_separated": 1012,
+      "candidates": 7,
+      "nonoverlap": 7,
+      "nonoverlap_per_1000": 6.883,
+      "B_upper_bound": 7.0,
+      "B_without_coordination": 5.0,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 1.0,
+        "gerund": 1.0,
+        "group": 2.0,
+        "modal": 1.0,
+        "time": 1.0
+      },
+      "seconds": 0.3461,
+      "types": {
+        "flex-adverb-subject": 1,
+        "flex-frame-subject": 1,
+        "flex-gerund-after": 1,
+        "flex-group-NOUN2": 2,
+        "flex-modal-verb": 1,
+        "flex-time-subject-adv": 1
+      }
+    },
+    {
+      "id": "4346505",
+      "sha256": "f1a91baf7108ab21e3d4fed59e757faff842346f71923b7225d5b3be8bee38c2",
+      "words": 996,
+      "space_separated": 991,
+      "candidates": 16,
+      "nonoverlap": 15,
+      "nonoverlap_per_1000": 15.0602,
+      "B_upper_bound": 15.58496,
+      "B_without_coordination": 15.58496,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 4.0,
+        "gerund": 1.0,
+        "time": 9.58496
+      },
+      "seconds": 0.3068,
+      "types": {
+        "flex-adverb-subject": 1,
+        "flex-frame-front": 1,
+        "flex-frame-subject": 1,
+        "flex-frame-tail": 2,
+        "flex-gerund-after": 1,
+        "flex-time-final": 1,
+        "flex-time-place": 1,
+        "flex-time-postverb": 4,
+        "flex-time-subject-adv": 2,
+        "flex-time-subject-date": 1,
+        "flex-time-subject-short": 1
+      }
+    },
+    {
+      "id": "4320044",
+      "sha256": "7d48767400a4e2fdb1f7ae010fae44014084620f7212c3f7ed011f7dcad49774",
+      "words": 995,
+      "space_separated": 976,
+      "candidates": 26,
+      "nonoverlap": 17,
+      "nonoverlap_per_1000": 17.0854,
+      "B_upper_bound": 20.75489,
+      "B_without_coordination": 11.58496,
+      "B_by_family": {
+        "adverb": 2.0,
+        "aside": 1.0,
+        "frame": 4.0,
+        "group": 9.16993,
+        "post": 1.0,
+        "time": 3.58496
+      },
+      "seconds": 0.349,
+      "types": {
+        "flex-adverb-pre": 2,
+        "flex-aside": 1,
+        "flex-frame-subject": 1,
+        "flex-frame-tail": 3,
+        "flex-group-ADJ2": 1,
+        "flex-group-NOUN2": 2,
+        "flex-group-NOUN3": 10,
+        "flex-group-PROPN2": 1,
+        "flex-post-adv": 1,
+        "flex-time-postverb": 1,
+        "flex-time-subject-date": 3
+      }
+    },
+    {
+      "id": "4327806",
+      "sha256": "99f07da63da6d426bbfddb2029cf1420e07b9f233b92a94dab72daa6ad4ef9b8",
+      "words": 999,
+      "space_separated": 995,
+      "candidates": 22,
+      "nonoverlap": 13,
+      "nonoverlap_per_1000": 13.013,
+      "B_upper_bound": 16.75489,
+      "B_without_coordination": 9.58496,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 1.0,
+        "gerund": 2.0,
+        "group": 7.16993,
+        "time": 5.58496
+      },
+      "seconds": 0.3235,
+      "types": {
+        "flex-adverb-post": 1,
+        "flex-frame-subject": 1,
+        "flex-gerund-after": 2,
+        "flex-group-ADJ2": 1,
+        "flex-group-NOUN3": 10,
+        "flex-group-PROPN2": 1,
+        "flex-time-place": 3,
+        "flex-time-postverb": 1,
+        "flex-time-subject-adv": 1,
+        "flex-time-subject-date": 1
+      }
+    },
+    {
+      "id": "4331935",
+      "sha256": "5dd02d59e958e3d990d4201d77e1c5a4a8d915f01b631e1addbd30b9bffdec74",
+      "words": 1004,
+      "space_separated": 951,
+      "candidates": 11,
+      "nonoverlap": 8,
+      "nonoverlap_per_1000": 7.9681,
+      "B_upper_bound": 9.75489,
+      "B_without_coordination": 9.75489,
+      "B_by_family": {
+        "calendar": 1.0,
+        "date": 1.0,
+        "frame": 2.0,
+        "time": 6.16993
+      },
+      "seconds": 0.2942,
+      "types": {
+        "flex-calendar-medial": 1,
+        "flex-date-location": 1,
+        "flex-frame-subject": 1,
+        "flex-frame-tail": 1,
+        "flex-time-postverb": 5,
+        "flex-time-subject-date": 2
+      }
+    },
+    {
+      "id": "4330204",
+      "sha256": "ab7b42c13d7c2397d19300e1b84df7c2209ed5367c9b0982fec67434c4ec8981",
+      "words": 998,
+      "space_separated": 1003,
+      "candidates": 22,
+      "nonoverlap": 13,
+      "nonoverlap_per_1000": 13.0261,
+      "B_upper_bound": 16.33985,
+      "B_without_coordination": 7.16993,
+      "B_by_family": {
+        "adverb": 1.0,
+        "calendar": 1.58496,
+        "frame": 2.0,
+        "group": 9.16993,
+        "part": 1.0,
+        "time": 2.0
+      },
+      "seconds": 0.3367,
+      "types": {
+        "flex-adverb-aux": 1,
+        "flex-calendar-front": 1,
+        "flex-calendar-medial": 1,
+        "flex-frame-front": 1,
+        "flex-frame-subject": 1,
+        "flex-group-ADJ2": 2,
+        "flex-group-NOUN2": 2,
+        "flex-group-NOUN3": 10,
+        "flex-part": 1,
+        "flex-time-place": 1,
+        "flex-time-subject-adv": 1
+      }
+    },
+    {
+      "id": "4302981",
+      "sha256": "c4512651273b2adb7f649a1150f5277a9f59694138a27b54ba40645c3657bb6f",
+      "words": 993,
+      "space_separated": 977,
+      "candidates": 20,
+      "nonoverlap": 16,
+      "nonoverlap_per_1000": 16.1128,
+      "B_upper_bound": 17.16993,
+      "B_without_coordination": 14.58496,
+      "B_by_family": {
+        "adverb": 2.0,
+        "calendar": 2.0,
+        "frame": 6.0,
+        "gerund": 1.0,
+        "group": 2.58496,
+        "time": 4.0
+      },
+      "seconds": 0.3626,
+      "types": {
+        "flex-adverb-pre": 2,
+        "flex-calendar-front": 1,
+        "flex-calendar-post": 1,
+        "flex-frame-subject": 6,
+        "flex-gerund-after": 1,
+        "flex-group-NOUN3": 5,
+        "flex-time-subject-adv": 3,
+        "flex-time-subject-date": 1
+      }
+    },
+    {
+      "id": "4305708",
+      "sha256": "d6af906e26d60f28bb65617d8c0f9b2fe8985e7e20a7050b76dc24011ba6e467",
+      "words": 991,
+      "space_separated": 1014,
+      "candidates": 9,
+      "nonoverlap": 8,
+      "nonoverlap_per_1000": 8.0727,
+      "B_upper_bound": 8.58496,
+      "B_without_coordination": 7.58496,
+      "B_by_family": {
+        "adverb": 4.0,
+        "gerund": 2.58496,
+        "group": 1.0,
+        "time": 1.0
+      },
+      "seconds": 0.3366,
+      "types": {
+        "flex-adverb-post": 1,
+        "flex-adverb-pre": 1,
+        "flex-adverb-subject": 2,
+        "flex-gerund-after": 1,
+        "flex-gerund-last": 1,
+        "flex-gerund-last-after": 1,
+        "flex-group-PROPN2": 1,
+        "flex-time-subject-adv": 1
+      }
+    },
+    {
+      "id": "4298535",
+      "sha256": "da4cedb9f47975e13d8d0f0cd690cdd45d0d41f15d55162e0b6c9fbaa7bfc135",
+      "words": 986,
+      "space_separated": 940,
+      "candidates": 33,
+      "nonoverlap": 23,
+      "nonoverlap_per_1000": 23.3266,
+      "B_upper_bound": 28.84963,
+      "B_without_coordination": 27.84963,
+      "B_by_family": {
+        "adverb": 1.0,
+        "frame": 7.0,
+        "group": 1.0,
+        "time": 19.84963
+      },
+      "seconds": 0.3092,
+      "types": {
+        "flex-adverb-pre": 1,
+        "flex-frame-front": 1,
+        "flex-frame-subject": 6,
+        "flex-group-PROPN2": 1,
+        "flex-time-final": 1,
+        "flex-time-postverb": 11,
+        "flex-time-subject-date": 11,
+        "flex-time-subject-short": 1
+      }
+    },
+    {
+      "id": "4302982",
+      "sha256": "1c8a53ce155f4466a48a5e16427e96da7166c0f42869133356b11fc2a708edc6",
+      "words": 1003,
+      "space_separated": 995,
+      "candidates": 15,
+      "nonoverlap": 15,
+      "nonoverlap_per_1000": 14.9551,
+      "B_upper_bound": 15.0,
+      "B_without_coordination": 12.0,
+      "B_by_family": {
+        "frame": 8.0,
+        "group": 3.0,
+        "post": 1.0,
+        "time": 3.0
+      },
+      "seconds": 0.3305,
+      "types": {
+        "flex-frame-subject": 8,
+        "flex-group-NOUN2": 1,
+        "flex-group-PROPN2": 2,
+        "flex-post-adv": 1,
+        "flex-time-subject-adv": 3
+      }
+    },
+    {
+      "id": "4301584",
+      "sha256": "d4317b77fa41a6a64d6df9c266a82a1ec17d29c6608a95743d9c646a73018ee6",
+      "words": 997,
+      "space_separated": 985,
+      "candidates": 14,
+      "nonoverlap": 11,
+      "nonoverlap_per_1000": 11.0331,
+      "B_upper_bound": 12.75489,
+      "B_without_coordination": 10.75489,
+      "B_by_family": {
+        "frame": 3.0,
+        "group": 2.0,
+        "part": 1.0,
+        "time": 6.75489
+      },
+      "seconds": 0.3656,
+      "types": {
+        "flex-frame-subject": 2,
+        "flex-frame-tail": 1,
+        "flex-group-ADJ2": 1,
+        "flex-group-PROPN2": 1,
+        "flex-part": 1,
+        "flex-time-postverb": 4,
+        "flex-time-subject-date": 4
+      }
+    }
+  ]
+}

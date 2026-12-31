@@ -854,6 +854,17 @@ def _calendar_extra(t, fan, win):
 
 def _scope_guard(t, order, kind, a, b):
     """Block ambiguous temporal scope, name order and preposition allomorphs."""
+    if kind == "post-adv" and t[b - 1].word.casefold() == "также":
+        return False
+    if kind == "date-before-verb" and not a and (b == len(t) or t[b].word == "."):
+        return False
+    if (
+        kind == "frame-front"
+        and a
+        and t[a - 1].word == ","
+        and any("VerbForm=Part" in u.feats for u in t[:a])
+    ):
+        return False
     if kind.startswith("frame"):
         first = t[a].word.casefold()
         if first == "для" and t[a + 1].word.casefold() in ("его", "её", "ее", "их"):
@@ -888,7 +899,15 @@ def _scope_guard(t, order, kind, a, b):
                 if x.pos != "PROPN" or x.head < 0:
                     continue
                 parent = t[x.head]
-                if "VerbForm=Conv" in parent.feats or _feat(x, "Case") == "Acc":
+                if (
+                    "VerbForm=Conv" in parent.feats
+                    or _feat(x, "Case") == "Acc"
+                    or _rel(x) == "obj"
+                    or _rel(x) == "obl"
+                    and parent.pos == "VERB"
+                    and a
+                    and t[a - 1].pos != "ADP"
+                ):
                     return False
         if "LAT" in kind and (
             (a and _tokpos(t[a - 1]) == "LAT") or (b < len(t) and _tokpos(t[b]) == "LAT")
@@ -993,7 +1012,9 @@ def _emit(s, t, off, f, fan, spans, win):
             and not t[0].word[0].isdigit()
         ):
             continue
-        if not a and t[0].pos == "NOUN" and t[0].named and t[0].word.istitle():
+        # A sentence-initial adjective or noun may begin a proper title,
+        # e.g. Большой театр. The parser often tags this as two common words.
+        if not a and t[0].pos in ("NOUN", "ADJ") and t[0].word.istitle():
             continue
         if not a and not t[order[0]].word[0].isalnum():
             continue
@@ -1017,6 +1038,13 @@ _LATER_ORDINAL = re.compile(
 )
 
 
+_LINKED_ORDER = re.compile(
+    r"(?i)\b(?:соответственно|в (?:указанном|том же) порядке|"
+    r"(?:перв\w*|втор\w*|трет\w*|последн\w*) из (?:них|перечисленных)|"
+    r"перв\w*[^.!?]{1,120}\bвтор\w*)\b"
+)
+
+
 def edits(text: str, folder: Path) -> list[Edit]:
     """Collect word-order alternatives. Paths refer to the local studio bundle."""
     if len(_RUS.findall(text)) < 5:
@@ -1035,7 +1063,9 @@ def edits(text: str, folder: Path) -> list[Edit]:
             continue
         fan, spans = _topology(t)
         win = list(_windows(t, fan, spans))
-        next_rank = _LATER_ORDINAL.match(text[off + len(s) : off + len(s) + 70])
+        # An order-sensitive link can appear well into a following sentence.
+        after = text[off + len(s) : off + len(s) + 480]
+        next_rank = _LATER_ORDINAL.match(after) or _LINKED_ORDER.search(after)
         for e in _emit(s, t, off, f, fan, spans, win):
             if next_rank and e.kind.startswith("flex-group"):
                 continue
