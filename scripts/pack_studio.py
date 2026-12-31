@@ -17,7 +17,7 @@ PACKAGE = "src/wassermark/"
 MODULES = (
     "__init__", "meaning_app", "meaning_bag", "meaning_boundary", "meaning_command",
     "meaning_constructions", "meaning_editor", "meaning_frame", "meaning_mentions",
-    "meaning_models", "meaning_permute", "meaning_protocol", "meaning_provider",
+    "meaning_literal", "meaning_models", "meaning_permute", "meaning_protocol", "meaning_provider",
     "meaning_select", "meaning_short", "meaning_short_compat", "meaning_short_repair",
     "meaning_sparse", "meaning_style", "meaning_subject", "meaning_syntax", "meaning_text",
 )
