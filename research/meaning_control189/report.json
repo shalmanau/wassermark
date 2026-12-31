@@ -1,0 +1,413 @@
+{
+  "reference": {
+    "delivered": {
+      "k": 20,
+      "n": 40,
+      "rate": 0.5,
+      "wilson95": [
+        0.35199526930296476,
+        0.6480047306970352
+      ]
+    },
+    "unformatted": 20,
+    "changed_digit_sequences": 1,
+    "median_words_removed": 12.0,
+    "writing_sec": 0.9538628899999821,
+    "reading_sec": 0.8925399850004396,
+    "paired": {
+      "local_only": 13,
+      "comparison_only": 6,
+      "p": 0.1670684814453125
+    }
+  },
+  "wikipedia": {
+    "trials": {
+      "raw0": {
+        "sent": {
+          "k": 27,
+          "n": 40,
+          "rate": 0.675,
+          "wilson95": [
+            0.520177461861984,
+            0.7991549777058334
+          ]
+        },
+        "refused": 13,
+        "wrong": 0,
+        "retyped": 27,
+        "incorrect_retyped": 0,
+        "edits": 443,
+        "median_edits": 16,
+        "projections": {
+          "J": 17,
+          "F": 8,
+          "H": 2
+        },
+        "total_cost": 1022.092,
+        "stress": {
+          "k": 47,
+          "n": 81,
+          "rate": 0.5802469135802469,
+          "wilson95": [
+            0.4715366014007339,
+            0.6816903725389558
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.362231000428437
+      },
+      "ru": {
+        "sent": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975,
+          "wilson95": [
+            0.8711863103281569,
+            0.9955731684987755
+          ]
+        },
+        "refused": 1,
+        "wrong": 0,
+        "retyped": 39,
+        "incorrect_retyped": 0,
+        "edits": 300,
+        "median_edits": 8,
+        "projections": {
+          "K": 6,
+          "J": 7,
+          "B": 6,
+          "L": 20
+        },
+        "total_cost": 563.358,
+        "stress": {
+          "k": 65,
+          "n": 117,
+          "rate": 0.5555555555555556,
+          "wilson95": [
+            0.4651761946624059,
+            0.6424027780401299
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.742420000198763
+      },
+      "latin": {
+        "sent": {
+          "k": 36,
+          "n": 40,
+          "rate": 0.9,
+          "wilson95": [
+            0.769482247686573,
+            0.9604204713255808
+          ]
+        },
+        "refused": 4,
+        "wrong": 0,
+        "retyped": 36,
+        "incorrect_retyped": 0,
+        "edits": 405,
+        "median_edits": 11.0,
+        "projections": {
+          "L": 22,
+          "K": 14
+        },
+        "total_cost": 869.144,
+        "stress": {
+          "k": 52,
+          "n": 108,
+          "rate": 0.48148148148148145,
+          "wilson95": [
+            0.38951373391959054,
+            0.5747213534790065
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.471910499902151
+      },
+      "fixed": {
+        "sent": {
+          "k": 36,
+          "n": 40,
+          "rate": 0.9,
+          "wilson95": [
+            0.769482247686573,
+            0.9604204713255808
+          ]
+        },
+        "refused": 4,
+        "wrong": 0,
+        "retyped": 36,
+        "incorrect_retyped": 0,
+        "edits": 388,
+        "median_edits": 10.0,
+        "projections": {
+          "K": 15,
+          "L": 21
+        },
+        "total_cost": 815.995,
+        "stress": {
+          "k": 49,
+          "n": 108,
+          "rate": 0.4537037037037037,
+          "wilson95": [
+            0.36301303663087126,
+            0.5475746818656217
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.996190999932878
+      },
+      "three": {
+        "sent": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925,
+          "wilson95": [
+            0.8013576647190122,
+            0.9741639742314014
+          ]
+        },
+        "refused": 3,
+        "wrong": 0,
+        "retyped": 37,
+        "incorrect_retyped": 0,
+        "edits": 384,
+        "median_edits": 10,
+        "projections": {
+          "L": 23,
+          "J": 4,
+          "K": 8,
+          "B": 1,
+          "H": 1
+        },
+        "total_cost": 750.874,
+        "stress": {
+          "k": 68,
+          "n": 111,
+          "rate": 0.6126126126126126,
+          "wilson95": [
+            0.5196688348235694,
+            0.6980225830348614
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 15.503601000091294
+      }
+    },
+    "cold_seconds": [
+      7.864860461999342,
+      7.618220481000208,
+      8.104462436000176
+    ],
+    "warm_seconds": 1.1232174070000838,
+    "median_capacity": 46.077
+  },
+  "news": {
+    "trials": {
+      "raw0": {
+        "sent": {
+          "k": 17,
+          "n": 40,
+          "rate": 0.425,
+          "wilson95": [
+            0.28509392557089264,
+            0.5780493146143285
+          ]
+        },
+        "refused": 23,
+        "wrong": 0,
+        "retyped": 17,
+        "incorrect_retyped": 0,
+        "edits": 277,
+        "median_edits": 16,
+        "projections": {
+          "J": 12,
+          "F": 4,
+          "H": 1
+        },
+        "total_cost": 667.044,
+        "stress": {
+          "k": 27,
+          "n": 51,
+          "rate": 0.5294117647058824,
+          "wilson95": [
+            0.3952330420712259,
+            0.6594700979329445
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.329981999959273
+      },
+      "ru": {
+        "sent": {
+          "k": 38,
+          "n": 40,
+          "rate": 0.95,
+          "wilson95": [
+            0.8349612262711147,
+            0.9861793326175582
+          ]
+        },
+        "refused": 2,
+        "wrong": 0,
+        "retyped": 38,
+        "incorrect_retyped": 0,
+        "edits": 308,
+        "median_edits": 8.0,
+        "projections": {
+          "L": 21,
+          "J": 3,
+          "K": 8,
+          "H": 2,
+          "B": 4
+        },
+        "total_cost": 565.687,
+        "stress": {
+          "k": 64,
+          "n": 114,
+          "rate": 0.5614035087719298,
+          "wilson95": [
+            0.4697874985131958,
+            0.6490161902724971
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.402974999735306
+      },
+      "latin": {
+        "sent": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85,
+          "wilson95": [
+            0.709276756296577,
+            0.9293881228390576
+          ]
+        },
+        "refused": 6,
+        "wrong": 0,
+        "retyped": 34,
+        "incorrect_retyped": 0,
+        "edits": 405,
+        "median_edits": 11.5,
+        "projections": {
+          "K": 17,
+          "L": 17
+        },
+        "total_cost": 846.43,
+        "stress": {
+          "k": 40,
+          "n": 102,
+          "rate": 0.39215686274509803,
+          "wilson95": [
+            0.3029751818733063,
+            0.4891667609461383
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 12.995364999824233
+      },
+      "fixed": {
+        "sent": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85,
+          "wilson95": [
+            0.709276756296577,
+            0.9293881228390576
+          ]
+        },
+        "refused": 6,
+        "wrong": 0,
+        "retyped": 34,
+        "incorrect_retyped": 0,
+        "edits": 402,
+        "median_edits": 12.0,
+        "projections": {
+          "K": 14,
+          "L": 20
+        },
+        "total_cost": 821.931,
+        "stress": {
+          "k": 46,
+          "n": 102,
+          "rate": 0.45098039215686275,
+          "wilson95": [
+            0.3579461994249053,
+            0.5475728654930241
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 13.603229000182182
+      },
+      "three": {
+        "sent": {
+          "k": 36,
+          "n": 40,
+          "rate": 0.9,
+          "wilson95": [
+            0.769482247686573,
+            0.9604204713255808
+          ]
+        },
+        "refused": 4,
+        "wrong": 0,
+        "retyped": 36,
+        "incorrect_retyped": 0,
+        "edits": 419,
+        "median_edits": 11.0,
+        "projections": {
+          "L": 26,
+          "K": 8,
+          "H": 1,
+          "B": 1
+        },
+        "total_cost": 820.65,
+        "stress": {
+          "k": 63,
+          "n": 108,
+          "rate": 0.5833333333333334,
+          "wilson95": [
+            0.4890571088176836,
+            0.6718849978886292
+          ]
+        },
+        "stress_wrong": 0,
+        "read_ms": 12.718447000224842
+      }
+    },
+    "cold_seconds": [
+      7.317768725998576,
+      6.877421854999739
+    ],
+    "warm_seconds": 1.0776470864998373,
+    "median_capacity": 41.620999999999995
+  },
+  "news_paired": {
+    "raw0": {
+      "local_only": 0,
+      "comparison_only": 2,
+      "p": 0.5
+    },
+    "ru": {
+      "local_only": 0,
+      "comparison_only": 1,
+      "p": 1.0
+    },
+    "latin": {
+      "local_only": 0,
+      "comparison_only": 0,
+      "p": 1.0
+    },
+    "fixed": {
+      "local_only": 0,
+      "comparison_only": 0,
+      "p": 1.0
+    },
+    "three": {
+      "local_only": 0,
+      "comparison_only": 0,
+      "p": 1.0
+    }
+  }
+}
