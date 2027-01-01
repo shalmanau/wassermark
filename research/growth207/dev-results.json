@@ -1,0 +1,526 @@
+{
+  "source_sha256": "3a77708854c0fcc39a7deaee692173aeb38ea266e63939a47dfa21784ec416d8",
+  "total": {
+    "articles": 16,
+    "additional": 32,
+    "positions": 31,
+    "used": 9,
+    "using_articles": 5,
+    "kinds": {
+      "growth-located": 1,
+      "growth-rotation-PVS-SVP": 1,
+      "growth-finite": 1,
+      "growth-sequence_clause": 4,
+      "growth-drop-aux": 1,
+      "growth-order-SVP-PSV": 2,
+      "growth-order-ASV-SVA": 3,
+      "growth-mobile-dat": 1,
+      "growth-order-PS-SP": 2,
+      "growth-participle": 1,
+      "growth-relative": 3,
+      "growth-among": 2,
+      "growth-during": 5,
+      "growth-later": 5
+    },
+    "capacity_before": {
+      "minimum": 10.643856189774725,
+      "maximum": 71.43458750793272,
+      "median": 43.75488750216347,
+      "mean": 44.28430866801182,
+      "zeros": 0
+    },
+    "capacity_after": {
+      "minimum": 10.643856189774725,
+      "maximum": 74.01955000865388,
+      "median": 45.0008140503283,
+      "mean": 45.77419175353517,
+      "zeros": 0
+    },
+    "growth": {
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "median": 1.4737662900529287,
+      "mean": 1.489883085523358,
+      "zeros": 3
+    },
+    "growth_ci": {
+      "mean": [
+        0.9653632465996851,
+        1.9983649159048835
+      ],
+      "median": [
+        0.5849625007211543,
+        2.5507467853832466
+      ]
+    },
+    "at_least_five": 0,
+    "old": {
+      "ok": 11,
+      "refused": 5
+    },
+    "new": {
+      "ok": 12,
+      "refused": 4
+    },
+    "improved": 1,
+    "lost": 0,
+    "fraction": 0.0625,
+    "fraction_ci": [
+      0,
+      0.1875
+    ],
+    "paired_p": 1.0,
+    "startup_cpu": 4.9901580270000006,
+    "addition_cpu": {
+      "minimum": 0.6495976399999996,
+      "maximum": 0.9691349860000003,
+      "median": 0.7151155834999994,
+      "mean": 0.7450973889375003,
+      "zeros": 0
+    }
+  },
+  "rows": [
+    {
+      "article": 0,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-located": 1,
+        "growth-rotation-PVS-SVP": 1,
+        "growth-finite": 1
+      },
+      "capacity": [
+        47.584962500721154,
+        50.584962500721154
+      ],
+      "cpu": 0.8966852229999995,
+      "used": [
+        1
+      ],
+      "old": {
+        "cpu": 0.7381229749999996,
+        "status": "ok",
+        "edits": 21,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.2574068570000003,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 1,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        43.75488750216347,
+        44.169925001442316
+      ],
+      "cpu": 0.6891766909999992,
+      "used": [],
+      "old": {
+        "cpu": 0.07973163800000016,
+        "status": "ok",
+        "edits": 29,
+        "width": 44,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.08171569299999959,
+        "status": "ok",
+        "edits": 29,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 2,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-drop-aux": 1,
+        "growth-order-SVP-PSV": 1
+      },
+      "capacity": [
+        57.562242424221076,
+        58.92481250360578
+      ],
+      "cpu": 0.6785441060000004,
+      "used": [],
+      "old": {
+        "cpu": 0.7302365950000009,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.8855921200000001,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 3,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        57.24674059849314,
+        57.24674059849314
+      ],
+      "cpu": 0.7017460419999999,
+      "used": [],
+      "old": {
+        "cpu": 0.630934829000001,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.640852477000001,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 4,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-order-ASV-SVA": 2
+      },
+      "capacity": [
+        43.75488750216347,
+        44.92481250360578
+      ],
+      "cpu": 0.8663731440000007,
+      "used": [],
+      "old": {
+        "cpu": 0.08170086199999993,
+        "status": "ok",
+        "edits": 21,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.10139695400000015,
+        "status": "ok",
+        "edits": 21,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 5,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-sequence_clause": 1,
+        "growth-mobile-dat": 1
+      },
+      "capacity": [
+        49.67970000576925,
+        51.2646625064904
+      ],
+      "cpu": 0.6495976399999996,
+      "used": [],
+      "old": {
+        "cpu": 0.14979330199999907,
+        "status": "ok",
+        "edits": 17,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.42876363400000095,
+        "status": "ok",
+        "edits": 17,
+        "width": 45,
+        "method": "F"
+      }
+    },
+    {
+      "article": 6,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-order-PS-SP": 2,
+        "growth-participle": 1
+      },
+      "capacity": [
+        71.43458750793272,
+        74.01955000865388
+      ],
+      "cpu": 0.9691349860000003,
+      "used": [
+        2
+      ],
+      "old": {
+        "cpu": 2.6292152500000014,
+        "status": "ok",
+        "edits": 13,
+        "width": 44,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 3.0465265909999992,
+        "status": "ok",
+        "edits": 12,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 7,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-relative": 1
+      },
+      "capacity": [
+        42.339850002884624,
+        42.92481250360578
+      ],
+      "cpu": 0.7364190970000024,
+      "used": [],
+      "old": {
+        "cpu": 0.08628822300000039,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.08974547100000052,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      }
+    },
+    {
+      "article": 8,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        18.93663793900257,
+        18.93663793900257
+      ],
+      "cpu": 0.7120280339999994,
+      "used": [],
+      "old": {
+        "cpu": 0.03357403899999767,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.03416067399999889,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 9,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-among": 1,
+        "growth-sequence_clause": 1,
+        "growth-relative": 1
+      },
+      "capacity": [
+        51.169925001442316,
+        53.75488750216347
+      ],
+      "cpu": 0.7492408030000028,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "old": {
+        "cpu": 0.3872354410000014,
+        "status": "ok",
+        "edits": 17,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 1.2996109689999997,
+        "status": "ok",
+        "edits": 17,
+        "width": 46,
+        "method": "H"
+      }
+    },
+    {
+      "article": 10,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-relative": 1,
+        "growth-during": 2
+      },
+      "capacity": [
+        39.92481250360578,
+        42.92481250360578
+      ],
+      "cpu": 0.7257233490000026,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "old": {
+        "cpu": 0.041147789000000046,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.07994305300000093,
+        "status": "ok",
+        "edits": 17,
+        "width": 46,
+        "method": "H"
+      }
+    },
+    {
+      "article": 11,
+      "added": 5,
+      "positions": 5,
+      "kinds": {
+        "growth-later": 3,
+        "growth-among": 1,
+        "growth-order-ASV-SVA": 1
+      },
+      "capacity": [
+        55.77725531519192,
+        58.32800210057517
+      ],
+      "cpu": 0.7061141460000009,
+      "used": [
+        1
+      ],
+      "old": {
+        "cpu": 0.6008785569999979,
+        "status": "ok",
+        "edits": 14,
+        "width": 46,
+        "method": "H"
+      },
+      "new": {
+        "cpu": 0.9399813029999997,
+        "status": "ok",
+        "edits": 13,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 12,
+      "added": 4,
+      "positions": 3,
+      "kinds": {
+        "growth-later": 2,
+        "growth-during": 1,
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        43.07681559705083,
+        45.07681559705083
+      ],
+      "cpu": 0.7414847219999992,
+      "used": [],
+      "old": {
+        "cpu": 0.11739184399999658,
+        "status": "ok",
+        "edits": 18,
+        "width": 44,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.1985879730000022,
+        "status": "ok",
+        "edits": 18,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 13,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        10.643856189774725,
+        10.643856189774725
+      ],
+      "cpu": 0.6836846630000011,
+      "used": [],
+      "old": {
+        "cpu": 0.031021678000001884,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.03140816399999835,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 14,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-during": 1
+      },
+      "capacity": [
+        39.75488750216347,
+        40.75488750216347
+      ],
+      "cpu": 0.7182031329999994,
+      "used": [],
+      "old": {
+        "cpu": 0.04315138299999788,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.04522267699999816,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 15,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-order-SVP-PSV": 1,
+        "growth-during": 1
+      },
+      "capacity": [
+        35.906890595608516,
+        37.906890595608516
+      ],
+      "cpu": 0.697402443999998,
+      "used": [],
+      "old": {
+        "cpu": 0.020298949999997262,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.02017425399999695,
+        "status": "refused"
+      }
+    }
+  ]
+}
