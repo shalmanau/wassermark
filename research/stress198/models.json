@@ -1,0 +1,50 @@
+{
+  "ctranslate2": "4.9.5",
+  "sentencepiece": "0.2.3",
+  "n_inputs": 1435,
+  "sha_outputs": "f5ac541f1825c05ed31cc386c17c2fa54390473dedb21b7fe275c15889806462",
+  "models": {
+    "rut5": {
+      "files": {
+        "model.bin": "0f225f1bc81bde4f4c0542e091e76e5e5f7312d10d00d5f5be48365a2be2bfc0",
+        "config.json": "79b50fc2670217b3d5562cb22013b24248b6e4b2bd0eb29a8d2f64f094d46db3",
+        "shared_vocabulary.json": "072ef6f9daf7867c7d04bc4e248e05de9c19fd0cd30d725cfe0b920bf653ee1f",
+        "spiece.model": "76927654c70c667e967c8caca165a3bb1311b415316b6aed8037ed5ede86b10e"
+      },
+      "counts": {
+        "calls": 1439,
+        "unknown_output": 0,
+        "no_eos": 2,
+        "split": 2
+      }
+    },
+    "ru-en": {
+      "files": {
+        "model.bin": "0efde44155f1d73b07d81bae640d9cca79657c6ade8e338d0862e34c30ffeee9",
+        "config.json": "7c2c6c3ee058d9623ac22a52a1655f08eabeccea68e560219e187969c3dfb8b7",
+        "shared_vocabulary.json": "bf1812383ed402163a2ed1b553e175e7db96a54ed68b6c15566018fdf945ed99",
+        "source.spm": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c",
+        "target.spm": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d"
+      },
+      "counts": {
+        "calls": 1435,
+        "unknown_output": 0
+      }
+    },
+    "en-ru": {
+      "files": {
+        "model.bin": "f5ae1da30bcb61e877c549be8fb5a434193893eb97509ccd0b954465f9a8f80c",
+        "config.json": "7c2c6c3ee058d9623ac22a52a1655f08eabeccea68e560219e187969c3dfb8b7",
+        "shared_vocabulary.json": "bf1812383ed402163a2ed1b553e175e7db96a54ed68b6c15566018fdf945ed99",
+        "source.spm": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d",
+        "target.spm": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c"
+      },
+      "counts": {
+        "calls": 1465,
+        "unknown_output": 0,
+        "no_eos": 15,
+        "split": 15
+      }
+    }
+  }
+}

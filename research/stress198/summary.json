@@ -1,0 +1,1285 @@
+{
+  "clean": {
+    "new": {
+      "results": {
+        "ok": 61,
+        "refused": 19
+      },
+      "readers": {
+        "new": {
+          "ok": 61
+        },
+        "old": {
+          "none": 59,
+          "ok": 1,
+          "weak_wrong": 1
+        }
+      }
+    },
+    "old": {
+      "results": {
+        "ok": 59,
+        "refused": 21
+      },
+      "readers": {
+        "new": {
+          "ok": 59
+        },
+        "old": {
+          "ok": 59
+        }
+      }
+    }
+  },
+  "local_rut5": {
+    "new": {
+      "all": {
+        "ok": 31,
+        "n": 80,
+        "wilson95": [
+          0.2882,
+          0.4971
+        ]
+      },
+      "ready": {
+        "ok": 31,
+        "n": 61,
+        "wilson95": [
+          0.386,
+          0.6294
+        ]
+      },
+      "changed_text": {
+        "ok": 27,
+        "n": 57,
+        "wilson95": [
+          0.3499,
+          0.6008
+        ]
+      },
+      "changed_words": {
+        "ok": 27,
+        "n": 57,
+        "wilson95": [
+          0.3499,
+          0.6008
+        ]
+      },
+      "change": {
+        "copy": {
+          "ok": 4,
+          "n": 4,
+          "wilson95": [
+            0.5101,
+            1
+          ]
+        },
+        "words": {
+          "ok": 27,
+          "n": 57,
+          "wilson95": [
+            0.3499,
+            0.6008
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 1,
+          "n": 2,
+          "wilson95": [
+            0.0945,
+            0.9055
+          ]
+        },
+        "one": {
+          "ok": 26,
+          "n": 50,
+          "wilson95": [
+            0.3851,
+            0.652
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 5,
+          "wilson95": [
+            0,
+            0.4345
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        },
+        "N": {
+          "ok": 7,
+          "n": 16,
+          "wilson95": [
+            0.231,
+            0.6682
+          ]
+        },
+        "P": {
+          "ok": 18,
+          "n": 21,
+          "wilson95": [
+            0.6536,
+            0.9502
+          ]
+        },
+        "R": {
+          "ok": 0,
+          "n": 8,
+          "wilson95": [
+            0,
+            0.3244
+          ]
+        },
+        "V": {
+          "ok": 2,
+          "n": 11,
+          "wilson95": [
+            0.0514,
+            0.477
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 30,
+          "ok": 31
+        },
+        "old": {
+          "none": 61
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 30,
+          "ok": 27
+        },
+        "old": {
+          "none": 57
+        }
+      },
+      "corrected_exact": 16,
+      "totals": {
+        "segments": 61,
+        "words": 57,
+        "surface": 0,
+        "before": 1380,
+        "after": 1297,
+        "edits": 309,
+        "numbers": 1
+      },
+      "review": {
+        "segments": 10,
+        "meaning": {
+          "ok": 5,
+          "uncertain": 3,
+          "drift": 2
+        },
+        "issues": 5,
+        "reading_on_preserved": {
+          "ok": 4,
+          "n": 5,
+          "wilson95": [
+            0.3755,
+            0.9638
+          ]
+        }
+      }
+    },
+    "old": {
+      "all": {
+        "ok": 11,
+        "n": 80,
+        "wilson95": [
+          0.0785,
+          0.2297
+        ]
+      },
+      "ready": {
+        "ok": 11,
+        "n": 59,
+        "wilson95": [
+          0.1074,
+          0.3038
+        ]
+      },
+      "changed_text": {
+        "ok": 4,
+        "n": 52,
+        "wilson95": [
+          0.0303,
+          0.1817
+        ]
+      },
+      "changed_words": {
+        "ok": 3,
+        "n": 51,
+        "wilson95": [
+          0.0202,
+          0.1592
+        ]
+      },
+      "change": {
+        "copy": {
+          "ok": 7,
+          "n": 7,
+          "wilson95": [
+            0.6457,
+            1
+          ]
+        },
+        "surface": {
+          "ok": 1,
+          "n": 1,
+          "wilson95": [
+            0.2065,
+            1
+          ]
+        },
+        "words": {
+          "ok": 3,
+          "n": 51,
+          "wilson95": [
+            0.0202,
+            0.1592
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 2,
+          "wilson95": [
+            0,
+            0.6576
+          ]
+        },
+        "one": {
+          "ok": 3,
+          "n": 46,
+          "wilson95": [
+            0.0224,
+            0.175
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 12,
+          "wilson95": [
+            0,
+            0.2425
+          ]
+        },
+        "H": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "J": {
+          "ok": 3,
+          "n": 36,
+          "wilson95": [
+            0.0287,
+            0.2183
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 48,
+          "ok": 11
+        },
+        "old": {
+          "none": 48,
+          "ok": 11
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 48,
+          "ok": 3
+        },
+        "old": {
+          "none": 48,
+          "ok": 3
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 59,
+        "words": 51,
+        "surface": 1,
+        "before": 1258,
+        "after": 1193,
+        "edits": 290,
+        "numbers": 1
+      },
+      "review": {
+        "segments": 10,
+        "meaning": {
+          "ok": 4,
+          "uncertain": 3,
+          "drift": 3
+        },
+        "issues": 5,
+        "reading_on_preserved": {
+          "ok": 0,
+          "n": 4,
+          "wilson95": [
+            0,
+            0.4899
+          ]
+        }
+      }
+    },
+    "paired": {
+      "all": {
+        "neither": 46,
+        "old_only": 3,
+        "new_only": 23,
+        "both": 8
+      },
+      "ready": {
+        "neither": 26,
+        "old_only": 3,
+        "new_only": 22,
+        "both": 8
+      },
+      "changed_words": {
+        "neither": 26,
+        "old_only": 2,
+        "new_only": 22,
+        "both": 1
+      },
+      "same_input_changed_words": {
+        "neither": 12,
+        "old_only": 2,
+        "new_only": 14,
+        "both": 0
+      }
+    }
+  },
+  "local_opus": {
+    "new": {
+      "all": {
+        "ok": 29,
+        "n": 80,
+        "wilson95": [
+          0.2657,
+          0.4719
+        ]
+      },
+      "ready": {
+        "ok": 29,
+        "n": 61,
+        "wilson95": [
+          0.3553,
+          0.5984
+        ]
+      },
+      "changed_text": {
+        "ok": 29,
+        "n": 61,
+        "wilson95": [
+          0.3553,
+          0.5984
+        ]
+      },
+      "changed_words": {
+        "ok": 29,
+        "n": 61,
+        "wilson95": [
+          0.3553,
+          0.5984
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 29,
+          "n": 61,
+          "wilson95": [
+            0.3553,
+            0.5984
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 1,
+          "n": 2,
+          "wilson95": [
+            0.0945,
+            0.9055
+          ]
+        },
+        "one": {
+          "ok": 28,
+          "n": 56,
+          "wilson95": [
+            0.3733,
+            0.6267
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        },
+        "N": {
+          "ok": 8,
+          "n": 19,
+          "wilson95": [
+            0.2314,
+            0.6372
+          ]
+        },
+        "P": {
+          "ok": 21,
+          "n": 22,
+          "wilson95": [
+            0.782,
+            0.9919
+          ]
+        },
+        "R": {
+          "ok": 0,
+          "n": 8,
+          "wilson95": [
+            0,
+            0.3244
+          ]
+        },
+        "V": {
+          "ok": 0,
+          "n": 11,
+          "wilson95": [
+            0,
+            0.2588
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 32,
+          "ok": 29
+        },
+        "old": {
+          "none": 60,
+          "weak_wrong": 1
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 32,
+          "ok": 29
+        },
+        "old": {
+          "none": 60,
+          "weak_wrong": 1
+        }
+      },
+      "corrected_exact": 19,
+      "totals": {
+        "segments": 61,
+        "words": 61,
+        "surface": 0,
+        "before": 1380,
+        "after": 1301,
+        "edits": 806,
+        "numbers": 4
+      },
+      "review": {
+        "segments": 10,
+        "meaning": {
+          "drift": 8,
+          "ok": 1,
+          "uncertain": 1
+        },
+        "issues": 7,
+        "reading_on_preserved": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        }
+      }
+    },
+    "old": {
+      "all": {
+        "ok": 1,
+        "n": 80,
+        "wilson95": [
+          0.0022,
+          0.0675
+        ]
+      },
+      "ready": {
+        "ok": 1,
+        "n": 59,
+        "wilson95": [
+          0.003,
+          0.09
+        ]
+      },
+      "changed_text": {
+        "ok": 1,
+        "n": 59,
+        "wilson95": [
+          0.003,
+          0.09
+        ]
+      },
+      "changed_words": {
+        "ok": 1,
+        "n": 59,
+        "wilson95": [
+          0.003,
+          0.09
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 1,
+          "n": 59,
+          "wilson95": [
+            0.003,
+            0.09
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 2,
+          "wilson95": [
+            0,
+            0.6576
+          ]
+        },
+        "one": {
+          "ok": 1,
+          "n": 55,
+          "wilson95": [
+            0.0032,
+            0.0961
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 2,
+          "wilson95": [
+            0,
+            0.6576
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 12,
+          "wilson95": [
+            0,
+            0.2425
+          ]
+        },
+        "H": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "J": {
+          "ok": 1,
+          "n": 44,
+          "wilson95": [
+            0.004,
+            0.1181
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 56,
+          "ok": 1,
+          "weak_wrong": 1,
+          "wrong": 1
+        },
+        "old": {
+          "none": 56,
+          "ok": 1,
+          "weak_wrong": 1,
+          "wrong": 1
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 56,
+          "ok": 1,
+          "weak_wrong": 1,
+          "wrong": 1
+        },
+        "old": {
+          "none": 56,
+          "ok": 1,
+          "weak_wrong": 1,
+          "wrong": 1
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 59,
+        "words": 59,
+        "surface": 0,
+        "before": 1258,
+        "after": 1194,
+        "edits": 734,
+        "numbers": 6
+      },
+      "review": {
+        "segments": 10,
+        "meaning": {
+          "drift": 9,
+          "ok": 1
+        },
+        "issues": 6,
+        "reading_on_preserved": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        }
+      }
+    },
+    "paired": {
+      "all": {
+        "neither": 51,
+        "old_only": 0,
+        "new_only": 28,
+        "both": 1
+      },
+      "ready": {
+        "neither": 31,
+        "old_only": 0,
+        "new_only": 27,
+        "both": 1
+      },
+      "changed_words": {
+        "neither": 31,
+        "old_only": 0,
+        "new_only": 27,
+        "both": 1
+      },
+      "same_input_changed_words": {
+        "neither": 15,
+        "old_only": 0,
+        "new_only": 16,
+        "both": 1
+      }
+    }
+  },
+  "full_rut5": {
+    "new": {
+      "all": {
+        "ok": 0,
+        "n": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ]
+      },
+      "ready": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "changed_text": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "changed_words": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 0,
+          "n": 18,
+          "wilson95": [
+            0,
+            0.1759
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 15,
+          "wilson95": [
+            0,
+            0.2039
+          ]
+        }
+      },
+      "mode": {
+        "N": {
+          "ok": 0,
+          "n": 6,
+          "wilson95": [
+            0,
+            0.3903
+          ]
+        },
+        "P": {
+          "ok": 0,
+          "n": 8,
+          "wilson95": [
+            0,
+            0.3244
+          ]
+        },
+        "R": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        },
+        "V": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 18
+        },
+        "old": {
+          "none": 18
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 18
+        },
+        "old": {
+          "none": 18
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 1069,
+        "words": 881,
+        "surface": 93,
+        "before": 18048,
+        "after": 17259,
+        "edits": 4283,
+        "numbers": 20
+      },
+      "review": {
+        "segments": 6,
+        "meaning": {
+          "ok": 3,
+          "drift": 2,
+          "uncertain": 1
+        },
+        "issues": 1
+      }
+    },
+    "old": {
+      "all": {
+        "ok": 0,
+        "n": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ]
+      },
+      "ready": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "changed_text": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "changed_words": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 0,
+          "n": 17,
+          "wilson95": [
+            0,
+            0.1843
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 14,
+          "wilson95": [
+            0,
+            0.2153
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "H": {
+          "ok": 0,
+          "n": 2,
+          "wilson95": [
+            0,
+            0.6576
+          ]
+        },
+        "J": {
+          "ok": 0,
+          "n": 12,
+          "wilson95": [
+            0,
+            0.2425
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 17
+        },
+        "old": {
+          "none": 17
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 17
+        },
+        "old": {
+          "none": 17
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 1014,
+        "words": 835,
+        "surface": 89,
+        "before": 17034,
+        "after": 16309,
+        "edits": 4055,
+        "numbers": 19
+      },
+      "review": {
+        "segments": 6,
+        "meaning": {
+          "ok": 3,
+          "drift": 2,
+          "uncertain": 1
+        },
+        "issues": 2
+      }
+    },
+    "paired": {
+      "all": {
+        "neither": 20,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "ready": {
+        "neither": 17,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "changed_words": {
+        "neither": 17,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "same_input_changed_words": {
+        "neither": 0,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      }
+    }
+  },
+  "full_opus": {
+    "new": {
+      "all": {
+        "ok": 0,
+        "n": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ]
+      },
+      "ready": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "changed_text": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "changed_words": {
+        "ok": 0,
+        "n": 18,
+        "wilson95": [
+          0,
+          0.1759
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 0,
+          "n": 18,
+          "wilson95": [
+            0,
+            0.1759
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 7,
+          "wilson95": [
+            0,
+            0.3543
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 11,
+          "wilson95": [
+            0,
+            0.2588
+          ]
+        }
+      },
+      "mode": {
+        "N": {
+          "ok": 0,
+          "n": 6,
+          "wilson95": [
+            0,
+            0.3903
+          ]
+        },
+        "P": {
+          "ok": 0,
+          "n": 8,
+          "wilson95": [
+            0,
+            0.3244
+          ]
+        },
+        "R": {
+          "ok": 0,
+          "n": 1,
+          "wilson95": [
+            0,
+            0.7935
+          ]
+        },
+        "V": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 18
+        },
+        "old": {
+          "none": 18
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 18
+        },
+        "old": {
+          "none": 18
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 1069,
+        "words": 1025,
+        "surface": 7,
+        "before": 18048,
+        "after": 17187,
+        "edits": 10479,
+        "numbers": 63
+      },
+      "review": {
+        "segments": 6,
+        "meaning": {
+          "drift": 5,
+          "uncertain": 1
+        },
+        "issues": 6
+      }
+    },
+    "old": {
+      "all": {
+        "ok": 0,
+        "n": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ]
+      },
+      "ready": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "changed_text": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "changed_words": {
+        "ok": 0,
+        "n": 17,
+        "wilson95": [
+          0,
+          0.1843
+        ]
+      },
+      "change": {
+        "words": {
+          "ok": 0,
+          "n": 17,
+          "wilson95": [
+            0,
+            0.1843
+          ]
+        }
+      },
+      "groups": {
+        "many": {
+          "ok": 0,
+          "n": 7,
+          "wilson95": [
+            0,
+            0.3543
+          ]
+        },
+        "resized": {
+          "ok": 0,
+          "n": 10,
+          "wilson95": [
+            0,
+            0.2775
+          ]
+        }
+      },
+      "mode": {
+        "F": {
+          "ok": 0,
+          "n": 3,
+          "wilson95": [
+            0,
+            0.5615
+          ]
+        },
+        "H": {
+          "ok": 0,
+          "n": 2,
+          "wilson95": [
+            0,
+            0.6576
+          ]
+        },
+        "J": {
+          "ok": 0,
+          "n": 12,
+          "wilson95": [
+            0,
+            0.2425
+          ]
+        }
+      },
+      "readers": {
+        "new": {
+          "none": 17
+        },
+        "old": {
+          "none": 17
+        }
+      },
+      "readers_changed_words": {
+        "new": {
+          "none": 17
+        },
+        "old": {
+          "none": 17
+        }
+      },
+      "corrected_exact": 0,
+      "totals": {
+        "segments": 1014,
+        "words": 976,
+        "surface": 7,
+        "before": 17034,
+        "after": 16337,
+        "edits": 9859,
+        "numbers": 58
+      },
+      "review": {
+        "segments": 6,
+        "meaning": {
+          "drift": 5,
+          "uncertain": 1
+        },
+        "issues": 6
+      }
+    },
+    "paired": {
+      "all": {
+        "neither": 20,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "ready": {
+        "neither": 17,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "changed_words": {
+        "neither": 17,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      },
+      "same_input_changed_words": {
+        "neither": 0,
+        "old_only": 0,
+        "new_only": 0,
+        "both": 0
+      }
+    }
+  }
+}
