@@ -28,6 +28,14 @@ def model(name, base):
         return Junction
     if name == "H":
         return Skeleton
+    if name == "G":
+        from .coordinate import Coordinate
+
+        return Coordinate
+    if name == "C":
+        from wassermark.meaning_contrast import Contrast
+
+        return Contrast
     if name == "I":
         from wassermark.meaning_invariant import Invariant
 
