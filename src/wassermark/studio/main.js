@@ -456,9 +456,9 @@ function controls() {
   const data = message.value;
   const single = sizeLimit.value === 'letter';
   const bag = sizeLimit.value === 'bag16';
-  const orbit = sizeLimit.value === 'orbit';
+  const orbit = sizeLimit.value.startsWith('orbit');
   const overOrbit = orbit && (n > 2000 || Array.from(text.value).length > 40000);
-  const digits = orbit ? 2 : bag ? 4 : sizeLimit.value === 'hex32' ? 8 : 16;
+  const digits = sizeLimit.value === 'orbit16' ? 4 : orbit ? 2 : bag ? 4 : sizeLimit.value === 'hex32' ? 8 : 16;
   const hex = orbit || bag || sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
   const badHex = hex && (data.length !== digits || /[^a-fA-F0-9]/u.test(data));
   message.placeholder = hex ? digits + (digits < 5 ? ' знака' : ' знаков') + ' от 0 до 9 и от A до F' :
@@ -498,7 +498,7 @@ function controls() {
   if (blank) return 'Введите хотя бы один видимый знак сообщения.';
   if (overOrbit) return 'Для ruT5 оставьте до 2 000 слов и 40 000 знаков.';
   if (orbit && proposals) return 'Для ruT5 уберите загруженные варианты правок.';
-  if (orbit && data && badHex) return 'Введите две цифры от 0 до 9 или от A до F.';
+  if (orbit && data && badHex) return 'Введите ' + digits + ' цифры от 0 до 9 или от A до F.';
   if (bag && proposals) return 'Для записи без порядка уберите загруженные варианты правок.';
   if (badHex && data && digits === 4) return 'Для 16 бит нужны 4 шестнадцатеричные цифры от 0 до 9 или от A до F.';
   if (badHex && data && digits === 8) return 'Для 32 бит нужно 8 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
@@ -573,6 +573,14 @@ function changed(event) {
     note('Чтобы спрятать другое сообщение, измените его в поле.');
     return;
   }
+  if (!reason && sizeLimit.value === 'orbit16') {
+    note('Два байта, например 6869. Нужна статья с большим выбором формулировок. Пересказ только этой версией ruT5. Чтение в том же режиме занимает несколько минут.');
+    return;
+  }
+  if (!reason && sizeLimit.value === 'orbitfix') {
+    note('Один байт, например 68. После пересказа этой версией ruT5 можно удалить одну фразу, сохранив границы остальных. Вмещается реже. Чтение в том же режиме занимает несколько минут.');
+    return;
+  }
   if (!reason && sizeLimit.value === 'orbit') {
     note('Один байт, например 68. Пересказ только этой моделью. При чтении выберите тот же режим. Потребуется несколько минут.');
     return;
@@ -640,10 +648,11 @@ async function act(writing) {
   controls();
   note(writing ? 'Подбираю формулировки и проверяю чтение…' : 'Ищу сообщение…', 'busy');
   const controller = new AbortController();
-  const orbit = sizeLimit.value === 'orbit';
+  const orbit = sizeLimit.value.startsWith('orbit');
   const limit = setTimeout(() => controller.abort(), orbit ? 930000 : writing ? 165000 : 15000);
   try {
     const data = {text: text.value};
+    if (orbit) data.protocol = sizeLimit.value;
     if (sizeLimit.value === 'bag16') data.bag16 = true;
     if (writing) {
       data.message = message.value;

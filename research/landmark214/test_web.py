@@ -29,6 +29,9 @@ def test_opt_in_and_validation(monkeypatch):
         {"model": 12},
         {"message": None},
         {"message": True},
+        {"protocol": "orbit16", "message": "10"},
+        {"protocol": "unknown", "message": "00"},
+        {"protocol": "orbitfix", "message": "aaaa"},
         {"proposals": "h"},
     ):
         assert not client.post(
@@ -44,7 +47,7 @@ def test_stream(monkeypatch):
     monkeypatch.setattr("wassermark.meaning_native.ready", lambda p: True)
     client = TestClient(app_for(Dummy(), orbit=(Path("."), Path("."))))
 
-    def process(writer, model, tok, text, message, stop, stage):
+    def process(writer, model, tok, text, message, stop, stage, protocol):
         assert message is None and text == CHUNK
         return response("готово", True, message="0f")
 
@@ -56,3 +59,39 @@ def test_stream(monkeypatch):
     )
     items = [json.loads(line) for line in result.text.splitlines()]
     assert items[-1].get("message") == "0f", items[-1]
+
+
+def test_new_formats(monkeypatch):
+    monkeypatch.setattr("wassermark.meaning_native.ready", lambda p: True)
+    client = TestClient(app_for(Dummy(), orbit=(Path("."), Path("."))))
+
+    def process(writer, model, tok, text, message, stop, stage, protocol):
+        assert message == ("0001" if protocol == "orbit16" else "ff")
+        return response("ok", True, code=protocol)
+
+    monkeypatch.setattr(web, "process", process)
+    for fmt, m in [("orbit16", "0001"), ("orbitfix", "ff")]:
+        result = client.post(
+            "/api/orbit",
+            json=dict(text=CHUNK, message=m, protocol=fmt),
+            headers=HEADERS,
+        )
+        assert result.json()["code"] == fmt
+
+
+def test_shortened_receipt_is_allowed(monkeypatch):
+    monkeypatch.setattr("wassermark.meaning_native.ready", lambda p: True)
+    client = TestClient(app_for(Dummy(), orbit=(Path("."), Path("."))))
+    monkeypatch.setattr(web, "process", lambda *a: response("ok", True, message="b4"))
+    assert (
+        client.post("/api/orbit", json={"text": "Глава 325."}, headers=HEADERS).json()[
+            "message"
+        ]
+        == "b4"
+    )
+    assert not client.post(
+        "/api/orbit", json={"text": "Глава 325.", "message": "b4"}, headers=HEADERS
+    ).json()["ok"]
+    assert not client.post("/api/orbit", json={"text": "..."}, headers=HEADERS).json()[
+        "ok"
+    ]

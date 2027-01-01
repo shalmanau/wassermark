@@ -25,6 +25,14 @@ def sample(doc, F, raw):
     )
     if raw:
         result["raw"] = [measure(doc, groups, reader, F, k, 0) for k in (8, 16, 24, 32)]
+        for record in result["raw"]:
+            if record["present"]:
+                record["phrases"] = record.pop("edits")
+                record["edits"] = sum(
+                    len(r["values"][j].get("ops", [0]))
+                    for r, j in zip(doc["rows"], record["choices"], strict=True)
+                    if j
+                )
     for bits in (8, 16):
         payload = draw(doc, bits)
         marked, log = deliver(doc, reader, bits, payload, groups=groups)
@@ -40,6 +48,7 @@ def sample(doc, F, raw):
                 t = materialize(doc, v, mask)
                 fresh = Multi(F, 9, "cycle")
                 assert read(t, fresh, bits) == payload
+            log["phrases"] = sum(j > 0 for j in log["choices"])
             log.pop("changes")
         result[str(bits)] = log
     result.update(calls=reader.calls)

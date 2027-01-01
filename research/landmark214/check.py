@@ -62,7 +62,7 @@ def restrict(doc, groups):
         extra = set()
         for v in g:
             both = [vs[v.j][k] for k in ("text", "after")]
-            if not any(dangling(z) & closers for z in both):
+            if not any("\n" in z or "\r" in z or dangling(z) & closers for z in both):
                 keep.append(v)
                 for z in both:
                     extra.update(set(z) & set(CLOSE.values()))

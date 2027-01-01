@@ -60,3 +60,48 @@ def test_leading_whitespace_and_line_breaks():
     assert separated(doc, take)
     assert materialize(doc, take, 0) == doc["text"]
     assert materialize(doc, take, 1) == "  Пять.\n\nДва.  "
+
+
+def test_newline_within_output_never_reported_as_reachable():
+    from research.density221.code import deliver
+
+    def transition(s):
+        return "Три.\nТри." if s == "Раз." else s
+
+    doc = {
+        "text": "Раз.",
+        "rows": [
+            {
+                "start": 0,
+                "values": [
+                    {
+                        "text": "Раз.",
+                        "after": transition("Раз."),
+                        "cost": 0,
+                        "edit": None,
+                    }
+                ],
+            }
+        ],
+    }
+    text, status = deliver(doc, Multi(transition, 9), 8, 0)
+    assert text is None and status["count"] == 0 and status["blocked"] == 1
+
+
+def test_sender_rejects_stale_cached_output_or_nonatomic_input():
+    from .graph import available
+
+    items = [f"Глава {i}." for i in range(10)]
+    mapping = dict(zip(items, items[1:] + items[-1:], strict=True))
+    for text in (items[0], items[0] + " " + items[0]):
+        reader = Multi(lambda x: mapping.get(x, x), 9)
+        doc = {
+            "text": text,
+            "rows": [
+                {
+                    "start": 0,
+                    "values": [{"text": text, "after": text, "cost": 0, "edit": None}],
+                }
+            ],
+        }
+        assert available(doc, reader) == [[]]

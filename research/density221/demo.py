@@ -1,4 +1,4 @@
-"""One checked short word on an independent text. No external graph."""
+"""A fixed two-byte illustration on a provided text with no external graph."""
 
 import argparse
 from pathlib import Path
@@ -23,6 +23,10 @@ def produce(editor, text, F, workers):
 
 def run(model, tokenizer, editor, source, out, workers):
     out.mkdir(exist_ok=True, parents=True)
+    if any((out / f"{name}.txt").exists() for name in ("marked", "mixed", "all")):
+        raise FileExistsError(
+            "Use an empty output directory to avoid mixing experiments."
+        )
     start = time.perf_counter()
     F = load(model, tokenizer, workers)
     s = source.read_text(encoding="utf-8-sig")
@@ -40,7 +44,8 @@ def run(model, tokenizer, editor, source, out, workers):
         flush=True,
     )
     if text is None:
-        return
+        print("No record produced. No sample files were written.")
+        raise SystemExit(2)
     (out / "marked.txt").write_text(text)
     for mode in ("mixed", "all"):
         t = transform(text, F, mode)

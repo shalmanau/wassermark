@@ -24,6 +24,8 @@ def dangling(s):
 
 
 def local_boundary(s, gap, last):
+    if "\n" in s or "\r" in s:
+        return False
     if last or "\n" in gap or "\r" in gap:
         return True
     sentinel = "Следующая фраза."
@@ -63,10 +65,15 @@ class Multi:
         self.calls = 0
 
         @lru_cache(maxsize=16384)
-        def advance(s):
+        def edge(s):
             self.calls += 1
-            return tuple(next_parts(F(s)))
+            return F(s)
 
+        @lru_cache(maxsize=16384)
+        def advance(s):
+            return tuple(next_parts(edge(s)))
+
+        self.edge = edge
         self.advance = advance
 
         @lru_cache(maxsize=16384)
@@ -106,6 +113,12 @@ def available(doc, reader):
         row = []
         for j, v in enumerate(vs):
             if not all(local_boundary(v[k], gap, last) for k in ("text", "after")):
+                continue
+            normalized = " ".join(v["text"].split())
+            if (
+                next_parts(v["text"]) != [normalized]
+                or reader.edge(normalized) != v["after"]
+            ):
                 continue
             u, t = [reader.read(v[k]) for k in ("text", "after")]
             if u is not None and t is not None:

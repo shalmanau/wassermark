@@ -73,7 +73,7 @@ def app_for(writer: Writer, *, orbit=None):
     if native and orbit is not None:
         from research.landmark214.web import install
         install(app,lock,writer,*orbit)
-        orbit_option='<option value="orbit">8 бит · HEX · пересказ ruT5</option>'
+        orbit_option='<option value="orbit">8 бит · HEX · пересказ ruT5</option><option value="orbit16">16 бит · HEX · пересказ ruT5</option><option value="orbitfix">8 бит · HEX · ruT5 и удаление</option>'
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
