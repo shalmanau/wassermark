@@ -20,14 +20,15 @@ MODULES = (
     "meaning_graph", "meaning_flex", "meaning_forms", "meaning_linearize",
     "meaning_values", "meaning_attribution", "meaning_dense",
     "meaning_native", "meaning_care", "meaning_pressure", "meaning_reviewcost", "meaning_skeleton", "meaning_junction", "meaning_reference", "meaning_substitute",
-    "meaning_channel", "meaning_transport", "meaning_invariant", "meaning_contrast", "meaning_spread",
+    "meaning_resilience", "meaning_witness",
+    "meaning_rank", "meaning_channel", "meaning_transport", "meaning_invariant", "meaning_contrast", "meaning_spread",
     "meaning_message", "meaning_compact",
     "meaning_alphabets", "meaning_literal", "meaning_models", "meaning_permute", "meaning_protocol", "meaning_provider",
     "meaning_select", "meaning_short", "meaning_short_compat", "meaning_short_repair",
     "meaning_sparse", "meaning_style", "meaning_subject", "meaning_syntax", "meaning_text",
 )
 ASSETS = ("meaning_anchors.json", "meaning_carriers.json", "meaning_junctions.json",
-          "meaning_compact.json", "meaning_invariant.json", "meaning_contrast.json", "studio/index.html", "studio/about.html",
+          "meaning_compact.json", "meaning_invariant.json", "meaning_contrast.json", "meaning_rank.json", "studio/index.html", "studio/about.html",
           "studio/main.css", "studio/main.js", "studio/mark.svg")
 
 

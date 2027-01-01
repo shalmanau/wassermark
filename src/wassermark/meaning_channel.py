@@ -9,15 +9,18 @@ from __future__ import annotations
 
 from . import meaning_message as frame
 from .meaning_contrast import Contrast
+from .meaning_rank import Ranked
 from .meaning_invariant import Invariant
 from .meaning_protocol import Conflict, Found, recover as legacy
 from .meaning_spread import LinkProfile, MAX_GROUPS, candidates
 from .meaning_text import SEED, _Profile, _pieces
 
 GROUP_BITS = 5
+# Dict order fixes decoding priority. V0 is for reproducing the lab pilot.
 GUARD = 12
-DIVISOR = 1 << GUARD
-PROFILES = ("P", "I", "V", "R")
+V0 = dict.fromkeys(("P", "I", "V", "R"), GUARD)
+CHECKS = {"P": 9, "N": 9, "V": 10, "R": 11}
+PROFILES = tuple(CHECKS)
 
 
 class Protected(LinkProfile):
@@ -34,6 +37,8 @@ class Protected(LinkProfile):
 def profile(mode, p):
     if mode == "P":
         return Protected(p)
+    if mode == "N":
+        return Ranked(p)
     if mode == "I":
         return Invariant(p)
     if mode == "V":
@@ -43,48 +48,59 @@ def profile(mode, p):
     raise ValueError("unknown prose code")
 
 
-def _protected(p):
-    if not 1 <= p.n <= MAX_GROUPS:
-        return
-    seq = tuple(Contrast(p).symbols(GROUP_BITS))
-    found = set()
-    for r in candidates(seq, GROUP_BITS, GUARD):
-        msg = frame.unpack(r.data)
-        if msg is None:
-            continue
-        n = len(seq) + (r.repair == "missing") - (r.repair == "extra")
-        nbits = (
+def admissible(data, n, guard):
+    """Check that the canonical frame also fits the putative alphabet."""
+    msg = frame.unpack(data)
+    if msg is not None:
+        cost = (
             frame.pack(msg)[1]
-            + GUARD
+            + guard
             + GROUP_BITS
             + max(GROUP_BITS, (n - 1).bit_length())
         )
-        if nbits > n * GROUP_BITS:
+        if cost <= n * GROUP_BITS:
+            return msg
+
+
+def _protected(p, guard):
+    if not 1 <= p.n <= MAX_GROUPS:
+        return None, False
+    seq = tuple(Contrast(p).symbols(GROUP_BITS))
+    found = set()
+    for r in candidates(seq, GROUP_BITS, guard):
+        n = len(seq) + (r.repair == "missing") - (r.repair == "extra")
+        msg = admissible(r.data, n, guard)
+        if msg is None:
             continue
         if r.repair in ("clean", "change"):
-            return Found(msg, "P", r.repair != "clean")
+            return Found(msg, "P", r.repair != "clean"), True
         found.add(msg)
     if len(found) > 1:
-        return Conflict(tuple(sorted(found)))
+        return Conflict(tuple(sorted(found))), False
     if found:
-        return Found(found.pop(), "P", True)
+        return Found(found.pop(), "P", True), False
+    return None, False
 
 
-def recover(text):
+def recover(text, *, checks=CHECKS):
     """Try current records first, then the old self-describing formats."""
     p = _pieces(text)
     if not p.n:
         return
-    strong = _protected(p)
-    if strong:
+    strong, direct = _protected(p, checks["P"])
+    # Direct P is exact for one altered group. Speculative group
+    # insertion/deletion passes only after checking the compact modes.
+    if direct or (strong and checks == V0):
         return strong
-    for mode in PROFILES[1:]:
-        data, residue = divmod(profile(mode, p).value(), DIVISOR)
+    for mode, guard in checks.items():
+        if mode == "P":
+            continue
+        data, residue = divmod(profile(mode, p).value(), 1 << guard)
         if residue == 0:
             msg = frame.unpack(data)
-            if msg and len(p.tokens) >= 5 * (GUARD + frame.pack(msg)[1]):
+            if msg and len(p.tokens) >= 5 * (guard + frame.pack(msg)[1]):
                 return Found(msg, mode)
-    return legacy(text)
+    return strong or legacy(text)
 
 
 def receive_fixed(text, bits, mode="P"):

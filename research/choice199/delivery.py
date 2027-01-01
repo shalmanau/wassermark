@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from wassermark.meaning_channel import profile, receive_fixed, recover
+from wassermark.meaning_channel import profile, receive_fixed, recover, V0
 from wassermark.meaning_reviewcost import ReviewCost, surcharge
 from wassermark.meaning_select import _CELLS, _HALF, _edges, _split, select
 from wassermark.meaning_text import _pieces, apply
@@ -50,7 +50,7 @@ def validate(text, trial, message, take):
     if projection != trial.goal:
         return "projection"
     if trial.layout == "tag":
-        read = recover(marked)
+        read = recover(marked, checks=V0)
         ok = (
             getattr(read, "message", None) == message
             and read.method == trial.mode

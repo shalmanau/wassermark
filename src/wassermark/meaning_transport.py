@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from math import log
+
 from . import meaning_channel as channel
 from . import meaning_message as frame
 from .meaning_boundary import columns
@@ -15,7 +17,7 @@ def offers(text, p, style, bank, mode, value, bits, *, automatic=True):
         return
     pr = channel.profile(mode, p)
     extra = pr.layer.r if mode == "P" else 0
-    check = extra + (channel.GUARD if automatic else 0)
+    check = extra + (channel.CHECKS[mode] if automatic else 0)
     width = bits + check
     if mode == "P":
         if p.n * channel.GROUP_BITS < width:
@@ -72,8 +74,17 @@ def write(
             if best:
                 if trace is not None:
                     trace[mode] = best
-                bonus = {"P": 1.65, "I": 1.25, "V": 1.18, "R": 1}[mode]
-                selected.append((style.price(best.edits) / bonus, mode, best))
+                # S204. A design trade-off, not a calibrated probability.
+                # 35% intact, 40% one word, 25% rewritten local clause.
+                # Only P guarantees that last outcome within a single group.
+                word, clause = {
+                    "P": (1.0, 1.0),
+                    "N": (0.8, 0.10),
+                    "V": (0.65, 0.05),
+                    "R": (0.0, 0.0),
+                }[mode]
+                penalty = -212 * log(0.35 + 0.4 * word + 0.25 * clause)
+                selected.append((style.price(best.edits) + penalty, mode, best))
     for _, mode, packet in sorted(selected, key=lambda x: x[:2]):
         if channel.recover(packet.text) == channel.Found(message, mode):
             return packet
