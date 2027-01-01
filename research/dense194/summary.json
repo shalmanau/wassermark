@@ -1,0 +1,503 @@
+{
+  "banks": {
+    "dev": {
+      "n": 18,
+      "words": 17986,
+      "variants": 67,
+      "spans": 66,
+      "spans_with_two_or_more": 1,
+      "median_before": 53.328489964634585,
+      "median_after": 57.00029103350745,
+      "median_gain": 2.655640425343922,
+      "mean_gain": 3.1977583083243117,
+      "positive": 17,
+      "slow_start_s": 9.29733549499997,
+      "warm_median_s": 1.0246167499999501,
+      "kinds": {
+        "expand-lex-noun": 3,
+        "expand-finite": 7,
+        "expand-both": 6,
+        "expand-series-last": 2,
+        "expand-lex-cconj": 5,
+        "expand-lex-adv": 13,
+        "expand-lex-adj": 11,
+        "expand-lex-verb": 13,
+        "expand-plus": 5,
+        "expand-series-plus": 2
+      },
+      "read": {
+        "n": 54,
+        "documents": 18,
+        "old": 40,
+        "new": 48,
+        "gain": 0.14814814814814814,
+        "gained_docs": 5,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.037037037037037035,
+          0.2777777777777778
+        ],
+        "signflip_p": 0.0625
+      }
+    },
+    "wiki-extra": {
+      "n": 36,
+      "words": 36000,
+      "variants": 108,
+      "spans": 102,
+      "spans_with_two_or_more": 4,
+      "median_before": 47.46322030213119,
+      "median_after": 49.841726070315175,
+      "median_gain": 2.0,
+      "mean_gain": 2.477201208286218,
+      "positive": 29,
+      "slow_start_s": 9.780153302999679,
+      "warm_median_s": 1.5363576069994451,
+      "kinds": {
+        "expand-lex-cconj": 3,
+        "expand-series-plus": 2,
+        "expand-lex-verb": 15,
+        "expand-lex-adv": 17,
+        "expand-lex-adj": 15,
+        "expand-lex-noun": 11,
+        "expand-both": 13,
+        "expand-plus": 11,
+        "expand-finite": 5,
+        "expand-lex-adp": 2,
+        "expand-actions": 2,
+        "expand-before": 4,
+        "expand-plus-repeat": 1,
+        "expand-repeat-aux": 1,
+        "expand-series-last": 2,
+        "expand-series-prep": 2,
+        "expand-series-prep-plus": 2
+      }
+    },
+    "gazeta": {
+      "n": 24,
+      "words": 24000,
+      "variants": 73,
+      "spans": 70,
+      "spans_with_two_or_more": 3,
+      "median_before": 44.36114994374108,
+      "median_after": 48.13742045525547,
+      "median_gain": 2.1699250014423086,
+      "mean_gain": 2.5106277570618647,
+      "positive": 22,
+      "slow_start_s": 9.493644533999941,
+      "warm_median_s": 1.0241928870000265,
+      "kinds": {
+        "expand-lex-noun": 6,
+        "expand-lex-adj": 7,
+        "expand-both": 5,
+        "expand-plus": 4,
+        "expand-finite": 7,
+        "expand-plus-repeat": 2,
+        "expand-lex-verb": 16,
+        "expand-lex-adv": 16,
+        "expand-series-last": 1,
+        "expand-series-plus": 1,
+        "expand-part": 1,
+        "expand-repeat-aux": 1,
+        "expand-before": 3,
+        "expand-lex-cconj": 3
+      }
+    }
+  },
+  "attacks": {
+    "wiki-extra": {
+      "clean": {
+        "old": {
+          "refused": 30,
+          "ok": 78
+        },
+        "new": {
+          "refused": 18,
+          "ok": 90
+        },
+        "paired": {
+          "n": 108,
+          "documents": 36,
+          "old": 78,
+          "new": 90,
+          "gain": 0.1111111111111111,
+          "gained_docs": 5,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.027777777777777776,
+            0.21296296296296297
+          ],
+          "signflip_p": 0.0625
+        }
+      },
+      "common": {
+        "old": {
+          "refused": 27,
+          "none": 74,
+          "wrong": 3,
+          "ok": 1
+        },
+        "new": {
+          "refused": 15,
+          "none": 83,
+          "ok": 2,
+          "wrong": 5
+        },
+        "paired": {
+          "n": 105,
+          "documents": 35,
+          "old": 1,
+          "new": 2,
+          "gain": 0.009523809523809525,
+          "gained_docs": 1,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.02857142857142857
+          ],
+          "signflip_p": 1.0
+        }
+      },
+      "common_joint": {
+        "old": {
+          "none": 74,
+          "wrong": 3,
+          "ok": 1
+        },
+        "new": {
+          "none": 72,
+          "ok": 2,
+          "wrong": 4
+        },
+        "paired": {
+          "n": 78,
+          "documents": 28,
+          "old": 1,
+          "new": 2,
+          "gain": 0.01282051282051282,
+          "gained_docs": 1,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.039473684210526314
+          ],
+          "signflip_p": 1.0
+        }
+      },
+      "undo": {
+        "old": {
+          "na": 30,
+          "none": 77,
+          "wrong": 1
+        },
+        "new": {
+          "na": 19,
+          "none": 88,
+          "wrong": 1
+        }
+      }
+    },
+    "gazeta": {
+      "clean": {
+        "old": {
+          "ok": 38,
+          "refused": 34
+        },
+        "new": {
+          "ok": 47,
+          "refused": 25
+        },
+        "paired": {
+          "n": 72,
+          "documents": 24,
+          "old": 38,
+          "new": 47,
+          "gain": 0.125,
+          "gained_docs": 5,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.027777777777777776,
+            0.2361111111111111
+          ],
+          "signflip_p": 0.0625
+        }
+      },
+      "common": {
+        "old": {
+          "none": 34,
+          "ok": 4,
+          "refused": 34
+        },
+        "new": {
+          "ok": 5,
+          "none": 41,
+          "refused": 25,
+          "wrong": 1
+        },
+        "paired": {
+          "n": 72,
+          "documents": 24,
+          "old": 4,
+          "new": 5,
+          "gain": 0.013888888888888888,
+          "gained_docs": 1,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "signflip_p": 1.0
+        }
+      },
+      "common_joint": {
+        "old": {
+          "none": 34,
+          "ok": 4
+        },
+        "new": {
+          "ok": 5,
+          "none": 33
+        },
+        "paired": {
+          "n": 38,
+          "documents": 15,
+          "old": 4,
+          "new": 5,
+          "gain": 0.02631578947368421,
+          "gained_docs": 1,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.08108108108108109
+          ],
+          "signflip_p": 1.0
+        }
+      },
+      "undo": {
+        "old": {
+          "none": 38,
+          "na": 34
+        },
+        "new": {
+          "none": 46,
+          "na": 25,
+          "wrong": 1
+        }
+      }
+    },
+    "all": {
+      "clean": {
+        "old": {
+          "refused": 64,
+          "ok": 116
+        },
+        "new": {
+          "refused": 43,
+          "ok": 137
+        },
+        "paired": {
+          "n": 180,
+          "documents": 60,
+          "old": 116,
+          "new": 137,
+          "gain": 0.11666666666666667,
+          "gained_docs": 10,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.05,
+            0.19444444444444445
+          ],
+          "signflip_p": 0.001953125
+        }
+      },
+      "common": {
+        "old": {
+          "refused": 61,
+          "none": 108,
+          "wrong": 3,
+          "ok": 5
+        },
+        "new": {
+          "refused": 40,
+          "none": 124,
+          "ok": 7,
+          "wrong": 6
+        },
+        "paired": {
+          "n": 177,
+          "documents": 59,
+          "old": 5,
+          "new": 7,
+          "gain": 0.011299435028248588,
+          "gained_docs": 2,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.02824858757062147
+          ],
+          "signflip_p": 0.5
+        }
+      },
+      "common_joint": {
+        "old": {
+          "none": 108,
+          "wrong": 3,
+          "ok": 5
+        },
+        "new": {
+          "none": 105,
+          "ok": 7,
+          "wrong": 4
+        },
+        "paired": {
+          "n": 116,
+          "documents": 43,
+          "old": 5,
+          "new": 7,
+          "gain": 0.017241379310344827,
+          "gained_docs": 2,
+          "lost_docs": 0,
+          "bootstrap95": [
+            0.0,
+            0.043478260869565216
+          ],
+          "signflip_p": 0.5
+        }
+      },
+      "undo": {
+        "old": {
+          "na": 64,
+          "none": 115,
+          "wrong": 1
+        },
+        "new": {
+          "na": 44,
+          "none": 134,
+          "wrong": 2
+        }
+      }
+    }
+  },
+  "lengths": {
+    "wiki-extra": {
+      "short": {
+        "n": 36,
+        "documents": 36,
+        "old": 7,
+        "new": 8,
+        "gain": 0.027777777777777776,
+        "gained_docs": 1,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          731,
+          750.5,
+          763
+        ]
+      },
+      "long": {
+        "n": 36,
+        "documents": 36,
+        "old": 1,
+        "new": 1,
+        "gain": 0.0,
+        "gained_docs": 0,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          1000,
+          1000.0,
+          1000
+        ]
+      }
+    },
+    "gazeta": {
+      "short": {
+        "n": 24,
+        "documents": 24,
+        "old": 6,
+        "new": 6,
+        "gain": 0.0,
+        "gained_docs": 0,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          726,
+          748.0,
+          761
+        ]
+      },
+      "long": {
+        "n": 24,
+        "documents": 24,
+        "old": 0,
+        "new": 0,
+        "gain": 0.0,
+        "gained_docs": 0,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          1000,
+          1000.0,
+          1000
+        ]
+      }
+    },
+    "all": {
+      "short": {
+        "n": 60,
+        "documents": 60,
+        "old": 13,
+        "new": 14,
+        "gain": 0.016666666666666666,
+        "gained_docs": 1,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.05
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          726,
+          748.5,
+          763
+        ]
+      },
+      "long": {
+        "n": 60,
+        "documents": 60,
+        "old": 1,
+        "new": 1,
+        "gain": 0.0,
+        "gained_docs": 0,
+        "lost_docs": 0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "signflip_p": 1.0,
+        "words": [
+          1000,
+          1000.0,
+          1000
+        ]
+      }
+    }
+  }
+}
