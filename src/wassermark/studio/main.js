@@ -456,10 +456,12 @@ function controls() {
   const data = message.value;
   const single = sizeLimit.value === 'letter';
   const bag = sizeLimit.value === 'bag16';
-  const digits = bag ? 4 : sizeLimit.value === 'hex32' ? 8 : 16;
-  const hex = bag || sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
+  const orbit = sizeLimit.value === 'orbit';
+  const overOrbit = orbit && (n > 2000 || Array.from(text.value).length > 40000);
+  const digits = orbit ? 2 : bag ? 4 : sizeLimit.value === 'hex32' ? 8 : 16;
+  const hex = orbit || bag || sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
   const badHex = hex && (data.length !== digits || /[^a-fA-F0-9]/u.test(data));
-  message.placeholder = hex ? digits + ' знаков от 0 до 9 и от A до F' :
+  message.placeholder = hex ? digits + (digits < 5 ? ' знака' : ' знаков') + ' от 0 до 9 и от A до F' :
     single ? 'Буква или цифра' : 'Введите сообщение или нажмите «Извлечь»';
   const badSingle = single && data !== '' && !/^[a-zA-Zа-яА-ЯёЁ0-9]$/u.test(data);
   const used = byteCount(data) * 8, max = Number(sizeLimit.value) || 768;
@@ -484,8 +486,8 @@ function controls() {
   const size = ready ? localBits(data, single, !!proposals, n) : 0;
   // Only the server knows the compressed interval for this phrase.
   const tooShort = n < (nativeStudio && !proposals ? 8 : Math.max(8, Math.floor(size / 2)));
-  write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig || (bag && !!proposals);
-  read.disabled = busy || !n || tooBig;
+  write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig || ((orbit || bag) && !!proposals) || overOrbit;
+  read.disabled = busy || !n || tooBig || overOrbit;
   copy.hidden = !n;
   copy.disabled = undo.disabled = busy;
   undo.hidden = original === null;
@@ -494,6 +496,9 @@ function controls() {
   fit();
   if (tooBig) return 'Текст слишком длинный. Оставьте до 140 000 знаков.';
   if (blank) return 'Введите хотя бы один видимый знак сообщения.';
+  if (overOrbit) return 'Для ruT5 оставьте до 2 000 слов и 40 000 знаков.';
+  if (orbit && proposals) return 'Для ruT5 уберите загруженные варианты правок.';
+  if (orbit && data && badHex) return 'Введите две цифры от 0 до 9 или от A до F.';
   if (bag && proposals) return 'Для записи без порядка уберите загруженные варианты правок.';
   if (badHex && data && digits === 4) return 'Для 16 бит нужны 4 шестнадцатеричные цифры от 0 до 9 или от A до F.';
   if (badHex && data && digits === 8) return 'Для 32 бит нужно 8 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
@@ -511,7 +516,7 @@ function controls() {
 }
 async function request(path, data, signal) {
   const headers = {'Content-Type': 'application/json', 'X-Wassermark': '1'};
-  if (path === 'hide' && typeof ReadableStream !== 'undefined') headers.Accept = 'application/x-ndjson';
+  if ((path === 'hide' || path === 'orbit') && typeof ReadableStream !== 'undefined') headers.Accept = 'application/x-ndjson';
   const reply = await fetch('/api/' + path, {
     method: 'POST', headers,
     body: JSON.stringify(data), cache: 'no-store', signal
@@ -566,6 +571,10 @@ function changed(event) {
   }
   if (!reason && extracted) {
     note('Чтобы спрятать другое сообщение, измените его в поле.');
+    return;
+  }
+  if (!reason && sizeLimit.value === 'orbit') {
+    note('Один байт, например 68. Пересказ только этой моделью. При чтении выберите тот же режим. Потребуется несколько минут.');
     return;
   }
   if (!reason && sizeLimit.value === 'bag16') {
@@ -631,7 +640,8 @@ async function act(writing) {
   controls();
   note(writing ? 'Подбираю формулировки и проверяю чтение…' : 'Ищу сообщение…', 'busy');
   const controller = new AbortController();
-  const limit = setTimeout(() => controller.abort(), writing ? 165000 : 15000);
+  const orbit = sizeLimit.value === 'orbit';
+  const limit = setTimeout(() => controller.abort(), orbit ? 930000 : writing ? 165000 : 15000);
   try {
     const data = {text: text.value};
     if (sizeLimit.value === 'bag16') data.bag16 = true;
@@ -643,7 +653,7 @@ async function act(writing) {
       else if (sizeLimit.value === 'hex') data.hex64 = true;
       else if (Number(sizeLimit.value)) data.max_bits = Number(sizeLimit.value);
     }
-    const result = await request(writing ? 'hide' : 'reveal', data, controller.signal);
+    const result = await request(orbit ? 'orbit' : writing ? 'hide' : 'reveal', data, controller.signal);
     if (writing && result.ok === true) {
       compareVersions(text.value, result.text, result.changes, result.canKeep);
       previousBag = !!data.bag16;
@@ -665,6 +675,10 @@ async function act(writing) {
       }
       message.value = result.message;
       extracted = true;
+      if (orbit) {
+        note(result.detail, 'ok');
+        return;
+      }
       if (data.bag16) {
         note(result.detail + ' Получены 16 бит в HEX.', 'ok');
         return;

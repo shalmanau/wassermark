@@ -63,12 +63,17 @@ def preflight(text, message, *, short=False):
     return True,""
 
 
-def app_for(writer: Writer):
+def app_for(writer: Writer, *, orbit=None):
     from .meaning_native import ready
     native = bool(getattr(writer, "path", None) and ready(writer.path))
     reader = recover if native else read
     app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
     lock=threading.Lock()
+    orbit_option=""
+    if native and orbit is not None:
+        from research.landmark214.web import install
+        install(app,lock,writer,*orbit)
+        orbit_option='<option value="orbit">8 бит · HEX · пересказ ruT5</option>'
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -95,7 +100,7 @@ def app_for(writer: Writer):
         if native:
             return HTMLResponse((STATIC/"index.html").read_text(encoding="utf-8").replace(
                 "<body>", '<body data-native="true">').replace(
-                '<!-- independent16 -->','<option value="bag16">16 бит · HEX · без порядка</option>'))
+                '<!-- independent16 -->','<option value="bag16">16 бит · HEX · без порядка</option>'+orbit_option))
         if isinstance(writer,ManualEditor):
             return HTMLResponse((STATIC/"index.html").read_text().replace(
                 "<body>", '<body data-manual="true">'))
@@ -342,6 +347,8 @@ def main():
     modes.add_argument("--editor-command",nargs=argparse.REMAINDER,
                        help="Trusted local editor program and all its arguments. Put this option last.")
     parser.add_argument("--editor-timeout",type=float,help="Seconds for the local command (default and maximum 120)")
+    parser.add_argument("--orbit-model",type=Path,help="Research only. Frozen S214 CTranslate2 directory")
+    parser.add_argument("--orbit-tokenizer",type=Path,help="Research only. Directory with spiece.model")
     parser.add_argument("--port",type=int,default=3000)
     parser.add_argument("--host",default="127.0.0.1")
     args = parser.parse_args()
@@ -363,7 +370,12 @@ def main():
             writer=CommandEditor(args.editor_command,timeout=timeout)
         except InvalidInput as exc:
             parser.error(str(exc))
-    uvicorn.run(app_for(writer),host=args.host,port=args.port,
+    orbit=None
+    if args.orbit_model or args.orbit_tokenizer:
+        if not (args.models and args.orbit_model and args.orbit_tokenizer):
+            parser.error("Use --models, --orbit-model and --orbit-tokenizer together.")
+        orbit=(args.orbit_model,args.orbit_tokenizer)
+    uvicorn.run(app_for(writer,orbit=orbit),host=args.host,port=args.port,
                 access_log=False,log_level="warning")
 
 
