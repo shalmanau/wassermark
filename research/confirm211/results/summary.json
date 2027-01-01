@@ -26,6 +26,14 @@
       "typed": {
         "ok": 47
       },
+      "natural": {
+        "ok": 34,
+        "miss": 11
+      },
+      "phrase": {
+        "ok": 25,
+        "miss": 21
+      },
       "n": 80,
       "intervals": {
         "clean": {
@@ -81,6 +89,24 @@
             0.4780404034334597,
             0.6889414238942322
           ]
+        },
+        "natural": {
+          "k": 34,
+          "n": 80,
+          "rate": 0.425,
+          "wilson95": [
+            0.32256561787382526,
+            0.5343071015595817
+          ]
+        },
+        "phrase": {
+          "k": 25,
+          "n": 80,
+          "rate": 0.3125,
+          "wilson95": [
+            0.22150404111033029,
+            0.42067775747318703
+          ]
         }
       },
       "modes": {
@@ -93,6 +119,26 @@
       },
       "cost": 97.51,
       "seconds": 0.155284,
+      "review_passable": {
+        "clean": 27,
+        "word": 24,
+        "drop": 23,
+        "group": 5,
+        "undo": 5,
+        "typed": 27,
+        "natural": 19,
+        "phrase": 16
+      },
+      "review_clean": {
+        "clean": 5,
+        "word": 5,
+        "drop": 5,
+        "group": 2,
+        "undo": 2,
+        "typed": 5,
+        "natural": 4,
+        "phrase": 5
+      },
       "edits": 17,
       "read_ms": 12.539
     },
@@ -113,6 +159,14 @@
       "undo": {
         "miss": 45,
         "wrong": 1
+      },
+      "natural": {
+        "miss": 22,
+        "ok": 22
+      },
+      "phrase": {
+        "miss": 44,
+        "ok": 1
       },
       "n": 80,
       "intervals": {
@@ -160,6 +214,24 @@
             0.0,
             0.04581812955604615
           ]
+        },
+        "natural": {
+          "k": 22,
+          "n": 80,
+          "rate": 0.275,
+          "wilson95": [
+            0.1891775718636856,
+            0.38144058643653517
+          ]
+        },
+        "phrase": {
+          "k": 1,
+          "n": 80,
+          "rate": 0.0125,
+          "wilson95": [
+            0.002209975519725578,
+            0.06746270079741942
+          ]
         }
       },
       "modes": {
@@ -169,6 +241,24 @@
       },
       "cost": 91.59305,
       "seconds": 0.135713,
+      "review_passable": {
+        "clean": 28,
+        "word": 0,
+        "drop": 0,
+        "group": 0,
+        "undo": 0,
+        "natural": 13,
+        "phrase": 1
+      },
+      "review_clean": {
+        "clean": 6,
+        "word": 0,
+        "drop": 0,
+        "group": 0,
+        "undo": 0,
+        "natural": 4,
+        "phrase": 0
+      },
       "edits": 16.0,
       "read_ms": 18.1515
     },
@@ -780,6 +870,83 @@
         "bootstrap95": [
           0.0375,
           0.15
+        ]
+      },
+      "natural": {
+        "local_only": 14,
+        "comparison_only": 2,
+        "p": 0.004180908203125,
+        "n": 80,
+        "difference": 0.15,
+        "bootstrap95": [
+          0.0625,
+          0.25
+        ]
+      },
+      "phrase": {
+        "local_only": 25,
+        "comparison_only": 1,
+        "p": 8.046627044677734e-07,
+        "n": 80,
+        "difference": 0.3,
+        "bootstrap95": [
+          0.2,
+          0.4125
+        ]
+      },
+      "review-passable": {
+        "local_only": 6,
+        "comparison_only": 7,
+        "p": 1.0,
+        "n": 80,
+        "difference": -0.0125,
+        "bootstrap95": [
+          -0.1,
+          0.075
+        ]
+      },
+      "review-clean": {
+        "local_only": 3,
+        "comparison_only": 4,
+        "p": 1.0,
+        "n": 80,
+        "difference": -0.0125,
+        "bootstrap95": [
+          -0.075,
+          0.05
+        ]
+      },
+      "natural-passable": {
+        "local_only": 9,
+        "comparison_only": 3,
+        "p": 0.14599609375,
+        "n": 80,
+        "difference": 0.075,
+        "bootstrap95": [
+          0.0,
+          0.1625
+        ]
+      },
+      "phrase-passable": {
+        "local_only": 16,
+        "comparison_only": 1,
+        "p": 0.000274658203125,
+        "n": 80,
+        "difference": 0.1875,
+        "bootstrap95": [
+          0.1,
+          0.2875
+        ]
+      },
+      "undo-passable": {
+        "local_only": 5,
+        "comparison_only": 0,
+        "p": 0.0625,
+        "n": 80,
+        "difference": 0.0625,
+        "bootstrap95": [
+          0.0125,
+          0.125
         ]
       }
     }
