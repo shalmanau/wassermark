@@ -1,0 +1,2284 @@
+{
+  "summary": {
+    "title": {
+      "full": {
+        "counts": {
+          "selector": 13,
+          "unsupported": 27
+        },
+        "changes": {},
+        "direct": 0,
+        "changed_symbol": 0,
+        "median_edits": null,
+        "paired_hybrid": {
+          "10": 6,
+          "00": 34
+        }
+      },
+      "rank": {
+        "counts": {
+          "substitution": 4,
+          "selector": 15,
+          "unsupported": 17,
+          "ok": 4
+        },
+        "changes": {
+          "ok": 4
+        },
+        "direct": 4,
+        "changed_symbol": 3,
+        "median_edits": 15.5,
+        "paired_hybrid": {
+          "10": 3,
+          "00": 33,
+          "11": 3,
+          "01": 1
+        }
+      },
+      "hybrid": {
+        "counts": {
+          "ok": 6,
+          "selector": 17,
+          "unsupported": 17
+        },
+        "changes": {
+          "ok": 6
+        },
+        "direct": 6,
+        "changed_symbol": 5,
+        "median_edits": 16.0
+      }
+    },
+    "word": {
+      "full": {
+        "counts": {
+          "selector": 32,
+          "ok": 8
+        },
+        "changes": {
+          "ok": 8
+        },
+        "direct": 0,
+        "changed_symbol": 7,
+        "median_edits": 18.0,
+        "paired_hybrid": {
+          "10": 10,
+          "00": 22,
+          "11": 8
+        }
+      },
+      "rank": {
+        "counts": {
+          "ok": 9,
+          "selector": 16,
+          "substitution": 15
+        },
+        "changes": {
+          "ok": 8,
+          "substitution": 1
+        },
+        "direct": 9,
+        "changed_symbol": 7,
+        "median_edits": 14,
+        "paired_hybrid": {
+          "11": 7,
+          "00": 20,
+          "10": 11,
+          "01": 2
+        }
+      },
+      "hybrid": {
+        "counts": {
+          "ok": 18,
+          "selector": 22
+        },
+        "changes": {
+          "ok": 18
+        },
+        "direct": 18,
+        "changed_symbol": 15,
+        "median_edits": 14.0
+      }
+    },
+    "pair": {
+      "full": {
+        "counts": {
+          "unsupported": 26,
+          "selector": 14
+        },
+        "changes": {},
+        "direct": 0,
+        "changed_symbol": 0,
+        "median_edits": null,
+        "paired_hybrid": {
+          "00": 36,
+          "10": 4
+        }
+      },
+      "rank": {
+        "counts": {
+          "selector": 30,
+          "substitution": 6,
+          "ok": 4
+        },
+        "changes": {
+          "ok": 3,
+          "substitution": 1
+        },
+        "direct": 4,
+        "changed_symbol": 4,
+        "median_edits": 18.5,
+        "paired_hybrid": {
+          "00": 34,
+          "10": 2,
+          "11": 2,
+          "01": 2
+        }
+      },
+      "hybrid": {
+        "counts": {
+          "selector": 36,
+          "ok": 4
+        },
+        "changes": {
+          "ok": 4
+        },
+        "direct": 4,
+        "changed_symbol": 4,
+        "median_edits": 22.0
+      }
+    }
+  },
+  "documents": {
+    "5366081": {
+      "title": {
+        "full": {
+          "bits": 57,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 23,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5591155": {
+      "title": {
+        "full": {
+          "bits": 58,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 30,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 80,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5688886": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 28,
+          "pointer": false,
+          "edits": 20,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 12,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 63,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 18,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      }
+    },
+    "5395978": {
+      "title": {
+        "full": {
+          "bits": 82,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 83,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 83,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 24,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5263816": {
+      "title": {
+        "full": {
+          "bits": 61,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 62,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 62,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 27,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 80,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5457599": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 53,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 12,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5446005": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "edits": 23,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 22,
+          "pointer": false,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 11,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      }
+    },
+    "5266085": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 23,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 25,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 87,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5309727": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 58,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5429032": {
+      "title": {
+        "full": {
+          "bits": 71,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 72,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 72,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 20,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 87,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5213020": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 41,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5626495": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "edits": 23,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 37,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 9,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 12,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5124880": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 22,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5704347": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 33,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5316152": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 22,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5298386": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 28,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 87,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5117915": {
+      "title": {
+        "full": {
+          "bits": 75,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 23,
+          "pointer": false,
+          "edits": 18,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 95,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5302772": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "edits": 11,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 19,
+          "pointer": false,
+          "edits": 18,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5435224": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5643546": {
+      "title": {
+        "full": {
+          "bits": 55,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 56,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 56,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 41,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 95,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5615230": {
+      "title": {
+        "full": {
+          "bits": 52,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 28,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5337430": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 20,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 63,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5662961": {
+      "title": {
+        "full": {
+          "bits": 78,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 51,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 11,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5228776": {
+      "title": {
+        "full": {
+          "bits": 72,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 73,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 73,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5375625": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 29,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5355145": {
+      "title": {
+        "full": {
+          "bits": 63,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 12,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "edits": 18,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 71,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 23,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5267633": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 28,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 32,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 24,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5663991": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 23,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5656618": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 33,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 87,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5125288": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 54,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5165718": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 41,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 11,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      }
+    },
+    "5358920": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5332031": {
+      "title": {
+        "full": {
+          "bits": 50,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 21,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5233325": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 28,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5666966": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 18,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 20,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 24,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5414283": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 25,
+          "pointer": false,
+          "edits": 20,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 14,
+          "pointer": true,
+          "edits": 12,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 16,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 23,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5299620": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 22,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 95,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5259911": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 24,
+          "pointer": false,
+          "edits": 19,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 95,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    },
+    "5119636": {
+      "title": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "outcome": "unsupported"
+        },
+        "hybrid": {
+          "outcome": "unsupported"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 19,
+          "pointer": false,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      },
+      "pair": {
+        "full": {
+          "bits": 71,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "substitution"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "edits": 24,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      }
+    },
+    "5488325": {
+      "title": {
+        "full": {
+          "bits": 72,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 73,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 73,
+          "pointer": false,
+          "outcome": "selector"
+        }
+      },
+      "word": {
+        "full": {
+          "bits": 23,
+          "pointer": false,
+          "outcome": "selector"
+        },
+        "rank": {
+          "bits": 15,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 17,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      },
+      "pair": {
+        "full": {
+          "outcome": "unsupported"
+        },
+        "rank": {
+          "bits": 26,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        "hybrid": {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      }
+    }
+  }
+}

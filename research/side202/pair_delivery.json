@@ -1,0 +1,1532 @@
+{
+  "summary": {
+    "one": {
+      "hybrid": {
+        "counts": {
+          "selector": 36,
+          "ok": 4
+        },
+        "changed": {
+          "ok": 4
+        },
+        "direct": 4,
+        "changed_symbol": 4,
+        "median_edits": 22.0,
+        "attempts": {
+          "selector": 36,
+          "ok": 4
+        }
+      },
+      "joint": {
+        "counts": {
+          "ok": 13,
+          "selector": 25,
+          "mismatch": 2
+        },
+        "changed": {
+          "ok": 13
+        },
+        "direct": 13,
+        "changed_symbol": 12,
+        "median_edits": 19,
+        "attempts": {
+          "ok": 13,
+          "selector": 25,
+          "mismatch": 2
+        }
+      },
+      "paired_joint_first": {
+        "10": 9,
+        "00": 27,
+        "11": 4
+      }
+    },
+    "four": {
+      "hybrid": {
+        "counts": {
+          "selector": 34,
+          "ok": 6
+        },
+        "changed": {
+          "ok": 6
+        },
+        "direct": 6,
+        "changed_symbol": 6,
+        "median_edits": 22.0,
+        "attempts": {
+          "selector": 137,
+          "ok": 6,
+          "mismatch": 1
+        }
+      },
+      "joint": {
+        "counts": {
+          "ok": 14,
+          "selector": 26
+        },
+        "changed": {
+          "ok": 14
+        },
+        "direct": 14,
+        "changed_symbol": 13,
+        "median_edits": 19.0,
+        "attempts": {
+          "ok": 14,
+          "selector": 67,
+          "mismatch": 3
+        }
+      },
+      "paired_joint_first": {
+        "10": 8,
+        "00": 26,
+        "11": 6
+      }
+    }
+  },
+  "documents": {
+    "5366081": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 25,
+          "outcome": "ok",
+          "different": 0,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5591155": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5688886": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "edits": 18,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5395978": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5263816": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5457599": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 18,
+          "outcome": "mismatch"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "mismatch"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5446005": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 13,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5266085": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5309727": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5429032": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5213020": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5626495": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "mismatch"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 23,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "mismatch"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5124880": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5704347": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5316152": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5298386": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5117915": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 17,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5302772": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5435224": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5643546": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5615230": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 21,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5337430": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5662961": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5228776": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5375625": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5355145": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 27,
+          "pointer": true,
+          "edits": 25,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5267633": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5663991": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5656618": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5125288": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "edits": 20,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5165718": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 22,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "edits": 14,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5358920": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5332031": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5233325": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5666966": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5414283": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 23,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 16,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5299620": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    },
+    "5259911": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "edits": 19,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5119636": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "edits": 24,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 22,
+          "pointer": true,
+          "edits": 15,
+          "outcome": "ok",
+          "different": 1,
+          "changed": "ok"
+        }
+      ]
+    },
+    "5488325": {
+      "hybrid": [
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 30,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ],
+      "joint": [
+        {
+          "bits": 21,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 22,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 23,
+          "pointer": true,
+          "outcome": "selector"
+        },
+        {
+          "bits": 27,
+          "pointer": true,
+          "outcome": "selector"
+        }
+      ]
+    }
+  }
+}
