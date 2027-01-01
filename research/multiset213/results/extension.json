@@ -1,0 +1,735 @@
+{
+  "dev": {
+    "n": 80,
+    "both": 42,
+    "paired_cost": 46.162,
+    "raw_accept": 0,
+    "lower": {
+      "n": 80,
+      "sent": 62,
+      "ready": 0,
+      "cost": 54.2321,
+      "edits": 12.0,
+      "outcomes": {
+        "clean": {
+          "ok": 62,
+          "refused": 18
+        },
+        "word": {
+          "ok": 57,
+          "miss": 5
+        },
+        "drop": {
+          "ok": 60,
+          "miss": 2
+        },
+        "group": {
+          "ok": 62
+        },
+        "undo": {
+          "ok": 16,
+          "miss": 46
+        },
+        "mix": {
+          "ok": 62
+        },
+        "burst2": {
+          "ok": 33,
+          "miss": 29
+        },
+        "split2": {
+          "ok": 40,
+          "miss": 22
+        },
+        "merge2": {
+          "ok": 22,
+          "miss": 40
+        }
+      },
+      "by_depth": {
+        "1": {
+          "n": 56,
+          "sent": 56,
+          "ready": 0,
+          "cost": 53.9558,
+          "edits": 11.5,
+          "outcomes": {
+            "clean": {
+              "ok": 56
+            },
+            "word": {
+              "ok": 51,
+              "miss": 5
+            },
+            "drop": {
+              "ok": 54,
+              "miss": 2
+            },
+            "group": {
+              "ok": 56
+            },
+            "undo": {
+              "miss": 46,
+              "ok": 10
+            },
+            "mix": {
+              "ok": 56
+            },
+            "burst2": {
+              "miss": 27,
+              "ok": 29
+            },
+            "split2": {
+              "ok": 36,
+              "miss": 20
+            },
+            "merge2": {
+              "ok": 19,
+              "miss": 37
+            }
+          }
+        },
+        "2": {
+          "n": 6,
+          "sent": 6,
+          "ready": 0,
+          "cost": 57.17435,
+          "edits": 13.0,
+          "outcomes": {
+            "clean": {
+              "ok": 6
+            },
+            "word": {
+              "ok": 6
+            },
+            "drop": {
+              "ok": 6
+            },
+            "group": {
+              "ok": 6
+            },
+            "undo": {
+              "ok": 6
+            },
+            "mix": {
+              "ok": 6
+            },
+            "burst2": {
+              "ok": 4,
+              "miss": 2
+            },
+            "split2": {
+              "ok": 4,
+              "miss": 2
+            },
+            "merge2": {
+              "ok": 3,
+              "miss": 3
+            }
+          }
+        }
+      }
+    },
+    "third": {
+      "n": 80,
+      "sent": 42,
+      "ready": 42,
+      "cost": 97.3917,
+      "edits": 16.0,
+      "outcomes": {
+        "clean": {
+          "refused": 38,
+          "ok": 42
+        },
+        "word": {
+          "ok": 42
+        },
+        "drop": {
+          "ok": 42
+        },
+        "group": {
+          "ok": 42
+        },
+        "undo": {
+          "ok": 42
+        },
+        "mix": {
+          "ok": 42
+        },
+        "burst2": {
+          "ok": 42
+        },
+        "split2": {
+          "ok": 42
+        },
+        "merge2": {
+          "ok": 42
+        }
+      },
+      "by_depth": {
+        "3": {
+          "n": 42,
+          "sent": 42,
+          "ready": 42,
+          "cost": 97.3917,
+          "edits": 16.0,
+          "outcomes": {
+            "clean": {
+              "ok": 42
+            },
+            "word": {
+              "ok": 42
+            },
+            "drop": {
+              "ok": 42
+            },
+            "group": {
+              "ok": 42
+            },
+            "undo": {
+              "ok": 42
+            },
+            "mix": {
+              "ok": 42
+            },
+            "burst2": {
+              "ok": 42
+            },
+            "split2": {
+              "ok": 42
+            },
+            "merge2": {
+              "ok": 42
+            }
+          }
+        }
+      }
+    },
+    "combined": {
+      "n": 80,
+      "sent": 62,
+      "ready": 42,
+      "cost": 85.2811,
+      "edits": 16.0,
+      "outcomes": {
+        "clean": {
+          "ok": 62,
+          "refused": 18
+        },
+        "word": {
+          "ok": 60,
+          "miss": 2
+        },
+        "drop": {
+          "ok": 60,
+          "miss": 2
+        },
+        "group": {
+          "ok": 62
+        },
+        "undo": {
+          "ok": 47,
+          "miss": 15
+        },
+        "mix": {
+          "ok": 62
+        },
+        "burst2": {
+          "ok": 54,
+          "miss": 8
+        },
+        "split2": {
+          "ok": 57,
+          "miss": 5
+        },
+        "merge2": {
+          "ok": 52,
+          "miss": 10
+        }
+      },
+      "by_depth": {
+        "1": {
+          "n": 19,
+          "sent": 19,
+          "ready": 0,
+          "cost": 66.907,
+          "edits": 14,
+          "outcomes": {
+            "clean": {
+              "ok": 19
+            },
+            "word": {
+              "ok": 17,
+              "miss": 2
+            },
+            "drop": {
+              "ok": 17,
+              "miss": 2
+            },
+            "group": {
+              "ok": 19
+            },
+            "undo": {
+              "miss": 15,
+              "ok": 4
+            },
+            "mix": {
+              "ok": 19
+            },
+            "burst2": {
+              "miss": 8,
+              "ok": 11
+            },
+            "split2": {
+              "ok": 14,
+              "miss": 5
+            },
+            "merge2": {
+              "ok": 9,
+              "miss": 10
+            }
+          }
+        },
+        "2": {
+          "n": 1,
+          "sent": 1,
+          "ready": 0,
+          "cost": 120.5661,
+          "edits": 15,
+          "outcomes": {
+            "clean": {
+              "ok": 1
+            },
+            "word": {
+              "ok": 1
+            },
+            "drop": {
+              "ok": 1
+            },
+            "group": {
+              "ok": 1
+            },
+            "undo": {
+              "ok": 1
+            },
+            "mix": {
+              "ok": 1
+            },
+            "burst2": {
+              "ok": 1
+            },
+            "split2": {
+              "ok": 1
+            },
+            "merge2": {
+              "ok": 1
+            }
+          }
+        },
+        "3": {
+          "n": 42,
+          "sent": 42,
+          "ready": 42,
+          "cost": 97.3917,
+          "edits": 16.0,
+          "outcomes": {
+            "clean": {
+              "ok": 42
+            },
+            "word": {
+              "ok": 42
+            },
+            "drop": {
+              "ok": 42
+            },
+            "group": {
+              "ok": 42
+            },
+            "undo": {
+              "ok": 42
+            },
+            "mix": {
+              "ok": 42
+            },
+            "burst2": {
+              "ok": 42
+            },
+            "split2": {
+              "ok": 42
+            },
+            "merge2": {
+              "ok": 42
+            }
+          }
+        }
+      }
+    }
+  },
+  "s211": {
+    "n": 80,
+    "both": 20,
+    "paired_cost": 52.88255,
+    "raw_accept": 0,
+    "lower": {
+      "n": 80,
+      "sent": 55,
+      "ready": 1,
+      "cost": 62.3732,
+      "edits": 12,
+      "outcomes": {
+        "clean": {
+          "ok": 55,
+          "refused": 25
+        },
+        "word": {
+          "ok": 49,
+          "miss": 6
+        },
+        "drop": {
+          "ok": 49,
+          "miss": 6
+        },
+        "group": {
+          "ok": 55
+        },
+        "undo": {
+          "miss": 38,
+          "ok": 17
+        },
+        "mix": {
+          "ok": 55
+        },
+        "burst2": {
+          "miss": 26,
+          "ok": 29
+        },
+        "split2": {
+          "ok": 35,
+          "miss": 20
+        },
+        "merge2": {
+          "miss": 28,
+          "ok": 27
+        }
+      },
+      "by_depth": {
+        "1": {
+          "n": 47,
+          "sent": 47,
+          "ready": 0,
+          "cost": 57.9976,
+          "edits": 12,
+          "outcomes": {
+            "clean": {
+              "ok": 47
+            },
+            "word": {
+              "ok": 41,
+              "miss": 6
+            },
+            "drop": {
+              "ok": 41,
+              "miss": 6
+            },
+            "group": {
+              "ok": 47
+            },
+            "undo": {
+              "miss": 38,
+              "ok": 9
+            },
+            "mix": {
+              "ok": 47
+            },
+            "burst2": {
+              "miss": 25,
+              "ok": 22
+            },
+            "split2": {
+              "ok": 30,
+              "miss": 17
+            },
+            "merge2": {
+              "miss": 23,
+              "ok": 24
+            }
+          }
+        },
+        "2": {
+          "n": 8,
+          "sent": 8,
+          "ready": 1,
+          "cost": 66.6033,
+          "edits": 13.0,
+          "outcomes": {
+            "clean": {
+              "ok": 8
+            },
+            "word": {
+              "ok": 8
+            },
+            "drop": {
+              "ok": 8
+            },
+            "group": {
+              "ok": 8
+            },
+            "undo": {
+              "ok": 8
+            },
+            "mix": {
+              "ok": 8
+            },
+            "burst2": {
+              "ok": 7,
+              "miss": 1
+            },
+            "split2": {
+              "ok": 5,
+              "miss": 3
+            },
+            "merge2": {
+              "miss": 5,
+              "ok": 3
+            }
+          }
+        }
+      }
+    },
+    "third": {
+      "n": 80,
+      "sent": 20,
+      "ready": 20,
+      "cost": 102.8713,
+      "edits": 18.0,
+      "outcomes": {
+        "clean": {
+          "refused": 60,
+          "ok": 20
+        },
+        "word": {
+          "ok": 20
+        },
+        "drop": {
+          "ok": 20
+        },
+        "group": {
+          "ok": 20
+        },
+        "undo": {
+          "ok": 20
+        },
+        "mix": {
+          "ok": 20
+        },
+        "burst2": {
+          "ok": 20
+        },
+        "split2": {
+          "ok": 20
+        },
+        "merge2": {
+          "ok": 20
+        }
+      },
+      "by_depth": {
+        "3": {
+          "n": 20,
+          "sent": 20,
+          "ready": 20,
+          "cost": 102.8713,
+          "edits": 18.0,
+          "outcomes": {
+            "clean": {
+              "ok": 20
+            },
+            "word": {
+              "ok": 20
+            },
+            "drop": {
+              "ok": 20
+            },
+            "group": {
+              "ok": 20
+            },
+            "undo": {
+              "ok": 20
+            },
+            "mix": {
+              "ok": 20
+            },
+            "burst2": {
+              "ok": 20
+            },
+            "split2": {
+              "ok": 20
+            },
+            "merge2": {
+              "ok": 20
+            }
+          }
+        }
+      }
+    },
+    "combined": {
+      "n": 80,
+      "sent": 55,
+      "ready": 20,
+      "cost": 82.9269,
+      "edits": 14,
+      "outcomes": {
+        "clean": {
+          "ok": 55,
+          "refused": 25
+        },
+        "word": {
+          "ok": 52,
+          "miss": 3
+        },
+        "drop": {
+          "ok": 52,
+          "miss": 3
+        },
+        "group": {
+          "ok": 55
+        },
+        "undo": {
+          "miss": 24,
+          "ok": 31
+        },
+        "mix": {
+          "ok": 55
+        },
+        "burst2": {
+          "miss": 17,
+          "ok": 38
+        },
+        "split2": {
+          "ok": 44,
+          "miss": 11
+        },
+        "merge2": {
+          "miss": 15,
+          "ok": 40
+        }
+      },
+      "by_depth": {
+        "1": {
+          "n": 32,
+          "sent": 32,
+          "ready": 0,
+          "cost": 75.8344,
+          "edits": 13.0,
+          "outcomes": {
+            "clean": {
+              "ok": 32
+            },
+            "word": {
+              "ok": 29,
+              "miss": 3
+            },
+            "drop": {
+              "ok": 29,
+              "miss": 3
+            },
+            "group": {
+              "ok": 32
+            },
+            "undo": {
+              "miss": 24,
+              "ok": 8
+            },
+            "mix": {
+              "ok": 32
+            },
+            "burst2": {
+              "miss": 17,
+              "ok": 15
+            },
+            "split2": {
+              "ok": 23,
+              "miss": 9
+            },
+            "merge2": {
+              "miss": 12,
+              "ok": 20
+            }
+          }
+        },
+        "2": {
+          "n": 3,
+          "sent": 3,
+          "ready": 0,
+          "cost": 69.6702,
+          "edits": 12,
+          "outcomes": {
+            "clean": {
+              "ok": 3
+            },
+            "word": {
+              "ok": 3
+            },
+            "drop": {
+              "ok": 3
+            },
+            "group": {
+              "ok": 3
+            },
+            "undo": {
+              "ok": 3
+            },
+            "mix": {
+              "ok": 3
+            },
+            "burst2": {
+              "ok": 3
+            },
+            "split2": {
+              "miss": 2,
+              "ok": 1
+            },
+            "merge2": {
+              "miss": 3
+            }
+          }
+        },
+        "3": {
+          "n": 20,
+          "sent": 20,
+          "ready": 20,
+          "cost": 102.8713,
+          "edits": 18.0,
+          "outcomes": {
+            "clean": {
+              "ok": 20
+            },
+            "word": {
+              "ok": 20
+            },
+            "drop": {
+              "ok": 20
+            },
+            "group": {
+              "ok": 20
+            },
+            "undo": {
+              "ok": 20
+            },
+            "mix": {
+              "ok": 20
+            },
+            "burst2": {
+              "ok": 20
+            },
+            "split2": {
+              "ok": 20
+            },
+            "merge2": {
+              "ok": 20
+            }
+          }
+        }
+      }
+    }
+  }
+}

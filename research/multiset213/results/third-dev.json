@@ -1,0 +1,89 @@
+{
+  "n": 80,
+  "both": 42,
+  "paired_cost": 46.162,
+  "raw_accept": 0,
+  "lower": {
+    "depth": {
+      "2": 6,
+      "1": 56
+    },
+    "ready": 0,
+    "cost": 54.2321,
+    "edits": 12.0,
+    "outcomes": {
+      "clean": {
+        "ok": 62,
+        "refused": 18
+      },
+      "word": {
+        "ok": 57,
+        "miss": 5
+      },
+      "drop": {
+        "ok": 60,
+        "miss": 2
+      },
+      "group": {
+        "ok": 62
+      },
+      "undo": {
+        "ok": 16,
+        "miss": 46
+      },
+      "mix": {
+        "ok": 62
+      },
+      "burst2": {
+        "ok": 33,
+        "miss": 29
+      },
+      "split2": {
+        "ok": 40,
+        "miss": 22
+      },
+      "merge2": {
+        "ok": 22,
+        "miss": 40
+      }
+    }
+  },
+  "third": {
+    "depth": {
+      "3": 42
+    },
+    "ready": 42,
+    "cost": 97.3917,
+    "edits": 16.0,
+    "outcomes": {
+      "clean": {
+        "refused": 38,
+        "ok": 42
+      },
+      "word": {
+        "ok": 42
+      },
+      "drop": {
+        "ok": 42
+      },
+      "group": {
+        "ok": 42
+      },
+      "undo": {
+        "ok": 42
+      },
+      "mix": {
+        "ok": 42
+      },
+      "burst2": {
+        "ok": 42
+      },
+      "split2": {
+        "ok": 42
+      },
+      "merge2": {
+        "ok": 42
+      }
+    }
+  }
+}
