@@ -1,0 +1,1093 @@
+{
+  "summary": {
+    "paired_C_first": {
+      "one": {
+        "11": 12,
+        "00": 25,
+        "01": 1,
+        "10": 2
+      },
+      "four": {
+        "11": 14,
+        "00": 24,
+        "10": 2
+      }
+    },
+    "outcomes": {
+      "ok": 16,
+      "selector": 24
+    },
+    "all_attempts": {
+      "ok": 16,
+      "selector": 63,
+      "lost": 1
+    },
+    "stats": {
+      "clean": {
+        "documents": 16,
+        "all_ok": 16,
+        "total": 16,
+        "counts": {
+          "ok": 16
+        }
+      },
+      "undo": {
+        "documents": 16,
+        "all_ok": 16,
+        "total": 271,
+        "counts": {
+          "ok": 271
+        }
+      },
+      "add": {
+        "documents": 16,
+        "all_ok": 13,
+        "total": 637,
+        "counts": {
+          "ok": 632,
+          "lost_missing_reference": 5
+        }
+      },
+      "swap": {
+        "documents": 16,
+        "all_ok": 15,
+        "total": 143,
+        "counts": {
+          "ok": 142,
+          "lost_new_collision": 1
+        }
+      },
+      "typo": {
+        "documents": 16,
+        "all_ok": 14,
+        "total": 1024,
+        "counts": {
+          "ok": 1021,
+          "lost_missing_reference": 2,
+          "lost_new_collision": 1
+        }
+      },
+      "target": {
+        "documents": 16,
+        "all_ok": 1,
+        "total": 42,
+        "counts": {
+          "lost_missing_reference": 25,
+          "ok": 17
+        }
+      },
+      "all_bank": {
+        "documents": 16,
+        "all_ok": 12,
+        "total": 1051,
+        "counts": {
+          "ok": 1045,
+          "lost_missing_reference": 5,
+          "lost_new_collision": 1
+        }
+      }
+    },
+    "effects": {
+      "clean": {
+        "ok_to_ok": 16
+      },
+      "undo": {
+        "ok_to_ok": 271
+      },
+      "add": {
+        "ok_to_ok": 632,
+        "lost_to_lost": 5
+      },
+      "swap": {
+        "ok_to_ok": 142,
+        "lost_to_lost": 1
+      },
+      "typo": {
+        "ok_to_ok": 1021,
+        "lost_to_lost": 3
+      },
+      "target": {
+        "lost_to_lost": 24,
+        "ok_to_ok": 17,
+        "wrong_to_lost": 1
+      }
+    },
+    "unmarked_accepts": 0
+  },
+  "documents": {
+    "5366081": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 17,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 17
+        },
+        "add": {
+          "ok": 31
+        },
+        "swap": {
+          "ok": 12
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 17
+        },
+        "add": {
+          "ok_to_ok": 31
+        },
+        "swap": {
+          "ok_to_ok": 12
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5591155": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5688886": {
+      "attempts": [
+        "lost",
+        "ok"
+      ],
+      "width": 23,
+      "edits": 15,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 15
+        },
+        "add": {
+          "lost_missing_reference": 1,
+          "ok": 47
+        },
+        "swap": {
+          "ok": 2
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 1,
+          "ok": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 15
+        },
+        "add": {
+          "lost_to_lost": 1,
+          "ok_to_ok": 47
+        },
+        "swap": {
+          "ok_to_ok": 2
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 1,
+          "ok_to_ok": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5395978": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 15,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 15
+        },
+        "add": {
+          "ok": 41
+        },
+        "swap": {
+          "ok": 9,
+          "lost_new_collision": 1
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 15
+        },
+        "add": {
+          "ok_to_ok": 41
+        },
+        "swap": {
+          "ok_to_ok": 9,
+          "lost_to_lost": 1
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5263816": {
+      "attempts": [
+        "selector",
+        "ok"
+      ],
+      "width": 22,
+      "edits": 19,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 19
+        },
+        "add": {
+          "ok": 22
+        },
+        "swap": {
+          "ok": 7
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 19
+        },
+        "add": {
+          "ok_to_ok": 22
+        },
+        "swap": {
+          "ok_to_ok": 7
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5457599": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 20,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 20
+        },
+        "add": {
+          "ok": 26,
+          "lost_missing_reference": 1
+        },
+        "swap": {
+          "ok": 8
+        },
+        "typo": {
+          "ok": 63,
+          "lost_missing_reference": 1
+        },
+        "target": {
+          "lost_missing_reference": 1,
+          "ok": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 20
+        },
+        "add": {
+          "ok_to_ok": 26,
+          "lost_to_lost": 1
+        },
+        "swap": {
+          "ok_to_ok": 8
+        },
+        "typo": {
+          "ok_to_ok": 63,
+          "lost_to_lost": 1
+        },
+        "target": {
+          "lost_to_lost": 1,
+          "ok_to_ok": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5446005": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 14,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 14
+        },
+        "add": {
+          "ok": 60
+        },
+        "swap": {
+          "ok": 12
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 14
+        },
+        "add": {
+          "ok_to_ok": 60
+        },
+        "swap": {
+          "ok_to_ok": 12
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5266085": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5309727": {
+      "attempts": [
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5429032": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5213020": {
+      "attempts": [
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5626495": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 23,
+      "edits": 20,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 20
+        },
+        "add": {
+          "ok": 35,
+          "lost_missing_reference": 3
+        },
+        "swap": {
+          "ok": 7
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 1,
+          "ok": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 20
+        },
+        "add": {
+          "ok_to_ok": 35,
+          "lost_to_lost": 3
+        },
+        "swap": {
+          "ok_to_ok": 7
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 1,
+          "ok_to_ok": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5124880": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5704347": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5316152": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5298386": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5117915": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 16,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 16
+        },
+        "add": {
+          "ok": 47
+        },
+        "swap": {
+          "ok": 6
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 16
+        },
+        "add": {
+          "ok_to_ok": 47
+        },
+        "swap": {
+          "ok_to_ok": 6
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5302772": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 14,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 14
+        },
+        "add": {
+          "ok": 41
+        },
+        "swap": {
+          "ok": 8
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 1
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 14
+        },
+        "add": {
+          "ok_to_ok": 41
+        },
+        "swap": {
+          "ok_to_ok": 8
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 1
+        }
+      },
+      "unmarked": false
+    },
+    "5435224": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5643546": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5615230": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 18,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 18
+        },
+        "add": {
+          "ok": 39
+        },
+        "swap": {
+          "ok": 7
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 18
+        },
+        "add": {
+          "ok_to_ok": 39
+        },
+        "swap": {
+          "ok_to_ok": 7
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5337430": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5662961": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5228776": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5375625": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5355145": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 27,
+      "edits": 18,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 18
+        },
+        "add": {
+          "ok": 38
+        },
+        "swap": {
+          "ok": 14
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "ok": 9
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 18
+        },
+        "add": {
+          "ok_to_ok": 38
+        },
+        "swap": {
+          "ok_to_ok": 14
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "ok_to_ok": 9
+        }
+      },
+      "unmarked": false
+    },
+    "5267633": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5663991": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5656618": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5125288": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 22,
+      "edits": 19,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 19
+        },
+        "add": {
+          "ok": 30
+        },
+        "swap": {
+          "ok": 13
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 19
+        },
+        "add": {
+          "ok_to_ok": 30
+        },
+        "swap": {
+          "ok_to_ok": 13
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5165718": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 22,
+      "edits": 19,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 19
+        },
+        "add": {
+          "ok": 36
+        },
+        "swap": {
+          "ok": 7
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 19
+        },
+        "add": {
+          "ok_to_ok": 36
+        },
+        "swap": {
+          "ok_to_ok": 7
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5358920": {
+      "attempts": [
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5332031": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5233325": {
+      "attempts": [
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5666966": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5414283": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 14,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 14
+        },
+        "add": {
+          "ok": 55
+        },
+        "swap": {
+          "ok": 15
+        },
+        "typo": {
+          "ok": 62,
+          "lost_missing_reference": 1,
+          "lost_new_collision": 1
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 14
+        },
+        "add": {
+          "ok_to_ok": 55
+        },
+        "swap": {
+          "ok_to_ok": 15
+        },
+        "typo": {
+          "ok_to_ok": 62,
+          "lost_to_lost": 2
+        },
+        "target": {
+          "lost_to_lost": 1,
+          "wrong_to_lost": 1
+        }
+      },
+      "unmarked": false
+    },
+    "5299620": {
+      "attempts": [
+        "selector"
+      ],
+      "unmarked": false
+    },
+    "5259911": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 21,
+      "edits": 19,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 19
+        },
+        "add": {
+          "ok": 34
+        },
+        "swap": {
+          "ok": 10
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 19
+        },
+        "add": {
+          "ok_to_ok": 34
+        },
+        "swap": {
+          "ok_to_ok": 10
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5119636": {
+      "attempts": [
+        "ok"
+      ],
+      "width": 22,
+      "edits": 14,
+      "stats": {
+        "clean": {
+          "ok": 1
+        },
+        "undo": {
+          "ok": 14
+        },
+        "add": {
+          "ok": 50
+        },
+        "swap": {
+          "ok": 5
+        },
+        "typo": {
+          "ok": 64
+        },
+        "target": {
+          "lost_missing_reference": 1,
+          "ok": 2
+        }
+      },
+      "effects": {
+        "clean": {
+          "ok_to_ok": 1
+        },
+        "undo": {
+          "ok_to_ok": 14
+        },
+        "add": {
+          "ok_to_ok": 50
+        },
+        "swap": {
+          "ok_to_ok": 5
+        },
+        "typo": {
+          "ok_to_ok": 64
+        },
+        "target": {
+          "lost_to_lost": 1,
+          "ok_to_ok": 2
+        }
+      },
+      "unmarked": false
+    },
+    "5488325": {
+      "attempts": [
+        "selector",
+        "selector",
+        "selector",
+        "selector"
+      ],
+      "unmarked": false
+    }
+  }
+}
