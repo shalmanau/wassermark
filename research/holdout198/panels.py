@@ -45,6 +45,10 @@ def run(root, output, seed):
         if c["clean"]:
             did = c["id"]
             versions["masked"][did] = (root / "upstream" / (did + ".txt")).read_text()
+    return assign(texts, versions, output, seed)
+
+
+def assign(texts, versions, output, seed):
     output.mkdir(exist_ok=False, parents=True)
     rng = Random(seed)
     panels = split_peers(versions, rng)
