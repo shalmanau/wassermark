@@ -24,7 +24,7 @@ def checksum(path):
 class Transform:
     """One deterministic pass with explicit, counted length fallbacks."""
 
-    def __init__(self, kind, model, tokenizer):
+    def __init__(self, kind, model, tokenizer, *, workers=1):
         self.kind = kind
         self.t5 = kind == "rut5"
         src, tgt = (("spiece.model",) * 2 if self.t5 else ("source.spm", "target.spm"))
@@ -38,7 +38,7 @@ class Transform:
         self.tgt = spm.SentencePieceProcessor(model_file=str(tokenizer / tgt))
         self.net = ctranslate2.Translator(
             str(model), device="cpu", compute_type="int8",
-            intra_threads=1, inter_threads=1,
+            intra_threads=1, inter_threads=workers,
         )
         self.counts = Counter()
 

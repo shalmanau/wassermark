@@ -93,6 +93,11 @@ def measure(doc, groups, reader, F, width, guard):
     if width <= 16:
         count, back = exact(use, width)
         result["reachable"] = count
+        result["reachable_payloads"] = (
+            count
+            if not guard
+            else sum(back(m << guard) is not None for m in range(1 << bits))
+        )
         values = back(target)
     else:
         values = write(use, target, width, False)
@@ -130,7 +135,7 @@ def measure(doc, groups, reader, F, width, guard):
     # A fresh directed reader to count actual calls on a delivered document.
     counts = []
     for mask in [0, -1]:
-        probe = Multi(F, reader.depth, reader.mode)
+        probe = Multi(F, reader.depth, reader.mode, emit=reader.emit)
         assert probe.read(materialize(doc, values, mask)) % (1 << width) == target
         counts.append(probe.calls)
     result["reads"] = counts
@@ -138,10 +143,18 @@ def measure(doc, groups, reader, F, width, guard):
 
 
 def evaluate(doc, F, method, depth, full):
-    reader = Multi(F, depth, method)
+    invoked = {
+        " ".join(v["text"].split()) for row in doc["rows"] for v in row["values"]
+    }
+
+    def counted(s):
+        invoked.add(s)
+        return F(s)
+
+    reader = Multi(counted, depth, method)
     groups = available(doc, reader)
     result = dict(
-        mode=method, depth=depth, empty=sum(not g for g in groups), calls=reader.calls
+        mode=method, depth=depth, empty=sum(not g for g in groups), calls=len(invoked)
     )
     result["trials"] = [
         measure(doc, groups, reader, F, w, g)

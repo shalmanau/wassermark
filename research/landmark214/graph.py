@@ -55,7 +55,8 @@ def separated(doc, values):
 class Multi:
     """Canonical sums on trees of simple cycles, bounded depth and fan-out."""
 
-    def __init__(self, F, depth=8, mode="cycle"):
+    def __init__(self, F, depth=8, mode="cycle", *, emit=int):
+        self.emit = emit
         if mode not in ("cycle", "last", "settled"):
             raise ValueError(mode)
         self.depth, self.mode = depth, mode
@@ -81,10 +82,10 @@ class Multi:
             if j < base:
                 # A branching vertex on a recurrent path.
                 return None
-            return min(code(label(t)) for t in chain[j:])
+            return self.emit(min(code(label(t)) for t in chain[j:]))
         if len(chain) >= self.depth or branches[0] >= self.limit:
             if self.mode == "last":
-                return code(label(s))
+                return self.emit(code(label(s)))
             return 0 if self.mode == "cycle" else None
         branches[0] += 1
         children = self.advance(s)

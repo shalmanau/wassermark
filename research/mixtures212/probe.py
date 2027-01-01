@@ -77,7 +77,9 @@ def write(rows, target, bits, both, space=None):
 
 
 def materialize(doc, values, mask):
-    return "".join(
+    if not doc["rows"]:
+        return doc["text"]
+    return doc["text"][: doc["rows"][0]["start"]] + "".join(
         vs[v.j]["after" if (mask >> i) & 1 else "text"] + gap
         for i, ((vs, gap, _), v) in enumerate(zip(entries(doc), values, strict=True))
     )
