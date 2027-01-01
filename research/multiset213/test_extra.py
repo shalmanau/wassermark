@@ -59,3 +59,14 @@ def test_colour_count_with_the_same_ideal_acceptance_budget():
         assert (2 * q - 1) * 64 + comb(q - 1, 2) == h10
         assert (h9s <= cap) == (h10 <= cap) == (q == 64)
     assert 128 * 32 + comb(127, 2) == 12097 > cap
+
+
+def test_triple_address_count_at_fixed_lower_widths():
+    from math import comb
+
+    def addresses(q, k):
+        return q * 2 ** (k - 16) + comb(q - 1, 2) * 2 ** (k - 23) + comb(q - 1, 3)
+
+    assert addresses(64, 24) == 60001 > S205.acceptance * 2**24 == 40641
+    assert addresses(64, 25) == 80291 == ACCEPTANCE * 2**25
+    assert 80291 < S205.acceptance * 2**25 == 81282 < addresses(65, 25) == 83008

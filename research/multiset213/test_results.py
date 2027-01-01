@@ -128,3 +128,36 @@ def test_extension_is_separate_and_reproducible(split):
         for name in ("lower", "third"):
             for field in ("cost", "edits", "outcomes", "ready"):
                 assert stored[name][field] == previous[name][field]
+
+
+def test_exact_all_messages_and_first_diagnostics_match():
+    from .all_messages import summarize as all_summary
+
+    report = json.loads((RESULTS / "all-messages.json").read_text())
+    first = {r["index"]: r for r in json.loads((RESULTS / "exact.json").read_text())}
+    seen = set()
+    for split, (start, stop) in SPLITS.items():
+        rows = report[split]["articles"]
+        assert [r["index"] for r in rows] == list(range(start, stop))
+        assert report[split]["summary"] == all_summary(rows)
+        span = json.loads((RESULTS / (split + "-span.json")).read_text())["1000"]
+        old = {r["index"]: r for r in records(split) if r["n"] == 1000}
+        for name in ("S205", "P10"):
+            s = report[split]["summary"][name]
+            assert s["fraction"] <= span[name]["fraction"]
+            assert s["full"] <= span[name]["full"]
+            assert s["empty"] >= span[name]["zero"]
+            for row in rows:
+                i = row["index"]
+                cell = row[name]
+                ref = old[i][name]
+                assert 0 <= cell["messages"] <= 65536
+                assert not ref["blocked"] or cell["messages"] == 0
+                assert ref["clean"] != "ok" or cell["reachable"]
+                assert not ref["outside"] or not cell["reachable"]
+                assert cell["missed"] == (ref["clean"] != "ok" and cell["reachable"])
+                if i in first:
+                    seen.add(i)
+                    for key in ("messages", "reachable"):
+                        assert first[i][name][key] == cell[key]
+    assert seen == set(first)
