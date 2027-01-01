@@ -641,7 +641,7 @@ def hide_local(editor, text, message, *, short, progress, preserve=()):
     from .meaning_channel import CHECKS
     from .meaning_burst import receive
 
-    bank = safe_bank(text, bank)
+    bank = preserve_speech(text, safe_bank(text, bank))
     packet = deliver(text, message, bank, release=True)
     if packet:
         return packet
@@ -670,3 +670,25 @@ def hide_local(editor, text, message, *, short, progress, preserve=()):
         "Подходящие правки есть, но надёжная запись не получилась. "
         "Исходный текст сохранён. Добавьте ещё один абзац или сократите сообщение."
     )
+
+
+def preserve_speech(text, bank):
+    """S215. Plain-text extracts can drop quote marks and keep a colon.
+
+    The entire next block may be verbatim. Do not edit an ambiguous
+    passage, even via a composite operation anchored outside it.
+    """
+    drop = bytearray(len(text))
+    following = False
+    for line in re.finditer(r"[^\r\n]+", text):
+        s = line[0]
+        if not s.strip():
+            continue
+        a, b = line.span()
+        if following or re.match(r'^\s*[—–-]\s+', s):
+            drop[a:b] = b'\1' * (b - a)
+        elif (lead := re.search(r''':[ \t]+(?=[A-ZА-ЯЁІЇЄЎ«“"„‘’'—–…]|\.{3})''', s)):
+            c = a + lead.start()
+            drop[c:b] = b'\1' * (b - c)
+        following = s.rstrip().endswith(':')
+    return tuple(e for e in bank if not any(drop[e.start:e.end]))

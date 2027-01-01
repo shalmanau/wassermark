@@ -204,13 +204,13 @@ def send16(text, message, bank):
 
 
 def hide16(editor, text, message, progress=None, preserve=()):
-    from .meaning_native import outside, prepare, propose, safe_bank
+    from .meaning_native import outside, prepare, propose, safe_bank, preserve_speech
 
     pools = propose(editor, text, **({"progress": progress} if progress else {}))
     bank = prepare(text, (e for group in pools.values() for e in group))
     if preserve:
         bank = outside(bank, preserve, text=text)
-    packet = send16(text, message, safe_bank(text, bank))
+    packet = send16(text, message, preserve_speech(text, safe_bank(text, bank)))
     if packet:
         return packet
     raise CannotWrite(
