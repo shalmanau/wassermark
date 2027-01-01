@@ -636,19 +636,26 @@ def hide_local(editor, text, message, *, short, progress, preserve=()):
     bank = prepare(text, (e for group in pools.values() for e in group))
     if preserve:
         bank = outside(bank, preserve, text=text)
-    packet = checked_write(text, message, bank)
+    from .meaning_transport import write as deliver
+    from .meaning_message import pack
+    from .meaning_channel import CHECKS
+    from .meaning_burst import receive
+
+    bank = safe_bank(text, bank)
+    packet = deliver(text, message, bank, release=True)
     if packet:
         return packet
-    bank = safe_bank(text, bank)
     if short and bank:
         packet = choose(text, message, bank, short=True)
-        if packet and isinstance(got := read(packet.text), Found) and got.message == message:
+        if packet and isinstance(got := receive(packet.text), Found) and got.message == message:
             return packet
     if preserve:
         raise CannotWrite(
             "Без этой правки не удалось записать то же сообщение. Прежний вариант сохранён."
         )
     width = SHORT if short else required(message, len(words(text)))
+    if not short and (packed := pack(message)) is not None:
+        width = min(width, packed[1] + min(CHECKS.values()))
     cap = int(bound(text, bank))
     if cap < width:
         extra = (

@@ -31,7 +31,9 @@ def test_reproducible_zip_with_only_runtime_dependencies(tmp_path):
     assert set(base) == {"bchlib==2.1.3", "fastapi>=0.116,<1", "uvicorn>=0.34,<1"}
     assert set(meta["project"]["optional-dependencies"]) == {"models"}
     assets = {"studio/index.html", "studio/about.html", "studio/mark.svg",
-              "studio/main.js", "studio/main.css", "meaning_anchors.json", "meaning_carriers.json", "meaning_junctions.json"}
+              "studio/main.js", "studio/main.css", "meaning_anchors.json", "meaning_carriers.json", "meaning_junctions.json",
+              "meaning_compact.json", "meaning_invariant.json", "meaning_contrast.json",
+              "meaning_rank.json", "meaning_ladder.json"}
     assert set(meta["tool"]["setuptools"]["package-data"]["wassermark"]) == assets
 
     # Follow all relative imports, including imports inside method bodies.

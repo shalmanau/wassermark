@@ -62,12 +62,12 @@ def admissible(data, n, guard):
             return msg
 
 
-def _protected(p, guard):
+def _protected(p, guard, exhaustive=False):
     if not 1 <= p.n <= MAX_GROUPS:
         return None, False
     seq = tuple(Contrast(p).symbols(GROUP_BITS))
     found = set()
-    for r in candidates(seq, GROUP_BITS, guard):
+    for r in candidates(seq, GROUP_BITS, guard, exhaustive=exhaustive):
         n = len(seq) + (r.repair == "missing") - (r.repair == "extra")
         msg = admissible(r.data, n, guard)
         if msg is None:
@@ -82,12 +82,12 @@ def _protected(p, guard):
     return None, False
 
 
-def recover(text, *, checks=CHECKS):
+def recover(text, *, checks=CHECKS, exhaustive=False):
     """Try current records first, then the old self-describing formats."""
     p = _pieces(text)
     if not p.n:
         return
-    strong, direct = _protected(p, checks["P"])
+    strong, direct = _protected(p, checks["P"], exhaustive)
     # Direct P is exact for one altered group. Speculative group
     # insertion/deletion passes only after checking the compact modes.
     if direct or (strong and checks == V0):

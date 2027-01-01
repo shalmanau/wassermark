@@ -185,7 +185,7 @@ class Reading:
     repair: str
 
 
-def candidates(seq, b, guard, *, sync=True, key=_KEY):
+def candidates(seq, b, guard, *, sync=True, key=_KEY, exhaustive=False):
     """Substitution has priority, so a valid one-group guarantee survives.
 
     Additional insertion/deletion hypotheses are fallible. Pass the fixed
@@ -201,7 +201,8 @@ def candidates(seq, b, guard, *, sync=True, key=_KEY):
         upper = plain[0] >> layer.r
         if not upper & mask:
             yield Reading(upper >> guard, "change" if plain[1] else "clean")
-            return
+            if not exhaustive:
+                return
     if not sync:
         return
     for target, repair in ((n + 1, "missing"), (n - 1, "extra")):

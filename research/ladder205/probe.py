@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import replace
-from math import log2
 from pathlib import Path
 from random import Random
 from time import perf_counter
@@ -12,16 +10,16 @@ from statistics import median
 import json
 
 from research.communication194.geometry import records
-from research.communication194.mwriter import local_options, solve
+from research.communication194.mwriter import local_options
 from research.holdout198.attacks import local
-from wassermark.meaning_ladder import BITS, GUARD, COLUMNS, correct, fold, project
-from wassermark.meaning_text import _pieces, apply
+from wassermark.meaning_ladder import BITS, COLUMNS, correct, fold, project as project
+from wassermark.meaning_text import _pieces
 from research.rank201.observe import Project
 
 from wassermark.meaning_contrast import Contrast
 from wassermark.meaning_spread import LinkProfile
 from wassermark.meaning_reviewcost import ReviewCost
-from wassermark.meaning_select import Choice, select
+from wassermark.meaning_unordered import encode, grouped as grouped
 
 
 EARLY = frozenset(json.loads(Path(__file__).with_name("early.json").read_bytes()))
@@ -44,44 +42,6 @@ class Inner(LinkProfile):
 
     def _symbol(self, i, v):
         return v
-
-
-def grouped(buckets, goal, n):
-    ops = []
-    table = []
-    for i, group in enumerate(buckets):
-        for item in group:
-            if not item.edits:
-                continue
-            table.append(Choice(i, i + 1, item.step, item.cost))
-            ops.append(item.edits)
-    chosen = select(table, goal, n)
-    if chosen:
-        return [e for j in chosen for e in ops[j]]
-
-
-def encode(text, geometry, width, message, depth, budget, improve=False):
-    origin, buckets = geometry
-    check = GUARD + BITS * depth
-    n = width + check
-    if sum(log2(len(g)) for g in buckets) + 6 < n:
-        return
-    opts = [
-        [replace(op, step=project(op.step, depth)) for op in group] for group in buckets
-    ]
-    goal = (project(origin, depth) ^ (message << check)) % (1 << n)
-    edits = solve(opts, goal, n, budget)
-    if improve:
-        style = ReviewCost(text)
-        second = grouped(opts, goal, n)
-        if second and (
-            not edits
-            or style.price(sorted(second, key=lambda e: e.start))
-            < style.price(sorted(edits, key=lambda e: e.start))
-        ):
-            edits = second
-    if edits:
-        return apply(text, edits), sorted(edits, key=lambda e: e.start)
 
 
 def decode(text, mode, width):

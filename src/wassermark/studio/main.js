@@ -3,6 +3,8 @@ const byId = id => document.getElementById(id);
 const text = byId('text'), message = byId('message'), statusLine = byId('status');
 const write = byId('write'), read = byId('read'), copy = byId('copy'), undo = byId('undo');
 const sizeLimit = byId('limit'), bits = byId('bits');
+const nativeStudio = document.body.dataset.native === 'true';
+let previousBag = false;
 const byteCount = s => new TextEncoder().encode(s).length;
 let busy = false, original = null, extracted = false, previousEdits = null;
 const compare = byId('compare'), changes = byId('changes');
@@ -69,14 +71,14 @@ async function keepWording(button, source, current, preserve) {
   const limit = setTimeout(() => controller.abort(), 180000);
   try {
     // Read the verified copy only for this operation. Leave the draft alone.
-    const readBack = await request('reveal', {text: current}, controller.signal);
+    const readBack = await request('reveal', {text: current, ...(previousBag ? {bag16: true} : {})}, controller.signal);
     if (!active()) return;
     if (readBack.ok !== true || readBack.corrected || readBack.short || readBack.ambiguous || readBack.possible ||
         typeof readBack.message !== 'string' || !readBack.message) {
       note('Не удалось подтвердить сообщение. Текст остался прежним.', 'bad');
       return;
     }
-    const result = await request('hide', {text: source, message: readBack.message, preserve}, controller.signal);
+    const result = await request('hide', {text: source, message: readBack.message, preserve, ...(previousBag ? {bag16: true} : {})}, controller.signal);
     if (!active()) return;
     if (result.ok === false) {
       note('Не удалось подобрать другие формулировки. Текст с сообщением остался прежним.', 'caution');
@@ -453,8 +455,9 @@ function controls() {
   const tooBig = Array.from(text.value).length > 140000;
   const data = message.value;
   const single = sizeLimit.value === 'letter';
-  const digits = sizeLimit.value === 'hex32' ? 8 : 16;
-  const hex = sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
+  const bag = sizeLimit.value === 'bag16';
+  const digits = bag ? 4 : sizeLimit.value === 'hex32' ? 8 : 16;
+  const hex = bag || sizeLimit.value === 'hex' || sizeLimit.value === 'hex32';
   const badHex = hex && (data.length !== digits || /[^a-fA-F0-9]/u.test(data));
   message.placeholder = hex ? digits + ' знаков от 0 до 9 и от A до F' :
     single ? 'Буква или цифра' : 'Введите сообщение или нажмите «Извлечь»';
@@ -479,8 +482,9 @@ function controls() {
   const ready = !!data && !blank && used <= max && !invalid && !badSingle && !badHex;
   text.readOnly = message.readOnly = busy;
   const size = ready ? localBits(data, single, !!proposals, n) : 0;
-  const tooShort = n < Math.max(8, Math.floor(size / 2));
-  write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig;
+  // Only the server knows the compressed interval for this phrase.
+  const tooShort = n < (nativeStudio && !proposals ? 8 : Math.max(8, Math.floor(size / 2)));
+  write.disabled = busy || extracted || showingResult() || !ready || tooShort || tooBig || (bag && !!proposals);
   read.disabled = busy || !n || tooBig;
   copy.hidden = !n;
   copy.disabled = undo.disabled = busy;
@@ -490,6 +494,8 @@ function controls() {
   fit();
   if (tooBig) return 'Текст слишком длинный. Оставьте до 140 000 знаков.';
   if (blank) return 'Введите хотя бы один видимый знак сообщения.';
+  if (bag && proposals) return 'Для записи без порядка уберите загруженные варианты правок.';
+  if (badHex && data && digits === 4) return 'Для 16 бит нужны 4 шестнадцатеричные цифры от 0 до 9 или от A до F.';
   if (badHex && data && digits === 8) return 'Для 32 бит нужно 8 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badHex && data) return 'Для 64 бит нужно 16 шестнадцатеричных цифр. Используйте 0–9 и A–F без пробелов.';
   if (badSingle) return 'Введите одну русскую или латинскую букву либо цифру. Чтобы записать больше, выберите другой размер.';
@@ -562,6 +568,10 @@ function changed(event) {
     note('Чтобы спрятать другое сообщение, измените его в поле.');
     return;
   }
+  if (!reason && sizeLimit.value === 'bag16') {
+    note('Четыре цифры HEX. Можно менять порядок фраз и удалить одну. При чтении выберите этот же формат.');
+    return;
+  }
   if (!reason && sizeLimit.value === 'hex32' && !message.value) {
     note('8 шестнадцатеричных цифр передают 4 байта. Начальные нули сохраняются.');
     return;
@@ -588,6 +598,12 @@ function changed(event) {
     const n = (text.value.match(/[\p{L}\p{N}]+/gu) || []).length;
     const single = sizeLimit.value === 'letter';
     const need = localBits(message.value, single, !!proposals, n);
+    if (nativeStudio && !proposals) {
+      if (n < 250 || (n < 600 && (byteCount(message.value) >= 4 || sizeLimit.value === 'hex32'))) {
+        note('Текст короткий. Реальная ёмкость зависит от допустимых формулировок. Проверим её при записи.', 'caution');
+      }
+      return;
+    }
     if (n < need * 10) {
       const suffix = need % 10 >= 2 && need % 10 <= 4 && (need % 100 < 12 || need % 100 > 14) ? ' бита' : ' бит';
       const ending = single ? ' Проверка одного знака допускает совпадения.' :
@@ -618,6 +634,7 @@ async function act(writing) {
   const limit = setTimeout(() => controller.abort(), writing ? 165000 : 15000);
   try {
     const data = {text: text.value};
+    if (sizeLimit.value === 'bag16') data.bag16 = true;
     if (writing) {
       data.message = message.value;
       if (proposals) data.proposals = proposals;
@@ -629,6 +646,7 @@ async function act(writing) {
     const result = await request(writing ? 'hide' : 'reveal', data, controller.signal);
     if (writing && result.ok === true) {
       compareVersions(text.value, result.text, result.changes, result.canKeep);
+      previousBag = !!data.bag16;
       previousEdits = proposals;
       resetEdits();
       original = text.value;
@@ -647,6 +665,10 @@ async function act(writing) {
       }
       message.value = result.message;
       extracted = true;
+      if (data.bag16) {
+        note(result.detail + ' Получены 16 бит в HEX.', 'ok');
+        return;
+      }
       if (/^[a-fA-F0-9]{8}$/u.test(result.message)) {
         note(result.detail + ' Эти 8 знаков могут представлять 32 бита в HEX.', 'ok');
         if (sizeLimit.value !== 'hex32') sizeLimit.value = '0';

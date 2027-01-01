@@ -66,14 +66,15 @@ def features(a, b):
 
 
 class Ranked(Skeleton):
-    def __init__(self, p):
+    def __init__(self, p, rules=RULES):
+        self.rules = rules
         super().__init__(p, SEED + b"/dimension201")
 
     def _links(self, left, seq, right):
         x = 0
         for word in (*seq, right):
             for gate, detail in features(left, word):
-                if gate in RULES:
+                if gate in self.rules:
                     x ^= _digest(self.key, (gate + "\0" + detail).encode())
             left = word
         return x

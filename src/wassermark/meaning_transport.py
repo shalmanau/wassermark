@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from math import log
+from dataclasses import replace
 
 from . import meaning_channel as channel
 from . import meaning_message as frame
@@ -11,7 +12,7 @@ from .meaning_reviewcost import ReviewCost
 from .meaning_text import Encoded, _pieces, apply, valid_message
 
 
-def offers(text, p, style, bank, mode, value, bits, *, automatic=True):
+def offers(text, p, style, bank, mode, value, bits, *, automatic=True, extend=False):
     """Share the same costs and pool in the blind and agreed-length experiments."""
     if mode == "P" and not 1 <= p.n <= channel.MAX_GROUPS:
         return
@@ -22,7 +23,7 @@ def offers(text, p, style, bank, mode, value, bits, *, automatic=True):
     if mode == "P":
         if p.n * channel.GROUP_BITS < width:
             return
-    elif automatic and len(p.tokens) < 5 * width:
+    elif automatic and not extend and len(p.tokens) < 5 * width:
         return
     options, variants = columns(pr, bank, width)
     if not options:
@@ -52,26 +53,46 @@ def send_fixed(text, value, bits, bank, mode="P"):
 
 
 def write(
-    text, message, bank, *, modes=channel.PROFILES, compatibility=True, trace=None
+    text,
+    message,
+    bank,
+    *,
+    modes=channel.PROFILES,
+    compatibility=True,
+    trace=None,
+    release=False,
 ):
     """Use a prepared, safety-filtered bank. Preserve legacy short/long formats.
 
     Reliability only justifies a bounded increase in edit cost. The score is a
     heuristic trained on old reviews and cannot guarantee equivalent meaning.
     """
+    bank = tuple(bank) if bank is not None else ()
     if not bank or not valid_message(message):
         return
     p = _pieces(text)
     if not p.n:
         return
+    verify = channel.recover
+    if release:
+        from .meaning_burst import receive, prepared, BONUS
+
+        verify = receive
     packed = frame.pack(message)
     style = ReviewCost(text)
     selected = []
     if packed:
         for mode in modes:
-            packets = offers(text, p, style, bank, mode, *packed)
-            best = min(packets, default=None, key=lambda x: style.price(x.edits))
-            if best:
+            packets = list(offers(text, p, style, bank, mode, *packed, extend=release))
+            if release and mode == "P" and p.n >= 1:
+                # The two extra bits are required only for the split reader.
+                # All unextended candidates remain available at their old cost.
+                packets.extend(
+                    offers(text, p, style, bank, mode, packed[0], packed[1] + BONUS)
+                )
+            if packets:
+                packets.sort(key=lambda q: style.price(q.edits))
+                best = packets[0]
                 if trace is not None:
                     trace[mode] = best
                 # S204. A design trade-off, not a calibrated probability.
@@ -84,20 +105,34 @@ def write(
                     "R": (0.0, 0.0),
                 }[mode]
                 penalty = -212 * log(0.35 + 0.4 * word + 0.25 * clause)
-                selected.append((style.price(best.edits) + penalty, mode, best))
+                for q in packets if release else (best,):
+                    # S209: allow at most 8 cost units extra for the extended
+                    # decoder. Captures incidental matches too.
+                    bonus = (
+                        8
+                        if release and mode == "P" and prepared(q.text, message)
+                        else 0
+                    )
+                    selected.append((style.price(q.edits) + penalty - bonus, mode, q))
+    tried = set()
     for _, mode, packet in sorted(selected, key=lambda x: x[:2]):
-        if channel.recover(packet.text) == channel.Found(message, mode):
+        if (mode, packet.edits) in tried:
+            continue
+        tried.add((mode, packet.edits))
+        if verify(packet.text) == channel.Found(message, mode):
             return packet
     if compatibility:
         from .meaning_native import write as old_write
 
         packet = old_write(text, message, bank)
         if packet:
-            got = channel.recover(packet.text)
+            got = verify(packet.text)
             if (
                 isinstance(got, channel.Found)
                 and got.message == message
                 and not got.corrected
                 and not got.tentative
             ):
-                return packet
+                # Older per-format corrections can be outranked on damaged
+                # text. Only direct P has an end-to-end single-group promise.
+                return replace(packet, protected=False) if release else packet

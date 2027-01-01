@@ -17,7 +17,9 @@ from .meaning_literal import minimum_required as local_width
 from .meaning_text import valid_message, words, Encoded, CannotWrite, apply
 
 from .meaning_short import WIDTH as SHORT_WIDTH, supported
-from .meaning_protocol import Conflict, recover
+from .meaning_protocol import Conflict
+from .meaning_burst import receive as recover
+from .meaning_ladder import read16
 from .meaning_bag import read
 from .meaning_provider import InvalidInput, MAX_RESPONSE, prompt
 
@@ -48,6 +50,12 @@ def preflight(text, message, *, short=False):
         return False,"Режим «1 знак» принимает одну русскую или латинскую букву либо цифру."
     count = len(words(text))
     size = SHORT_WIDTH if short else local_width(message, count)
+    if not short:
+        from .meaning_message import pack
+        from .meaning_channel import CHECKS
+        packed = pack(message)
+        if packed:
+            size = min(size, packed[1]+min(CHECKS.values()))
     if count < max(8,size//2):
         return False,"Для этого сообщения текст слишком короткий. Добавьте ещё несколько предложений."
     if count < 4*size:
@@ -84,6 +92,10 @@ def app_for(writer: Writer):
 
     @app.get("/")
     def page():
+        if native:
+            return HTMLResponse((STATIC/"index.html").read_text(encoding="utf-8").replace(
+                "<body>", '<body data-native="true">').replace(
+                '<!-- independent16 -->','<option value="bag16">16 бит · HEX · без порядка</option>'))
         if isinstance(writer,ManualEditor):
             return HTMLResponse((STATIC/"index.html").read_text().replace(
                 "<body>", '<body data-manual="true">'))
@@ -105,11 +117,14 @@ def app_for(writer: Writer):
     def icon():
         return FileResponse(STATIC/"mark.svg",media_type="image/svg+xml")
 
-    def render(text, message, short, progress=None, edits=None, preserve=()):
+    def render(text, message, short, progress=None, edits=None, preserve=(), bag16=False):
         if not lock.acquire(False):
             return response("Сейчас обрабатывается другой текст. Попробуйте чуть позже.",status=409)
         try:
-            if edits is not None:
+            if bag16:
+                from .meaning_unordered import hide16
+                packet=hide16(writer,text,message,progress,preserve)
+            elif edits is not None:
                 # The only optional input is a data file, never a command or path.
                 from .meaning_command import write_from_proposals
                 packet=write_from_proposals(text,message,edits,short=short,progress=progress)
@@ -124,9 +139,10 @@ def app_for(writer: Writer):
                 return response("Мало равноценных формулировок. Добавьте текст или загрузите больше вариантов правок.")
             if len(packet.text)>LIMIT:
                 return response("После правки текст слишком длинный. Немного сократите его.")
-            verification=reader(packet.text)
+            verification=(read16 if bag16 else reader)(packet.text)
             if (not verification or isinstance(verification,Conflict) or verification.message!=message
-                    or verification.corrected or (verification.method in ('A','G','E1','E2','E3'))!=packet.protected
+                    or verification.corrected
+                    or (verification.method in (('P','U') if native and edits is None else ('A','G','E1','E2','E3')))!=packet.protected
                     or (verification.tentative and not short) or not packet.edits
                     or packet.text==text or words(text)==words(packet.text)):
                 return response("Проверка чтения не прошла. Исходный текст сохранён.")
@@ -135,9 +151,14 @@ def app_for(writer: Writer):
                 if len(outside(packet.edits, preserve, text=text)) != len(packet.edits):
                     return response("Не удалось сохранить выбранную фразу. Прежний вариант сохранён.")
             detail={
-                "A":"Готово. Запись защищена от правки внутри одного предложения. Перечитайте текст.",
+                "U":"Готово. Для чтения выберите тот же формат 16 бит. Можно менять порядок фраз и удалить одну из них.",
+                "P":"Готово. Можно переписать одну фразу, сохранив границы предложений. Перечитайте текст.",
+                "N":"Готово. Сообщение выдерживает часть замен слов. Проверьте формулировки.",
+                "V":"Готово. Сообщение выдерживает часть замен слов. Проверьте формулировки.",
+                "R":"Готово. Даже одна замена слова может стереть сообщение. Перечитайте текст.",
+                "A":"Готово. Запись может выдержать правку внутри одного предложения. Перечитайте текст.",
                 "F":"Готово. Сообщение проверено. Замена слова может его стереть. Перечитайте текст.",
-                "G":"Готово. Есть защита от правки внутри одного предложения. Перечитайте текст.",
+                "G":"Готово. Запись может выдержать правку внутри одного предложения. Перечитайте текст.",
                 "J":"Готово. Запись проверена. Переживает часть замен слов. Перечитайте текст.",
                 "H":"Готово. Запись проверена и допускает часть замен слов. Перечитайте текст.",
                 "E1":"Готово. Запись допускает замену одного слова. Перечитайте текст.",
@@ -153,6 +174,19 @@ def app_for(writer: Writer):
             changes=[[e.start,e.end,len(e.text)] for e in sorted(packet.edits,key=lambda e:e.start)]
             if apply(text,packet.edits)!=packet.text:
                 return response("Не удалось сверить изменения. Исходный текст сохранён.")
+            if bag16 and packet.width == 40:
+                detail = "Готово. Можно перемешать фразы и переписать или удалить одну из них. Для чтения выберите тот же формат 16 бит."
+            if verification.method == "N" and len(packet.text) <= 30000:
+                from .meaning_witness import certify
+                proof=certify(packet.text)
+                if proof and proof.substitutions:
+                    pct = (100 * proof.same_substitutions) // proof.substitutions
+                    detail = (f"Готово. Как минимум {pct}% одиночных замен слов другими словами из этого текста "
+                              "сохраняют запись. Проверьте формулировки.")
+            if verification.method == "P":
+                from .meaning_burst import prepared
+                if prepared(packet.text, message):
+                    detail = "Готово. Можно переписать одну фразу. При её разделении программа попробует восстановить запись. Перечитайте текст."
             return response(detail,True,text=packet.text,protected=packet.protected,
                             short=verification.tentative,changes=changes,
                             canKeep=native and edits is None and not short and len(preserve) < 96)
@@ -164,7 +198,7 @@ def app_for(writer: Writer):
         finally:
             lock.release()
 
-    async def stream(text,message,short,edits,preserve):
+    async def stream(text,message,short,edits,preserve,bag16):
         # A non-persistent response keeps the client informed over slow links.
         # Only generic stages are reported, then the ordinary verified result.
         from .meaning_command import CommandEditor
@@ -175,7 +209,7 @@ def app_for(writer: Writer):
             if stopped.is_set():raise CannotWrite("Запрос прерван.")
             current[0]=stage
         callback=progress if edits is not None or isinstance(writer,(Editor,CommandEditor)) else None
-        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback,edits,preserve))
+        task=asyncio.create_task(asyncio.to_thread(render,text,message,short,callback,edits,preserve,bag16))
         try:
             while not task.done():
                 yield (json.dumps(dict(pending=current[0]),ensure_ascii=False)+"\n").encode()
@@ -192,7 +226,10 @@ def app_for(writer: Writer):
         try:
             data=json.loads(await request.body())
             limit=768
-            short=hex64=hex32=False
+            short=hex64=hex32=bag16=False
+            if native and action in ("hide","reveal") and isinstance(data,dict):
+                bag16=data.pop("bag16",False)
+                if type(bag16) is not bool:raise ValueError
             edits=None
             preserve=()
             if action=="hide" and isinstance(data,dict):
@@ -223,7 +260,8 @@ def app_for(writer: Writer):
                     preserve = tuple(sorted(tuple(r) for r in raw_ranges))
                     if any(a[1] > b[0] for a, b in zip(preserve, preserve[1:])):
                         raise ValueError
-                flags=(short,hex32,hex64)
+                if bag16 and edits is not None:raise ValueError
+                flags=(short,hex32,hex64,bag16)
                 if (any(type(x) is not bool for x in flags) or sum(flags)>1
                         or (any(flags) and "max_bits" in data)):raise ValueError
                 limit=data.pop("max_bits",768)
@@ -249,7 +287,7 @@ def app_for(writer: Writer):
                 return response(str(exc))
             return response("",True,prompt=request_text)
         if action=="reveal":
-            recovered=await asyncio.to_thread(reader,text)
+            recovered=await asyncio.to_thread(read16 if bag16 else reader,text)
             if isinstance(recovered,Conflict):
                 return response("Найдены два разных сообщения. Нельзя надёжно выбрать одно. Проверьте копию текста.",
                                 ambiguous=True)
@@ -258,9 +296,13 @@ def app_for(writer: Writer):
             if recovered.tentative:
                 return response("Найден возможный знак. Короткая проверка допускает случайные совпадения.",
                                 possible=recovered.message,short=True)
-            note = "Сообщение восстановлено с исправлением ошибки." if recovered.corrected else "Сообщение извлечено."
+            note = "Сообщение извлечено с коррекцией. Возможна ошибка." if recovered.corrected else "Сообщение извлечено."
             return response(note,True,message=recovered.message,corrected=recovered.corrected)
         message=data["message"]
+        if bag16:
+            if not re.fullmatch(r"[a-fA-F0-9]{4}",message):
+                return response("Для записи без порядка нужны ровно 4 знака от 0 до 9 и от A до F.")
+            message=message.lower()
         if hex32 and not re.fullmatch(r"[a-fA-F0-9]{8}",message):
             return response("Для 32 бит в HEX введите ровно 8 знаков от 0 до 9 и от A до F.")
         if hex64 and not re.fullmatch(r"[a-fA-F0-9]{16}",message):
@@ -271,9 +313,9 @@ def app_for(writer: Writer):
         if not ok:
             return response(detail)
         if request.headers.get("accept")=="application/x-ndjson":
-            return StreamingResponse(stream(text,message,short,edits,preserve),media_type="application/x-ndjson",
+            return StreamingResponse(stream(text,message,short,edits,preserve,bag16),media_type="application/x-ndjson",
                                      headers={"X-Accel-Buffering":"no"})
-        return await asyncio.to_thread(render,text,message,short,None,edits,preserve)
+        return await asyncio.to_thread(render,text,message,short,None,edits,preserve,bag16)
 
     @app.get("/{old:path}")
     def redirect(old: str):

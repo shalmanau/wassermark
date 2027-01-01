@@ -35,7 +35,7 @@ READ_MODULES = (
     "meaning_rank",
     "meaning_resilience",
     "meaning_witness",
-    "meaning_channel",
+    "meaning_channel", "meaning_burst", "meaning_ladder", "meaning_orbit",
     "meaning_invariant",
     "meaning_contrast",
     "meaning_spread",

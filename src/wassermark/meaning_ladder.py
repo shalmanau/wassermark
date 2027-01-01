@@ -9,6 +9,12 @@ The sender can spend 0, 7 or 14 extra bits to make these repairs possible.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+from importlib.resources import files
+from .meaning_rank import Ranked
+from .meaning_text import _pieces
+from .meaning_spread import LinkProfile
+from .meaning_sparse import Found
 from hashlib import shake_128
 
 from .meaning_orbit import BITS, SIZE, CHECK, LOW, multiply
@@ -98,3 +104,38 @@ def correct(value):
     centre = value ^ delta
     if not centre % (1 << GUARD):
         return Reading(centre >> (CHECK + GUARD), changed)
+
+
+# This earlier observation model was selected before the S198 holdout.
+EVENTS = frozenset(
+    json.loads(files(__package__).joinpath("meaning_ladder.json").read_bytes())
+)
+
+
+class Unordered(LinkProfile):
+    """Produce the local charges; there are no positional coefficients here."""
+
+    def __init__(self, p):
+        # Avoid Layer's dependence on n. All partitions, even after a
+        # deletion, must use exactly the same alphabet and offset.
+        from .meaning_text import _Profile
+
+        _Profile.__init__(self, p, True, KEY)
+        self.mask = SIZE - 1
+        self.observer = Ranked(p, EVENTS)
+
+    def _links(self, left, seq, right):
+        return self.observer._links(left, seq, right) & self.mask
+
+    def _symbol(self, i, v):
+        return v
+
+
+def read16(text):
+    """A separate prearranged 16-bit format, never an automatic fallback."""
+    p = _pieces(text)
+    if not p.n:
+        return
+    got = correct(fold(Unordered(p).symbols()))
+    if got is not None:
+        return Found(format(got.data & 0xFFFF, "04x"), "U", bool(got.changed))
