@@ -1,0 +1,896 @@
+{
+  "source_sha256": "1620f30d92f0f9b0efab3f4b6bbaca1b038ff455ba6e76c3f9f890f1ca1b7943",
+  "total": {
+    "articles": 32,
+    "additional": 23,
+    "positions": 23,
+    "used": 9,
+    "using_articles": 6,
+    "kinds": {
+      "growth-among": 1,
+      "growth-later": 3,
+      "growth-participle": 1,
+      "growth-drop-aux": 2,
+      "growth-finite": 2,
+      "growth-order-PSVO-SVOP": 1,
+      "growth-order-PS-SP": 1,
+      "growth-sequence_clause": 5,
+      "growth-again": 1,
+      "growth-during": 2,
+      "growth-take0": 3,
+      "growth-relative": 1
+    },
+    "capacity_before": {
+      "minimum": 19.584962500721158,
+      "maximum": 69.07844369770744,
+      "median": 46.49185309632968,
+      "mean": 45.88639920987397,
+      "zeros": 0
+    },
+    "capacity_after": {
+      "minimum": 19.584962500721158,
+      "maximum": 69.07844369770744,
+      "median": 46.70833279996773,
+      "mean": 46.48489930654413,
+      "zeros": 0
+    },
+    "growth": {
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "median": 0.0,
+      "mean": 0.5985000966701579,
+      "zeros": 19
+    },
+    "growth_ci": {
+      "mean": [
+        0.3071898437049283,
+        0.921060349635388
+      ],
+      "median": [
+        0.0,
+        0.9150374992788421
+      ]
+    },
+    "at_least_five": 0,
+    "old": {
+      "ok": 21,
+      "refused": 11
+    },
+    "new": {
+      "ok": 21,
+      "refused": 11
+    },
+    "improved": 0,
+    "lost": 0,
+    "fraction": 0,
+    "fraction_ci": [
+      0,
+      0
+    ],
+    "paired_p": 1.0,
+    "startup_cpu": 4.376709556000001,
+    "addition_cpu": {
+      "minimum": 0.5675707780000039,
+      "maximum": 0.845588486000004,
+      "median": 0.7159331234999993,
+      "mean": 0.7090188278437501,
+      "zeros": 0
+    }
+  },
+  "rows": [
+    {
+      "article": 0,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-among": 1,
+        "growth-later": 1
+      },
+      "capacity": [
+        56.054095520550746,
+        57.37602361543811
+      ],
+      "cpu": 0.8393866569999995,
+      "used": [
+        1
+      ],
+      "old": {
+        "cpu": 0.6938521350000002,
+        "status": "ok",
+        "edits": 13,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.9154939390000001,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 1,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        40.92481250360578,
+        40.92481250360578
+      ],
+      "cpu": 0.6111809909999995,
+      "used": [],
+      "old": {
+        "cpu": 0.04904626100000087,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.04842609700000011,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 2,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        39.30563428754671,
+        39.30563428754671
+      ],
+      "cpu": 0.7726723179999997,
+      "used": [],
+      "old": {
+        "cpu": 0.04274390600000011,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.042232084000000114,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 3,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        44.67970000576925,
+        44.67970000576925
+      ],
+      "cpu": 0.7463299170000006,
+      "used": [],
+      "old": {
+        "cpu": 0.0828006090000013,
+        "status": "ok",
+        "edits": 19,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.082642765000001,
+        "status": "ok",
+        "edits": 19,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 4,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        66.9020924271057,
+        66.9020924271057
+      ],
+      "cpu": 0.7447092010000009,
+      "used": [],
+      "old": {
+        "cpu": 1.265667645999999,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 1.2489171330000008,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 5,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        47.49185309632968,
+        47.49185309632968
+      ],
+      "cpu": 0.8029543839999995,
+      "used": [],
+      "old": {
+        "cpu": 0.14837969200000067,
+        "status": "ok",
+        "edits": 17,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.1512473529999987,
+        "status": "ok",
+        "edits": 17,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 6,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        59.98370619265935,
+        59.98370619265935
+      ],
+      "cpu": 0.7111507370000005,
+      "used": [],
+      "old": {
+        "cpu": 1.058699838999999,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 1.0288158099999976,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 7,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        34.954559846999835,
+        34.954559846999835
+      ],
+      "cpu": 0.8165528500000008,
+      "used": [],
+      "old": {
+        "cpu": 0.0231130869999987,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.024463020999998975,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 8,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        51.339850002884624,
+        51.339850002884624
+      ],
+      "cpu": 0.7696483639999983,
+      "used": [],
+      "old": {
+        "cpu": 0.28088336900000144,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.28494221400000086,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 9,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        22.90689059560852,
+        22.90689059560852
+      ],
+      "cpu": 0.6502056540000005,
+      "used": [],
+      "old": {
+        "cpu": 0.020281873999998368,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.020012424000000806,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 10,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        59.35972980809746,
+        59.35972980809746
+      ],
+      "cpu": 0.662516986,
+      "used": [],
+      "old": {
+        "cpu": 1.6222364940000027,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 1.5710834680000012,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 11,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-participle": 1
+      },
+      "capacity": [
+        47.67970000576925,
+        48.67970000576925
+      ],
+      "cpu": 0.6016894740000005,
+      "used": [
+        0
+      ],
+      "old": {
+        "cpu": 0.5018282370000016,
+        "status": "ok",
+        "edits": 19,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.2994255129999992,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 12,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-later": 1
+      },
+      "capacity": [
+        45.2646625064904,
+        45.849625007211564
+      ],
+      "cpu": 0.7777960079999993,
+      "used": [],
+      "old": {
+        "cpu": 0.10548535199999876,
+        "status": "ok",
+        "edits": 20,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.10819086000000055,
+        "status": "ok",
+        "edits": 20,
+        "width": 45,
+        "method": "F"
+      }
+    },
+    {
+      "article": 13,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        21.0,
+        21.0
+      ],
+      "cpu": 0.6744306830000006,
+      "used": [],
+      "old": {
+        "cpu": 0.019231098999998864,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.019724615000001222,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 14,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-drop-aux": 2,
+        "growth-finite": 1
+      },
+      "capacity": [
+        30.75488750216347,
+        33.75488750216347
+      ],
+      "cpu": 0.5988916260000003,
+      "used": [],
+      "old": {
+        "cpu": 0.02145864699999933,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.01791489899999732,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 15,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        34.01227534485612,
+        34.01227534485612
+      ],
+      "cpu": 0.7894430029999988,
+      "used": [],
+      "old": {
+        "cpu": 0.024843137000001292,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.03149776600000109,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 16,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-finite": 1
+      },
+      "capacity": [
+        61.94648654646415,
+        62.94648654646415
+      ],
+      "cpu": 0.6582546130000004,
+      "used": [],
+      "old": {
+        "cpu": 0.8489640500000029,
+        "status": "ok",
+        "edits": 12,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.9236053710000007,
+        "status": "ok",
+        "edits": 12,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 17,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        59.04202268825017,
+        59.04202268825017
+      ],
+      "cpu": 0.638274967000001,
+      "used": [],
+      "old": {
+        "cpu": 1.4029223359999996,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 1.2610943999999975,
+        "status": "ok",
+        "edits": 14,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 18,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-order-PSVO-SVOP": 1,
+        "growth-order-PS-SP": 1,
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        59.5686686933805,
+        61.5686686933805
+      ],
+      "cpu": 0.845588486000004,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "old": {
+        "cpu": 0.9848530690000032,
+        "status": "ok",
+        "edits": 13,
+        "width": 46,
+        "method": "H"
+      },
+      "new": {
+        "cpu": 1.1352446109999974,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 19,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-again": 1
+      },
+      "capacity": [
+        44.92481250360578,
+        45.92481250360578
+      ],
+      "cpu": 0.7472772680000048,
+      "used": [
+        0
+      ],
+      "old": {
+        "cpu": 0.12896551000000045,
+        "status": "ok",
+        "edits": 22,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.18446020300000043,
+        "status": "ok",
+        "edits": 18,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 20,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-sequence_clause": 1,
+        "growth-during": 1
+      },
+      "capacity": [
+        51.416665599935456,
+        53.416665599935456
+      ],
+      "cpu": 0.7674573979999977,
+      "used": [
+        1
+      ],
+      "old": {
+        "cpu": 0.3339340950000036,
+        "status": "ok",
+        "edits": 16,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.3809878109999971,
+        "status": "ok",
+        "edits": 15,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 21,
+      "added": 3,
+      "positions": 3,
+      "kinds": {
+        "growth-take0": 3
+      },
+      "capacity": [
+        25.584962500721158,
+        28.584962500721158
+      ],
+      "cpu": 0.7789284029999948,
+      "used": [],
+      "old": {
+        "cpu": 0.019667179000002477,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.02505943999999971,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 22,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        54.92481250360578,
+        54.92481250360578
+      ],
+      "cpu": 0.7783501120000054,
+      "used": [],
+      "old": {
+        "cpu": 0.40592798199999436,
+        "status": "ok",
+        "edits": 16,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.4043598330000009,
+        "status": "ok",
+        "edits": 16,
+        "width": 45,
+        "method": "F"
+      }
+    },
+    {
+      "article": 23,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        43.98370619265935,
+        44.98370619265935
+      ],
+      "cpu": 0.6353020790000059,
+      "used": [],
+      "old": {
+        "cpu": 0.7236384549999997,
+        "status": "ok",
+        "edits": 20,
+        "width": 44,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.6404538040000034,
+        "status": "ok",
+        "edits": 20,
+        "width": 44,
+        "method": "F"
+      }
+    },
+    {
+      "article": 24,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        19.584962500721158,
+        19.584962500721158
+      ],
+      "cpu": 0.5675707780000039,
+      "used": [],
+      "old": {
+        "cpu": 0.018000827999998137,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.014788383000002625,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 25,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        36.07681559705083,
+        36.07681559705083
+      ],
+      "cpu": 0.720715509999998,
+      "used": [],
+      "old": {
+        "cpu": 0.014936304000002565,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.014298412999998789,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 26,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        44.14720492494223,
+        44.14720492494223
+      ],
+      "cpu": 0.6127479789999981,
+      "used": [],
+      "old": {
+        "cpu": 0.055680730999995376,
+        "status": "refused"
+      },
+      "new": {
+        "cpu": 0.05492773099999937,
+        "status": "refused"
+      }
+    },
+    {
+      "article": 27,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        45.49185309632968,
+        45.49185309632968
+      ],
+      "cpu": 0.6360158439999992,
+      "used": [],
+      "old": {
+        "cpu": 0.15758367800000173,
+        "status": "ok",
+        "edits": 21,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.11432757100000401,
+        "status": "ok",
+        "edits": 21,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 28,
+      "added": 0,
+      "positions": 0,
+      "kinds": {},
+      "capacity": [
+        69.07844369770744,
+        69.07844369770744
+      ],
+      "cpu": 0.5941679820000019,
+      "used": [],
+      "old": {
+        "cpu": 1.7987562240000017,
+        "status": "ok",
+        "edits": 12,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 1.7376444579999983,
+        "status": "ok",
+        "edits": 12,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 29,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-relative": 1,
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        53.339850002884624,
+        54.75488750216347
+      ],
+      "cpu": 0.6509573549999956,
+      "used": [
+        0,
+        1
+      ],
+      "old": {
+        "cpu": 0.8300385180000021,
+        "status": "ok",
+        "edits": 17,
+        "width": 44,
+        "method": "J"
+      },
+      "new": {
+        "cpu": 0.4653682049999972,
+        "status": "ok",
+        "edits": 17,
+        "width": 44,
+        "method": "J"
+      }
+    },
+    {
+      "article": 30,
+      "added": 1,
+      "positions": 1,
+      "kinds": {
+        "growth-during": 1
+      },
+      "capacity": [
+        48.169925001442316,
+        49.169925001442316
+      ],
+      "cpu": 0.7075068909999942,
+      "used": [],
+      "old": {
+        "cpu": 0.12002396399999782,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.13698471000000012,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      }
+    },
+    {
+      "article": 31,
+      "added": 2,
+      "positions": 2,
+      "kinds": {
+        "growth-later": 1,
+        "growth-sequence_clause": 1
+      },
+      "capacity": [
+        48.46913301982959,
+        49.299208018387276
+      ],
+      "cpu": 0.7799279729999995,
+      "used": [],
+      "old": {
+        "cpu": 0.22859124700000422,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      },
+      "new": {
+        "cpu": 0.45584881700000324,
+        "status": "ok",
+        "edits": 15,
+        "width": 45,
+        "method": "F"
+      }
+    }
+  ]
+}
