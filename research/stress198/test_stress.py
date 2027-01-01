@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from wassermark.meaning_protocol import Conflict, Found
 
-from . import evaluate, report
+from . import evaluate, report, levels, punctuation
 from .protocol import Packet, change, digest, packets, words
 from .review import assemble, replacements, sample
 
@@ -50,6 +50,26 @@ class StressTest(unittest.TestCase):
         local = list(replacements(r, "local", "rut5", lookup))
         self.assertEqual(len(local), 1)
         self.assertEqual(assemble(r.text, local), r.text.replace(local[0].before, local[0].after))
+
+    def test_boundaries(self):
+        text = "Круг. В 325 г. до н.э. и н. э."
+        after = punctuation.substitute(text)
+        self.assertEqual(after.count("."), 1)
+        self.assertEqual(words(text), words(after))
+
+    def test_levels(self):
+        row = sent(" ".join(f"Сегодня день номер {i}." for i in range(12)))
+        lookup = {digest(s): {"rut5": s.upper()} for _, (_,s) in row.spans("full")}
+        spans = list(replacements(row, "full", "rut5", lookup))
+        nested = dict(levels.groups(row, spans))
+        self.assertEqual(nested["1"], list(replacements(row, "local", "rut5", lookup)))
+        self.assertEqual(nested["all"], spans)
+        prev = []
+        for name, selected in nested.items():
+            self.assertTrue(set(prev) <= set(selected))
+            self.assertEqual(len(selected), 12 if name == "all" else int(name))
+            self.assertEqual(selected, sorted(selected, key=lambda s: s.start))
+            prev = selected
 
     def test_refused(self):
         r = sent("Стало тихо.")
