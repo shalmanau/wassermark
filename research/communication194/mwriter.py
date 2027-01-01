@@ -26,7 +26,12 @@ def alternatives(text, bank):
     """Each group's DP has only 128 states. Keep cheapest path per colour."""
     p = _pieces(text)
     seq = tuple(symbols(p))
-    moves, changes = columns(Local(p), bank, BITS)
+    return local_options(text, bank, p, seq, Local(p), COLUMNS, fold)
+
+
+def local_options(text, bank, p, seq, pr, labels, reduce):
+    """Enumerate local alternatives for any 7-bit nonlinear group alphabet."""
+    moves, changes = columns(pr, bank, BITS)
     style = ReviewCost(text)
     groups = defaultdict(list)
     for c, e in zip(moves, changes, strict=True):
@@ -45,14 +50,14 @@ def alternatives(text, bank):
                     options[y] = price + cost, edits + (e,)
             memory.append(options)
             ends.append(c.end)
-        zero = COLUMNS[seq[i]]
+        zero = labels[seq[i]]
         choices = [
-            Option(zero ^ COLUMNS[seq[i] ^ d], price, edits)
+            Option(zero ^ labels[seq[i] ^ d], price, edits)
             for d, (price, edits) in memory[-1].items()
         ]
         if len(choices) > 1:
             buckets.append(sorted(choices, key=lambda op: op.cost))
-    return fold(seq), buckets
+    return reduce(seq), buckets
 
 
 def _options(rows):
