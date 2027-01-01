@@ -24,12 +24,16 @@ def other_articles(source, used):
         batch_size=1024, columns=["id", "text"], use_threads=False
     ):
         for index, row in enumerate(batch.to_pylist(), offset):
-            if row["id"] in used:
-                continue
             frag = excerpt(row["text"], exact=True)
             if frag:
                 out.append(dict(id=row["id"], text=frag, row=index))
         offset += batch.num_rows
+    known = list(out)
+    random.Random(318).shuffle(known)
+    historic = {str(r["id"]) for r in known[:40]}
+    print(len(out), "eligible articles,", len(used & historic), "IDs in both exclusion sets")
+    used = used | historic
+    out = [r for r in out if str(r["id"]) not in used]
     print(len(out), "eligible unseen articles")
     random.Random(20715).shuffle(out)
     assert len(out) >= 32
@@ -38,7 +42,7 @@ def other_articles(source, used):
 
 def sample(known, output, source=None):
     records = [json.loads(line) for line in known.read_text().splitlines()]
-    used = {row["id"] for row in records}
+    used = {str(row["id"]) for row in records}
     assert len(records) == len(used) == 40
     selected = other_articles(source, used) if source else records[:16]
     assert len({row["id"] for row in selected}) == len(selected)
